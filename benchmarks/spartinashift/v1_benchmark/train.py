@@ -44,29 +44,49 @@ DEVICE = torch.device(os.environ.get("SPARTINA_DEVICE", "cuda:0")) \
     if torch.cuda.is_available() else torch.device("cpu")
 
 
-def pad_to_32(x: torch.Tensor, label: torch.Tensor,
-              valid: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor,
-                                            torch.Tensor, int, int]:
-    """Pad (C,H,W) / (H,W) tensors to next multiple of 32 (encoder
-    requirement). Padding is excluded from loss via valid=0, label=-1."""
+def pad_to_size(x: torch.Tensor, label: torch.Tensor, valid: torch.Tensor,
+                Ht: int, Wt: int) -> tuple[torch.Tensor, torch.Tensor,
+                                           torch.Tensor]:
+    """Pad to a common target grid (multiples of 32) so cells of slightly
+    different native extents can batch together (BN requires batch>1).
+    Padding is excluded from loss via valid=0, label=-1."""
     _, H, W = x.shape
-    Ht = ((H + 31) // 32) * 32
-    Wt = ((W + 31) // 32) * 32
     px, py = Wt - W, Ht - H
     x = torch.nn.functional.pad(x, (0, px, 0, py), mode="reflect")
     label = torch.nn.functional.pad(label, (0, px, 0, py), value=-1.0)
     valid = torch.nn.functional.pad(valid, (0, px, 0, py), value=0.0)
-    return x, label, valid, H, W
+    return x, label, valid
+
+
+def common_pad_target(items: list[dict]) -> tuple[int, int]:
+    """Largest native grid across items, rounded up to /32."""
+    H = W = 0
+    for it in items:
+        g = analysis_grid_for_cell(it["cell_id"])
+        H, W = max(H, g["height"]), max(W, g["width"])
+    return ((H + 31) // 32) * 32, ((W + 31) // 32) * 32
+
+
+def pad_to_32(x: torch.Tensor, label: torch.Tensor,
+              valid: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor,
+                                            torch.Tensor, int, int]:
+    """Pad (C,H,W) / (H,W) tensors to next multiple of 32."""
+    _, H, W = x.shape
+    Ht = ((H + 31) // 32) * 32
+    Wt = ((W + 31) // 32) * 32
+    x2, l2, v2 = pad_to_size(x, label, valid, Ht, Wt)
+    return x2, l2, v2, H, W
 
 
 class CellDataset(Dataset):
-    """One sample = one (product, cell) observation at 30 m grid."""
+    """One sample = one (product, cell) observation at 30 m grid, padded
+    to a common target grid (enables batch>1 for BatchNorm models)."""
 
     def __init__(self, items: list[dict], stats: dict | None,
-                 stack_obs: bool = True, augment: bool = False):
+                 pad_hw: tuple[int, int] | None = None, augment: bool = False):
         self.items = items
         self.stats = stats
-        self.stack_obs = stack_obs
+        self.pad_hw = pad_hw
         self.augment = augment
 
     def __len__(self):
@@ -86,20 +106,39 @@ class CellDataset(Dataset):
             if np.random.random() < 0.5:
                 x = x[..., ::-1]
                 label = label[..., ::-1]
-        x, label, valid, H, W = pad_to_32(
-            torch.from_numpy(x.copy()), torch.from_numpy(label.copy()),
-            torch.from_numpy(s.eval_mask.astype(np.float32)))
+        x = torch.from_numpy(x.copy())
+        label = torch.from_numpy(label.copy())
+        valid = torch.from_numpy(s.eval_mask.astype(np.float32))
+        if self.pad_hw is not None:
+            x, label, valid = pad_to_size(x, label, valid, *self.pad_hw)
+            H, W = s.label.shape
+        else:
+            x, label, valid, H, W = pad_to_32(x, label, valid)
         return (x, label, valid,
                 torch.tensor([H, W]), s.cell_id, s.product_id)
 
 
-def loss_fn(logits, label, valid):
+def compute_pos_weight(items: list[dict]) -> float:
+    """Train-pool-only class rebalancing weight (recorded in summary).
+    pos_weight = n_negative / n_positive, clipped to [1, 500]."""
+    n_pos = n_neg = 0
+    for it in items:
+        s = load_sample(it["cell_id"], it["product_id"], it["source_key"],
+                        it["region"])
+        n_pos += int((s.label == 1).sum())
+        n_neg += int((s.label == 0).sum())
+    if n_pos == 0:
+        return 1.0
+    return float(min(500.0, max(1.0, n_neg / n_pos)))
+
+
+def loss_fn(logits, label, valid, pos_weight: float = 1.0):
     mask = (label >= 0) & (valid > 0.5)
     if mask.sum() == 0:
         return logits.sum() * 0.0
+    pw = torch.tensor([pos_weight], device=logits.device)
     return F.binary_cross_entropy_with_logits(
-        logits.squeeze(1)[mask], label[mask],
-        pos_weight=torch.tensor([3.0], device=logits.device))
+        logits.squeeze(1)[mask], label[mask], pos_weight=pw)
 
 
 @torch.no_grad()
@@ -119,7 +158,7 @@ def evaluate_split(model, dataset: CellDataset, split_name: str,
     loader = DataLoader(dataset, batch_size=1, num_workers=2)
     for x, label, valid, hw, cell_ids, pids in loader:
         prob_full = predict_proba(model, x.to(DEVICE), DEVICE)[0]
-        H, W = int(hw[0]), int(hw[1])
+        H, W = [int(v) for v in hw.flatten().tolist()]
         prob = prob_full[:H, :W]
         lab = label[0, :H, :W].numpy()
         mask = (valid[0, :H, :W].numpy() > 0.5) & (lab >= 0)
@@ -218,7 +257,14 @@ def main() -> int:
         opt, T_max=cfg["training"]["max_epochs"])
     scaler = torch.amp.GradScaler(enabled=DEVICE.type == "cuda")
 
-    start_epoch, best_val, patience_left = 0, -1.0, cfg["training"]["early_stop_patience"]
+    # defaults for fields normally supplied via configs/_common.yaml merge
+    tcfg_run = cfg.setdefault("training", {})
+    tcfg_run.setdefault("early_stop_patience", 10)
+    tcfg_run.setdefault("weight_decay", 0.0001)
+    tcfg_run.setdefault("batch_size", 4)
+    cfg.setdefault("evaluation", {}).setdefault("threshold", 0.5)
+
+    start_epoch, best_val, patience_left = 0, -1.0, tcfg_run["early_stop_patience"]
     if args.resume and Path(args.resume).exists():
         ck = torch.load(args.resume, map_location=DEVICE, weights_only=False)
         model.load_state_dict(ck["model"])
@@ -229,16 +275,25 @@ def main() -> int:
         patience_left = ck["patience_left"]
         print(f"resumed from {args.resume} at epoch {start_epoch}")
 
-    train_ds = CellDataset(train_items, stats, augment=True)
-    val_ds = CellDataset(val_items, stats)
+    train_ds = CellDataset(train_items, stats,
+                           pad_hw=common_pad_target(train_items + val_items
+                                                    + test_items),
+                           augment=True)
+    val_ds = CellDataset(val_items, stats, pad_hw=train_ds.pad_hw)
+    test_ds = CellDataset(test_items, stats, pad_hw=train_ds.pad_hw)
     max_batches = args.max_train_batches
+    # common padded grid enables batch>1 (BatchNorm requirement)
+    bs = 2
+
+    pos_weight = compute_pos_weight(train_items)
+    print(f"class rebalancing pos_weight (train-pool only): {pos_weight:.1f}")
 
     history = []
     for epoch in range(start_epoch, cfg["training"]["max_epochs"]):
         model.train()
         t0 = time.time()
         losses = []
-        loader = DataLoader(train_ds, batch_size=cfg["training"]["batch_size"],
+        loader = DataLoader(train_ds, batch_size=bs,
                             shuffle=True, num_workers=2, drop_last=False)
         for bi, (x, label, valid, _, _, _) in enumerate(loader):
             if max_batches and bi >= max_batches:
@@ -247,7 +302,7 @@ def main() -> int:
             opt.zero_grad(set_to_none=True)
             with torch.autocast(DEVICE.type, enabled=DEVICE.type == "cuda"):
                 logits = model(x).squeeze(1)
-                loss = loss_fn(logits, label, valid)
+                loss = loss_fn(logits, label, valid, pos_weight)
             scaler.scale(loss).backward()
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
@@ -296,7 +351,7 @@ def main() -> int:
         loader = DataLoader(val_ds, batch_size=1, num_workers=2)
         for x, label, valid, hw, cell_ids, pids in loader:
             prob_full = predict_proba(model, x.to(DEVICE), DEVICE)[0]
-            H, W = int(hw[0]), int(hw[1])
+            H, W = [int(v) for v in hw.flatten().tolist()]
             probs_cache.append((prob_full[:H, :W],
                                 label[0, :H, :W].numpy(),
                                 (valid[0, :H, :W].numpy() > 0.5)
@@ -310,8 +365,6 @@ def main() -> int:
                 best_iou, frozen_threshold = float(np.mean(ious)), float(t)
         print(f"frozen threshold (validation): {frozen_threshold}")
 
-    test_ds = CellDataset(test_items, stats)
-    hold_ds = CellDataset(holdout_items, stats)
     pred_dir = out_dir / "predictions"
     test_rows = evaluate_split(model, test_ds, "test", frozen_threshold,
                                pred_dir, grid_cache)
@@ -326,6 +379,8 @@ def main() -> int:
         "config_sha256": hashlib.sha256(open(args.config, "rb").read()).hexdigest(),
         "frozen_threshold": frozen_threshold,
         "best_val_iou": best_val,
+        "pos_weight_train_pool": pos_weight,
+        "pad_hw": list(train_ds.pad_hw),
         "validation": val_rows, "test": test_rows,
         "cross_region_holdout": hold_rows,
         "history": history,
