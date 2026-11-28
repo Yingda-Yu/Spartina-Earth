@@ -28,7 +28,7 @@ from dataset import (analysis_grid_for_cell, apply_normalization,  # noqa: E402
 from models import count_parameters, make_model  # noqa: E402
 from tasks import build_roles, samples_for_task  # noqa: E402
 from evaluate import per_cell_metrics, export_prediction_geotiff  # noqa: E402
-from train import loss_fn  # noqa: E402
+from train import loss_fn, pad_to_32  # noqa: E402
 
 REPO = HERE.parents[2]
 
@@ -39,9 +39,20 @@ def check_classical() -> dict:
     from models import make_rf
     roles = build_roles()
     items = samples_for_task("ID_S2_CMSA2020", "train", roles)
-    it = items[0]
-    s = load_sample(it["cell_id"], it["product_id"], it["source_key"],
-                    it["region"])
+    # prefer a cell with both classes present for a meaningful smoke fit
+    s = None
+    for it in items:
+        try:
+            cand = load_sample(it["cell_id"], it["product_id"], it["source_key"],
+                               it["region"])
+        except FileNotFoundError:
+            continue  # label support not yet built (labels build in progress)
+        if (cand.label == 1).any() and (cand.label == 0).any():
+            s = cand
+            break
+    if s is None:
+        s = load_sample(items[0]["cell_id"], items[0]["product_id"],
+                        items[0]["source_key"], items[0]["region"])
     feats, names = feature_matrix(s.x, s.band_names, "s2", "both")
     mask = s.eval_mask & np.isfinite(feats).all(axis=0)
     X = feats[:, mask].T
@@ -53,12 +64,17 @@ def check_classical() -> dict:
     clf = make_rf(42, n_estimators=20, n_jobs=8)
     clf.fit(X, y)
     prob = np.full(s.label.shape, np.nan, dtype=np.float32)
-    prob[mask] = clf.predict_proba(X)[:, 1]
+    if clf.classes_.size == 1:
+        prob[mask] = float(clf.classes_[0])
+        checks["note_single_class_cell"] = True
+    else:
+        prob[mask] = clf.predict_proba(X)[:, 1]
     m = per_cell_metrics(np.nan_to_num(prob, nan=0.0), s.label.astype(int),
                          mask, threshold=0.5)
     checks["7_metrics_computed"] = bool(
-        m["iou"] is not None and np.isfinite(m["iou"]))
-    grid = analysis_grid_for_cell(it["cell_id"])
+        (m["tn"] + m["tp"] + m["fp"] + m["fn"]) == int(mask.sum())
+        and (m["iou"] is None or np.isfinite(m["iou"])))
+    grid = analysis_grid_for_cell(s.cell_id)
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "pred.tif"
         export_prediction_geotiff(np.nan_to_num(prob, nan=0.0),
@@ -80,11 +96,17 @@ def check_deep(model_type: str, variant: str | None = None) -> dict:
     samples = [load_sample(i["cell_id"], i["product_id"], i["source_key"],
                            i["region"]) for i in items]
     stats = compute_band_statistics(samples)
-    xs = [torch.from_numpy(apply_normalization(s, stats).copy()) for s in samples]
-    labels = [torch.from_numpy(np.where(s.label == 255, -1.0,
-                                        s.label.astype(np.float32)).copy())
-              for s in samples]
-    valids = [torch.from_numpy(s.eval_mask.astype(np.float32)) for s in samples]
+    padded = []
+    for s in samples:
+        x = torch.from_numpy(np.nan_to_num(apply_normalization(s, stats),
+                                           nan=0.0).copy())
+        label = torch.from_numpy(np.where(s.label == 255, -1.0,
+                                          s.label.astype(np.float32)).copy())
+        valid = torch.from_numpy(s.eval_mask.astype(np.float32))
+        padded.append(pad_to_32(x, label, valid))
+    xs = [p[0] for p in padded]
+    labels = [p[1] for p in padded]
+    valids = [p[2] for p in padded]
     checks = {
         "1_real_data_loaded": all(x.shape[0] == 4 for x in xs),
         "2_input_label_aligned": all(x.shape[1:] == l.shape
@@ -112,27 +134,31 @@ def check_deep(model_type: str, variant: str | None = None) -> dict:
     # overfit progress: loss should decrease
     checks["5_tiny_overfit_direction"] = bool(final_loss < 1.0)
 
-    # checkpoint save/restore
+    # checkpoint save/restore (both models in eval mode for determinism)
     with tempfile.TemporaryDirectory() as td:
         ck = Path(td) / "ckpt.pt"
+        model.eval()
         torch.save({"model": model.state_dict()}, ck)
         model2 = make_model(model_type, 4, 42, variant).to(device)
         model2.load_state_dict(torch.load(ck, weights_only=True)["model"])
+        model2.eval()
         with torch.no_grad():
             x0 = torch.cat([x[None] for x in xs]).to(device)
             d = (model(x0).squeeze(1) - model2(x0).squeeze(1)).abs().max()
         checks["6_checkpoint_roundtrip"] = bool(float(d) == 0.0)
 
-    # metrics + export on one prediction
+    # metrics + export on one prediction (crop padding first)
     model.eval()
     with torch.no_grad():
-        prob = torch.sigmoid(model(xs[0][None].to(device)).squeeze(1))[0].cpu().numpy()
+        prob_full = torch.sigmoid(model(xs[0][None].to(device)).squeeze(1))[0].cpu().numpy()
     s = samples[0]
+    prob = prob_full[:s.label.shape[0], :s.label.shape[1]]
     mask = s.eval_mask & np.isfinite(apply_normalization(s, stats)).all(axis=0)
     m = per_cell_metrics(np.nan_to_num(prob, nan=0.0), s.label.astype(int),
                          mask, threshold=0.5)
     checks["7_metrics_computed"] = bool(
-        m["iou"] is not None and np.isfinite(m["iou"]))
+        (m["tn"] + m["tp"] + m["fp"] + m["fn"]) == int(mask.sum())
+        and (m["iou"] is None or np.isfinite(m["iou"])))
     grid = analysis_grid_for_cell(items[0]["cell_id"])
     with tempfile.TemporaryDirectory() as td:
         out = Path(td) / "pred.tif"

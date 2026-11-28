@@ -55,7 +55,7 @@ def make_segformer(in_channels: int, seed: int, variant: str = "B0"):
     import torch
     import segmentation_models_pytorch as smp
     torch.manual_seed(seed)
-    enc = {"B0": "MIT-b0", "B2": "MIT-b2"}[variant]
+    enc = {"B0": "mit_b0", "B2": "mit_b2"}[variant]
     return smp.Segformer(encoder_name=enc, encoder_weights=None,
                          in_channels=in_channels, classes=1)
 

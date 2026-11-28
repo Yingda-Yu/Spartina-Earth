@@ -79,7 +79,7 @@ def main() -> int:
     train_items = samples_for_task(args.task, "train", roles)
     val_items = samples_for_task(args.task, "validation", roles)
     test_items = samples_for_task(args.task, "test", roles)
-    hold_items = samples_for_task(args.task, "cross_region_holdout", roles)
+    hold_items = []  # Track C is leave-one-region-out via region_task_cells
     if args.smoke:
         train_items, val_items, test_items, hold_items = \
             train_items[:2], val_items[:1], test_items[:1], hold_items[:1]

@@ -50,6 +50,21 @@ TASKS: Final[dict[str, dict[str, Any]]] = {
 
 
 def build_roles() -> dict[str, Any]:
+    """SPLIT_V1_SEED42_DEV29_REV1.
+
+    REV1 (pre-training, metadata-only revision, documented in
+    BENCHMARK_V1_DATASET_CARD.md): the original design (train on 6 core
+    cells, holdout provinces untouched) left ZERO label-positive cells in
+    the Track A train pool (CMSA/GEODATA positives in the 29 dev cells
+    are concentrated in the holdout provinces). REV1 therefore:
+      - train pool = 6 core-train + 18 former-holdout dev cells (24);
+      - validation (2) and test (3) cells unchanged, spatially disjoint
+        from the train pool;
+      - Track C (Cross-Region) is leave-ONE-REGION-OUT: for each holdout
+        province, retrain on train_pool MINUS that province's cells and
+        evaluate on that province's cells (see region_task_cells()).
+    No label statistics or model outcomes were read when defining roles.
+    """
     reserve = json.load(open(RESERVE_JSON))
     reserve_ids = {m["cell_id"] for m in reserve["members"]}
     rows = list(csv.DictReader(open(PANEL_CSV)))
@@ -61,8 +76,6 @@ def build_roles() -> dict[str, Any]:
     core = [r for r in dev if r["province"] not in HOLDOUT_PROVINCES]
     assert len(core) == 11 and len(holdout) == 18, (len(core), len(holdout))
 
-    # deterministic seeded assignment, positive-stratum aware (metadata
-    # only: exclusive_stratum / agreement fields from the frozen panel CSV)
     core_sorted = sorted(core, key=lambda r: r["cell_id"])
     positives = [r for r in core_sorted
                  if r["any_positive"] == "True" and
@@ -72,28 +85,47 @@ def build_roles() -> dict[str, Any]:
     pos_perm = [positives[i] for i in rng.permutation(len(positives))]
     neg_perm = [negatives[i] for i in rng.permutation(len(negatives))]
 
-    # test: 1 positive-capable + 2 negatives; val: 1 positive + 1 negative
     test = [pos_perm[0]] + neg_perm[:2]
     val = [pos_perm[1]] + neg_perm[2:3]
-    train = pos_perm[2:] + neg_perm[3:]
-    assert len(train) == 6 and len(val) == 2 and len(test) == 3
+    core_train = pos_perm[2:] + neg_perm[3:]
+    assert len(core_train) == 6 and len(val) == 2 and len(test) == 3
+
+    train_pool = sorted(r["cell_id"] for r in core_train) + holdout
+    cell_provinces = {r["cell_id"]: r["province"] for r in dev}
+    province_of_cell = {c: cell_provinces[c] for c in train_pool}
+    regions = {}
+    for c in holdout:
+        regions.setdefault(cell_provinces[c], []).append(c)
 
     return {
-        "split_id": "SPLIT_V1_SEED42_DEV29",
+        "split_id": "SPLIT_V1_SEED42_DEV29_REV1",
         "seed": SEED,
+        "revision": "REV1 (pre-training, metadata-only; rationale in docstring)",
         "cells": {
-            "train": sorted(r["cell_id"] for r in train),
+            "train": train_pool,
             "validation": sorted(r["cell_id"] for r in val),
             "test": sorted(r["cell_id"] for r in test),
-            "cross_region_holdout": holdout,
         },
-        "cell_provinces": {r["cell_id"]: r["province"] for r in dev},
+        "cross_region_holdout_provinces": {p: sorted(cells)
+                                           for p, cells in sorted(regions.items())},
+        "cell_provinces": cell_provinces,
         "reserve_cells_sealed": sorted(reserve_ids),
         "holdout_provinces": sorted(HOLDOUT_PROVINCES),
         "assignment_rule": "seeded permutation of positive-capable vs "
-                           "background core cells; holdout provinces excluded "
-                           "from train/val/test; reserve untouched",
+                           "background core cells (val/test); train pool = "
+                           "core-train + holdout dev cells; Track C = "
+                           "leave-one-region-out per province",
     }
+
+
+def region_task_cells(roles: dict[str, Any]) -> dict[str, dict[str, list[str]]]:
+    """Track C: per-province {train: pool minus province, test: province}."""
+    out = {}
+    for prov, cells in roles["cross_region_holdout_provinces"].items():
+        train = [c for c in roles["cells"]["train"]
+                 if roles["cell_provinces"][c] != prov]
+        out[prov] = {"train": train, "test": sorted(cells)}
+    return out
 
 
 def products_for_cell(cell_id: str, family: str, year: int,
@@ -120,13 +152,15 @@ def products_for_cell(cell_id: str, family: str, year: int,
 
 
 def samples_for_task(task_name: str, role: str, roles: dict[str, Any],
-                     obs_limit: int | None = None) -> list[dict[str, Any]]:
-    """List of {cell_id, product_id, region} work items for a task/role."""
+                     obs_limit: int | None = None,
+                     cells_override: list[str] | None = None) -> list[dict[str, Any]]:
+    """List of {cell_id, product_id, region} work items for a task/role.
+    cells_override supports Track C leave-one-region-out retrains."""
     t = TASKS[task_name]
-    if role in ("train", "validation", "test"):
+    if cells_override is not None:
+        cells = cells_override
+    elif role in ("train", "validation", "test"):
         cells = roles["cells"][role]
-    elif role == "cross_region_holdout":
-        cells = roles["cells"]["cross_region_holdout"]
     else:
         raise ValueError(role)
     items = []

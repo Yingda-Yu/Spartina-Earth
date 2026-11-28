@@ -44,6 +44,21 @@ DEVICE = torch.device(os.environ.get("SPARTINA_DEVICE", "cuda:0")) \
     if torch.cuda.is_available() else torch.device("cpu")
 
 
+def pad_to_32(x: torch.Tensor, label: torch.Tensor,
+              valid: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor,
+                                            torch.Tensor, int, int]:
+    """Pad (C,H,W) / (H,W) tensors to next multiple of 32 (encoder
+    requirement). Padding is excluded from loss via valid=0, label=-1."""
+    _, H, W = x.shape
+    Ht = ((H + 31) // 32) * 32
+    Wt = ((W + 31) // 32) * 32
+    px, py = Wt - W, Ht - H
+    x = torch.nn.functional.pad(x, (0, px, 0, py), mode="reflect")
+    label = torch.nn.functional.pad(label, (0, px, 0, py), value=-1.0)
+    valid = torch.nn.functional.pad(valid, (0, px, 0, py), value=0.0)
+    return x, label, valid, H, W
+
+
 class CellDataset(Dataset):
     """One sample = one (product, cell) observation at 30 m grid."""
 
@@ -62,7 +77,7 @@ class CellDataset(Dataset):
         s = load_sample(it["cell_id"], it["product_id"], it["source_key"],
                         it["region"])
         if self.stats is not None:
-            x = apply_normalization(s, self.stats)
+            x = np.nan_to_num(apply_normalization(s, self.stats), nan=0.0)
         else:
             x = np.nan_to_num(s.x, nan=0.0).astype(np.float32)
         label = s.label.astype(np.float32)
@@ -71,9 +86,11 @@ class CellDataset(Dataset):
             if np.random.random() < 0.5:
                 x = x[..., ::-1]
                 label = label[..., ::-1]
-        return (torch.from_numpy(x.copy()), torch.from_numpy(label.copy()),
-                torch.from_numpy(s.eval_mask.astype(np.float32)),
-                s.cell_id, s.product_id)
+        x, label, valid, H, W = pad_to_32(
+            torch.from_numpy(x.copy()), torch.from_numpy(label.copy()),
+            torch.from_numpy(s.eval_mask.astype(np.float32)))
+        return (x, label, valid,
+                torch.tensor([H, W]), s.cell_id, s.product_id)
 
 
 def loss_fn(logits, label, valid):
@@ -100,10 +117,12 @@ def evaluate_split(model, dataset: CellDataset, split_name: str,
     model.eval()
     rows = []
     loader = DataLoader(dataset, batch_size=1, num_workers=2)
-    for x, label, valid, cell_ids, pids in loader:
-        prob = predict_proba(model, x.to(DEVICE), DEVICE)[0]
-        lab = label[0].numpy()
-        mask = (valid[0].numpy() > 0.5) & (lab >= 0)
+    for x, label, valid, hw, cell_ids, pids in loader:
+        prob_full = predict_proba(model, x.to(DEVICE), DEVICE)[0]
+        H, W = int(hw[0]), int(hw[1])
+        prob = prob_full[:H, :W]
+        lab = label[0, :H, :W].numpy()
+        mask = (valid[0, :H, :W].numpy() > 0.5) & (lab >= 0)
         m = per_cell_metrics(prob, lab, mask, threshold=threshold)
         m["spr9"] = small_patch_recall_wrap(prob, lab, mask)
         m.update({"split": split_name, "cell_id": cell_ids[0],
@@ -161,10 +180,10 @@ def main() -> int:
     train_items = samples_for_task(task, "train", roles)
     val_items = samples_for_task(task, "validation", roles)
     test_items = samples_for_task(task, "test", roles)
-    holdout_items = samples_for_task(task, "cross_region_holdout", roles)
+    holdout_items = []  # Track C is leave-one-region-out via region_task_cells
     if args.smoke:
         train_items, val_items = train_items[:2], val_items[:1]
-        test_items, holdout_items = test_items[:1], holdout_items[:1]
+        test_items, holdout_items = test_items[:1], []
 
     print(f"run={run_id} task={task} train={len(train_items)} "
           f"val={len(val_items)} test={len(test_items)} "
@@ -221,7 +240,7 @@ def main() -> int:
         losses = []
         loader = DataLoader(train_ds, batch_size=cfg["training"]["batch_size"],
                             shuffle=True, num_workers=2, drop_last=False)
-        for bi, (x, label, valid, _, _) in enumerate(loader):
+        for bi, (x, label, valid, _, _, _) in enumerate(loader):
             if max_batches and bi >= max_batches:
                 break
             x, label, valid = x.to(DEVICE), label.to(DEVICE), valid.to(DEVICE)
@@ -275,10 +294,13 @@ def main() -> int:
         # threshold sweep on VALIDATION probabilities only (never test)
         probs_cache = []
         loader = DataLoader(val_ds, batch_size=1, num_workers=2)
-        for x, label, valid, cell_ids, pids in loader:
-            probs_cache.append((predict_proba(model, x.to(DEVICE), DEVICE)[0],
-                                label[0].numpy(),
-                                (valid[0].numpy() > 0.5) & (label[0].numpy() >= 0)))
+        for x, label, valid, hw, cell_ids, pids in loader:
+            prob_full = predict_proba(model, x.to(DEVICE), DEVICE)[0]
+            H, W = int(hw[0]), int(hw[1])
+            probs_cache.append((prob_full[:H, :W],
+                                label[0, :H, :W].numpy(),
+                                (valid[0, :H, :W].numpy() > 0.5)
+                                & (label[0, :H, :W].numpy() >= 0)))
         best_iou = float(np.mean(val_ious))
         for t in np.arange(0.3, 0.71, 0.05):
             ious = [per_cell_metrics(p, l, m, threshold=float(t))["iou"]
