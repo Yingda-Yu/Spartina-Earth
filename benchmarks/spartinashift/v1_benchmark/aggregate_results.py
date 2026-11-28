@@ -149,19 +149,21 @@ def main() -> int:
         for r in baseline_rows:
             w.writerow(r)
 
-    # per region / sensor / year (test split only, per-observation rows)
+    # per region / sensor / year (test split only, grouped by run x key)
     test_rows = [r for r in all_rows if r["split"] == "test"]
     for name, key in (("PER_REGION_RESULTS.csv", "region"),
                       ("PER_SENSOR_RESULTS.csv", "sensor"),
                       ("PER_YEAR_RESULTS.csv", "year")):
+        g = defaultdict(list)
+        for r in test_rows:
+            g[(r["run_id"], r.get(key))].append(r)
         with open(HERE / name, "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["run_id", key, "n_obs", "n_cells", "iou", "iou_lo",
                         "iou_hi", "f1", "n_pos_px"])
-            for kv, rs in sorted(group_rows(test_rows, key).items(),
-                                 key=lambda t: str(t[0])):
+            for (rid, kv), rs in sorted(g.items(), key=lambda t: str(t[0])):
                 p = pooled(rs)
-                w.writerow([rs[0]["run_id"], kv, p.get("n_obs", 0),
+                w.writerow([rid, kv, p.get("n_obs", 0),
                             p.get("n_cells", 0), p.get("iou", ""),
                             p.get("iou_lo", ""), p.get("iou_hi", ""),
                             p.get("f1", ""), p.get("n_pos_px", 0)])

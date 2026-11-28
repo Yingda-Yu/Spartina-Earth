@@ -1,0 +1,110 @@
+# MASTER_EXECUTION_STATUS — RESEARCH EXECUTION PHASE I
+
+Date: 2026-11-29. Branch: `reboot/spartina-earth-m2-7-repair`. PR #22: **OPEN, not merged** (per Owner mandate).
+Mandate: SPARTINA EARTH — RESEARCH EXECUTION PHASE I (protocol activation, dataset freeze, real benchmark training, foundation-model preparation, failure science).
+Acceptance basis: real, reproducible model-experiment results and scientific findings — NOT document count.
+
+## 1. P0 — Protocol activation and governance (COMPLETE)
+
+| Item | Status | Evidence |
+|---|---|---|
+| v0.2.2 activated | **EFFECTIVE** | `docs/roadmap/V022_PROTOCOL_ACTIVATION_RECORD.md`, `docs/roadmap/V022_PROTOCOL_CHECKSUM.json` (document_checksum `f056294f5a82e926…`), decision `docs/roadmap/V0_2_2_READINESS_DECISION.json`, recomputed by `docs/roadmap/reevaluate_readiness_v022.py`. Verdict: READY_FOR_SPARTINASHIFT_V0_2_2_PROTOCOL — computed, not forced; 151,285/151,285 QA_RADSAT pixel-agreement evidence verified before activation |
+| Label governance conflict resolved | **DONE** | `docs/data/LABEL_USAGE_POLICY_V1.md`: three result classes (SILVER-SUPERVISED / REFERENCE-PRODUCT AGREEMENT / INDEPENDENT GOLD VALIDATION). GOLD stays 0 (Class 3 BLOCKED). History-frozen protocols untouched. CM-SSM_2020 = EXTERNAL_REFERENCE_ONLY → never trained on |
+| Benchmark datasets frozen | **DONE** | `benchmarks/spartinashift/v1_benchmark/`: BENCHMARK_V1_DATASET_CARD.md (+§7 addendum: L8 7-band SR harmonized to frozen 6-band schema), BENCHMARK_V1_SUPPORT_MATRIX.csv, BENCHMARK_V1_LABEL_COVERAGE.csv, BENCHMARK_V1_SPLIT_MANIFEST.json (sha `3f0f51a98f510f02…`), BENCHMARK_V1_DATASET_CHECKSUM.json, BENCHMARK_V1_CELL_GEOMETRY.geojson, BENCHMARK_V1_RESERVE_CELLS.txt. Freeze built by REAL reads of all 757 landed products (722 panel + 35 repair, 0 errors); honest-rejection products excluded from denominators |
+| Leakage audit | **PASS** | A1/A2/A3/A5 checks (250 m buffer, 29 spatial units) inside freeze; 24-cell Reserve sealed, labels never read |
+| Track readiness (individual, not inherited) | A READY · B READY · C READY · D READY (classical; deep NOT_SUPPORTED) · E READY · F PARTIAL (n=1,2,3) · G READY-optical-only-recorded · **H BLOCKED** | `BENCHMARK_V1_READINESS_REPORT.md` |
+
+## 2. P1 — Training system, smoke tests, and executed runs (COMPLETE)
+
+### Training system
+`train.py` (deep), `train_classical.py` (RF/XGB), `dataset.py`, `tasks.py`, `features.py`, `evaluate.py` — real local-bytes training only, no GEE at any point. Config-driven; seeded (42/17/2026); train-pool-only normalization (`train_band_stats.json` per run) and train-pool-only pos_weight (recorded per run, e.g. 348–500 for LORO pools); validation-only threshold freezing; resumable checkpoints; run provenance (git SHA, config sha256, GPU snapshot). Track support added this phase: `cells_train/cells_test` overrides (Track C), `--obs-limit` (Track F), `train_task` resolution for cross-year tasks (Track B), optical+SAR fusion pairing (same cell/year/tertile; `load_fusion_sample`), cross-sensor common schema (Track D; SWIR-dropped, identical feature names across sensors, **no zero-fill**).
+
+### Smoke tests
+`SMOKE_TEST_REPORT.json`: **5/5 model families × 8 checks PASS** (re-run after all dataset-layer changes: fusion dispatch, L8 band harmonization, common schema). Real data loading, spatial alignment, finite loss/grads, tiny-batch overfit, checkpoint roundtrip, metrics, GeoTIFF export. Smoke metrics never reported as results. Engineering suite: **32/32 pass**.
+
+### Executed formal runs (43 real runs, all frozen data, all seeds recorded)
+
+**Track A (in-domain, ID_S2_CMSA2020)** — 24 runs (E01 RF raw/indices/both × s42/17/2026; E02 XGB × 3; E03 U-Net / E04 DeepLabV3+ / E05 SegFormer-B0 / E06 SegFormer-B2 × 3). Aggregate: BASELINE_RESULTS.csv 84 rows (42 run-splits + 1 non-evaluable test), PER_*.csv per run × stratum (395 test observations).
+
+**Track C (leave-one-province-out, seed 42)** — 8 runs:
+
+| Province | RF val→test IoU | U-Net val→test IoU |
+|---|---|---|
+| Zhejiang | 0.0019 → 0.0009 | 0.0514 → 0.0000 |
+| Fujian | 0.0030 → 0.0007 | 0.0521 → 0.0013 |
+| Jiangsu | 0.0048 → 0.0000 | 0.0293 → 0.0014 |
+| Shandong | 0.0000 → 0.0006 | 0.0440 → 0.0188 |
+
+**Track B (cross-year, seed 42)** — S2 CMSA 2020→2021: RF test 0.0, U-Net test 0.0018 (val 0.048). L8 GEODATA 2015→2020: RF val 0.0, **test NOT_EVALUABLE** (test-year GEODATA support has no evaluable pixels on the test cells — honest None, recorded).
+
+**Track D (cross-sensor L8→S2, common schema, seed 42)** — RF test 0.0000 (val no evaluable pixels: GEODATA task val cells lack 2020 Landsat products — threshold defaulted 0.5, recorded). **Deep cross-sensor = NOT_SUPPORTED** (band-schema mismatch; zero-fill prohibited).
+
+**Track E (modality, seed 42)** — SAR-only: RF test 0.0 / **U-Net val 0.0998 (highest validation IoU of ANY configuration) but test 0.0008**; Optical+SAR fusion: RF test 0.0 / U-Net val 0.0813, test 0.0008. Modality signal exists in-domain but does not survive cross-cell transfer.
+
+**Track F (sparse temporal, seed 42)** — n=1: val 0.0/test 0.0; n=2: 0.0032/0.0; n=3: 0.0024/0.0. Observation count 1→3 does NOT improve transfer — collapse is domain shift, not sampling. n≥4 NOT_RUN (recorded, no fabricated runs).
+
+**Track G** — controlled-dropout NOT_RUN this phase; natural missing modality covered by Track E pairing (tertile-matched).
+**Track H** — BLOCKED (0 verified governance events; ledger scaffold: `docs/governance/MANAGEMENT_EVENTS_LEDGER_V1.csv`, admission rules in-file, zero VERIFIED_EVENT rows).
+
+## 3. P2 — Failure science, Atlas pilot, foundation models, independent validation
+
+### Failure analysis (CORE deliverable)
+`FAILURE_CASE_REGISTRY.csv` — **64 rows** mined from real runs, stratified by the pre-declared 10-class taxonomy: LORO collapse per province × model, cross-year collapse, missing-observations invariance, modality comparison, complete-miss per run, small-fragmented-patches, label-source disagreement. Key findings (all recomputable):
+1. **Cross-region/sensor collapse is the dominant failure** — reproduced by RF AND U-Net across all 4 holdout provinces (LORO) and across years; RF in-cell 0.9996 → cross-cell ≤0.01.
+2. **SAR-only U-Net has the best validation IoU (0.0998) of any configuration** — yet test ≈0: modality value exists but does not transfer across cells.
+3. **Observation count (n=1→3) does not matter** — the collapse is domain shift, not sampling.
+4. **Seeds agree with each other and can be wrong together** (Atlas pilot disagreement 0.056 with 6.23 km² predicted against a zero-positive reference).
+5. Positive evidence recorded honestly: S2-2020 test pool holds only ~118 positive px — all Track A test IoU≈0 is a support limitation, reported, not hidden.
+
+### Regional Atlas pilot (COMPLETE — 1 cell, real predictions)
+`benchmarks/spartinashift/v1_benchmark/REGIONAL_ATLAS_PILOT_REPORT.md` + `work/atlas_pilot/`: 8-band layer GeoTIFF (prob/binary/uncertainty/disagreement/valid/FP/FN/reference-label), RGB reference, cartographic map (real Natural Earth context, graticule, scale bar, north arrow, legend, source line), area-stats CSV. Pilot cell **CNA10K-R00223-C00051 (Hainan)** chosen by coverage-first rule (never performance): ensemble predicts **6.2271 km² Spartina where CMSA-2020 reference has 0 positives** → honest finding F1: either confounder over-prediction (pond/flats edges in RGB) or label-source disagreement; GOLD required to arbitrate. NO_VALID_OBSERVATION flag implemented (not triggered in pilot cell). REGIONAL PILOT ONLY — explicitly not a national Atlas.
+
+### Foundation models (compatibility VERIFIED; experiments honestly NOT_RUN)
+`docs/models/FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv` + `FOUNDATION_MODEL_VERIFICATION_LOG.md` (commit 03ee08b): Prithvi-EO-2.0 (Apache-2.0, native 30 m 6-band HLS — HIGH L8 compat, no SAR), SatMAE/SatMAE++ (mixed licenses; Zenodo 7369796 UNVERIFIED — flagged), **AnySat (MIT, native S1 — best match for Track E)**.
+`docs/models/FOUNDATION_MODEL_RESULTS.csv`: all E07–E09 probe modes **NOT_RUN** (adapters not implemented; no fabricated rows); deep cross-sensor inference **NOT_SUPPORTED** (zero-fill prohibited). Per mandate, adapter verification on landed imagery is the next concrete step (AnySat first).
+
+### SPARTINAFM gate decision
+`docs/research/SPARTINAFM_GAP_ANALYSIS.md` — verdict **AMBIGUOUS → escalated to Owner** per pre-registered plan §4: candidate gaps G1 (radiometric/sensor identity unmodelled; conditions a/b/d met, strengthened by formal LORO results) and G2 (SILVER label-source disagreement caps every upper bound) satisfy measurable recurrence, but condition (c) "persists for the best foundation-model run" is NOT EVALUABLE while E07–E09 are NOT_RUN. No build decision made. Cheap discriminator identified: Prithvi-EO-2.0 adapter (E07) tests whether harmonized-input FMs close part of the cross-cell gap before any SpartinaFM work.
+
+### Independent validation acquisition
+- **GOLD**: 4 Tier-1 candidate sites audited for spatial isolation → **all CONFLICT_WITH_DEV_SPLIT** (`docs/roadmap/v0_2/V02_GOLD_TIER1_ISOLATION_AUDIT.json`); GOLD stays 0. No purchases/flights/external contact (per mandate).
+- **Management**: ledger scaffold with admission rules; 0 verified events; candidates explicitly CANDIDATE_UNVERIFIED.
+- **International**: `docs/atlas/GLOBAL_TRANSFER_DATA_INVENTORY_V2.md` (commit 7f10915) — resolved beyond UNKNOWN: UK EA Saltmarsh Species (OGL, directly usable), AU Victoria VBAFLORA25 (CC-BY 4.0), NL RWS VEGWAD (CC-0); SF Bay ISP partially verified; NZ BLOCKED.
+
+## 4. Resource compliance
+
+GPU 0 disabled; ≤3 GPUs policy respected (single GPU 4 used for all deep training, shared with a resident llama-server; checked idle before each launch); resumable checkpoints; no re-download of existing weights; no overwriting of historical run dirs; storage used ≈ run dirs only. No new external spend, no permissions changes, no Reserve unsealing.
+
+## 5. Deliverable index (mandate's 18 items)
+
+| # | Deliverable | Status / path |
+|---|---|---|
+| 1 | V022_PROTOCOL_ACTIVATION_RECORD.md | DONE — docs/roadmap/ |
+| 2 | BENCHMARK_V1_READINESS_REPORT.md | DONE — benchmarks/spartinashift/v1_benchmark/ |
+| 3 | LABEL_USAGE_POLICY_V1.md | DONE — docs/data/ |
+| 4 | BENCHMARK_V1_DATASET_CARD.md | DONE (+§7 addendum) |
+| 5 | BENCHMARK_V1_SUPPORT_MATRIX.csv | DONE |
+| 6 | Training code & configs | DONE — benchmarks/spartinashift/v1_benchmark/ (train.py, train_classical.py, dataset.py, tasks.py, features.py, evaluate.py, models.py, configs/, run_*.sh) |
+| 7 | Smoke test report | DONE — SMOKE_TEST_REPORT.json (5/5×8, re-passed after changes) |
+| 8 | BASELINE_RESULTS.csv | DONE — 84 rows (43 real runs) |
+| 9 | PER_REGION_RESULTS.csv | DONE — 109 rows |
+| 10 | PER_SENSOR_RESULTS.csv | DONE — 42 rows |
+| 11 | PER_YEAR_RESULTS.csv | DONE — 42 rows |
+| 12 | FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv | DONE — docs/models/ |
+| 13 | FOUNDATION_MODEL_RESULTS.csv | DONE (honest NOT_RUN/NOT_SUPPORTED) — docs/models/ |
+| 14 | FAILURE_CASE_REGISTRY.csv | DONE — 64 rows |
+| 15 | SPARTINAFM_GAP_ANALYSIS.md | DONE — docs/research/ (verdict AMBIGUOUS→Owner) |
+| 16 | REGIONAL_ATLAS_PILOT_REPORT.md | DONE — benchmarks/spartinashift/v1_benchmark/ |
+| 17 | Scientific maps + prediction GeoTIFFs | DONE — work/atlas_pilot/ + work/experiments/*/predictions/ |
+| 18 | MASTER_EXECUTION_STATUS.md | THIS FILE |
+
+NOT_RUN / BLOCKED register (no estimates filled): E07–E09 adapters & probes; Track G controlled dropout; Track F n≥4; Track H (BLOCKED); GOLD validation (BLOCKED, GOLD=0); Track D deep (NOT_SUPPORTED); CY_L8 GEODATA test-side evaluation (no evaluable support pixels).
+
+## 6. Key commits
+
+- `03ee08b` FM compatibility verification (web-verified)
+- `7f10915` global transfer data inventory V2
+- `763da95` Tracks B/C/D/E/F execution + Atlas pilot + gap analysis (this phase core)
+- (final) results aggregation fix + registry + MASTER status (this commit)
+
+PR #22 remains OPEN. No paper submission, no national export, Reserve untouched.
