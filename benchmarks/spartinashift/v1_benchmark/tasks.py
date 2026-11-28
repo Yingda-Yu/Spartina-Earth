@@ -40,8 +40,10 @@ TASKS: Final[dict[str, dict[str, Any]]] = {
     "CY_S2_CMSA_2020to2021": {"family": "s2", "eo_year": 2021, "label": "CMSA_2021",
                               "train_task": "ID_S2_CMSA2020"},
     "ID_L8_GEODATA2020": {"family": "landsat", "eo_year": 2020, "label": "GEODATA_2020"},
-    "CY_L8_GEODATA_2015to2020": {"family": "landsat", "eo_year": 2015,
-                                 "label": "GEODATA_2015", "train_task": "ID_L8_GEODATA2020"},
+    "ID_L8_GEODATA2015": {"family": "landsat", "eo_year": 2015, "label": "GEODATA_2015"},
+    "CY_L8_GEODATA_2015to2020": {"family": "landsat", "eo_year": 2020,
+                                 "label": "GEODATA_2020",
+                                 "train_task": "ID_L8_GEODATA2015"},
     "XS_S2_GEODATA2020": {"family": "s2", "eo_year": 2020, "label": "GEODATA_2020",
                           "train_task": "ID_L8_GEODATA2020"},
     "S1_CMSA2020": {"family": "s1", "eo_year": 2020, "label": "CMSA_2020"},
@@ -151,12 +153,39 @@ def products_for_cell(cell_id: str, family: str, year: int,
     return out
 
 
+def fusion_pairs_for_cell(cell_id: str, year: int) -> list[dict[str, str]]:
+    """Optical+SAR pairing within a cell: same year and same seasonal
+    tertile (natural-availability pairing; no temporal replication).
+    Returns [{s2, s1, tertile}] sorted by tertile."""
+    from dataset import export_index
+    s2: dict[str, str] = {}
+    s1: dict[str, str] = {}
+    for pid, e in export_index().items():
+        if e["cell_id"] != cell_id or not e["qa_gate_pass"] \
+                or e["year"] != year:
+            continue
+        if e["sensor"] == "sentinel2":
+            s2[e["tertile"]] = pid
+        elif e["sensor"] == "sentinel1":
+            s1[e["tertile"]] = pid
+    return [{"s2": s2[t], "s1": s1[t], "tertile": t}
+            for t in sorted(set(s2) & set(s1))]
+
+
 def samples_for_task(task_name: str, role: str, roles: dict[str, Any],
                      obs_limit: int | None = None,
                      cells_override: list[str] | None = None) -> list[dict[str, Any]]:
     """List of {cell_id, product_id, region} work items for a task/role.
-    cells_override supports Track C leave-one-region-out retrains."""
+    cells_override supports Track C leave-one-region-out retrains.
+    Cross-year / cross-sensor tasks declare `train_task`: train and
+    validation items resolve to the train_task's year+label (thresholds
+    frozen in the training-year domain); test items use the task itself."""
     t = TASKS[task_name]
+    eff = task_name
+    if cells_override is None and role in ("train", "validation") \
+            and "train_task" in t:
+        eff = t["train_task"]
+    tt = TASKS[eff]
     if cells_override is not None:
         cells = cells_override
     elif role in ("train", "validation", "test"):
@@ -166,9 +195,16 @@ def samples_for_task(task_name: str, role: str, roles: dict[str, Any],
     items = []
     for cell_id in cells:
         region = roles["cell_provinces"][cell_id]
-        pids = products_for_cell(cell_id, t["family"], t["eo_year"],
+        if tt["family"] == "s2+s1":
+            for pr in fusion_pairs_for_cell(cell_id, tt["eo_year"]):
+                items.append({"cell_id": cell_id,
+                              "product_id": f"{pr['s2']}+{pr['s1']}",
+                              "region": region, "source_key": tt["label"],
+                              "tertile": pr["tertile"]})
+            continue
+        pids = products_for_cell(cell_id, tt["family"], tt["eo_year"],
                                  obs_limit=obs_limit)
         for pid in pids:
             items.append({"cell_id": cell_id, "product_id": pid,
-                          "region": region, "source_key": t["label"]})
+                          "region": region, "source_key": tt["label"]})
     return items

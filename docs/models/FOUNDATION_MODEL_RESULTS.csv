@@ -1,0 +1,15 @@
+experiment,model,track,probe_mode,status,reason_not_run,artifacts,license_gate,notes
+E07-adapter,Prithvi-EO-2.0-300M-TL,E07,adapter verification,NOT_RUN,adapter not yet implemented; weights not yet downloaded (no checksums published upstream - SHA-256 to be computed at download per repo policy),none,Apache-2.0 (research use permitted),Compatibility verified in FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv: HIGH for L8 30m (native HLS 6-band) / MEDIUM for S2 (4/6 bands no zero-fill) / NONE for S1
+E07-linear-probe,Prithvi-EO-2.0-300M-TL,E07,frozen encoder + linear probe,NOT_RUN,blocked by E07-adapter,none,Apache-2.0,pending adapter
+E07-seg-head,Prithvi-EO-2.0-300M-TL,E07,frozen encoder + segmentation head,NOT_RUN,blocked by E07-adapter,none,Apache-2.0,pending adapter
+E07-peft,Prithvi-EO-2.0-300M-TL,E07,parameter-efficient fine-tuning,NOT_RUN,blocked by E07-adapter,none,Apache-2.0,pending adapter
+E07-full-ft,Prithvi-EO-2.0-300M-TL,E07,full fine-tuning,NOT_RUN,blocked by E07-adapter + GPU budget check,none,Apache-2.0,~14-24 GB estimated for 300M T=4 512x512 - measure at adapter time
+E08-adapter,SatMAE++ ViT-L (fMoW-Sentinel),E08,adapter verification,NOT_RUN,adapter not yet implemented; 10-band S2 L1C schema vs our 4-band L2A export needs band-surgery decision first; weight license on Zenodo 7369796 UNVERIFIED,none,SatMAE++ code Apache-2.0; SatMAE code CC BY-NC 4.0 (non-commercial research OK),MEDIUM compatibility S2; LOW-MEDIUM L8 (no 6-band 30m schema); NONE S1
+E08-linear-probe,SatMAE++ ViT-L,E08,frozen encoder + linear probe,NOT_RUN,blocked by E08-adapter,none,see E08-adapter,pending
+E08-seg-head,SatMAE++ ViT-L,E08,frozen encoder + segmentation head,NOT_RUN,blocked by E08-adapter,none,see E08-adapter,pending
+E08-peft,SatMAE++ ViT-L,E08,parameter-efficient fine-tuning,NOT_RUN,blocked by E08-adapter,none,see E08-adapter,pending
+E09-adapter,AnySat,E09,adapter verification,NOT_RUN,adapter not yet implemented; only FM candidate with native S1 support (MIT license) - highest priority for Track E follow-up,none,MIT (g-astruc/AnySat),Compatibility per matrix: native multi-modal (S2+Sl1+S1+...); best match for our optical+SAR tracks
+E09-linear-probe,AnySat,E09,frozen encoder + linear probe,NOT_RUN,blocked by E09-adapter,none,MIT,pending
+E09-seg-head,AnySat,E09,frozen encoder + segmentation head,NOT_RUN,blocked by E09-adapter,none,MIT,pending
+E09-peft,AnySat,E09,parameter-efficient fine-tuning,NOT_RUN,blocked by E09-adapter,none,MIT,pending
+E07/E08/E09-cross-sensor-deep,X (any FM),D,deep cross-sensor L8->S2 inference,NOT_SUPPORTED,model trained on Landsat 6-band schema cannot consume S2 4-band input; zero-filling incompatible bands and claiming fair comparison is prohibited by Owner mandate,none,n/a,Track D deep comparison limited to classical common-schema runs (see BASELINE_RESULTS run_id *_trackD_commonschema)

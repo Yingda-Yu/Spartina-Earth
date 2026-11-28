@@ -200,11 +200,19 @@ def main() -> int:
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--resume", default=None)
     ap.add_argument("--max-train-batches", type=int, default=None)
+    ap.add_argument("--cells-train", default=None,
+                    help="comma-separated cell override (Track C)")
+    ap.add_argument("--cells-test", default=None,
+                    help="comma-separated cell override (Track C)")
+    ap.add_argument("--run-tag", default="",
+                    help="extra run-id tag, e.g. trackC_Zhejiang")
     args = ap.parse_args()
 
     import yaml
     cfg = yaml.safe_load(open(args.config))
-    run_id = f"{cfg['run']['run_id']}_s{args.seed}" + ("_smoke" if args.smoke else "")
+    run_id = f"{cfg['run']['run_id']}_s{args.seed}" + \
+        (f"_{args.run_tag}" if args.run_tag else "") + \
+        ("_smoke" if args.smoke else "")
     out_dir = REPO_ROOT / "work/experiments" / run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     ckpt_path = out_dir / "ckpt.pt"
@@ -216,9 +224,11 @@ def main() -> int:
     roles = build_roles()
     task = cfg["data"]["task"]
     tcfg = TASKS[task]
-    train_items = samples_for_task(task, "train", roles)
+    ct = args.cells_train.split(",") if args.cells_train else None
+    ce = args.cells_test.split(",") if args.cells_test else None
+    train_items = samples_for_task(task, "train", roles, cells_override=ct)
     val_items = samples_for_task(task, "validation", roles)
-    test_items = samples_for_task(task, "test", roles)
+    test_items = samples_for_task(task, "test", roles, cells_override=ce)
     holdout_items = []  # Track C is leave-one-region-out via region_task_cells
     if args.smoke:
         train_items, val_items = train_items[:2], val_items[:1]
@@ -374,6 +384,8 @@ def main() -> int:
     summary = {
         "run_id": run_id, "task": task, "seed": args.seed, "smoke": args.smoke,
         "model": cfg["model"], "params": params, "gpu": gpu_snapshot(),
+        "cells_train": ct, "cells_test": ce,
+        "track_c_leave_one_region_out": bool(ct is not None),
         "git_sha": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True).strip(),
         "config_sha256": hashlib.sha256(open(args.config, "rb").read()).hexdigest(),

@@ -44,6 +44,7 @@ PURE_POSITIVE, MIXED, PURE_NEGATIVE, UNKNOWN = 1, 2, 3, 0
 SENSOR_FAMILY: Final[dict[str, str]] = {
     "landsat8": "landsat", "landsat7": "landsat",
     "sentinel2": "s2", "sentinel1": "s1",
+    "s2+s1": "s2",  # fusion stack: optical feature family + raw VV/VH
 }
 
 OPTICAL_BANDS: Final[dict[str, tuple[str, ...]]] = {
@@ -139,17 +140,37 @@ def read_eo_on_grid(product_id: str, analysis_grid: dict[str, Any]) -> dict[str,
         role = "sr"
     src_path = resolve_product_path(product_id, role)
     with rasterio.open(src_path) as src:
-        bands = np.full((src.count, H, W), np.nan, dtype=np.float32)
-        for b in range(1, src.count + 1):
-            reproject(
-                rasterio.band(src, b), bands[b - 1],
-                dst_transform=dst_transform, dst_crs=dst_crs,
-                dst_resolution=(ANALYSIS_M, ANALYSIS_M),
-                resampling=Resampling.average, dst_dtype=np.float32,
-                src_nodata=None, dst_nodata=np.nan,
-            )
+        if family == "landsat" and src.count == len(OPTICAL_BANDS[family]) + 1:
+            # L8 SR landed with 7 bands (incl. SR_B6 SWIR1); L7 with 6.
+            # Harmonize to the frozen 6-band schema (drop SR_B6) so L7/L8
+            # share identical features (SWIR1-only indices NDMI/MNDWI are
+            # NOT computed for landsat — recorded as a preprocessing V1
+            # decision, applied identically to train and eval).
+            want = list(OPTICAL_BANDS[family])
+            desc = {d: i + 1 for i, d in enumerate(src.descriptions) if d}
+            sel = [desc[w] for w in want]
+            bands = np.full((len(sel), H, W), np.nan, dtype=np.float32)
+            for k, b in enumerate(sel):
+                reproject(
+                    rasterio.band(src, b), bands[k],
+                    dst_transform=dst_transform, dst_crs=dst_crs,
+                    dst_resolution=(ANALYSIS_M, ANALYSIS_M),
+                    resampling=Resampling.average, dst_dtype=np.float32,
+                    src_nodata=None, dst_nodata=np.nan,
+                )
+        else:
+            bands = np.full((src.count, H, W), np.nan, dtype=np.float32)
+            for b in range(1, src.count + 1):
+                reproject(
+                    rasterio.band(src, b), bands[b - 1],
+                    dst_transform=dst_transform, dst_crs=dst_crs,
+                    dst_resolution=(ANALYSIS_M, ANALYSIS_M),
+                    resampling=Resampling.average, dst_dtype=np.float32,
+                    src_nodata=None, dst_nodata=np.nan,
+                )
         band_names = (SAR_BANDS if family == "s1" else OPTICAL_BANDS[family])
-        assert src.count == len(band_names), (product_id, src.count, band_names)
+        assert bands.shape[0] == len(band_names), \
+            (product_id, bands.shape[0], band_names)
 
     # validity
     if family == "s1":
@@ -264,6 +285,10 @@ class Sample:
 
 def load_sample(cell_id: str, product_id: str, source_key: str,
                 region: str) -> Sample:
+    if "+" in product_id:
+        # fusion item "s2pid+s1pid": same cell, same year, same tertile
+        s2_pid, s1_pid = product_id.split("+", 1)
+        return load_fusion_sample(cell_id, s2_pid, s1_pid, source_key, region)
     grid = analysis_grid_for_cell(cell_id)
     eo = read_eo_on_grid(product_id, grid)
     lab = read_label_on_grid(cell_id, source_key, grid)
@@ -272,6 +297,25 @@ def load_sample(cell_id: str, product_id: str, source_key: str,
     return Sample(cell_id, product_id, source_key, eo["bands"], label,
                   eval_mask & eo["valid"], eo["valid"], eo["band_names"],
                   eo["sensor"], region)
+
+
+def load_fusion_sample(cell_id: str, s2_pid: str, s1_pid: str,
+                       source_key: str, region: str) -> Sample:
+    """Optical + SAR fusion sample: stack raw VV/VH onto the optical
+    bands. Validity = optical_valid & sar_valid (natural missing modality
+    yields NaN -> excluded from features/metrics; never synthesized)."""
+    grid = analysis_grid_for_cell(cell_id)
+    eo_o = read_eo_on_grid(s2_pid, grid)
+    eo_s = read_eo_on_grid(s1_pid, grid)
+    lab = read_label_on_grid(cell_id, source_key, grid)
+    family = LABEL_SOURCES[source_key]["family"]
+    label, eval_mask = binary_label(lab["fraction"], lab["occ"], family)
+    valid = eo_o["valid"] & eo_s["valid"]
+    x = np.concatenate([eo_o["bands"], eo_s["bands"]], axis=0)
+    x[:, ~valid] = np.nan
+    band_names = eo_o["band_names"] + eo_s["band_names"]
+    return Sample(cell_id, f"{s2_pid}+{s1_pid}", source_key, x, label,
+                  eval_mask & valid, valid, band_names, "s2+s1", region)
 
 
 # ---------- normalization (train-only statistics) ----------

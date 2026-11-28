@@ -103,3 +103,21 @@ only, never training (LABEL_USAGE_POLICY_V1 §5 gate).
 - Label supports: per-file sha256 in BENCHMARK_V1_LABEL_COVERAGE.csv and
   datasets/manifests/benchmark_v1_label_supports_v1.json
 - Reserve: 24 cells listed in BENCHMARK_V1_RESERVE_CELLS.txt; sealed.
+
+## 7. Addendum (2026-11-29, execution phase): Landsat L8 7-band → frozen 6-band schema
+
+Frozen exporter revision "pilot19" states "L5/L7 six SR bands"; landed
+**L8 SR products contain 7 bands** (SR_B1..SR_B7 incl. SR_B6/SWIR1). The
+frozen analysis schema for the landsat family is the 6-band tuple
+(SR_B1,B2,B3,B4,B5,B7). Loader behaviour (dataset.py::read_eo_on_grid):
+for L8 7-band sources the SR_B6 band is DROPPED at read time, so L7 and
+L8 present IDENTICAL 6-band features to every model. Consequences,
+applied identically to train/val/test (no leakage channel):
+
+- NDMI and MNDWI are NOT computed for the landsat family (they require
+  SWIR1); NDVI/NDWI/EVI/WET unchanged. S2 unaffected.
+- Track D cross-sensor runs use the further-restricted common schema
+  (blue/green/red/nir + NDVI/NDWI/EVI) — identical names across sensors.
+- This is an implementation alignment with the frozen schema (the L8
+  7th band was undefined by it), not a schema change; recorded here to
+  keep the freeze auditable.

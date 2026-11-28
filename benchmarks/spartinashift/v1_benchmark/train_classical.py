@@ -28,7 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from dataset import load_sample, SENSOR_FAMILY  # noqa: E402
-from features import feature_matrix  # noqa: E402
+from features import common_feature_matrix, feature_matrix  # noqa: E402
 from evaluate import (per_cell_metrics, small_patch_recall,  # noqa: E402
                       export_prediction_geotiff)
 from models import make_rf, make_xgb  # noqa: E402
@@ -37,8 +37,11 @@ from tasks import TASKS, build_roles, samples_for_task  # noqa: E402
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
 
-def cell_arrays(items: list[dict], variant: str, region_of=None):
-    """Feature table + labels + masks per item (pixel rows)."""
+def cell_arrays(items: list[dict], variant: str, region_of=None,
+                common_schema: bool = False):
+    """Feature table + labels + masks per item (pixel rows).
+    common_schema=True uses the cross-sensor common band schema
+    (Track D); per-item family still drives band selection."""
     X_parts, y_parts, meta = [], [], []
     feature_names = None
     for it in items:
@@ -48,6 +51,9 @@ def cell_arrays(items: list[dict], variant: str, region_of=None):
         if fam == "s1":
             # SAR: no spectral indices; raw bands only
             feats, names = s.x, list(s.band_names)
+        elif common_schema:
+            feats, names = common_feature_matrix(s.x, s.band_names, fam,
+                                                 variant)
         else:
             feats, names = feature_matrix(s.x, s.band_names, fam, variant)
         feature_names = feature_names or names
@@ -73,24 +79,54 @@ def main() -> int:
     ap.add_argument("--variant", choices=["raw", "indices", "both"], default="both")
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--max-train-px", type=int, default=None,
+                    help="seeded subsample of training pixels (equal budget "
+                         "across models; recorded)")
+    ap.add_argument("--cells-train", default=None,
+                    help="comma-separated cell override (Track C)")
+    ap.add_argument("--cells-test", default=None,
+                    help="comma-separated cell override (Track C)")
+    ap.add_argument("--run-tag", default="",
+                    help="extra run-id tag, e.g. trackC_Zhejiang")
+    ap.add_argument("--obs-limit", type=int, default=None,
+                    help="seeded per-cell observation subsample (Track F)")
     args = ap.parse_args()
 
     roles = build_roles()
-    train_items = samples_for_task(args.task, "train", roles)
+    ct = args.cells_train.split(",") if args.cells_train else None
+    ce = args.cells_test.split(",") if args.cells_test else None
+    train_items = samples_for_task(args.task, "train", roles, cells_override=ct,
+                                   obs_limit=args.obs_limit)
     val_items = samples_for_task(args.task, "validation", roles)
-    test_items = samples_for_task(args.task, "test", roles)
-    hold_items = []  # Track C is leave-one-region-out via region_task_cells
+    test_items = samples_for_task(args.task, "test", roles, cells_override=ce)
+    hold_items = []
     if args.smoke:
         train_items, val_items, test_items, hold_items = \
             train_items[:2], val_items[:1], test_items[:1], hold_items[:1]
 
+    tinfo = TASKS[args.task]
+    tr_info = TASKS.get(tinfo.get("train_task"), tinfo)
+    TASK_FAM = {"s2": "s2", "landsat": "landsat", "s1": "s1", "s2+s1": "s2"}
+    common_schema = TASK_FAM[tr_info["family"]] != TASK_FAM[tinfo["family"]]
+
     t0 = time.time()
-    Xtr, ytr, mtr, feat_names = cell_arrays(train_items, args.variant)
-    Xva, yva, mva, _ = cell_arrays(val_items, args.variant)
-    Xte, yte, mte, _ = cell_arrays(test_items, args.variant)
-    Xho, yho, mho, _ = cell_arrays(hold_items, args.variant)
+    Xtr, ytr, mtr, feat_names = cell_arrays(train_items, args.variant,
+                                            common_schema=common_schema)
+    Xva, yva, mva, _ = cell_arrays(val_items, args.variant,
+                                   common_schema=common_schema)
+    Xte, yte, mte, _ = cell_arrays(test_items, args.variant,
+                                   common_schema=common_schema)
+    Xho, yho, mho, _ = cell_arrays(hold_items, args.variant,
+                                   common_schema=common_schema)
     Xtr_all = np.concatenate(Xtr)
     ytr_all = np.concatenate(ytr)
+    subsample_info = None
+    if args.max_train_px is not None and Xtr_all.shape[0] > args.max_train_px:
+        rng = np.random.default_rng(args.seed)
+        idx = rng.permutation(Xtr_all.shape[0])[:args.max_train_px]
+        Xtr_all, ytr_all = Xtr_all[idx], ytr_all[idx]
+        subsample_info = {"max_train_px": args.max_train_px,
+                          "n_used": int(idx.shape[0]), "seeded": True}
     print(f"{args.model}/{args.variant} s{args.seed} task={args.task}: "
           f"train px={Xtr_all.shape[0]} feats={Xtr_all.shape[1]} "
           f"pos_frac={ytr_all.mean():.4f} cells={len(mtr)}")
@@ -103,6 +139,9 @@ def main() -> int:
         fam = SENSOR_FAMILY[s.sensor]
         if fam == "s1":
             feats = s.x
+        elif common_schema:
+            feats, _ = common_feature_matrix(s.x, s.band_names, fam,
+                                             args.variant)
         else:
             feats, _ = feature_matrix(s.x, s.band_names, fam, args.variant)
         return clf.predict_proba(feats[:, m["mask"]].T)[:, 1]
@@ -160,8 +199,10 @@ def main() -> int:
     hold_rows = eval_set(mho, hold_probs, "cross_region_holdout")
 
     # prediction export (GeoTIFF) for test cells
-    pred_dir = REPO_ROOT / "work/experiments" / \
-        f"{args.model}_{args.variant}_{args.task}_s{args.seed}" / "predictions"
+    run_id = f"{args.model}_{args.variant}_{args.task}_s{args.seed}" + \
+        (f"_{args.run_tag}" if args.run_tag else "") + \
+        ("_smoke" if args.smoke else "")
+    pred_dir = REPO_ROOT / "work/experiments" / run_id / "predictions"
     for p, m in zip(test_probs + hold_probs, mte + mho):
         grid = None
         from dataset import analysis_grid_for_cell
@@ -170,12 +211,15 @@ def main() -> int:
                                   (p >= best_t).astype(np.uint8), grid,
                                   pred_dir / f"pred_{m['product_id']}.tif")
 
-    run_id = f"{args.model}_{args.variant}_{args.task}_s{args.seed}" + \
-        ("_smoke" if args.smoke else "")
     summary = {
         "run_id": run_id, "task": args.task, "model": args.model,
         "variant": args.variant, "seed": args.seed, "smoke": args.smoke,
         "feature_names": feat_names,
+        "cells_train": ct, "cells_test": ce,
+        "track_c_leave_one_region_out": bool(ct is not None),
+        "cross_sensor_common_schema": common_schema,
+        "obs_limit": args.obs_limit,
+        "train_pixel_subsample": subsample_info,
         "n_train_pixels": int(Xtr_all.shape[0]),
         "pos_frac_train": float(ytr_all.mean()),
         "frozen_threshold": best_t,

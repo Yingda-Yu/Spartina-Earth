@@ -32,6 +32,27 @@ OUT_FIELDS = ["run_id", "task", "model", "seed", "variant", "split", "result_cla
               "ece", "brier", "nll", "n_pos_px", "n_eval_px"]
 
 
+SENSOR_OF_TOKEN: dict[str, str] = {
+    "L8": "landsat8", "L7": "landsat7", "S2": "sentinel2", "S1": "sentinel1",
+}
+
+
+def derive_obs_fields(r: dict) -> dict:
+    """Deep-run per-cell rows lack region/sensor/year; derive them from
+    the frozen split roles and the product-id token convention."""
+    pid = r.get("product_id") or ""
+    parts = pid.split("_")
+    out = dict(r)
+    if not r.get("region") and r.get("cell_id"):
+        from tasks import build_roles
+        out["region"] = build_roles()["cell_provinces"].get(r["cell_id"])
+    if not r.get("sensor") and len(parts) >= 3:
+        out["sensor"] = SENSOR_OF_TOKEN.get(parts[2])
+    if not r.get("year") and len(parts) >= 4 and parts[3].isdigit():
+        out["year"] = int(parts[3])
+    return out
+
+
 def collect(split_name: str) -> list[dict]:
     rows = []
     for path in sorted(glob.glob(str(REPO / "work/experiments/*/summary.json"))):
@@ -40,11 +61,15 @@ def collect(split_name: str) -> list[dict]:
         for r in per:
             if "iou" not in r:
                 continue
+            r = derive_obs_fields(r)
             rows.append({
                 "run_id": s["run_id"], "task": s.get("task"),
-                "model": s.get("model", {}).get("type", s.get("model")),
+                "model": (s["model"].get("type") if isinstance(s.get("model"), dict)
+                          else s.get("model")),
                 "seed": s.get("seed"),
-                "variant": s.get("variant", s.get("model", {}).get("variant", "")),
+                "variant": (s.get("variant")
+                            or (s["model"].get("variant", "")
+                                if isinstance(s.get("model"), dict) else "")),
                 "split": split_name, "result_class": s.get("result_class"),
                 "git_sha": s.get("git_sha"),
                 "frozen_threshold": s.get("frozen_threshold"),
@@ -72,11 +97,14 @@ def pooled(rows: list[dict]) -> dict:
     ious = [r["iou"] for r in rows if r["iou"] is not None and np.isfinite(r["iou"])]
     out = {"n_obs": len(rows), "n_cells": len(cells)}
     if len(ious) >= 2:
-        p, lo, hi, _ = cluster_bootstrap_ci(ious, [r["cell_id"] for r in rows
-                                                   if r["iou"] is not None],
-                                            n_boot=2000, seed=2026)
-        out.update({"iou": round(p, 4), "iou_lo": round(lo, 4),
-                    "iou_hi": round(hi, 4)})
+        cl = [r["cell_id"] for r in rows if r["iou"] is not None]
+        if len(set(cl)) >= 2:
+            p, lo, hi, _ = cluster_bootstrap_ci(ious, cl, n_boot=2000, seed=2026)
+            out.update({"iou": round(p, 4), "iou_lo": round(lo, 4),
+                        "iou_hi": round(hi, 4)})
+        else:
+            out.update({"iou": round(float(np.mean(ious)), 4),
+                        "iou_lo": "n/a_1cell", "iou_hi": "n/a_1cell"})
     elif ious:
         out.update({"iou": round(ious[0], 4), "iou_lo": "", "iou_hi": ""})
     else:
