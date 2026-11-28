@@ -294,7 +294,8 @@ def main() -> int:
         t0 = time.time()
         losses = []
         loader = DataLoader(train_ds, batch_size=bs,
-                            shuffle=True, num_workers=2, drop_last=False)
+                            shuffle=True, num_workers=2,
+                            drop_last=True)  # BN requires batch>1
         for bi, (x, label, valid, _, _, _) in enumerate(loader):
             if max_batches and bi >= max_batches:
                 break
@@ -368,8 +369,7 @@ def main() -> int:
     pred_dir = out_dir / "predictions"
     test_rows = evaluate_split(model, test_ds, "test", frozen_threshold,
                                pred_dir, grid_cache)
-    hold_rows = evaluate_split(model, hold_ds, "cross_region_holdout",
-                               frozen_threshold, pred_dir, grid_cache)
+    hold_rows = []  # Track C runs are separate leave-one-region-out jobs
 
     summary = {
         "run_id": run_id, "task": task, "seed": args.seed, "smoke": args.smoke,
