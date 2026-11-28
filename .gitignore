@@ -115,3 +115,5 @@ papers/**/*.fls
 papers/**/*.fdb_latexmk
 papers/**/*.synctex.gz
 papers/**/*.pdf
+_incoming_task.txt
+SpartinaGuard/
