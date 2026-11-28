@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Training engine for deep semantic-segmentation baselines (E03-E06).
+
+Configuration-driven, reproducible (seeded), with validation-only model
+selection, early stopping, resumable checkpoints, GPU monitoring, and
+full run provenance (engineering/run_manifest). Training reads ONLY
+local landed bytes; no GEE access at any point.
+
+Usage:
+  python train.py --config configs/unet_trackA.yaml --seed 42 \
+      [--smoke] [--resume work/experiments/<run_id>/ckpt.pt]
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import datetime as dt
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from torch.utils.data import DataLoader, Dataset
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from dataset import (  # noqa: E402
+    analysis_grid_for_cell, apply_normalization, compute_band_statistics,
+    load_sample,
+)
+from evaluate import per_cell_metrics, export_prediction_geotiff  # noqa: E402
+from models import count_parameters, make_model  # noqa: E402
+from tasks import TASKS, build_roles, samples_for_task  # noqa: E402
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+DEVICE = torch.device(os.environ.get("SPARTINA_DEVICE", "cuda:0")) \
+    if torch.cuda.is_available() else torch.device("cpu")
+
+
+class CellDataset(Dataset):
+    """One sample = one (product, cell) observation at 30 m grid."""
+
+    def __init__(self, items: list[dict], stats: dict | None,
+                 stack_obs: bool = True, augment: bool = False):
+        self.items = items
+        self.stats = stats
+        self.stack_obs = stack_obs
+        self.augment = augment
+
+    def __len__(self):
+        return len(self.items)
+
+    def __getitem__(self, i):
+        it = self.items[i]
+        s = load_sample(it["cell_id"], it["product_id"], it["source_key"],
+                        it["region"])
+        if self.stats is not None:
+            x = apply_normalization(s, self.stats)
+        else:
+            x = np.nan_to_num(s.x, nan=0.0).astype(np.float32)
+        label = s.label.astype(np.float32)
+        label[s.label == 255] = -1.0  # ignore index for BCEWithLogits masking
+        if self.augment:
+            if np.random.random() < 0.5:
+                x = x[..., ::-1]
+                label = label[..., ::-1]
+        return (torch.from_numpy(x.copy()), torch.from_numpy(label.copy()),
+                torch.from_numpy(s.eval_mask.astype(np.float32)),
+                s.cell_id, s.product_id)
+
+
+def loss_fn(logits, label, valid):
+    mask = (label >= 0) & (valid > 0.5)
+    if mask.sum() == 0:
+        return logits.sum() * 0.0
+    return F.binary_cross_entropy_with_logits(
+        logits.squeeze(1)[mask], label[mask],
+        pos_weight=torch.tensor([3.0], device=logits.device))
+
+
+@torch.no_grad()
+def predict_proba(model, sample_batch, device):
+    model.eval()
+    x = sample_batch.to(device)
+    with torch.autocast(device.type, enabled=device.type == "cuda"):
+        logits = model(x).squeeze(1)
+    return torch.sigmoid(logits.float()).cpu().numpy()
+
+
+def evaluate_split(model, dataset: CellDataset, split_name: str,
+                   threshold: float, out_dir: Path | None = None,
+                   grid_cache: dict | None = None):
+    model.eval()
+    rows = []
+    loader = DataLoader(dataset, batch_size=1, num_workers=2)
+    for x, label, valid, cell_ids, pids in loader:
+        prob = predict_proba(model, x.to(DEVICE), DEVICE)[0]
+        lab = label[0].numpy()
+        mask = (valid[0].numpy() > 0.5) & (lab >= 0)
+        m = per_cell_metrics(prob, lab, mask, threshold=threshold)
+        m["spr9"] = small_patch_recall_wrap(prob, lab, mask)
+        m.update({"split": split_name, "cell_id": cell_ids[0],
+                  "product_id": pids[0]})
+        if out_dir is not None:
+            grid = grid_cache.setdefault(
+                cell_ids[0], analysis_grid_for_cell(cell_ids[0]))
+            export_prediction_geotiff(
+                prob, (prob >= threshold).astype(np.uint8), grid,
+                out_dir / f"pred_{pids[0]}.tif")
+        rows.append(m)
+    return rows
+
+
+def small_patch_recall_wrap(prob, label, mask):
+    from evaluate import small_patch_recall
+    try:
+        return small_patch_recall(prob >= 0.5, label.astype(int), mask)
+    except Exception:
+        return None
+
+
+def gpu_snapshot() -> dict:
+    if DEVICE.type != "cuda":
+        return {"device": "cpu"}
+    free, total = torch.cuda.mem_get_info()
+    return {"device": str(DEVICE), "free_gb": round(free / 2**30, 2),
+            "total_gb": round(total / 2**30, 2),
+            "gpu_name": torch.cuda.get_device_name(0)}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", required=True)
+    ap.add_argument("--seed", type=int, required=True)
+    ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--resume", default=None)
+    ap.add_argument("--max-train-batches", type=int, default=None)
+    args = ap.parse_args()
+
+    import yaml
+    cfg = yaml.safe_load(open(args.config))
+    run_id = f"{cfg['run']['run_id']}_s{args.seed}" + ("_smoke" if args.smoke else "")
+    out_dir = REPO_ROOT / "work/experiments" / run_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ckpt_path = out_dir / "ckpt.pt"
+
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    torch.use_deterministic_algorithms(False)
+
+    roles = build_roles()
+    task = cfg["data"]["task"]
+    tcfg = TASKS[task]
+    train_items = samples_for_task(task, "train", roles)
+    val_items = samples_for_task(task, "validation", roles)
+    test_items = samples_for_task(task, "test", roles)
+    holdout_items = samples_for_task(task, "cross_region_holdout", roles)
+    if args.smoke:
+        train_items, val_items = train_items[:2], val_items[:1]
+        test_items, holdout_items = test_items[:1], holdout_items[:1]
+
+    print(f"run={run_id} task={task} train={len(train_items)} "
+          f"val={len(val_items)} test={len(test_items)} "
+          f"holdout={len(holdout_items)} device={DEVICE} gpu={gpu_snapshot()}")
+
+    # train-only statistics
+    stats_path = out_dir / "train_band_stats.json"
+    if stats_path.exists():
+        stats = json.load(open(stats_path))
+    else:
+        train_samples = [load_sample(i["cell_id"], i["product_id"],
+                                     i["source_key"], i["region"])
+                         for i in train_items]
+        stats = compute_band_statistics(train_samples)
+        json.dump(stats, open(stats_path, "w"), indent=1)
+    in_channels = None
+    # band count from a probe sample
+    probe = load_sample(train_items[0]["cell_id"], train_items[0]["product_id"],
+                        train_items[0]["source_key"],
+                        train_items[0]["region"])
+    in_channels = probe.x.shape[0]
+
+    model = make_model(cfg["model"]["type"], in_channels, args.seed,
+                       cfg["model"].get("variant"))
+    model = model.to(DEVICE)
+    params = count_parameters(model)
+
+    opt = torch.optim.AdamW(model.parameters(),
+                            lr=cfg["training"]["lr"],
+                            weight_decay=cfg["training"]["weight_decay"])
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(
+        opt, T_max=cfg["training"]["max_epochs"])
+    scaler = torch.amp.GradScaler(enabled=DEVICE.type == "cuda")
+
+    start_epoch, best_val, patience_left = 0, -1.0, cfg["training"]["early_stop_patience"]
+    if args.resume and Path(args.resume).exists():
+        ck = torch.load(args.resume, map_location=DEVICE, weights_only=False)
+        model.load_state_dict(ck["model"])
+        opt.load_state_dict(ck["opt"])
+        sched.load_state_dict(ck["sched"])
+        start_epoch = ck["epoch"] + 1
+        best_val = ck["best_val"]
+        patience_left = ck["patience_left"]
+        print(f"resumed from {args.resume} at epoch {start_epoch}")
+
+    train_ds = CellDataset(train_items, stats, augment=True)
+    val_ds = CellDataset(val_items, stats)
+    max_batches = args.max_train_batches
+
+    history = []
+    for epoch in range(start_epoch, cfg["training"]["max_epochs"]):
+        model.train()
+        t0 = time.time()
+        losses = []
+        loader = DataLoader(train_ds, batch_size=cfg["training"]["batch_size"],
+                            shuffle=True, num_workers=2, drop_last=False)
+        for bi, (x, label, valid, _, _) in enumerate(loader):
+            if max_batches and bi >= max_batches:
+                break
+            x, label, valid = x.to(DEVICE), label.to(DEVICE), valid.to(DEVICE)
+            opt.zero_grad(set_to_none=True)
+            with torch.autocast(DEVICE.type, enabled=DEVICE.type == "cuda"):
+                logits = model(x).squeeze(1)
+                loss = loss_fn(logits, label, valid)
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
+            scaler.step(opt)
+            scaler.update()
+            losses.append(float(loss.detach()))
+        sched.step()
+
+        val_rows = evaluate_split(model, val_ds, "validation",
+                                  cfg["evaluation"]["threshold"], None)
+        val_iou = float(np.mean([r["iou"] for r in val_rows
+                                 if r["iou"] is not None and np.isfinite(r["iou"])])) \
+            if val_rows else float("nan")
+        history.append({"epoch": epoch, "train_loss_mean": float(np.mean(losses)),
+                        "val_iou": val_iou, "sec": round(time.time() - t0, 1)})
+        print(f"epoch {epoch}: loss={np.mean(losses):.4f} val_iou={val_iou:.4f}")
+
+        if val_iou > best_val:
+            best_val, patience_left = val_iou, cfg["training"]["early_stop_patience"]
+            torch.save({"model": copy.deepcopy(model.state_dict()),
+                        "opt": opt.state_dict(), "sched": sched.state_dict(),
+                        "epoch": epoch, "best_val": best_val,
+                        "patience_left": patience_left, "config": cfg,
+                        "seed": args.seed, "task": task,
+                        "stats_sha": hashlib.sha256(
+                            json.dumps(stats, sort_keys=True).encode()).hexdigest()},
+                       ckpt_path)
+        else:
+            patience_left -= 1
+            if patience_left <= 0:
+                print(f"early stop at epoch {epoch} (best val_iou={best_val:.4f})")
+                break
+
+    # final evaluation: validation (threshold frozen), then test once
+    ck = torch.load(ckpt_path, map_location=DEVICE, weights_only=False)
+    model.load_state_dict(ck["model"])
+    grid_cache: dict = {}
+    val_rows = evaluate_split(model, val_ds, "validation",
+                              cfg["evaluation"]["threshold"], None, grid_cache)
+    val_ious = [r["iou"] for r in val_rows
+                if r["iou"] is not None and np.isfinite(r["iou"])]
+    frozen_threshold = cfg["evaluation"]["threshold"]
+    if val_ious:
+        # threshold sweep on VALIDATION probabilities only (never test)
+        probs_cache = []
+        loader = DataLoader(val_ds, batch_size=1, num_workers=2)
+        for x, label, valid, cell_ids, pids in loader:
+            probs_cache.append((predict_proba(model, x.to(DEVICE), DEVICE)[0],
+                                label[0].numpy(),
+                                (valid[0].numpy() > 0.5) & (label[0].numpy() >= 0)))
+        best_iou = float(np.mean(val_ious))
+        for t in np.arange(0.3, 0.71, 0.05):
+            ious = [per_cell_metrics(p, l, m, threshold=float(t))["iou"]
+                    for p, l, m in probs_cache]
+            ious = [v for v in ious if v is not None and np.isfinite(v)]
+            if ious and np.mean(ious) > best_iou:
+                best_iou, frozen_threshold = float(np.mean(ious)), float(t)
+        print(f"frozen threshold (validation): {frozen_threshold}")
+
+    test_ds = CellDataset(test_items, stats)
+    hold_ds = CellDataset(holdout_items, stats)
+    pred_dir = out_dir / "predictions"
+    test_rows = evaluate_split(model, test_ds, "test", frozen_threshold,
+                               pred_dir, grid_cache)
+    hold_rows = evaluate_split(model, hold_ds, "cross_region_holdout",
+                               frozen_threshold, pred_dir, grid_cache)
+
+    summary = {
+        "run_id": run_id, "task": task, "seed": args.seed, "smoke": args.smoke,
+        "model": cfg["model"], "params": params, "gpu": gpu_snapshot(),
+        "git_sha": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True).strip(),
+        "config_sha256": hashlib.sha256(open(args.config, "rb").read()).hexdigest(),
+        "frozen_threshold": frozen_threshold,
+        "best_val_iou": best_val,
+        "validation": val_rows, "test": test_rows,
+        "cross_region_holdout": hold_rows,
+        "history": history,
+        "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "result_class": "SILVER-SUPERVISED",
+    }
+    json.dump(summary, open(out_dir / "summary.json", "w"), indent=1)
+    print(json.dumps({"run_id": run_id,
+                      "test_iou_mean": float(np.mean([
+                          r["iou"] for r in test_rows
+                          if r["iou"] is not None and np.isfinite(r["iou"])]))
+                      if test_rows else None,
+                      "holdout_iou_mean": float(np.mean([
+                          r["iou"] for r in hold_rows
+                          if r["iou"] is not None and np.isfinite(r["iou"])]))
+                      if hold_rows else None}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
