@@ -59,8 +59,20 @@ def git_sha():
 
 
 def load_anysat():
-    m = torch.hub.load("gastruc/AnySat", "anysat", flash_attn=False,
-                       trust_repo=True, skip_validation=True)
+    # our repo's models.py shadows AnySat's `models` package — strip local
+    # sys.path entries and module cache while torch.hub loads the repo
+    here = str(HERE)
+    saved = [p for p in sys.path if os.path.abspath(p or ".") == here]
+    for p in saved:
+        sys.path.remove(p)
+    saved_mods = {k: sys.modules.pop(k) for k in list(sys.modules)
+                  if k == "models" or k.startswith("models.")}
+    try:
+        m = torch.hub.load("gastruc/AnySat", "anysat", flash_attn=False,
+                           trust_repo=True, skip_validation=True)
+    finally:
+        sys.path.extend(saved)
+        sys.modules.update(saved_mods)
     m = m.to(DEVICE).eval()
     for p in m.parameters():
         p.requires_grad_(False)
@@ -88,7 +100,7 @@ def extract_features(model, s, variant: str, stats: dict) -> np.ndarray:
     valid_u = np.repeat(np.repeat(s.valid, UP, axis=0), UP, axis=1)
 
     doy = 274  # early-October nominal DOY; single-date input
-    dates = torch.tensor([doy], dtype=torch.long)
+    dates = torch.tensor([doy], dtype=torch.long, device=DEVICE)
 
     feats = np.zeros((768, H, W), dtype=np.float16)  # AnySat base D=768
     D = None
@@ -101,30 +113,39 @@ def extract_features(model, s, variant: str, stats: dict) -> np.ndarray:
             if h == 0 or w == 0:
                 continue
             data = {}
-            if variant == "fusion":
-                raise RuntimeError("fusion requires matched S2+S1 products "
-                                   "(SARFUSE task) — run separately")
-            if variant == "s1_asc":
-                s1 = torch.from_numpy(xu[:, ty:ty2, tx:tx2].copy())[
-                    None, None]
+            # AnySat requires square inputs: reflect-pad the tile to
+            # TILE_PX x TILE_PX, crop the returned patch map afterwards
+            def sq(arr_ch):
+                t = np.zeros((arr_ch.shape[0], TILE_PX, TILE_PX),
+                             dtype=np.float32)
+                t[:, :h, :w] = arr_ch[:, :h, :w]
+                return t
+            # band layout: s2 4 bands first; S1 VV/VH last (fusion samples)
+            if variant in ("s1_asc", "fusion"):
+                s1_src = xu[-2:] if variant == "fusion" else xu
+                s1 = torch.from_numpy(sq(s1_src[:, ty:ty2, tx:tx2].copy()))[
+                    None, None].to(DEVICE)
                 data["s1-asc"] = s1
                 data["s1-asc_dates"] = dates.clone()
             if variant in ("s2_degraded", "fusion"):
-                bands10 = np.zeros((10, h, w), dtype=np.float32)
+                bands10 = np.zeros((10, TILE_PX, TILE_PX), dtype=np.float32)
                 # our 4 bands -> AnySat s2 slots 0,1,2,6 (B2,B3,B4,B8)
                 slots = {"B2": 0, "B3": 1, "B4": 2, "B8": 6}
                 for i, name in enumerate(s.band_names):
                     if name in slots:
-                        bands10[slots[name]] = xu[i, ty:ty2, tx:tx2]
-                s2t = torch.from_numpy(bands10)[None, None]
-                data["s2"] = s2t
+                        bands10[slots[name], :h, :w] = \
+                            xu[i, ty:ty2, tx:tx2]
+                data["s2"] = torch.from_numpy(bands10)[None, None].to(DEVICE)
                 data["s2_dates"] = dates.clone()
             with torch.autocast(DEVICE.type, enabled=DEVICE.type == "cuda"):
                 out = model(data, patch_size=PATCH_M, output="patch")
+            out = out.float().cpu()
             # out: [1, gh, gw, D] channel-last -> [D, gh, gw]
             f = out[0].float().permute(2, 0, 1).cpu().numpy()
             D = f.shape[0]
-            gh, gw = f.shape[-2], f.shape[-1]
+            gh = min(TILE_PX // UP, -(-h // UP))
+            gw = min(TILE_PX // UP, -(-w // UP))
+            f = f[:, :gh, :gw]
             oy, ox = ty // UP, tx // UP
             feats[:, oy:oy + gh, ox:ox + gw] = f.astype(np.float16)
             n_tiles += 1
@@ -188,9 +209,14 @@ def run_variant(model, variant: str, train_items, val_items, seed=42):
     from sklearn.metrics import average_precision_score
     train_mask = np.isin(cells_arr,
                          [it["cell_id"] for it in train_items])
-    probe = LogisticRegression(max_iter=2000, class_weight="balanced",
-                               random_state=seed)
-    probe.fit(X[train_mask], y[train_mask])
+    Xtr, ytr = X[train_mask], y[train_mask]
+    if len(ytr) > 200000:  # tractable lbfgs; class-balanced subsample
+        r2 = np.random.default_rng(seed)
+        keep = r2.choice(len(ytr), 200000, replace=False)
+        Xtr, ytr = Xtr[keep], ytr[keep]
+    probe = LogisticRegression(max_iter=300, class_weight="balanced",
+                               random_state=seed, n_jobs=8)
+    probe.fit(Xtr, ytr)
     val_rows, val_probs = [], []
     for it in val_items:
         feats, s = cache[it["product_id"]]
@@ -267,21 +293,26 @@ def main():
     ap.add_argument("--variants", default="s1_asc,s2_degraded")
     a = ap.parse_args()
     roles = build_roles()
-    train_items = [it for it in samples_for_task(TASK, "train", roles)
-                   if it["product_id"].count("_") >= 2]
-    # keep only S2-family obs of Track A task (all are s2 here)
-    val_items = samples_for_task(TASK, "validation", roles)
     model = load_anysat()
+    # per-variant task: variant's sensor must match its task's EO family
+    TASK_BY_VARIANT = {"s2_degraded": "ID_S2_CMSA2020",
+                       "s1_asc": "S1_CMSA2020",
+                       "fusion": "SARFUSE_CMSA2020"}
     variants = a.variants.split(",")
     out = {"git_sha": git_sha(),
            "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
            "model": "AnySat base (torch.hub gastruc/AnySat, flash_attn=False)",
            "license": "MIT (code repo); weights MIT per official release",
-           "task": TASK, "device": str(DEVICE), "variants": []}
+           "task_by_variant": TASK_BY_VARIANT, "device": str(DEVICE),
+           "variants": []}
     for v in variants:
-        print(f"=== variant {v} ===", flush=True)
+        task = TASK_BY_VARIANT[v]
+        print(f"=== variant {v} (task {task}) ===", flush=True)
         t0 = time.time()
+        train_items = samples_for_task(task, "train", roles)
+        val_items = samples_for_task(task, "validation", roles)
         res = run_variant(model, v, train_items, val_items)
+        res["task"] = task
         res["wall_sec"] = round(time.time() - t0, 1)
         out["variants"].append(res)
         d = EXP2 / f"FM01_anysat_{v}"
