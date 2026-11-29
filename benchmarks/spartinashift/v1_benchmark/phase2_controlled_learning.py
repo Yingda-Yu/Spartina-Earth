@@ -424,7 +424,7 @@ def r03(seed: int):
     sub = [i for i in items if i["cell_id"] == cell]
     assert sub, cell
     res = train_deep("R03_single_cell", sub, sub, seed,
-                     max_epochs=60, patience=10)
+                     max_epochs=80, patience=60)
     save_summary("R03_single_cell", {
         "experiment": "R03 single-cell diagnostic learning",
         "cell": cell,

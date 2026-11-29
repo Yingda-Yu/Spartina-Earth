@@ -108,3 +108,32 @@ NOT_RUN / BLOCKED register (no estimates filled): E07–E09 adapters & probes; T
 - (final) results aggregation fix + registry + MASTER status (this commit)
 
 PR #22 remains OPEN. No paper submission, no national export, Reserve untouched.
+
+---
+
+# PHASE II — RESEARCH EXECUTION PHASE II (LIVE STATUS)
+
+Date: 2026-11-30. Branch `reboot/spartina-earth-m2-7-repair` (PR #22 OPEN). Phase I artifacts untouched; Phase II outputs in `benchmarks/spartinashift/v1_benchmark/phase2/` + `work/experiments_phase2/`.
+
+## Completed (evidence on disk, rerunnable scripts)
+
+| Work | Verdict | Artifacts |
+|---|---|---|
+| P0-A Phase I integrity audit (Owner Q1–Q8) | PASS — 19/19 deep ckpts real; 84/84 run-splits independently recomputed; no pre-fix L8 runs; no old/new prediction mixing; 3 pre-freeze RF runs byte-equivalent | `PHASE_I_RESULT_INTEGRITY_AUDIT.md`, `PHASE_I_RUN_INTEGRITY.csv`, `PHASE_I_INDEPENDENT_RECOMPUTE.csv` |
+| H-DATA-01..05, H-EVAL-01 | Misalignment/schema/evaluation ruled out; label semantics matrix (145 rows): only 10/29 dev cells have any CMSA positives; val cell R00198 = 0 positives in every source; test = 120 positive px total | `LABEL_SEMANTICS_MATRIX.csv`, `SPATIAL_ALIGNMENT_CHECK.json`, `SPECTRAL_SCHEMA_VERIFICATION.md` |
+| H-DATA-03/04 | L0→L4 pooled positive retention 76.5%; 40/61 observations have ZERO positives; pooled train positive rate 0.249% | `POSITIVE_PIXEL_RETENTION.csv`, `TRAINING_BATCH_DISTRIBUTION.csv` |
+| H-EVAL-01 | Independent evaluator reproduces Phase I TP/FP/FN/TN exactly (36/39; 3 TN-only deltas benign); Track A test pixel-pooled IoU 6.6e-05 is a real measurement | `INDEPENDENT_METRIC_VERIFICATION.md` |
+| ROOT CAUSE | Near-zero IoU = RC-1 structural test-support collapse (2/3 test cells zero positives) + RC-2 positive starvation (0.249%) + RC-3 in-domain imbalance learning failure; domain shift NOT the default explanation | `ZERO_IOU_ROOT_CAUSE_REPORT.md` |
+| R00 oracle / R01 single-obs overfit / R06 spectral separability | oracle IoU=1 on positive obs; single obs overfit to IoU 0.897 (pipeline learns); held-out AP=0.065 (base rate 3.1%), AUC=0.629, NDVI shift 1.17 — signal real but weak | `work/experiments_phase2/R00..R06/` |
+| P2-B label disagreement | Cross-source Jaccard 0.27–0.29 vs CMSA self-drift 0.714; Atlas Hainan "disagreement" is label-source disagreement | `LABEL_DISAGREEMENT_REPORT.md` |
+| P2-A GOLD | 30/30 old candidates conflicted (17 dev + 13 Reserve); 30 new candidates selected (min 4.9 km from any panel footprint); promotion gate unchanged | `GOLD_SPATIAL_CONFLICT_AUDIT.md`, `GOLD_NEW_CANDIDATE_REGISTRY.csv`, `GOLD_ACQUISITION_FEASIBILITY.md` |
+
+## In flight (background runs, results appended on completion)
+
+- R02 (N=4/16/64 small-set) / R03 (single cell) / R05 (Phase I checkpoint positive-cell re-scoring) / R04 (k=2/4/8/16 multi-cell curve) → `CONTROLLED_LEARNING_RESULTS.csv`
+- FM01 AnySat (official torch.hub, MIT, flash_attn=False documented) → `FM01_anysat/`
+- P2-C diagnostic maps (RF retrained-for-visualization + Phase I U-Net probs)
+
+## Pending
+
+P1-A sampling/loss/threshold ablations (dev-only), FM02/FM03, hypothesis re-evaluation with matched cohorts, SPARTINAFM_GAP_ANALYSIS_V2 (decision A–F; only E can trigger SpartinaFM), final Phase II report.
