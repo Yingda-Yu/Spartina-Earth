@@ -1,6 +1,6 @@
-# PRITHVI-EO-2.0-300M COMPATIBILITY REPORT (FM02-A/B)
+# PRITHVI-EO-2.0-300M COMPATIBILITY REPORT (FM02-A/B/C)
 
-Date: 2026-11-30. Evidence: `work/experiments_phase3/FM02_prithvi/evidence/FM02AB_compatibility_verification.json`. Script: `benchmarks/spartinashift/v1_benchmark/phase3_fm02_prithvi.py`. Status: **FM02-A COMPATIBLE (with documented band-schema caveat) · FM02-B PASS · FM02-C READY (GPU-bound, queued after FM01 rerun)**.
+Date: 2026-11-30. Evidence: `work/experiments_phase3/FM02_prithvi/evidence/FM02AB_compatibility_verification.json` + `work/experiments_phase3/FM02_prithvi/FM02C_ID_L8_GEODATA2015/summary.json`. Scripts: `phase3_fm02_prithvi.py`, `phase3_fm02_experiment.py`. Status: **FM02-A COMPATIBLE (with documented band-schema caveat) · FM02-B PASS · FM02-C EXECUTED — frozen-feature transfer FAILED (probe IoU 0.0 / AP ≈ base rate; seg head 0.001–0.004)**.
 
 ## 1. FM02-A — mandated compatibility checklist
 
@@ -27,9 +27,18 @@ On real landed L8-2020 observation `V02_R00292-C00144_L8_2020_L_sr_20201111_v02r
 - inter-observation latent cosine 0.749 — different observations produce distinct representations;
 - CPU runtime 2.1 s per 352² tile (GPU extraction ≪1 s expected).
 
-## 3. FM02-C — controlled experiment plan (next, GPU-queued)
+## 3. FM02-C — controlled experiment results (EXECUTED)
 
-Same protocol as FM01 but on the Landsat cohort: frozen Prithvi features → linear probe + segmentation head, task `ID_L8_GEODATA_2015to2020`-equivalent (GEODATA-2015/2020 supports on dev cells), threshold selection on dev-val only, results into `PRITHVI_EXPERIMENT_RESULTS.csv`. This is the pre-registered "cheap discriminator" for the SpartinaFM gap analysis: whether a harmonized-Landsat FM closes part of the cross-cell gap that AnySat could not. Also runs the direct comparison vs the scratch U-Net baseline (Phase II best) on identical splits.
+Task `ID_L8_GEODATA2015` (44 train obs / 4 val obs, 48 obs with features; GEODATA-2015 labels; tuning dev-only; git SHA 8e60629; seed 42; checkpoint sha256 verified at runtime):
+
+| Protocol stage | Result |
+|---|---|
+| Linear probe (768→1024-d tokens, balanced pixel sampling, logistic) | val positive-obs IoU **0.0**; PR-AUC **0.0099** ≈ base rate — no separability |
+| Segmentation head (1024→256→64→1, bce_w + balanced obs, 40 ep cap) | best val pos-obs IoU 0.001; val-selected thr 0.3 → **0.0038** |
+
+Honest support caveat: the positive-bearing val support on this task is 1–2 observations (R00344 GEODATA-2015 positives 1,046 px; R00198 has zero GEODATA-2015 positives), mirroring the Phase I/II denominator limitation — IoU numbers are support-limited exactly as documented in PHASE_II_INTEGRITY_CLOSURE §8.
+
+**Discriminator verdict (pre-registered purpose):** the harmonized-Landsat FM does NOT close the cross-cell gap. Combined with FM01's corrected pretrained results (probe IoU 0.02–0.05), the Phase II SPARTINAFM gap-analysis conclusion stands and strengthens: two purpose-matched FMs (AnySat S1/S2, Prithvi HLS-Landsat) both fail to transfer frozen representations to positive-cell IoU beyond ≈0.05, while the scratch U-Net reaches 0.19 in-domain. The gap is dominated by training-support size, label-source disagreement, and cross-cell domain shift — not by missing harmonized-input foundation models. FM03 SatMAE (10-band S2 → zero-fill conflict) stays lowest-fit and NOT_RUN.
 
 ## 4. Honest limitations recorded up front
 

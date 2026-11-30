@@ -24,10 +24,10 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from dataset import analysis_grid_for_cell, load_sample
+from dataset import (analysis_grid_for_cell, apply_normalization,
+                     compute_band_statistics, load_sample)
 from models import make_model
 from tasks import build_roles, samples_for_task, obs_positive_counts, pos_split
-from features import apply_normalization, compute_band_statistics
 from phase2_ablations import loss_value
 from phase2_controlled_learning import (train_deep, dataset_checksum,
                                         split_checksum, save_summary)
@@ -108,7 +108,7 @@ def train_balanced(run_id, items, seed, max_epochs=40, patience=8,
             for i in b:
                 x, y, v, s = PRE[i]
                 xt, yt, vt = pad(x, y, v)
-                logits = model(xt[None].to(DEVICE)).squeeze(1)
+                logits = model(xt[None].to(DEVICE)).squeeze(1).squeeze(0)
                 l = loss_value("bce_w", logits, yt.to(DEVICE), vt.to(DEVICE),
                                pos_weight)
                 l.backward()

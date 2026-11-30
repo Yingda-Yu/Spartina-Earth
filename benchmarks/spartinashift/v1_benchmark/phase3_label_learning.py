@@ -36,10 +36,10 @@ import torch
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from dataset import analysis_grid_for_cell, load_sample
+from dataset import (analysis_grid_for_cell, apply_normalization,
+                     compute_band_statistics, load_sample)
 from models import make_model
 from tasks import build_roles, samples_for_task
-from features import apply_normalization, compute_band_statistics
 from phase2_label_disagreement import binary_mask
 from phase2_ablations import loss_value
 
@@ -87,13 +87,14 @@ class DualHead(torch.nn.Module):
         self.head_b = copy.deepcopy(base.segmentation_head)
 
     def forward(self, x, head="a"):
-        f = self.decoder(self.encoder(x))
+        f = self.decoder(*self.encoder(x))
         return (self.head_a(f) if head == "a" else self.head_b(f)).squeeze(1)
 
 
 def build_supervision(variant, lab, valid_a, valid_b):
     """Returns label, loss_weight, valid for one observation."""
-    a, b = lab["CMSA_2020"], lab["GEODATA_2020"]
+    a = lab["CMSA_2020"][0]
+    b = lab["GEODATA_2020"][0]
     va, vb = valid_a, valid_b
     both = va & vb
     if variant == "L01_cmsa":
@@ -138,7 +139,9 @@ def run_variant(variant, seed=42, max_epochs=40, eval_every=5):
         return x, lab, s.eval_mask, s
 
     PRE = [norm_arrays(s) for s in samples]
-    VAL = [norm_arrays(s) for s in val_items]
+    VAL = [norm_arrays(load_sample(it["cell_id"], it["product_id"],
+                                   it["source_key"], it["region"]))
+           for it in val_items]
     from train import pad_to_size
 
     def pad(x, y, v):
@@ -192,14 +195,14 @@ def run_variant(variant, seed=42, max_epochs=40, eval_every=5):
                     yg, vg = la["GEODATA_2020"]
                     _, ya, vca = pad(x, yca, va2)
                     _, ygb, vgb = pad(x, yg, vg)
-                    logits_a = model(x_in, "a")
-                    logits_b = model(x_in, "b")
+                    logits_a = model(x_in, "a").squeeze(1).squeeze(0)
+                    logits_b = model(x_in, "b").squeeze(1).squeeze(0)
                     l = (loss_value("bce_w", logits_a, ya.to(DEVICE),
                                     vca.to(DEVICE), pos_weight)
                          + loss_value("bce_w", logits_b, ygb.to(DEVICE),
                                       vgb.to(DEVICE), pos_weight)) / 2
                 else:
-                    logits = model(x_in).squeeze(1)
+                    logits = model(x_in).squeeze(1).squeeze(0)
                     wt = torch.from_numpy(w).to(DEVICE) if w is not None else None
                     yt = yt.to(DEVICE); vt = vt.to(DEVICE)
                     if wt is not None:
@@ -217,9 +220,11 @@ def run_variant(variant, seed=42, max_epochs=40, eval_every=5):
             continue
         ev = eval_val(model, VAL, pad, variant)
         history.append({"epoch": ep, "train_loss_mean": float(np.mean(losses)),
-                        "poscell_iou_cmsa": ev[0], "poscell_iou_geodata": ev[1],
+                        "poscell_iou_cmsa": ev["best_cmsa"],
+                        "poscell_iou_geodata": ev["best_geodata"],
                         "sec": round(time.time() - t0, 1)})
-        score = ev[0] if ev[0] is not None else (ev[1] or -1)
+        score = ev["best_cmsa"] if ev["best_cmsa"] is not None \
+            else (ev["best_geodata"] or -1)
         if score > best_val:
             best_val, pat = score, 8
             best_state = {kk: vv.detach().cpu().clone()
@@ -286,9 +291,9 @@ def eval_val(model, VAL, pad, variant, sweep=False):
                 if y.sum() and ((y == 1) & v).any():
                     rows05.append(per_cell_metrics(
                         prob, m.astype(int), y & v, 0.5))
+            ious05 = [r["iou"] for r in rows05 if r["iou"] is not None]
             outs[src] = {
-                "poscell_iou_0.5": float(np.mean([r["iou"] for r in rows05]))
-                if rows05 else None,
+                "poscell_iou_0.5": float(np.mean(ious05)) if ious05 else None,
                 "n_pos_obs": len(rows05),
             }
             if sweep:
@@ -300,7 +305,8 @@ def eval_val(model, VAL, pad, variant, sweep=False):
                             rr.append(per_cell_metrics(prob, m.astype(int),
                                                        y & v, float(t)))
                     if rr:
-                        iou = float(np.mean([r["iou"] for r in rr]))
+                        vals = [r["iou"] for r in rr if r["iou"] is not None]
+                        iou = float(np.mean(vals)) if vals else -1.0
                         if iou > best[1]:
                             best = (float(t), iou)
                 outs[src]["val_selected_threshold"] = best[0]
@@ -347,6 +353,9 @@ def main():
     a = ap.parse_args()
     if a.stage == "run":
         for v in a.variants.split(","):
+            if (EXP / v / "summary.json").exists():
+                print("skip (summary exists):", v)
+                continue
             run_variant(v)
     else:
         collect()

@@ -97,10 +97,12 @@ def extract_features(model, items, cache):
         if not hits:
             continue
         x, prov = build_input(Path(hits[0]).stem)
-        xt = ((torch.from_numpy(x) - mean) / std).to(DEVICE)
+        dev = next(model.parameters()).device
+        xt = ((torch.from_numpy(x) - mean) / std).to(dev)
+        h_p, w_p = x.shape[-2] // 16, x.shape[-1] // 16
         with torch.no_grad():
             latent, _, _ = model.encoder(xt, mask_ratio=0.0)
-        tok = latent[:, 1:, :].reshape(1, 22, 22, -1).permute(0, 3, 1, 2)
+        tok = latent[:, 1:, :].reshape(1, h_p, w_p, -1).permute(0, 3, 1, 2)
         g = analysis_grid_for_cell(it["cell_id"])
         tok = F.interpolate(tok, size=(g["height"], g["width"]),
                             mode="bilinear", align_corners=False)[0]
@@ -214,7 +216,7 @@ def seg_experiment(model_pc, feats, train_items, val_items, lab_of,
                     continue
                 f = feats[key].float().unsqueeze(0).to(DEVICE)
                 m, v = counts[key]
-                logits = head(f)
+                logits = head(f).squeeze(0)
                 yt = torch.from_numpy(np.where(m == 1, 1.0, 0.0)
                                       .astype(np.float32)).to(DEVICE)
                 vt = torch.from_numpy(v.astype(np.float32)).to(DEVICE)
@@ -239,7 +241,7 @@ def seg_experiment(model_pc, feats, train_items, val_items, lab_of,
                     continue
                 f = feats[key].float().unsqueeze(0).to(DEVICE)
                 m, v = counts[key]
-                prob = torch.sigmoid(head(f))[0].cpu().numpy()
+                prob = torch.sigmoid(head(f))[0, 0].cpu().numpy()
                 mask = v & (m != 255)
                 if mask.sum() and ((m == 1) & mask).any():
                     rows.append(per_cell_metrics(prob, m.astype(int), mask, 0.5))
@@ -267,7 +269,7 @@ def seg_experiment(model_pc, feats, train_items, val_items, lab_of,
                 continue
             f = feats[key].float().unsqueeze(0).to(DEVICE)
             m, v = counts[key]
-            probs.append((torch.sigmoid(head(f))[0].cpu().numpy(), m, v))
+            probs.append((torch.sigmoid(head(f))[0, 0].cpu().numpy(), m, v))
         for t in np.arange(0.3, 0.71, 0.05):
             rows = []
             for prob, m, v in probs:
