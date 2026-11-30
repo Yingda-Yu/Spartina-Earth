@@ -1,4 +1,28 @@
-# MASTER_EXECUTION_STATUS — RESEARCH EXECUTION PHASE I
+# MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
+
+## PHASE III STATUS (updated 2026-11-30, execution hour ~1)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged). Phase I+II status retained below.
+
+### P0 integrity closure (COMPLETE)
+`benchmarks/spartinashift/v1_benchmark/phase2/PHASE_II_INTEGRITY_CLOSURE.md` (+ evidence JSON, `phase3_integrity_checks.py`). All 9 mandate items covered. **Material new finding (item 5): Phase II FM01 ran AnySat with `pretrained=False` (hub entrypoint default) → random-initialized encoder; 249/249 sampled weight tensors differ from the official checkpoint (AnySat.pth sha256 `ce124652…`, 503,756,453 B, now cached).** Bounded corrective rerun `FM01_anysat_pretrained_*` executing on GPU 4 (feature extraction ~60 s/obs). 0.190 val IoU confirmed dev-val-only (thr 0.7, P1A_sampling_balanced); 39-vs-43 reconciled; splits disjoint; 120-px claim corrected to statistical-support framing; Jaccard year/coverage controlled, species definition partially (Phase III source audit done, see below).
+
+### P0 SpartinaSet infrastructure (COMPLETE)
+`datasets/spartinaset/`: SPARTINASET_REGISTRY.csv (3,319 units × 21 mandated fields; province via NE admin-1 + panel; per-row checksums), SCHEMA, POOL_MANIFEST, LEAKAGE_AUDIT (six pools pairwise disjoint: dev-train 24 / dev-val 2 / prev-test 3 / Reserve 24 / GOLD 30 / pretrain 2,933), CHECKSUM. Builder `scripts/data/spartinaset/build_spartinaset_registry.py`. Reserve untouched (membership + geometry only).
+
+### P0 Stage A candidate discovery (IN PROGRESS)
+`scripts/data/spartinaset/stage_a_candidate_discovery.py` over 2,933-cell candidate universe (eligible minus panel/Reserve/GOLD). Local licensed reference products only: GEODATA-2015 national 30 m raster (6.1 GB, EPSG:32650) + CM-SSM-2020 verified vectors (148,072 polygons, 593.71 km²). Raster pass complete: 2,158 cells in product footprint, **375 cells with GEODATA positives**; CM-SSM vector pass + complex dedup running. National CMSA requires purpose-registered download (local zip = Taizhou demo subset only) — recorded, not used. Outputs land in `datasets/spartinaset/SPARTINASET_CANDIDATE_REGISTRY.csv` + `SPARTINASET_SPATIAL_SUPPORT_REPORT.md`.
+
+### P0 label science (PARTIAL — agreement + registry done; L01–L06 experiments pending)
+- `datasets/spartinaset/LABEL_SOURCE_REGISTRY.csv` (10 audited source rows, mandated fields).
+- `datasets/spartinaset/LABEL_HARMONIZATION_PROTOCOL.md` + `phase2/LABEL_AGREEMENT_GEODATA/` (7 pairs; Dice/precision/recall/specificity/patch-size/provincial). New findings: worst same-year pair is GEODATA_2020 vs CM-SSM_2020 (J=0.126) — worse than year-mismatched GEODATA_2015 vs CMSA_2020 (J=0.336); agreement is directional (CMSA∩GEODATA precision 0.30 vs recall 0.50); small patches (<10 px) 0.91 disagreement → supervision there must be soft/uncertain.
+
+### Resource state
+GPU 0 unused; GPU 4 = FM01 pretrained rerun only; Stage A + label agreement = CPU. No new GEE exports (pilot awaiting Owner approval). No Reserve access.
+
+---
+
+# PHASE I STATUS (2026-11-29, retained)
 
 Date: 2026-11-29. Branch: `reboot/spartina-earth-m2-7-repair`. PR #22: **OPEN, not merged** (per Owner mandate).
 Mandate: SPARTINA EARTH — RESEARCH EXECUTION PHASE I (protocol activation, dataset freeze, real benchmark training, foundation-model preparation, failure science).

@@ -58,9 +58,13 @@ def git_sha():
                                    text=True).strip()
 
 
-def load_anysat():
+def load_anysat(pretrained: bool = True):
     # our repo's models.py shadows AnySat's `models` package — strip local
     # sys.path entries and module cache while torch.hub loads the repo
+    # NOTE: `anysat` hub entrypoint defaults to pretrained=False — the Phase II
+    # FM01 runs omitted this flag and therefore ran a RANDOM-initialized
+    # encoder (integrity finding PHASE_II_INTEGRITY_CLOSURE item 5). All
+    # reruns must pass pretrained=True.
     here = str(HERE)
     saved = [p for p in sys.path if os.path.abspath(p or ".") == here]
     for p in saved:
@@ -69,7 +73,8 @@ def load_anysat():
                   if k == "models" or k.startswith("models.")}
     try:
         m = torch.hub.load("gastruc/AnySat", "anysat", flash_attn=False,
-                           trust_repo=True, skip_validation=True)
+                           trust_repo=True, skip_validation=True,
+                           pretrained=pretrained)
     finally:
         sys.path.extend(saved)
         sys.modules.update(saved_mods)
@@ -303,17 +308,27 @@ def run_variant(model, variant: str, train_items, val_items, seed=42):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--variants", default="s1_asc,s2_degraded")
+    ap.add_argument("--pretrained", action="store_true",
+                    help="load official AnySat.pth weights (REQUIRED for "
+                         "valid frozen-feature results)")
+    ap.add_argument("--run-suffix", default="",
+                    help="suffix for output run dirs, e.g. '_pretrained'")
     a = ap.parse_args()
     roles = build_roles()
-    model = load_anysat()
+    model = load_anysat(pretrained=a.pretrained)
     # per-variant task: variant's sensor must match its task's EO family
     TASK_BY_VARIANT = {"s2_degraded": "ID_S2_CMSA2020",
                        "s1_asc": "S1_CMSA2020",
                        "fusion": "SARFUSE_CMSA2020"}
     variants = a.variants.split(",")
+    ckpt = Path(torch.hub.get_dir()) / "checkpoints" / "AnySat.pth"
+    ckpt_sha = hashlib.sha256(ckpt.read_bytes()).hexdigest() if ckpt.exists() else None
     out = {"git_sha": git_sha(),
            "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
            "model": "AnySat base (torch.hub gastruc/AnySat, flash_attn=False)",
+           "pretrained": bool(a.pretrained),
+           "checkpoint_url": "https://huggingface.co/g-astruc/AnySat/resolve/main/models/AnySat.pth",
+           "checkpoint_sha256": ckpt_sha,
            "license": "MIT (code repo); weights MIT per official release",
            "task_by_variant": TASK_BY_VARIANT, "device": str(DEVICE),
            "variants": []}
@@ -327,10 +342,10 @@ def main():
         res["task"] = task
         res["wall_sec"] = round(time.time() - t0, 1)
         out["variants"].append(res)
-        d = EXP2 / f"FM01_anysat_{v}"
+        d = EXP2 / f"FM01_anysat{a.run_suffix}_{v}"
         d.mkdir(parents=True, exist_ok=True)
         json.dump(res, open(d / "summary.json", "w"), indent=1, default=str)
-    d = EXP2 / "FM01_anysat"
+    d = EXP2 / f"FM01_anysat{a.run_suffix}"
     d.mkdir(parents=True, exist_ok=True)
     json.dump(out, open(d / "summary.json", "w"), indent=1, default=str)
     print("saved", d / "summary.json")

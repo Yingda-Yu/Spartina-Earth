@@ -1,0 +1,550 @@
+{
+ "CMSA_2020_vs_CM-SSM_2020": {
+  "n_cells": 29,
+  "cells_with_any_positive": 13,
+  "pooled_tp": 4757,
+  "pooled_fp": 1345,
+  "pooled_fn": 11248,
+  "pooled_tn": 4142634,
+  "pooled_jaccard": 0.274178674351585,
+  "pooled_dice": 0.4303614239833537,
+  "mean_cell_jaccard": 0.4349539888490035,
+  "mean_cell_dice": 0.4950282898468864,
+  "mean_precision": 0.6972006198105348,
+  "mean_recall": 0.6194102685244108,
+  "mean_specificity": 0.9996827428143406,
+  "mean_negative_agreement": 0.9985013887326522,
+  "boundary_frac_of_disagreement": 0.41379310344827586,
+  "mean_area_disagreement_ratio": 0.21709352371379226,
+  "disagreement_px_total": 12593,
+  "regional_disagreement": {
+   "Fujian": {
+    "disagreement_px": 575,
+    "domain_px": 842509,
+    "frac": 0.0006824852909583162
+   },
+   "Guangdong": {
+    "disagreement_px": 0,
+    "domain_px": 261820,
+    "frac": 0.0
+   },
+   "Guangxi": {
+    "disagreement_px": 0,
+    "domain_px": 123185,
+    "frac": 0.0
+   },
+   "Hainan": {
+    "disagreement_px": 0,
+    "domain_px": 369801,
+    "frac": 0.0
+   },
+   "Jiangsu": {
+    "disagreement_px": 220,
+    "domain_px": 577423,
+    "frac": 0.00038100318137656447
+   },
+   "Jilin": {
+    "disagreement_px": 0,
+    "domain_px": 163191,
+    "frac": 0.0
+   },
+   "Liaoning": {
+    "disagreement_px": 40,
+    "domain_px": 302524,
+    "frac": 0.00013222091470428793
+   },
+   "Shandong": {
+    "disagreement_px": 913,
+    "domain_px": 600615,
+    "frac": 0.0015201085553973844
+   },
+   "Shanghai": {
+    "disagreement_px": 10631,
+    "domain_px": 296006,
+    "frac": 0.0359148125375837
+   },
+   "Zhejiang": {
+    "disagreement_px": 214,
+    "domain_px": 599784,
+    "frac": 0.0003567951129073133
+   }
+  }
+ },
+ "CMSA_2020_vs_CMSA_2021": {
+  "n_cells": 29,
+  "cells_with_any_positive": 12,
+  "pooled_tp": 6557,
+  "pooled_fp": 2086,
+  "pooled_fn": 535,
+  "pooled_tn": 4150806,
+  "pooled_jaccard": 0.7144258008280672,
+  "pooled_dice": 0.8334286622179854,
+  "mean_cell_jaccard": 0.6136571276056406,
+  "mean_cell_dice": 0.6691864989132714,
+  "mean_precision": 0.7005615124112908,
+  "mean_recall": 0.7966903742506759,
+  "mean_specificity": 0.9994977068751036,
+  "mean_negative_agreement": 0.9996865236406739,
+  "boundary_frac_of_disagreement": 0.41379310344827586,
+  "mean_area_disagreement_ratio": 0.12900927289718847,
+  "disagreement_px_total": 2621,
+  "regional_disagreement": {
+   "Fujian": {
+    "disagreement_px": 1172,
+    "domain_px": 844765,
+    "frac": 0.0013873680846152481
+   },
+   "Guangdong": {
+    "disagreement_px": 0,
+    "domain_px": 261857,
+    "frac": 0.0
+   },
+   "Guangxi": {
+    "disagreement_px": 0,
+    "domain_px": 123185,
+    "frac": 0.0
+   },
+   "Hainan": {
+    "disagreement_px": 0,
+    "domain_px": 369801,
+    "frac": 0.0
+   },
+   "Jiangsu": {
+    "disagreement_px": 184,
+    "domain_px": 578918,
+    "frac": 0.0003178343046856377
+   },
+   "Jilin": {
+    "disagreement_px": 0,
+    "domain_px": 163191,
+    "frac": 0.0
+   },
+   "Liaoning": {
+    "disagreement_px": 2,
+    "domain_px": 302456,
+    "frac": 6.612532070780544e-06
+   },
+   "Shandong": {
+    "disagreement_px": 443,
+    "domain_px": 601792,
+    "frac": 0.0007361347442305647
+   },
+   "Shanghai": {
+    "disagreement_px": 562,
+    "domain_px": 301301,
+    "frac": 0.0018652443901613336
+   },
+   "Zhejiang": {
+    "disagreement_px": 258,
+    "domain_px": 601143,
+    "frac": 0.00042918240751368644
+   }
+  }
+ },
+ "CMSA_2020_vs_GEODATA_2020": {
+  "n_cells": 23,
+  "cells_with_any_positive": 12,
+  "pooled_tp": 3843,
+  "pooled_fp": 5712,
+  "pooled_fn": 3844,
+  "pooled_tn": 3310653,
+  "pooled_jaccard": 0.2868124486902008,
+  "pooled_dice": 0.44577195220972043,
+  "mean_cell_jaccard": 0.21148150333252203,
+  "mean_cell_dice": 0.29328080338592155,
+  "mean_precision": 0.3018392166328704,
+  "mean_recall": 0.501548088275712,
+  "mean_specificity": 0.9983220785188709,
+  "mean_negative_agreement": 0.9985643379374229,
+  "boundary_frac_of_disagreement": 0.5217391304347826,
+  "mean_area_disagreement_ratio": 0.2656337149447343,
+  "disagreement_px_total": 9556,
+  "regional_disagreement": {
+   "Fujian": {
+    "disagreement_px": 1307,
+    "domain_px": 845133,
+    "frac": 0.0015465021481825937
+   },
+   "Guangdong": {
+    "disagreement_px": 997,
+    "domain_px": 261821,
+    "frac": 0.003807945122812914
+   },
+   "Guangxi": {
+    "disagreement_px": 0,
+    "domain_px": 123167,
+    "frac": 0.0
+   },
+   "Jiangsu": {
+    "disagreement_px": 681,
+    "domain_px": 579129,
+    "frac": 0.0011759038141761161
+   },
+   "Shandong": {
+    "disagreement_px": 2924,
+    "domain_px": 602873,
+    "frac": 0.0048501093928572025
+   },
+   "Shanghai": {
+    "disagreement_px": 1381,
+    "domain_px": 301375,
+    "frac": 0.004582330982994608
+   },
+   "Zhejiang": {
+    "disagreement_px": 2266,
+    "domain_px": 601579,
+    "frac": 0.0037667538261807678
+   }
+  }
+ },
+ "GEODATA_2020_vs_CM-SSM_2020": {
+  "n_cells": 23,
+  "cells_with_any_positive": 13,
+  "pooled_tp": 2658,
+  "pooled_fp": 4115,
+  "pooled_fn": 14298,
+  "pooled_tn": 3302981,
+  "pooled_jaccard": 0.12614493854112288,
+  "pooled_dice": 0.2240296683383202,
+  "mean_cell_jaccard": 0.1665247322230379,
+  "mean_cell_dice": 0.23736991967852625,
+  "mean_precision": 0.44654720929112873,
+  "mean_recall": 0.282562665274661,
+  "mean_specificity": 0.998723301886436,
+  "mean_negative_agreement": 0.9972229175881063,
+  "boundary_frac_of_disagreement": 0.5652173913043478,
+  "mean_area_disagreement_ratio": 0.3432915178820007,
+  "disagreement_px_total": 18413,
+  "regional_disagreement": {
+   "Fujian": {
+    "disagreement_px": 1222,
+    "domain_px": 843409,
+    "frac": 0.0014488818592165841
+   },
+   "Guangdong": {
+    "disagreement_px": 997,
+    "domain_px": 261784,
+    "frac": 0.0038084833297680532
+   },
+   "Guangxi": {
+    "disagreement_px": 0,
+    "domain_px": 123167,
+    "frac": 0.0
+   },
+   "Jiangsu": {
+    "disagreement_px": 546,
+    "domain_px": 577840,
+    "frac": 0.0009448982417278139
+   },
+   "Shandong": {
+    "disagreement_px": 2084,
+    "domain_px": 602321,
+    "frac": 0.003459949096910119
+   },
+   "Shanghai": {
+    "disagreement_px": 11438,
+    "domain_px": 296245,
+    "frac": 0.03860993434488346
+   },
+   "Zhejiang": {
+    "disagreement_px": 2126,
+    "domain_px": 600032,
+    "frac": 0.003543144365633833
+   }
+  }
+ },
+ "GEODATA_2015_vs_CM-SSM_2020": {
+  "n_cells": 23,
+  "cells_with_any_positive": 12,
+  "pooled_tp": 3151,
+  "pooled_fp": 3809,
+  "pooled_fn": 13794,
+  "pooled_tn": 3331781,
+  "pooled_jaccard": 0.1518261539944107,
+  "pooled_dice": 0.2636268563062121,
+  "mean_cell_jaccard": 0.2173225094405712,
+  "mean_cell_dice": 0.3061012770260517,
+  "mean_precision": 0.5025594907798532,
+  "mean_recall": 0.3894237773862054,
+  "mean_specificity": 0.9988576368547182,
+  "mean_negative_agreement": 0.9973659920589396,
+  "boundary_frac_of_disagreement": 0.5217391304347826,
+  "mean_area_disagreement_ratio": 0.2954211590038088,
+  "disagreement_px_total": 17603,
+  "regional_disagreement": {
+   "Fujian": {
+    "disagreement_px": 1521,
+    "domain_px": 839392,
+    "frac": 0.001812025847279936
+   },
+   "Guangdong": {
+    "disagreement_px": 0,
+    "domain_px": 261037,
+    "frac": 0.0
+   },
+   "Jiangsu": {
+    "disagreement_px": 1040,
+    "domain_px": 576334,
+    "frac": 0.0018045091908511384
+   },
+   "Liaoning": {
+    "disagreement_px": 0,
+    "domain_px": 134983,
+    "frac": 0.0
+   },
+   "Shandong": {
+    "disagreement_px": 2032,
+    "domain_px": 602239,
+    "frac": 0.003374075740694309
+   },
+   "Shanghai": {
+    "disagreement_px": 11183,
+    "domain_px": 296230,
+    "frac": 0.03775107180231577
+   },
+   "Zhejiang": {
+    "disagreement_px": 1827,
+    "domain_px": 599932,
+    "frac": 0.0030453451391157663
+   }
+  }
+ },
+ "GEODATA_2015_vs_CMSA_2020": {
+  "n_cells": 23,
+  "cells_with_any_positive": 11,
+  "pooled_tp": 4517,
+  "pooled_fp": 3930,
+  "pooled_fn": 5016,
+  "pooled_tn": 3339072,
+  "pooled_jaccard": 0.33551214439575133,
+  "pooled_dice": 0.5024471635150167,
+  "mean_cell_jaccard": 0.3175279441010702,
+  "mean_cell_dice": 0.42451379591459015,
+  "mean_precision": 0.5724561959136549,
+  "mean_recall": 0.5473445121692346,
+  "mean_specificity": 0.9988181304724213,
+  "mean_negative_agreement": 0.9986724430662344,
+  "boundary_frac_of_disagreement": 0.4782608695652174,
+  "mean_area_disagreement_ratio": 0.22516187308639926,
+  "disagreement_px_total": 8946,
+  "regional_disagreement": {
+   "Fujian": {
+    "disagreement_px": 1545,
+    "domain_px": 841100,
+    "frac": 0.0018368802758292713
+   },
+   "Guangdong": {
+    "disagreement_px": 0,
+    "domain_px": 261074,
+    "frac": 0.0
+   },
+   "Jiangsu": {
+    "disagreement_px": 1312,
+    "domain_px": 577621,
+    "frac": 0.002271385562505518
+   },
+   "Liaoning": {
+    "disagreement_px": 0,
+    "domain_px": 134983,
+    "frac": 0.0
+   },
+   "Shandong": {
+    "disagreement_px": 3561,
+    "domain_px": 602791,
+    "frac": 0.005907520185271512
+   },
+   "Shanghai": {
+    "disagreement_px": 750,
+    "domain_px": 301360,
+    "frac": 0.002488717812582957
+   },
+   "Zhejiang": {
+    "disagreement_px": 1778,
+    "domain_px": 601479,
+    "frac": 0.0029560466782713943
+   }
+  }
+ },
+ "GEODATA_2015_vs_GEODATA_2020": {
+  "n_cells": 22,
+  "cells_with_any_positive": 11,
+  "pooled_tp": 4146,
+  "pooled_fp": 6041,
+  "pooled_fn": 4881,
+  "pooled_tn": 3185799,
+  "pooled_jaccard": 0.2751526413591718,
+  "pooled_dice": 0.43156032059956284,
+  "mean_cell_jaccard": 0.20969925954862212,
+  "mean_cell_dice": 0.3195226882734121,
+  "mean_precision": 0.32901013439902804,
+  "mean_recall": 0.4094968026724459,
+  "mean_specificity": 0.9981009128700898,
+  "mean_negative_agreement": 0.9982642145952255,
+  "boundary_frac_of_disagreement": 0.5,
+  "mean_area_disagreement_ratio": 0.1656592568366747,
+  "disagreement_px_total": 10922,
+  "regional_disagreement": {
+   "Fujian": {
+    "disagreement_px": 2346,
+    "domain_px": 843907,
+    "frac": 0.002779927172069908
+   },
+   "Guangdong": {
+    "disagreement_px": 997,
+    "domain_px": 261060,
+    "frac": 0.0038190454301693095
+   },
+   "Jiangsu": {
+    "disagreement_px": 1732,
+    "domain_px": 578446,
+    "frac": 0.002994229366267551
+   },
+   "Shandong": {
+    "disagreement_px": 2009,
+    "domain_px": 606153,
+    "frac": 0.0033143447281461943
+   },
+   "Shanghai": {
+    "disagreement_px": 1087,
+    "domain_px": 301788,
+    "frac": 0.0036018662107174574
+   },
+   "Zhejiang": {
+    "disagreement_px": 2751,
+    "domain_px": 602773,
+    "frac": 0.004563907142489793
+   }
+  }
+ },
+ "patch_size_pooled": {
+  "GEODATA_2020_vs_CM-SSM_2020": {
+   "100-1000px": {
+    "disagreement_px": 3014,
+    "pos_px": 4325,
+    "frac": 0.696878612716763
+   },
+   "<10px": {
+    "disagreement_px": 233,
+    "pos_px": 546,
+    "frac": 0.4267399267399267
+   },
+   "10-100px": {
+    "disagreement_px": 868,
+    "pos_px": 1902,
+    "frac": 0.45636172450052576
+   }
+  },
+  "CMSA_2020_vs_CM-SSM_2020": {
+   "<10px": {
+    "disagreement_px": 289,
+    "pos_px": 919,
+    "frac": 0.3144722524483134
+   },
+   "10-100px": {
+    "disagreement_px": 360,
+    "pos_px": 2004,
+    "frac": 0.17964071856287425
+   },
+   "100-1000px": {
+    "disagreement_px": 696,
+    "pos_px": 3179,
+    "frac": 0.21893677256999056
+   }
+  },
+  "CMSA_2020_vs_CMSA_2021": {
+   "<10px": {
+    "disagreement_px": 179,
+    "pos_px": 541,
+    "frac": 0.33086876155268025
+   },
+   "10-100px": {
+    "disagreement_px": 505,
+    "pos_px": 2596,
+    "frac": 0.19453004622496148
+   },
+   "100-1000px": {
+    "disagreement_px": 1402,
+    "pos_px": 5506,
+    "frac": 0.25463131129676714
+   }
+  },
+  "CMSA_2020_vs_GEODATA_2020": {
+   "<10px": {
+    "disagreement_px": 413,
+    "pos_px": 452,
+    "frac": 0.9137168141592921
+   },
+   "10-100px": {
+    "disagreement_px": 1779,
+    "pos_px": 2887,
+    "frac": 0.6162105992379633
+   },
+   "100-1000px": {
+    "disagreement_px": 3520,
+    "pos_px": 6216,
+    "frac": 0.5662805662805663
+   }
+  },
+  "GEODATA_2015_vs_CM-SSM_2020": {
+   "<10px": {
+    "disagreement_px": 423,
+    "pos_px": 941,
+    "frac": 0.4495217853347503
+   },
+   "10-100px": {
+    "disagreement_px": 1303,
+    "pos_px": 2856,
+    "frac": 0.45623249299719887
+   },
+   "100-1000px": {
+    "disagreement_px": 2083,
+    "pos_px": 3163,
+    "frac": 0.6585520075877331
+   }
+  },
+  "GEODATA_2015_vs_CMSA_2020": {
+   "<10px": {
+    "disagreement_px": 340,
+    "pos_px": 640,
+    "frac": 0.53125
+   },
+   "10-100px": {
+    "disagreement_px": 1472,
+    "pos_px": 3633,
+    "frac": 0.40517478667767687
+   },
+   "100-1000px": {
+    "disagreement_px": 1850,
+    "pos_px": 3137,
+    "frac": 0.5897354160025502
+   },
+   ">1000px": {
+    "disagreement_px": 268,
+    "pos_px": 1037,
+    "frac": 0.25843780135004824
+   }
+  },
+  "GEODATA_2015_vs_GEODATA_2020": {
+   "<10px": {
+    "disagreement_px": 263,
+    "pos_px": 331,
+    "frac": 0.7945619335347432
+   },
+   "10-100px": {
+    "disagreement_px": 2476,
+    "pos_px": 3962,
+    "frac": 0.6249369005552751
+   },
+   "100-1000px": {
+    "disagreement_px": 2763,
+    "pos_px": 4579,
+    "frac": 0.6034068573924438
+   },
+   ">1000px": {
+    "disagreement_px": 539,
+    "pos_px": 1315,
+    "frac": 0.4098859315589354
+   }
+  }
+ }
+}
