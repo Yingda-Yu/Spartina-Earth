@@ -27,10 +27,11 @@ sys.path.insert(0, str(HERE))
 from dataset import (analysis_grid_for_cell, apply_normalization,
                      compute_band_statistics, load_sample)
 from models import make_model
-from tasks import build_roles, samples_for_task, obs_positive_counts, pos_split
+from tasks import build_roles, samples_for_task
 from phase2_ablations import loss_value
 from phase2_controlled_learning import (train_deep, dataset_checksum,
-                                        split_checksum, save_summary)
+                                        split_checksum, save_summary,
+                                        obs_positive_counts, pos_split)
 
 REPO = HERE.parents[2]
 EXP = REPO / "work/experiments_phase3/scaling"
@@ -183,6 +184,21 @@ def main():
             continue
         for seed in [int(x) for x in a.seeds.split(",")]:
             run_id = f"SC_k{k}_s{seed}"
+            resume = EXP / run_id / "summary.json"
+            if resume.exists():
+                s_old = json.load(open(resume))
+                rows.append({"run_id": run_id, "k_units": k, "seed": seed,
+                             "status": "OK",
+                             "n_train_pos_px": s_old["n_train_pos_px"],
+                             "best_val_poscell_iou":
+                                 s_old["best_val_poscell_iou"],
+                             "holdout_poscell_iou_pooled":
+                                 s_old["holdout_poscell_iou_pooled"],
+                             "n_holdout_cells":
+                                 len(s_old["holdout_cells"]),
+                             "git_sha": s_old["git_sha"]})
+                print("resumed", run_id, flush=True)
+                continue
             tr_cells = pos_cells[:k]
             hold_cells = [c for c in pos_cells if c not in tr_cells]
             tr = [i for i in pos_items if i["cell_id"] in tr_cells]
@@ -230,7 +246,12 @@ def main():
             print(rows[-1], flush=True)
     with open(OUT, "w", newline="") as f:
         if rows:
-            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            fieldnames = []
+            for r in rows:
+                for key in r:
+                    if key not in fieldnames:
+                        fieldnames.append(key)
+            w = csv.DictWriter(f, fieldnames=fieldnames, restval="")
             w.writeheader()
             w.writerows(rows)
     print("wrote", OUT)

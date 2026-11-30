@@ -107,7 +107,6 @@ def build_supervision(variant, lab, valid_a, valid_b):
     if variant == "L03_dualhead":
         return a, None, np.maximum(va, vb)  # handled per-head in the loop
     if variant == "L04_union_masked":
-        y = np.where(both & (a == b), a, (va & ~vb) & a * 1.0)
         y = ((a == 1) & va) | ((b == 1) & vb)
         return y.astype(np.float32), None, both
     if variant == "L05_confidence":
@@ -144,11 +143,16 @@ def run_variant(variant, seed=42, max_epochs=40, eval_every=5):
            for it in val_items]
     from train import pad_to_size
 
-    def pad(x, y, v):
+    def pad(x, y, v, w=None):
         xt = torch.from_numpy(x.copy())
         yt = torch.from_numpy(y.astype(np.float32).copy())
         vt = torch.from_numpy(v.astype(np.float32))
-        return pad_to_size(xt, yt, vt, *pad_hw)
+        if w is not None:
+            wt = torch.from_numpy(w.astype(np.float32).copy())
+            _, wt2, _ = pad_to_size(torch.zeros_like(xt), wt,
+                                    torch.zeros_like(vt), *pad_hw)
+            return (*pad_to_size(xt, yt, vt, *pad_hw), wt2)
+        return (*pad_to_size(xt, yt, vt, *pad_hw), None)
 
     # supervision tensors + coverage accounting
     sup = []
@@ -187,14 +191,14 @@ def run_variant(variant, seed=42, max_epochs=40, eval_every=5):
             ep_loss = 0.0
             for i in b:
                 x, y, w, v, lab, vm, s = sup[i]
-                xt, yt, vt = pad(x, y, v)
+                xt, yt, vt, _wpad = pad(x, y, v)
                 x_in = xt[None].to(DEVICE)
                 if variant == "L03_dualhead":
                     la = labels_for(s.cell_id)
                     yca, va2, = la["CMSA_2020"]
                     yg, vg = la["GEODATA_2020"]
-                    _, ya, vca = pad(x, yca, va2)
-                    _, ygb, vgb = pad(x, yg, vg)
+                    _, ya, vca, _w1 = pad(x, yca, va2)
+                    _, ygb, vgb, _w2 = pad(x, yg, vg)
                     logits_a = model(x_in, "a").squeeze(1).squeeze(0)
                     logits_b = model(x_in, "b").squeeze(1).squeeze(0)
                     l = (loss_value("bce_w", logits_a, ya.to(DEVICE),
@@ -203,11 +207,11 @@ def run_variant(variant, seed=42, max_epochs=40, eval_every=5):
                                       vgb.to(DEVICE), pos_weight)) / 2
                 else:
                     logits = model(x_in).squeeze(1).squeeze(0)
-                    wt = torch.from_numpy(w).to(DEVICE) if w is not None else None
-                    yt = yt.to(DEVICE); vt = vt.to(DEVICE)
-                    if wt is not None:
-                        yt = yt * wt  # confidence weighting via target scale
-                    l = loss_value("bce_w", logits, yt, vt, pos_weight)
+                    xt2, yt2, vt2, wt2 = pad(x, y, v, w)
+                    yt2 = yt2.to(DEVICE); vt2 = vt2.to(DEVICE)
+                    if wt2 is not None:
+                        yt2 = yt2 * wt2.to(DEVICE)
+                    l = loss_value("bce_w", logits, yt2, vt2, pos_weight)
                 l.backward()
                 ep_loss += float(l.detach())
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
@@ -278,7 +282,7 @@ def eval_val(model, VAL, pad, variant, sweep=False):
             for (x, lab, vm, s) in VAL:
                 m, v = lab[src]
                 y = v & (m != 255)
-                xt, yt, vt = pad(x, y.astype(np.float32), vm)
+                xt, yt, vt, _wp = pad(x, y.astype(np.float32), vm)
                 if variant == "L03_dualhead":
                     head = "a" if src == "CMSA_2020" else "b"
                     logits = model(xt[None].to(DEVICE), head).squeeze(1)

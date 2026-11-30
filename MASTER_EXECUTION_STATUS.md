@@ -1,23 +1,29 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE III STATUS (updated 2026-11-30, execution hour ~3)
+## PHASE III STATUS (updated 2026-11-30, execution hour ~5)
 
-Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged). Pushed through 8e60629 + FM01/GOLD commits.
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
 
-### P0 (COMPLETE)
-- **Integrity closure** — incl. AnySat random-init finding + pretrained corrective rerun (complete).
-- **SpartinaSet registry** (3,319 units × 21 fields, 6 disjoint pools); **Stage A discovery** (463 ref-positive cells, 375 independent positive units, 9 provinces); **Stage B/C/D** (500-cell shortlist 200/100/125/75; 83-unit × 498-product pilot PREPARED_NOT_SUBMITTED; storage budget).
-- **Label science** — source registry + harmonization protocol + 7-pair agreement (worst same-year pair GEODATA_2020 vs CM-SSM_2020 J=0.126; directional agreement; patch-size dependence).
-- **GOLD** — independence audit PASS (9.9 km / 20.3 km); 30 evidence packs (12 PEER_REVIEWED / 17 GOV_BULLETIN / 1 NONE; 15 PROMOTE / 9 KEEP / 6 DROP; eradication-campaign caveats recorded); append-only review log 91 rows.
+### P0 (COMPLETE — all 7 items)
+- Integrity closure (9 checks), SpartinaSet registry (3,319 × 21 fields, 6 pools), Stage A (463 pos cells / 375 units / 9 provinces), Stage B/C/D pilot manifest (83 units × 498 products ≈5.3 GB, PREPARED_NOT_SUBMITTED), label science (7-pair agreement, controlled), GOLD (30 packs; 15 PROMOTE).
+- **Label learning L01–L06 COMPLETE** (`LABEL_LEARNING_RESULTS.csv` + `LABEL_UNCERTAINTY_REPORT.md`): dual-head best everywhere (CMSA 0.069 / GEODATA 0.096 / CM-SSM 0.033); consensus masking catastrophic (−57% positive support → 0.004); disagreement-tolerant supervision (L04/L05) transfers best to eval-only CM-SSM (0.067/0.078).
 
-### P1 progress
-- **FM01 pretrained rerun COMPLETE** (`FM01_anysat_pretrained_*`, `FM01_FAILURE_MECHANISM_AUDIT.md`): pretrained vs random — probe pos-obs IoU s1 0.049/0.052/0.032 vs 0.040/0.029/0.021; s2 0.042/0.000/0.017 vs 0.054/0.000/0.020; best-obs recall drops (0.77→0.69, 0.88→0.72); seg head pretrained 0.003–0.008 vs random 0.0. **Phase II conclusions survive with corrected numbers** (CSV init column corrected + 2 pretrained rows appended).
-- **FM02 Prithvi COMPLETE (A/B/C)**: A compatible (exact ckpt load, 330.4M params, sha256 faab2c8b…; HLS 6-band identity on landed-bytes path — frozen-schema mismatch corrected); B forward PASS; C executed on ID_L8_GEODATA2015 (44 obs): **probe IoU 0.0 / PR-AUC 0.0099 ≈ base rate; seg head 0.001–0.004 → frozen-feature transfer FAILED**. Discriminator verdict: harmonized-Landsat FM does NOT close the cross-cell gap → SpartinaFM option E unmet; gap = support size + label disagreement + shift, not FM representation.
-- **L01–L06 running** on GPU 4 (L01_cmsa / L01_geodata / L02_consensus done; L03–L06 training).
-- **Scaling harness ready** (k=2/4/8/10 × 3 seeds; queued after L-series; 20/50/100/200 DATA_BOUND_NOT_RUN pending pilot approval).
+### P1 (COMPLETE — all 4 items)
+- FM01 pretrained corrective rerun (random-init finding corrected; Phase II conclusions survive with corrected numbers).
+- FM02 Prithvi A/B/C — frozen-feature transfer FAILED (probe IoU 0.0 / PR-AUC ≈ base rate) → option E unmet.
+- **Dataset scaling k=2/4/8 × 3 seeds COMPLETE** (`DATASET_SCALING_RESULTS.csv` + analysis): no scaling benefit in executable range (holdout 0.070 at k=2 → ~0 at k=8; seed spread ±0.003); in-pool val overestimates (0.123 vs 0.008); k ≥ 10 DATA_BOUND_NOT_RUN (9 positive train cells). Fixed-holdout design pre-registered for post-pilot.
+- **Class imbalance B01–B06 COMPLETE** (`CLASS_IMBALANCE_RESULTS.csv` + analysis): Tversky (FN 0.7/FP 0.3) best on val 0.080 AND holdout 0.063; pw=500 retires (transfers 0.0002); hard-negative pixel mining contraindicated (0.000).
+
+### P2
+- **SpartinaShift V2 readiness** (`SPARTINASHIFT_V2_READINESS.md`): READY_FOR_V2_DESIGN / NOT READY_FOR_V2_EXECUTION; all engineering + recipes validated; execution data-bound on pilot approval.
+- **Management/international registry** (`MANAGEMENT_INTERNATIONAL_REGISTRY.csv/.md`, 13 entries, real public sources): 3-tier management precision structure; M3 (Chongming 4,408 ha) + M4 (Jiuduansha 7,161 ha) are first VERIFIED_SPATIAL_EVENT candidates; GBIF CC-BY-NC point labels = WEAK tier; no international transfer claims.
+- Representation experiments (RQ-A bounded + RQ-D synthesis): pending this window; Atlas map check: pending.
+
+### P3
+- `SPARTINAFM_GAP_ANALYSIS_V3.md` written (decision C primary + B co-limiting, unchanged verdict, strengthened evidence; retracts the random-encoder "recall 83%" artifact; corrected 120-px wording). Final scientific report: pending. Commit/push of Phase III artifacts: this window.
 
 ### Resource state
-GPU 4 = L-series; FM02-C used CPU encoder (official pos-embed recompute path is CPU-bound — documented). GPU 0 unused. No new GEE exports. No Reserve access.
+GPU 4 = idle (B-series finished; ~7 min/variant). GPU 0 unused. No new GEE exports (pilot stays PREPARED_NOT_SUBMITTED). No Reserve access. No test-cell contact in any Phase III run.
 
 ---
 
