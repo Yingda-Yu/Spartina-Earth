@@ -1,29 +1,24 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE III STATUS (updated 2026-11-30, execution hour ~5)
+## PHASE III STATUS (updated 2026-11-30, execution hour ~6 — CLOSING)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
 
-### P0 (COMPLETE — all 7 items)
-- Integrity closure (9 checks), SpartinaSet registry (3,319 × 21 fields, 6 pools), Stage A (463 pos cells / 375 units / 9 provinces), Stage B/C/D pilot manifest (83 units × 498 products ≈5.3 GB, PREPARED_NOT_SUBMITTED), label science (7-pair agreement, controlled), GOLD (30 packs; 15 PROMOTE).
-- **Label learning L01–L06 COMPLETE** (`LABEL_LEARNING_RESULTS.csv` + `LABEL_UNCERTAINTY_REPORT.md`): dual-head best everywhere (CMSA 0.069 / GEODATA 0.096 / CM-SSM 0.033); consensus masking catastrophic (−57% positive support → 0.004); disagreement-tolerant supervision (L04/L05) transfers best to eval-only CM-SSM (0.067/0.078).
+### Phase III COMPLETE (deliverable status in PHASE_III_FINAL_SCIENTIFIC_REPORT.md §4)
+All P0/P1 executed and analyzed; P2 executed bounded; P3 reports written.
+- L01–L06 (dual-head best; consensus catastrophic; tolerance transfers best) + LABEL_UNCERTAINTY_REPORT.md.
+- Scaling k=2/4/8 ×3 seeds (no in-range gain; val overestimates ≤15×; k≥10 DATA_BOUND) + analysis; pre-registered fixed-holdout design.
+- Imbalance B01–B06 (Tversky FN0.7/FP0.3 best val 0.080 + holdout 0.063; pw500 retired; hard-mining contraindicated) + analysis; V2 readiness READY_FOR_DESIGN.
+- Representation RQ-A bounded (CKA 0.95–0.97; sensor identity ≈ chance; label AP 2–3.6× base rate → alignment NOT the failure point) + RQ-D synthesis (no FM robustness advantage under disagreement).
+- Management/international registry (13 real-source entries; Chongming 4,408 ha + Jiuduansha 7,161 ha = first spatial-event candidates).
+- SPARTINAFM_GAP_ANALYSIS_V3.md (C primary + B co-limiting; SpartinaFM gate unmet; retraction of random-encoder "recall 83%") + PHASE_III_FINAL_SCIENTIFIC_REPORT.md.
+- Atlas: Phase I pilot retained, Hainan 6.2271 km² explicitly UNVERIFIED; improved-recipe re-map NOT_RUN (recipe + ckpts ready).
 
-### P1 (COMPLETE — all 4 items)
-- FM01 pretrained corrective rerun (random-init finding corrected; Phase II conclusions survive with corrected numbers).
-- FM02 Prithvi A/B/C — frozen-feature transfer FAILED (probe IoU 0.0 / PR-AUC ≈ base rate) → option E unmet.
-- **Dataset scaling k=2/4/8 × 3 seeds COMPLETE** (`DATASET_SCALING_RESULTS.csv` + analysis): no scaling benefit in executable range (holdout 0.070 at k=2 → ~0 at k=8; seed spread ±0.003); in-pool val overestimates (0.123 vs 0.008); k ≥ 10 DATA_BOUND_NOT_RUN (9 positive train cells). Fixed-holdout design pre-registered for post-pilot.
-- **Class imbalance B01–B06 COMPLETE** (`CLASS_IMBALANCE_RESULTS.csv` + analysis): Tversky (FN 0.7/FP 0.3) best on val 0.080 AND holdout 0.063; pw=500 retires (transfers 0.0002); hard-negative pixel mining contraindicated (0.000).
-
-### P2
-- **SpartinaShift V2 readiness** (`SPARTINASHIFT_V2_READINESS.md`): READY_FOR_V2_DESIGN / NOT READY_FOR_V2_EXECUTION; all engineering + recipes validated; execution data-bound on pilot approval.
-- **Management/international registry** (`MANAGEMENT_INTERNATIONAL_REGISTRY.csv/.md`, 13 entries, real public sources): 3-tier management precision structure; M3 (Chongming 4,408 ha) + M4 (Jiuduansha 7,161 ha) are first VERIFIED_SPATIAL_EVENT candidates; GBIF CC-BY-NC point labels = WEAK tier; no international transfer claims.
-- Representation experiments (RQ-A bounded + RQ-D synthesis): pending this window; Atlas map check: pending.
-
-### P3
-- `SPARTINAFM_GAP_ANALYSIS_V3.md` written (decision C primary + B co-limiting, unchanged verdict, strengthened evidence; retracts the random-encoder "recall 83%" artifact; corrected 120-px wording). Final scientific report: pending. Commit/push of Phase III artifacts: this window.
+### Sole blocker
+Owner approval of the 83-unit pilot export (PREPARED_NOT_SUBMITTED) — unblocks k≥20 scaling, V2 execution, RQ-B/D at scale, Atlas re-map, SpartinaFM re-evaluation.
 
 ### Resource state
-GPU 4 = idle (B-series finished; ~7 min/variant). GPU 0 unused. No new GEE exports (pilot stays PREPARED_NOT_SUBMITTED). No Reserve access. No test-cell contact in any Phase III run.
+GPU 4 idle (B-series done, ~7 min/variant). GPU 0 unused. No new GEE exports. No Reserve access. No test-cell contact in any Phase III run.
 
 ---
 
