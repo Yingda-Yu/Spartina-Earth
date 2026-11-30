@@ -105,15 +105,24 @@ def run_ablation(run_id, sampling, loss_kind, model_type="unet",
         H, W = max(H, g["height"]), max(W, g["width"])
     pad_hw = ((H + 31) // 32) * 32, ((W + 31) // 32) * 32
 
-    def get(it):
-        s = load_sample(it["cell_id"], it["product_id"], it["source_key"],
-                        it["region"])
+    # preload normalized tensors once (RAM ~ 300 MB for 61 obs) to avoid
+    # re-reading rasters every epoch
+    def norm_arrays(s):
         x = np.nan_to_num(apply_normalization(s, stats), nan=0.0)
         label = s.label.astype(np.float32)
         label[s.label == 255] = -1.0
+        return x, label, s.eval_mask
+
+    PRE = [norm_arrays(s) for s in samples]
+    val_samples = [load_sample(i["cell_id"], i["product_id"], i["source_key"],
+                               i["region"]) for i in val_items]
+    VAL = [(norm_arrays(s), s) for s in val_samples]
+
+    def get(i):
+        x, label, vm = PRE[i]
         if np.random.random() < 0.5:
             x, label = x[..., ::-1], label[..., ::-1]
-        return x, label, s.eval_mask
+        return x, label, vm
 
     def padded(x, label, vmask):
         xt = torch.from_numpy(x.copy())
@@ -164,8 +173,8 @@ def run_ablation(run_id, sampling, loss_kind, model_type="unet",
             b = order[bi:bi + 2]
             xs, ls, vs = [], [], []
             for i in b:
-                x, label, vm = get(items[i])
-                x, label, vmask, _, _ = padded(x, label, vm)
+                x, label, vm = get(i)
+                x, label, vmask = padded(x, label, vm)
                 xs.append(x)
                 ls.append(label)
                 vs.append(vmask)
@@ -189,16 +198,13 @@ def run_ablation(run_id, sampling, loss_kind, model_type="unet",
         # val probabilities (for IoU + threshold sweep + PR-AUC)
         probs_val = []
         with torch.no_grad():
-            for it in val_items:
-                s = load_sample(it["cell_id"], it["product_id"],
-                                it["source_key"], it["region"])
-                x = np.nan_to_num(apply_normalization(s, stats), nan=0.0)
-                x, label, vmask, _, _ = padded(x, s.label.astype(np.float32),
-                                               s.eval_mask)
+            for (x0, lab0, vm0), s in VAL:
+                x, label, vmask = padded(x0.copy(), s.label.astype(np.float32),
+                                         s.eval_mask)
                 logits = model(x[None].to(DEVICE)).squeeze(1)
                 prob = torch.sigmoid(logits.float()).cpu().numpy()[0]
                 Hh, Ww = s.label.shape
-                probs_val.append((prob[:Hh, :Ww], s.label, s.eval_mask, it))
+                probs_val.append((prob[:Hh, :Ww], s.label, s.eval_mask, s))
         from evaluate import per_cell_metrics
         ev_rows = []
         for prob, lab, vm, it in probs_val:
@@ -213,15 +219,14 @@ def run_ablation(run_id, sampling, loss_kind, model_type="unet",
             for i, it in enumerate(items):
                 if is_pos[i]:
                     continue
-                s = load_sample(it["cell_id"], it["product_id"],
-                                it["source_key"], it["region"])
-                x = np.nan_to_num(apply_normalization(s, stats), nan=0.0)
-                x, label, vmask, _, _ = padded(x, s.label.astype(np.float32),
-                                               s.eval_mask)
+                x0, _l0, _v0 = PRE[i]
+                s = samples[i]
+                x, label, vmask = padded(x0.copy(), s.label.astype(np.float32),
+                                         s.eval_mask)
                 with torch.no_grad():
                     logits = model(x[None].to(DEVICE)).squeeze(1)
                 p = torch.sigmoid(logits.float()).cpu().numpy()[0]
-                bg = vmask & (s.label == 0)
+                bg = s.eval_mask & (s.label == 0)
                 sc[i] = float(p[bg].mean()) if bg.any() else 0.0
             val_probs_cache = sc
         history.append({"epoch": ep, "train_loss_mean":
@@ -244,12 +249,9 @@ def run_ablation(run_id, sampling, loss_kind, model_type="unet",
     model.eval()
     probs_val = []
     with torch.no_grad():
-        for it in val_items:
-            s = load_sample(it["cell_id"], it["product_id"], it["source_key"],
-                            it["region"])
-            x = np.nan_to_num(apply_normalization(s, stats), nan=0.0)
-            x, label, vmask, _, _ = padded(x, s.label.astype(np.float32),
-                                           s.eval_mask)
+        for (x0, _l0, _v0), s in VAL:
+            x, label, vmask = padded(x0.copy(), s.label.astype(np.float32),
+                                     s.eval_mask)
             logits = model(x[None].to(DEVICE)).squeeze(1)
             prob = torch.sigmoid(logits.float()).cpu().numpy()[0]
             Hh, Ww = s.label.shape

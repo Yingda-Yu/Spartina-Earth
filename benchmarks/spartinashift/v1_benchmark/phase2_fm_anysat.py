@@ -237,12 +237,22 @@ def run_variant(model, variant: str, train_items, val_items, seed=42):
     pc = pool_confusion(val_rows)
 
     # ---- seg head: 2-layer conv on frozen features (positive cells) ----
+    # pre-load feature tensors on GPU as fp16 (cast per forward): avoids
+    # re-converting ~456 MB per observation per epoch on CPU
     torch.manual_seed(seed)
     D = cache[train_items[0]["product_id"]][0].shape[0]
     head = torch.nn.Sequential(
         torch.nn.Conv2d(D, 64, 3, padding=1), torch.nn.ReLU(),
         torch.nn.Conv2d(64, 1, 3, padding=1)).to(DEVICE)
     pos_train = [it for it in train_items if (samples[it["product_id"]].label == 1).any()]
+    gpu_feats, gpu_lab, gpu_vld = {}, {}, {}
+    for it in pos_train:
+        feats, s = cache[it["product_id"]]
+        lab = s.label.astype(np.float32)
+        gpu_feats[it["product_id"]] = torch.from_numpy(feats).to(DEVICE)
+        gpu_lab[it["product_id"]] = torch.from_numpy(lab)[None].to(DEVICE)
+        gpu_vld[it["product_id"]] = torch.from_numpy(
+            s.eval_mask.astype(np.float32))[None].to(DEVICE)
     opt = torch.optim.AdamW(head.parameters(), lr=1e-3)
     pos_weight = torch.tensor([100.0], device=DEVICE)
     hist = []
@@ -250,10 +260,10 @@ def run_variant(model, variant: str, train_items, val_items, seed=42):
         head.train()
         losses = []
         for it in pos_train:
-            feats, s = cache[it["product_id"]]
-            x = torch.from_numpy(feats[:, :, :].astype(np.float32))[None].to(DEVICE)
-            lab = torch.from_numpy(s.label.astype(np.float32))[None].to(DEVICE)
-            vld = torch.from_numpy(s.eval_mask.astype(np.float32))[None].to(DEVICE)
+            pid = it["product_id"]
+            x = gpu_feats[pid][None].float()
+            lab = gpu_lab[pid]
+            vld = gpu_vld[pid]
             logits = head(x).squeeze(1)
             m = (lab >= 0) & (vld > 0.5)
             if not m.any():
@@ -265,12 +275,14 @@ def run_variant(model, variant: str, train_items, val_items, seed=42):
             opt.step()
             losses.append(float(loss))
         hist.append({"epoch": ep, "loss": float(np.mean(losses))})
+    del gpu_feats, gpu_lab, gpu_vld
+    torch.cuda.empty_cache()
     head.eval()
     seg_val_rows = []
     with torch.no_grad():
         for it in val_items:
             feats, s = cache[it["product_id"]]
-            x = torch.from_numpy(feats.astype(np.float32))[None].to(DEVICE)
+            x = torch.from_numpy(feats).to(DEVICE)[None].float()
             prob = torch.sigmoid(head(x))[0, 0].cpu().numpy()
             m = eval_prob(prob, s)
             m.update({"cell_id": it["cell_id"],
