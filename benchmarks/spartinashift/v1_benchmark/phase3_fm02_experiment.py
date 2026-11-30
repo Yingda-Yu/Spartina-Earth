@@ -38,7 +38,7 @@ EXP = REPO / "work/experiments_phase3/FM02_prithvi"
 EXP.mkdir(parents=True, exist_ok=True)
 OUT = HERE / "phase2" / "PRITHVI_EXPERIMENT_RESULTS.csv"
 DEVICE = "cuda:0" if torch.cuda.is_available() else "cpu"
-TASK = "ID_L8_GEODATA2020"
+TASK = "ID_L8_GEODATA2015"  # both dev-val cells have L8 2015 products (2020 has none)
 
 
 def git_sha():
@@ -81,6 +81,8 @@ def extract_features(model, items, cache):
     pc = json.load(open(PRITHVI / "config.json"))["pretrained_cfg"]
     mean = torch.tensor(pc["mean"]).view(1, 6, 1, 1, 1)
     std = torch.tensor(pc["std"]).view(1, 6, 1, 1, 1)
+    from tasks import TASKS
+    eo_year = TASKS[TASK]["eo_year"]
     feats = {}
     t0 = time.time()
     for it in items:
@@ -88,8 +90,9 @@ def extract_features(model, items, cache):
         if key in cache:
             feats[key] = cache[key]
             continue
+        cell_short = it["cell_id"].replace("CNA10K-", "")
         hits = sorted(glob.glob(str(PRODUCTS /
-                      f"spartina_v02_V02_{it['cell_id']}_L8_{it['eo_year']}"
+                      f"spartina_v02_V02_{cell_short}_L8_{eo_year}"
                       f"_*_sr_*.tif")))
         if not hits:
             continue
@@ -292,16 +295,22 @@ def main():
     print(f"{TASK}: {len(items_tr)} train obs, {len(items_va)} val obs")
 
     def lab_of(cell):
-        return binary_mask(cell, "GEODATA_2020")
+        from tasks import TASKS
+        return binary_mask(cell, TASKS[TASK]["label"])
 
     model, pc = load_model()
     import hashlib
+    import copy as _copy
     ckpt_sha = hashlib.sha256((PRITHVI / "Prithvi_EO_V2_300M.pt")
                               .read_bytes()).hexdigest()
+    # T=1 input triggers the pos-embed recompute path, which produces a CPU
+    # tensor in the official code — run the encoder on a CPU copy for
+    # feature extraction (2.1 s/tile measured); seg head stays on GPU.
+    enc_cpu = _copy.deepcopy(model).cpu()
     cache = {}
-    feats = extract_features(model, items_tr + items_va, cache)
+    feats = extract_features(enc_cpu, items_tr + items_va, cache)
     got = len(feats)
-    res = {"run_id": "FM02C_prithvi_ID_L8_GEODATA2020", "task": TASK,
+    res = {"run_id": f"FM02C_prithvi_{TASK}", "task": TASK,
            "model": "Prithvi-EO-2.0-300M frozen encoder (official ckpt)",
            "checkpoint_sha256": ckpt_sha,
            "git_sha": git_sha(), "seed": 42,
@@ -314,7 +323,7 @@ def main():
     res["linear_probe"] = pr
     sg = seg_experiment(pc, feats, items_tr, items_va, lab_of)
     res.update(sg)
-    d = EXP / "FM02C_ID_L8_GEODATA2020"
+    d = EXP / f"FM02C_{TASK}"
     d.mkdir(parents=True, exist_ok=True)
     json.dump(res, open(d / "summary.json", "w"), indent=1)
     print(json.dumps({k: v for k, v in res.items() if k != "history"},
