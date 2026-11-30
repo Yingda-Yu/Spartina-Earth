@@ -226,6 +226,7 @@ def run_ablation(run_id, sampling, loss_kind, model_type="unet",
                 with torch.no_grad():
                     logits = model(x[None].to(DEVICE)).squeeze(1)
                 p = torch.sigmoid(logits.float()).cpu().numpy()[0]
+                p = p[:s.label.shape[0], :s.label.shape[1]]
                 bg = s.eval_mask & (s.label == 0)
                 sc[i] = float(p[bg].mean()) if bg.any() else 0.0
             val_probs_cache = sc

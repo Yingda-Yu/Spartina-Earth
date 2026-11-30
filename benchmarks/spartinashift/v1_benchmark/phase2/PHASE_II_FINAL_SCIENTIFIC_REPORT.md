@@ -38,11 +38,26 @@ Full audit in `PHASE_I_RESULT_INTEGRITY_AUDIT.md`. Key verdicts: 19/19 deep chec
 
 ## 6. P1 — Baseline recovery ablations (deliverable 9)
 
-Ablations run on development data only (sampling × loss × threshold; models under the val-chosen config). Results in `BASELINE_RECOVERY_RESULTS.csv`; see §10 appendix table for the final numbers.
+12 formal runs (`BASELINE_RECOVERY_RESULTS.csv`, 24 threshold-rows; all tuning on development validation only). Val positive-cell pooled IoU at validation-selected threshold:
+
+| Axis | Result (val-selected thr) |
+|---|---|
+| Loss (positive_aware sampling) | **bce_w 0.187 / PR-AUC 0.221** > dice 0.088 > bce_dice 0.070 > tversky 0.063 > focal 0.003 ≈ unweighted bce 0.000 (collapsed) |
+| Sampling (bce_w loss) | **balanced 0.190** > hard_negative 0.148 > uniform 0.121 > positive_aware 0.091 (though positive_aware has the best PR-AUC, 0.241) |
+| Models (balanced+bce_w) | SegFormer-B0 0.146 / PR-AUC 0.242; DeepLabV3+ 0.143 / PR-AUC 0.145 (vs U-Net 0.190) |
+
+Key finding: class weighting (pos_weight) is **necessary** (unweighted BCE collapses to all-background); balanced sampling pushes the val positive-cell IoU from Phase I's ~0.05 to ~0.19 — a real learning improvement on the development split — while PR-AUC ~0.22–0.24 shows separability remains limited (R06's AP 0.065 is the ceiling family). No configuration was selected or evaluated on test.
 
 ## 7. P1 — Foundation models (deliverables 10, 11)
 
-FM01 AnySat executed first (Owner priority): official torch.hub implementation (MIT), `flash_attn=False` (documented; official built-in non-flash fallback, mathematically identical attention). Variants: SAR-only (`s1-asc`, full compatibility), optical-only (`s2`, 4-of-10 bands — degraded input, recorded), fusion via matched S2+S1 cohort. Frozen encoder + linear probe + 2-layer seg head; all tuning on development data. FM02 Prithvi-EO-2.0 and FM03 SatMAE: compatibility verified and recorded in `FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv` (Prithvi 6-band HLS schema matches our Landsat harmonization exactly; SatMAE fMoW-Sentinel needs 10 S2 bands → degraded). Results in `FOUNDATION_MODEL_RESULTS.csv` (§10).
+FM01 AnySat executed first (Owner priority): official torch.hub implementation (MIT), `flash_attn=False` (documented; official built-in non-flash fallback, mathematically identical attention). All tuning on development data. Measured (`FOUNDATION_MODEL_RESULTS.csv`):
+
+| Variant | Probe pooled IoU | Probe AP | Probe best-obs recall | Seg head |
+|---|---|---|---|---|
+| s1_asc (full-compat) | 0.0112 | 0.0352 | 77% | 0.0 (collapsed) |
+| s2_degraded (4/10 bands) | 0.0316 | 0.0280 | 83% | 0.0 (collapsed) |
+
+Frozen EO representations contain Spartina signal (best recall 83%) but linear probes cannot separate (AP ≈ base rate) and do not close the gap vs the scratch U-Net (positive-cell IoU up to 0.253). FM02 Prithvi-EO-2.0 / FM03 SatMAE compatibility verified and recorded in `FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv` (Prithvi 6-band Landsat schema matches ours exactly — execution is the natural next FM step; SatMAE needs 10-band S2 → lowest fit).
 
 ## 8. P2 — Label disagreement (deliverable 12)
 
@@ -52,9 +67,9 @@ FM01 AnySat executed first (Owner priority): official torch.hub implementation (
 
 `GOLD_SPATIAL_CONFLICT_AUDIT.md` + `GOLD_NEW_CANDIDATE_REGISTRY.csv` + `GOLD_ACQUISITION_FEASIBILITY.md`: 30/30 original candidates conflicted (17 dev, 13 Reserve); the panel leaves zero non-conflicted cells (structural GOLD=0). 30 new candidates selected deterministically from the frozen 3,319-cell coastal pool (20 habitat-prior, 10 background-prior; min 4.9 km from any panel footprint; no label consulted). Promotion gate unchanged; acquisition path documented (public literature/bulletin evidence; no purchases).
 
-## 10. Appendix — result tables
+## 10. Appendix — provenance
 
-(Populated from run summaries at completion: FM01 variants, ablation grid, FM02/FM03 compatibility rows.)
+Every formal run in this phase carries run-id, git SHA, dataset/split checksums, full configuration, curves and checkpoints in `work/experiments_phase2/<run_id>/summary.json` (12 R-series + 2 FM01 variants + 12 ablations = 26 runs). Aggregated CSVs: `CONTROLLED_LEARNING_RESULTS.csv`, `FOUNDATION_MODEL_RESULTS.csv`, `FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv`, `BASELINE_RECOVERY_RESULTS.csv`, `PHASE_I_RUN_INTEGRITY.csv`, `PHASE_I_INDEPENDENT_RECOMPUTE.csv`, `LABEL_SEMANTICS_MATRIX.csv`, `POSITIVE_PIXEL_RETENTION.csv`, `TRAINING_BATCH_DISTRIBUTION.csv`, `LABEL_DISAGREEMENT_ROWS.csv`, `GOLD_SPATIAL_CONFLICT_ROWS.csv`, `GOLD_NEW_CANDIDATE_REGISTRY.csv`.
 
 ## 11. Compliance
 

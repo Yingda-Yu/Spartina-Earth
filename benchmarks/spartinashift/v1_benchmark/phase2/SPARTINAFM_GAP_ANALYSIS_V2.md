@@ -25,9 +25,16 @@ Date: 2026-11-30. Supersedes the Phase I `SPARTINAFM_GAP_ANALYSIS.md` interpreta
 
 **DECISION: C (INSUFFICIENT_TRAINING_SUPPORT), with B as a co-limiting factor. SpartinaFM 架构立项不启动** — the original research gate for E is not met. The next scientific step is label support expansion (GOLD new candidates, independent evidence acquisition) and only then a re-run of the gap analysis.
 
-## 3. FM01 AnySat evidence summary
+## 3. FM01 AnySat evidence summary (measured, `FOUNDATION_MODEL_RESULTS.csv`)
 
-(filled from `work/experiments_phase2/FM01_anysat*/summary.json` at run completion; see `FOUNDATION_MODEL_RESULTS.csv`.)
+Frozen AnySat base encoder (768-d patch features, 30 m analysis grid), development-data-only tuning, val positive-cell R00344-C00157:
+
+| Variant | Probe pooled IoU | Probe AP | Probe recall (best obs) | Seg head pooled IoU |
+|---|---|---|---|---|
+| s1_asc (full-compat S1) | 0.0112 | 0.0352 | 773/1001 (77%) | 0.0 (collapsed) |
+| s2_degraded (4/10 bands) | 0.0316 | 0.0280 | 832/1001 (83%) | 0.0 (collapsed) |
+
+Reading: frozen EO representations **do contain Spartina-detective signal** (recall up to 83% on the positive validation cell — better recall than the Phase I scratch U-Net at frozen threshold), but the linear probes cannot separate positives from background (AP ≈ base rate), and the small seg heads did not converge under the same imbalance regime (0.0). Against the re-scored Phase I U-Net (positive-cell IoU up to 0.253, precision up to 0.44), AnySat probes do **not** close the transfer gap. Fairness caveats recorded: degraded S2 input, 30 m→10 m pixel replication, single-date input, probe-only heads. This measured evidence backs the §2 verdict for D (not supported) and keeps E unestablished.
 
 ## 4. What would change this decision
 

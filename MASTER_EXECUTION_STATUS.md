@@ -128,12 +128,17 @@ Date: 2026-11-30. Branch `reboot/spartina-earth-m2-7-repair` (PR #22 OPEN). Phas
 | P2-B label disagreement | Cross-source Jaccard 0.27–0.29 vs CMSA self-drift 0.714; Atlas Hainan "disagreement" is label-source disagreement | `LABEL_DISAGREEMENT_REPORT.md` |
 | P2-A GOLD | 30/30 old candidates conflicted (17 dev + 13 Reserve); 30 new candidates selected (min 4.9 km from any panel footprint); promotion gate unchanged | `GOLD_SPATIAL_CONFLICT_AUDIT.md`, `GOLD_NEW_CANDIDATE_REGISTRY.csv`, `GOLD_ACQUISITION_FEASIBILITY.md` |
 
-## In flight (background runs, results appended on completion)
+## In flight → COMPLETED (Phase II full execution)
 
-- R02 (N=4/16/64 small-set) / R03 (single cell) / R05 (Phase I checkpoint positive-cell re-scoring) / R04 (k=2/4/8/16 multi-cell curve) → `CONTROLLED_LEARNING_RESULTS.csv`
-- FM01 AnySat (official torch.hub, MIT, flash_attn=False documented) → `FM01_anysat/`
-- P2-C diagnostic maps (RF retrained-for-visualization + Phase I U-Net probs)
+- **R-series complete** (12 runs): oracle 1.0; single-obs overfit 0.897; single-cell 0.94; multi-cell in-pool ~0.52, holdout positive cells 0.0004–0.019 → `CONTROLLED_LEARNING_RESULTS.csv`
+- **FM01 AnySat complete** (official torch.hub, MIT): probe recall up to 83% on the positive val cell, but probe IoU ≤ 0.032 / AP ≈ base rate; seg heads collapsed → `FOUNDATION_MODEL_RESULTS.csv`, `FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv` (Prithvi Landsat-path FULL-compat recorded for next step; SatMAE lowest fit)
+- **P1-A ablations complete** (12 runs, dev-only): weighted BCE necessary (unweighted collapses); balanced sampling + bce_w → val positive-cell IoU **0.190** (Phase I ~0.05); SegFormer-B0 0.146; PR-AUC ~0.22–0.24 ceiling → `BASELINE_RECOVERY_RESULTS.csv`
+- **P2 complete**: label disagreement (cross-source Jaccard 0.27–0.29), GOLD audit (30/30 conflicted; 30 new candidates ≥4.9 km from panel), 4 diagnostic maps + 6 alignment maps
+- **P3 complete**: `SPARTINAFM_GAP_ANALYSIS_V2.md` — **decision C (INSUFFICIENT_TRAINING_SUPPORT) + B co-limiter; E NOT met; SpartinaFM 架构立项不启动**; `PHASE_II_FINAL_SCIENTIFIC_REPORT.md` finalized
 
-## Pending
+## Next-phase recommendations (evidence-bound)
 
-P1-A sampling/loss/threshold ablations (dev-only), FM02/FM03, hypothesis re-evaluation with matched cohorts, SPARTINAFM_GAP_ANALYSIS_V2 (decision A–F; only E can trigger SpartinaFM), final Phase II report.
+1. Label support expansion via GOLD new candidates (independent evidence, no purchase) — the identifiable bottleneck.
+2. FM02 Prithvi-EO-2.0 on the Landsat 6-band path (full schema match) once support expands.
+3. Re-run gap analysis after ≥30 positive-bearing dev cells exist; only then revisit option E.
+4. Any future confirmatory evaluation requires a new sealed split (Owner approval).
