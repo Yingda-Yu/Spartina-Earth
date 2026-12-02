@@ -1,0 +1,10 @@
+{
+ "sha256": "74e1294d3e532c7452fc4accfcbc77e2d938ee83a7599df9259ef2752b0225cc",
+ "n_rows": 3319,
+ "crs": "EPSG:4326",
+ "supersedes": "SPARTINASET_REGISTRY.csv (v1, sha256 f49de5a66264d176370f3e8a1864a49dec99862fc32e631d00a99961acba7e8d, immutable)",
+ "pilot_rows_updated": 83,
+ "label_supports_source": "spartinaset_pilot83_label_supports_v1.csv",
+ "isolation_source": "SPARTINASET_ACQUISITION_MANIFEST.json shortlist",
+ "geometry_note": "center-derived 10km bbox approximation"
+}
