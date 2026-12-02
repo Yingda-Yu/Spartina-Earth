@@ -387,8 +387,8 @@ def main() -> int:
         / "china_coastal_cells_v1_1_core_frozen.csv")[
         ["cell_id", "center_lon", "center_lat"]]
     cell_ids = sorted({str(r["cell_id"]) for r in rows})
-    panel = registry.set_index("cell_id").loc[
-        registry["cell_id"].isin(cell_ids)].copy()
+    registry_sub = registry[registry["cell_id"].isin(cell_ids)]
+    panel = registry_sub.set_index("cell_id").copy()
 
     store = p19.TaskStore(TASK_STORE)
     scheduler = scheduler_cls(

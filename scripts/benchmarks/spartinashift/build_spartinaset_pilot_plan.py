@@ -442,6 +442,7 @@ def main() -> int:
         cache.doc["product"] = "spartinaset_pilot83_coverage_cache"
 
     PROGRESS_JSON.parent.mkdir(parents=True, exist_ok=True)
+    PLAN_DIR.mkdir(parents=True, exist_ok=True)
     if PROGRESS_JSON.exists() and not args.reset_progress:
         progress = json.loads(PROGRESS_JSON.read_text("utf-8"))
     else:

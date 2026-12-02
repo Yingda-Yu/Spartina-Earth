@@ -1,5 +1,27 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
+## PILOT-83 EXECUTION (updated 2026-12-02, post-approval execution hour ~1)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
+
+### Owner approval received 2026-12-02 — pilot export SUBMITTED
+- **Selection DONE**: `work/spartinaset/pilot/plan/PILOT83_S2_ACQUISITION_PLAN.json` (checksum 02de80b0…) + `PILOT83_S1_PAIRING_LEDGER.json` (d3616046…), frozen by `scripts/benchmarks/spartinashift/build_spartinaset_pilot_plan.py` (v0.2 Phase D/G rules verbatim; 0.95 actual-mask gate on locked export grids; autumn tertiles E/M/L; S1 primary ≤7 d). Results: **207 S2 tertile slots eligible** (56 units 3/3; 27 no-eligible + 15 no-scene slots honestly ledgered; 3 units receive 0 products) + **207/207 S1 pairs ≤7 d** (gap 0–7 d) = **414 products / 621 GEE tasks** across 80 units.
+- **Label supports IN PROGRESS (parallel, EO-independent)**: `scripts/data/spartinaset/build_pilot83_label_supports.py` — PILOT_LABEL_ADAPTER_V1 semantics unchanged; outputs `work/spartinaset/pilot/labels/` + `datasets/spartinaset/spartinaset_pilot83_label_supports_v1.{csv,json}`.
+- **Export SUBMITTED**: `export_spartinaset_pilot_products.py --concurrency 20`; Drive folder `SpartinaSetPilot83`; task store `work/spartinaset/pilot/export/tasks/task_store.json` (resumable, adopts prior tasks); progress `work/spartinaset/pilot/export/export_progress_pilot83.json`; manifest status → `SUBMITTED_IN_PROGRESS_OWNER_APPROVED_2026-12-02`.
+- Caps verified at submission: 414 ≤ 500 products; ≈5.5 GB ≤ 100 GB; Reserve untouched (pilot units ≥9.8 km from dev-train centers by manifest construction); labels derived from label sources only, never from Reserve.
+
+### Next (execution order)
+1. Monitor export → all 414 landed; QA per product (driver QA blocks unchanged from v0.2); `pilot83_export_index.json`.
+2. Registry extension (NEW registry issue; registry v1 immutable) with label_tier → SILVER per unit; leakage audit rerun.
+3. Pre-registered fixed-holdout scaling (k = 5/10/20/50/100/200, 20% positive-cell holdout, `DATASET_SCALING_ANALYSIS.md` §4).
+4. V2 baseline matrix (Tversky FN0.7/FP0.3 + L03 dual-head); thresholds frozen on disjoint positive-cell holdouts.
+5. Re-open SpartinaFM gap decision (V3 §5 gates).
+
+### Resource state
+GEE queue: 621 tasks submitting (within 3,000 allowance). GPU 4 available for post-landing experiments. No Reserve access. No test-cell contact.
+
+---
+
 ## PHASE III STATUS (updated 2026-11-30, execution hour ~6 — CLOSING)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
