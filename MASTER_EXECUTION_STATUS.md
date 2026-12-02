@@ -1,8 +1,18 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PILOT-83 EXECUTION (updated 2026-12-03, export LANDED)
+## PILOT-83 EXECUTION (updated 2026-12-03, registry V2 + scaling V2 RUNNING)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
+
+### Registry V2 COMPLETE (commit `fd0f677`)
+- `SPARTINASET_REGISTRY_V2.csv` (3,319 rows, sha256 `74e1294d…`): 83 pilot rows promoted — label_tier SILVER, qa PASS_GRID_ALIGNED, dev/eval YES/YES_DEV_VAL, positive_area = max in-cell over 10 landed sources, isolation from acquisition-manifest shortlist; all other rows byte-identical to v1 (builder-asserted). **Registry v1 untouched** (4 files sha-verified f49de5a6/b7b5d0a2/40f99f6a/bc40972e).
+- `POOL_MANIFEST_V2`: P6 2933→2850, new **P7_PILOT83_LANDED = 83**. `LEAKAGE_AUDIT_V2`: pairwise disjoint TRUE (7 pools); P7 min inter-pool center distances 9.84–10.11 km.
+- Schema doc: V2 addendum (pilot-row field semantics; unknown-area = max over landed 30 m sources × 900 m², source-window basis; source_disagreement = NOT_COMPUTED honest).
+
+### Fixed-holdout scaling V2 RUNNING (harness commit `bc0bddf`)
+- §4 design realized: universe = 82 positive-bearing cells (9 panel P1 + 73 pilot, CMSA_2020, byte-checked; 208 items / 709,100 positive px); **holdout FROZEN before training** = 16 cells, seed 2026, `freeze_sha256 0a064242…`; k = 5/10/20/50/100/200 × seeds 42/17/2026, thr 0.5, unet/bce_w/balanced; k=100/200 DATA_BOUND_NOT_RUN (66 train-eligible).
+- Full run executing on GPU 4; results → `phase2/DATASET_SCALING_V2_RESULTS.csv`; §4.1 realization record appended to `DATASET_SCALING_ANALYSIS.md`.
+- Harness extensions: `pilot_data.py` (landed P83 bytes ↔ frozen supports, shared `binary_label` semantics; unified panel↔pilot dispatcher) + `train_balanced` positivity fix (pilot positives were being sampled as negatives under the panel-only lookup).
 
 ### Export COMPLETE — 414/414 products LANDED, QA PASS (2026-12-03)
 - `pilot83_export_index.json`: n_scope=414, n_landed=414, open_failures=0, 5.46 GB landed (cap 100 GB). 621 GEE tasks across 80 units (207 S2 sr+valid, 207 S1 vvvh + locally derived dualpol_valid_v2).
@@ -14,13 +24,12 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
 - Manifest status → `LANDED_414_OF_414_QA_PASS_OWNER_APPROVED_2026-12-03`.
 
 ### Next (execution order)
-1. Registry extension (NEW registry issue; registry v1 immutable) with label_tier → SILVER per unit; leakage audit rerun.
-2. Pre-registered fixed-holdout scaling (k = 5/10/20/50/100/200, 20% positive-cell holdout, `DATASET_SCALING_ANALYSIS.md` §4).
-3. V2 baseline matrix (Tversky FN0.7/FP0.3 + L03 dual-head); thresholds frozen on disjoint positive-cell holdouts.
-4. Re-open SpartinaFM gap decision (V3 §5 gates).
+1. Scaling V2 results + analysis (running) → update scaling curve findings.
+2. V2 baseline matrix (Tversky FN0.7/FP0.3 + L03 dual-head); thresholds frozen on disjoint positive-cell holdouts.
+3. Re-open SpartinaFM gap decision (V3 §5 gates).
 
 ### Resource state
-GEE queue: 0 pending pilot tasks (all terminal). GPU 4 available for post-landing experiments. Drive 10.16/15 GB (v0.2 artifacts untouched on Drive). No Reserve access. No test-cell contact.
+GEE queue: 0 pending pilot tasks (all terminal). GPU 4: scaling V2 run in progress. Drive 10.16/15 GB (v0.2 artifacts untouched on Drive). No Reserve access. No test-cell contact.
 
 ---
 

@@ -89,3 +89,31 @@ Within everything the frozen data can answer, **support expansion
 beyond the dev pool — not more training on the existing pool — is the
 only untested lever**, and the pilot manifest is ready pending Owner
 approval. This directly feeds `SPARTINAFM_GAP_ANALYSIS_V3.md` §4.
+
+## 4.1 V2 realization record (2026-12-03, post-pilot)
+
+The §4 design was implemented as pre-registered in
+`phase3_fixed_holdout_scaling.py` (commit `bc0bddf`), on top of the landed
+pilot-83 acquisition (414/414 QA PASS; registry V2 pool P7_PILOT83_LANDED).
+
+- **Freeze**: `work/experiments_phase3/scaling_v2/holdout_freeze.json`,
+  freeze seed 2026, holdout fraction 20%,
+  `freeze_sha256 = 0a064242f1562381…` — written BEFORE any training run
+  and anchored into every run summary. Universe changes are refused at
+  runtime (checksum assert).
+- **Universe** (82 positive-bearing cells, CMSA_2020 binary semantics,
+  byte-checked): 9 panel P1 cells + 73 pilot cells (of 80 pilot cells
+  with landed S2; item pool = positive-bearing products only, matching
+  the phase-3 convention). 208 items, 709,100 positive pixels total.
+- **Holdout**: 16 cells, identical for every k.
+- **Train-eligible**: 66 cells → k = 5/10/20/50 reachable; **k = 100/200
+  DATA_BOUND_NOT_RUN** (recorded, never fabricated).
+- **Recipe**: unet / bce_w / balanced sampling; train-pool-only
+  normalization + pos_weight; early stopping on the 3 positive P2 val
+  cells; fixed 0.5 threshold (same convention as the phase-3 curve);
+  seeds 42/17/2026.
+- **Spatial isolation**: universe cells are distinct 10 km grid cells
+  (min inter-pool center distance 9.84 km per registry V2 leakage
+  audit); the 250 m buffer rule is satisfied by construction. Holdout
+  cells are disjoint from every training subset at every k by the frozen
+  cell-level split. No P3/P4/P5 contact; P2 used for early stopping only.
