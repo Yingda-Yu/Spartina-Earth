@@ -388,7 +388,22 @@ def main() -> int:
         ["cell_id", "center_lon", "center_lat"]]
     cell_ids = sorted({str(r["cell_id"]) for r in rows})
     registry_sub = registry[registry["cell_id"].isin(cell_ids)]
-    panel = registry_sub.set_index("cell_id").copy()
+    # The V2 manifest builder reads region_province / coastal_segment from
+    # the panel; pilot provenance lives in the pilot cells panel (joined
+    # from the frozen Stage A candidate registry: province; ecological
+    # region mapped to the v0.2 coastal-segment vocabulary).
+    pilot_panel = pd.read_csv(
+        REPO_ROOT / "datasets/spartinaset" / "spartinaset_pilot83_cells.csv")
+    panel = registry_sub.merge(
+        pilot_panel[["cell_id", "region_province", "coastal_segment"]],
+        on="cell_id", how="left", validate="1:1")
+    missing_meta = panel[panel["region_province"].isna()]
+    if len(missing_meta):
+        raise SystemExit(
+            f"pilot panel missing region_province/coastal_segment for "
+            f"{len(missing_meta)} cell(s): "
+            f"{sorted(missing_meta['cell_id'])[:5]}")
+    panel = panel.set_index("cell_id").copy()
 
     store = p19.TaskStore(TASK_STORE)
     scheduler = scheduler_cls(
