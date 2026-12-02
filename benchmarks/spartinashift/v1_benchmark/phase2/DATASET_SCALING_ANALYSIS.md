@@ -117,3 +117,40 @@ pilot-83 acquisition (414/414 QA PASS; registry V2 pool P7_PILOT83_LANDED).
   audit); the 250 m buffer rule is satisfied by construction. Holdout
   cells are disjoint from every training subset at every k by the frozen
   cell-level split. No P3/P4/P5 contact; P2 used for early stopping only.
+
+## 4.2 V2 fixed-holdout results (2026-12-03, k = 5/10/20/50 × 3 seeds)
+
+Runs: `work/experiments_phase3/scaling_v2/FHS_*` (resumable summaries);
+table: `phase2/DATASET_SCALING_V2_RESULTS.csv`; freeze archived at
+`phase2/DATASET_SCALING_V2_HOLDOUT_FREEZE.json` (sha256 `0a064242…`).
+
+| k | pooled holdout IoU per seed (42/17/2026) | mean | median |
+|---|---|---|---|
+| 5 | 0.086 / 0.023 / 0.050 | 0.053 | 0.050 |
+| 10 | 0.090 / 0.120 / 0.159 | 0.123 | 0.120 |
+| 20 | 0.067 / 0.100 / 0.089 | 0.085 | 0.089 |
+| 50 | 0.051 / 0.234 / 0.068 | 0.117 | 0.068 |
+| 100 / 200 | DATA_BOUND_NOT_RUN (66 train-eligible cells) | — | — |
+
+Findings (honest, pre-registered evaluation at thr 0.5):
+1. **No in-range scaling signal.** Means across k = 5→50 (0.053, 0.123,
+   0.085, 0.117) are non-monotonic and every adjacent gap is smaller than
+   the within-k seed spread (e.g. k=50 range 0.051–0.234, 4.6×). More
+   positive cells alone — from 24-unit pools to the 66-cell pilot+panel
+   pool — does NOT lift pooled transfer beyond seed noise.
+2. **Seed instability is the dominant error term**, consistent with the
+   §2 pre-pilot curve; the best single run (k=50 s17, 0.234) is an
+   outlier, not a trend.
+3. **Val/holdout agreement changes with pool width**: at k=5 the P2 val
+   cohort overestimates holdout 5.4× (§1 pathology persists at tiny
+   pools); at k≥10 the ratio is ~1.0× — the P2 cells stop being
+   optimistic once training spans ≥10 cells across provinces. Selection
+   on P2 val is therefore defensible for k≥10 but never a substitute for
+   the frozen holdout.
+4. **k ≥ 100 remains DATA_BOUND** at 66 train-eligible positive cells.
+   The scaling question above k=50 cannot be answered by the pilot;
+   it requires Stage D acquisition expansion or the P6 pretrain pool —
+   recorded as the standing data lever (feeds SPARTINAFM_GAP_ANALYSIS_V3 §5).
+5. Recipe unchanged (unet / bce_w / balanced); recipe-level gains are
+   orthogonal and are being measured by the V2 baseline matrix
+   (`phase3_v2_baseline.py`, same 16-cell frozen holdout).
