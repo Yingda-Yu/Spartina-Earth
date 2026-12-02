@@ -46,6 +46,26 @@ if not PANEL_CSV.exists():
         raise SystemExit(f"pilot cells missing from frozen registry: "
                          f"{missing}")
     panel = panel.set_index("cell_id").loc[pilot_ids].reset_index()
+    # Carry the province/coastal-segment metadata required by the V2 EO
+    # manifest builder (joined from the frozen Stage A candidate registry;
+    # ecological_region mapped to the v0.2 coastal-segment vocabulary).
+    candidate = pd.read_csv(REPO_ROOT / "datasets/spartinaset"
+                            / "SPARTINASET_CANDIDATE_REGISTRY.csv")
+    seg_map = {"Bohai_Sea": "BOHAI_YELLOW_SEA", "Yellow_Sea": "YELLOW_SEA",
+               "East_China_Sea": "EAST_CHINA_SEA",
+               "South_China_Sea": "SOUTH_CHINA_SEA"}
+    merged = panel.merge(
+        candidate[["spatial_id", "province", "ecological_region"]],
+        left_on="cell_id", right_on="spatial_id", how="left", validate="1:1")
+    if merged["province"].isna().any():
+        raise SystemExit(
+            "pilot cells missing from candidate registry: "
+            f"{sorted(merged.loc[merged['province'].isna(), 'cell_id'])}")
+    panel = merged.assign(
+        region_province=merged["province"].astype(str),
+        coastal_segment=merged["ecological_region"].map(seg_map).astype(str),
+    )[["cell_id", "center_lon", "center_lat", "region_province",
+       "coastal_segment"]]
     PANEL_CSV.parent.mkdir(parents=True, exist_ok=True)
     panel.to_csv(PANEL_CSV, index=False)
     print(f"wrote {PANEL_CSV} ({len(panel)} cells)")
