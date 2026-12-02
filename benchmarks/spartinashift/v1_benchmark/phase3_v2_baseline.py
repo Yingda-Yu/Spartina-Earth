@@ -200,8 +200,8 @@ def run_variant(variant, seed, max_epochs=40, patience=8):
                 x_in = None
                 if variant in DUAL:
                     x, ya, va, yb, vb = PRE[i]
-                    xt = torch.from_numpy(x.copy())[None]
-                    x_in = xt.to(DEVICE)
+                    xt, _, _ = pad_one(x, ya, va)  # pad x (labels padded below)
+                    x_in = xt[None].to(DEVICE)
                     _, yat, vat = pad_one(x, ya, va)
                     _, ybt, vbt = pad_one(x, yb, vb)
                     la = model(x_in, "a").squeeze(1).squeeze(0)
