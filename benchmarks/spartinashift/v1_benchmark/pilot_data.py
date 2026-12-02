@@ -132,6 +132,25 @@ def load_pilot_sample(cell_id: str, product_id: str, source_key: str,
                       region: str) -> ds.Sample:
     grid = pilot_analysis_grid_for_cell(cell_id)
     eo = read_pilot_eo_on_grid(product_id, grid)
+    lab = read_pilot_label_on_grid(cell_id, source_key, grid)
+    family = ds.LABEL_SOURCES[source_key]["family"]
+    label, eval_mask = ds.binary_label(lab["fraction"], lab["occ"], family)
+    return ds.Sample(cell_id, product_id, source_key, eo["bands"], label,
+                     eval_mask & eo["valid"], eo["valid"], eo["band_names"],
+                     eo["sensor"], region)
+
+
+def unified_load_sample(cell_id: str, product_id: str, source_key: str,
+                        region: str) -> ds.Sample:
+    """Dispatcher so the existing Phase II/III trainers can consume both
+    panel (v0.2/v1 benchmark) and pilot (P83) items unchanged."""
+    if product_id.startswith("P83_"):
+        return load_pilot_sample(cell_id, product_id, source_key, region)
+    return ds.load_sample(cell_id, product_id, source_key, region)
+
+
+def read_pilot_label_on_grid(cell_id: str, source_key: str,
+                             grid: dict[str, Any]) -> dict[str, Any]:
     path = pilot_label_support_path(cell_id, source_key)
     if not path.exists():
         raise FileNotFoundError(f"pilot label support missing: {path}")
@@ -152,17 +171,15 @@ def load_pilot_sample(cell_id: str, product_id: str, source_key: str,
             dst_resolution=(ANALYSIS_M, ANALYSIS_M),
             resampling=Resampling.nearest, dst_dtype=np.uint8,
         )
+    return {"fraction": fraction, "occ": occ, "sha256": ds.sha256_file(path),
+            "path": str(path)}
+
+
+def pilot_binary_mask(cell_id: str, source_key: str,
+                      grid: dict[str, Any] | None = None):
+    """(label {0,1,255}, valid) for a pilot cell/source — same contract as
+    phase2_label_disagreement.binary_mask, on the pilot support grid."""
+    grid = grid or pilot_analysis_grid_for_cell(cell_id)
+    lab = read_pilot_label_on_grid(cell_id, source_key, grid)
     family = ds.LABEL_SOURCES[source_key]["family"]
-    label, eval_mask = ds.binary_label(fraction, occ, family)
-    return ds.Sample(cell_id, product_id, source_key, eo["bands"], label,
-                     eval_mask & eo["valid"], eo["valid"], eo["band_names"],
-                     eo["sensor"], region)
-
-
-def unified_load_sample(cell_id: str, product_id: str, source_key: str,
-                        region: str) -> ds.Sample:
-    """Dispatcher so the existing Phase II/III trainers can consume both
-    panel (v0.2/v1 benchmark) and pilot (P83) items unchanged."""
-    if product_id.startswith("P83_"):
-        return load_pilot_sample(cell_id, product_id, source_key, region)
-    return ds.load_sample(cell_id, product_id, source_key, region)
+    return ds.binary_label(lab["fraction"], lab["occ"], family)
