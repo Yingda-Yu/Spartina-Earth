@@ -43,6 +43,7 @@ from evaluate import per_cell_metrics
 from models import make_model
 from phase2_ablations import loss_value
 from phase2_label_disagreement import binary_mask
+from phase2_controlled_learning import split_checksum
 from train import pad_to_size
 
 REPO = HERE.parents[2]
@@ -303,7 +304,7 @@ def run_variant(variant, seed, max_epochs=40, patience=8):
         "holdout_per_cell_iou": hold_per_cell,
         "epochs_run": len(history), "git_sha": fhs.git_sha(),
         "dataset_checksum": fhs.dataset_checksum(tr_items),
-        "split_checksum": fhs.split_checksum(tr_items),
+        "split_checksum": split_checksum(tr_items),
         "history": history, "wall_sec": round(time.time() - t0, 1),
     }
     d = EXP / run_id
@@ -383,10 +384,11 @@ if __name__ == "__main__":
     ap.add_argument("--stage", choices=["run", "collect"], default="run")
     ap.add_argument("--variants", default=",".join(VARIANTS))
     ap.add_argument("--seeds", default=",".join(map(str, SEEDS)))
+    ap.add_argument("--max-epochs", type=int, default=40)
     a = ap.parse_args()
     if a.stage == "collect":
         collect()
     else:
         for v in [x for x in a.variants.split(",") if x]:
             for s in [int(x) for x in a.seeds.split(",")]:
-                run_variant(v, s)
+                run_variant(v, s, max_epochs=a.max_epochs)
