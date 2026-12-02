@@ -38,6 +38,7 @@ sys.path.insert(0, str(HERE))
 import dataset as ds
 import phase3_fixed_holdout_scaling as fhs
 import pilot_data as pd_
+from dataset import apply_normalization
 from evaluate import per_cell_metrics
 from models import make_model
 from phase2_ablations import loss_value
@@ -117,8 +118,7 @@ def run_variant(variant, seed, max_epochs=40, patience=8):
     tr_items = [i for i in all_items if i["cell_id"] not in holdout]
     hold_items = [i for i in all_items if i["cell_id"] in holdout]
 
-    from dataset import (analysis_grid_for_cell, apply_normalization,
-                         compute_band_statistics, load_sample)
+    from dataset import analysis_grid_for_cell, compute_band_statistics
 
     def grid_of(it):
         return (pd_.pilot_analysis_grid_for_cell(it["cell_id"])
