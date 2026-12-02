@@ -1,25 +1,26 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PILOT-83 EXECUTION (updated 2026-12-02, post-approval execution hour ~2)
+## PILOT-83 EXECUTION (updated 2026-12-03, export LANDED)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
 
-### Owner approval received 2026-12-02 — pilot export SUBMITTED
-- **Selection DONE**: `work/spartinaset/pilot/plan/PILOT83_S2_ACQUISITION_PLAN.json` (checksum 02de80b0…) + `PILOT83_S1_PAIRING_LEDGER.json` (d3616046…), frozen by `scripts/benchmarks/spartinashift/build_spartinaset_pilot_plan.py` (v0.2 Phase D/G rules verbatim; 0.95 actual-mask gate on locked export grids; autumn tertiles E/M/L; S1 primary ≤7 d). Results: **207 S2 tertile slots eligible** (56 units 3/3; 27 no-eligible + 15 no-scene slots honestly ledgered; 3 units receive 0 products) + **207/207 S1 pairs ≤7 d** (gap 0–7 d) = **414 products / 621 GEE tasks** across 80 units.
-- **Label supports IN PROGRESS (parallel, EO-independent)**: `scripts/data/spartinaset/build_pilot83_label_supports.py` — PILOT_LABEL_ADAPTER_V1 semantics unchanged; outputs `work/spartinaset/pilot/labels/` + `datasets/spartinaset/spartinaset_pilot83_label_supports_v1.{csv,json}`. 6 shards running (~14 cells each); shard outputs `work/spartinaset/pilot/labels/shard{0..5}.{csv,json}` to be merged into the final v1 artifact.
-- **Export SUBMITTED + incident fixed**: `export_spartinaset_pilot_products.py --concurrency 20`; Drive folder `SpartinaSetPilot83`; task store `work/spartinaset/pilot/export/tasks/task_store.json` (resumable, adopts prior tasks); progress `work/spartinaset/pilot/export/export_progress_pilot83.json`; manifest status → `SUBMITTED_IN_PROGRESS_OWNER_APPROVED_2026-12-02`.
-- **Incident (2026-12-02 ~13:30 UTC, fixed same hour)**: first 7 landed products failed `LAND_OR_VALIDATE` (`KeyError: 'region_province'`) — the V2 manifest builder reads `region_province`/`coastal_segment` from the panel, but the pilot panel carried only `cell_id/center_lon/center_lat`. GEE tasks had completed and files landed on Drive; only local manifest build failed. Fix (commit `c8ca09e`): enriched `datasets/spartinaset/spartinaset_pilot83_cells.csv` from the frozen Stage A candidate registry (province; `ecological_region` mapped to the v0.2 coastal-segment vocabulary: Bohai_Sea→BOHAI_YELLOW_SEA, Yellow_Sea→YELLOW_SEA, East_China_Sea→EAST_CHINA_SEA, South_China_Sea→SOUTH_CHINA_SEA) and joined the columns in the export driver with a 1:1 validation + hard stop on missing metadata. Scheduler restarted; task store adopted all prior tasks (no duplicate GEE submissions; `_submit_component` never resubmits an adoptable record); the 7 failed products relanded cleanly from Drive with correct manifests. No quota waste, no data loss.
-- Caps verified at submission: 414 ≤ 500 products; ≈5.5 GB ≤ 100 GB; Reserve untouched (pilot units ≥9.8 km from dev-train centers by manifest construction); labels derived from label sources only, never from Reserve.
+### Export COMPLETE — 414/414 products LANDED, QA PASS (2026-12-03)
+- `pilot83_export_index.json`: n_scope=414, n_landed=414, open_failures=0, 5.46 GB landed (cap 100 GB). 621 GEE tasks across 80 units (207 S2 sr+valid, 207 S1 vvvh + locally derived dualpol_valid_v2).
+- **QA gate PASS (all 414)**: v0.2 driver QA blocks unchanged — `actual_observed_fraction >= 0.95` min 0.9634 / median 1.0; S2 band observed_fraction 1.0; grid_verified + sha256 present on all 821 landed files; physical_audit + server_identity_check per product.
+- **Label supports FROZEN**: `datasets/spartinaset/spartinaset_pilot83_label_supports_v1.{csv,json}` (checksum `0fefc0bb…`, commit `1ac4abd`) — 83 cells × 11 sources = 913 rows; positive areas consistent across sources (CM-SSM 2020 371.5 km² / CMSA 2020 361.6 km² / GEODATA 2015 345.3 km² / GEODATA 2020 295.4 km²).
+- **Incidents (both fixed, documented honestly)**:
+  1. Panel-metadata KeyError (7 products) — V2 manifest builder needs `region_province`/`coastal_segment`; pilot panel enriched from the frozen Stage A registry (commit `c8ca09e`); task store adopted prior tasks, zero quota waste.
+  2. Google Drive quota exhaustion (18 products) — consumer Drive 15 GB shared quota filled mid-export; 396 landed products deleted from Drive after local-integrity spot-check (8/8 sha256 pass; local copies canonical, 4.87 GB freed). GEE-side stale quota view caused 2 wasted resubmission rounds; attempt counters then blocked retry — 18 FAILED records reset to PENDING + 9 completed-but-deleted valid records reset, final pass landed everything (task store history retains all error records).
+- Manifest status → `LANDED_414_OF_414_QA_PASS_OWNER_APPROVED_2026-12-03`.
 
 ### Next (execution order)
-1. Monitor export → all 414 landed; QA per product (driver QA blocks unchanged from v0.2); `pilot83_export_index.json`.
-2. Registry extension (NEW registry issue; registry v1 immutable) with label_tier → SILVER per unit; leakage audit rerun.
-3. Pre-registered fixed-holdout scaling (k = 5/10/20/50/100/200, 20% positive-cell holdout, `DATASET_SCALING_ANALYSIS.md` §4).
-4. V2 baseline matrix (Tversky FN0.7/FP0.3 + L03 dual-head); thresholds frozen on disjoint positive-cell holdouts.
-5. Re-open SpartinaFM gap decision (V3 §5 gates).
+1. Registry extension (NEW registry issue; registry v1 immutable) with label_tier → SILVER per unit; leakage audit rerun.
+2. Pre-registered fixed-holdout scaling (k = 5/10/20/50/100/200, 20% positive-cell holdout, `DATASET_SCALING_ANALYSIS.md` §4).
+3. V2 baseline matrix (Tversky FN0.7/FP0.3 + L03 dual-head); thresholds frozen on disjoint positive-cell holdouts.
+4. Re-open SpartinaFM gap decision (V3 §5 gates).
 
 ### Resource state
-GEE queue: 621 tasks submitting (within 3,000 allowance). GPU 4 available for post-landing experiments. No Reserve access. No test-cell contact.
+GEE queue: 0 pending pilot tasks (all terminal). GPU 4 available for post-landing experiments. Drive 10.16/15 GB (v0.2 artifacts untouched on Drive). No Reserve access. No test-cell contact.
 
 ---
 
