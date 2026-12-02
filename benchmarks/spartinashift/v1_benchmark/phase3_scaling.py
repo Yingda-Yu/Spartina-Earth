@@ -54,16 +54,23 @@ def git_sha():
 def train_balanced(run_id, items, seed, max_epochs=40, patience=8,
                    val_items=None):
     """Phase II best recipe trainer restricted to `items`; returns best
-    state + val pos-cell IoU curve (dev-val only)."""
-    roles = build_roles()
-    counts = obs_positive_counts(roles)
-    pos_ids = {(c["cell_id"], c["product_id"]) for c in counts if c["n_pos"] > 0}
+    state + val pos-cell IoU curve (dev-val only).
+
+    V2 extension: grid resolution and positive-item identification are
+    dispatcher-aware (panel via analysis_grid_for_cell, pilot P83 items
+    via pilot_data), and per-item positivity is derived from the loaded
+    samples themselves — equivalent to the former obs_positive_counts
+    lookup (n_pos>0 within eval mask) but without the panel-only
+    limitation and the per-call recomputation."""
+    import pilot_data as _pilot
     samples = [load_sample(i["cell_id"], i["product_id"], i["source_key"],
                            i["region"]) for i in items]
     stats = compute_band_statistics(samples)
     H = W = 0
     for it in items + (val_items or []):
-        g = analysis_grid_for_cell(it["cell_id"])
+        g = (_pilot.pilot_analysis_grid_for_cell(it["cell_id"])
+             if it["product_id"].startswith("P83_")
+             else analysis_grid_for_cell(it["cell_id"]))
         H, W = max(H, g["height"]), max(W, g["width"])
     pad_hw = ((H + 31) // 32) * 32, ((W + 31) // 32) * 32
     from train import pad_to_size
@@ -90,7 +97,7 @@ def train_balanced(run_id, items, seed, max_epochs=40, patience=8,
     pos_weight = float(min(500.0, max(1.0, n_neg / n_pos))) if n_pos else 1.0
     opt = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
 
-    is_pos = [(it["cell_id"], it["product_id"]) in pos_ids for it in items]
+    is_pos = [bool(((s[1] == 1) & s[2]).any()) for s in PRE]
     pos_i = [i for i, p in enumerate(is_pos) if p]
     neg_i = [i for i, p in enumerate(is_pos) if not p]
     k = min(len(pos_i), len(neg_i))
