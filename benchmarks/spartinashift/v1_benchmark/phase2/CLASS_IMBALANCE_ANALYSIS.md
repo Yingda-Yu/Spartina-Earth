@@ -67,3 +67,45 @@ validation-frozen threshold sweep 0.30–0.70. Weighted-BCE pw=100 is the
 fallback when a BCE-based comparator is required. pos_weight=500 and
 hard-negative mining are retired from the default path (retained as
 recorded ablation rows).
+
+## V2 baseline matrix — executed (2026-12-03, post-pilot expanded pool)
+
+The "READY_FOR_DESIGN" matrix above was executed as `phase3_v2_baseline.py`
+(commit `4ae2be4`): {bce_w control, Tversky FN0.7/FP0.3} × {single head,
+L03 dual-head CMSA+GEODATA_2020} × seeds 42/17/2026 on the fixed-holdout
+scaling universe (66 train-eligible cells, panel+panel-pilot mixed;
+identical frozen 16-cell holdout, `freeze_sha256 0a064242…`; thresholds
+frozen per run on the 3 positive P2 val cells, sweep 0.30–0.70).
+Results: `phase2/V2_BASELINE_RESULTS.csv`; runs in
+`work/experiments_phase3/v2_baseline/`.
+
+| variant | pooled holdout IoU per seed (42/17/2026) | mean | median |
+|---|---|---|---|
+| V2S_bce_w | 0.172 / 0.034 / 0.154 | 0.120 | 0.155 |
+| V2S_tversky | 0.133 / 0.277 / 0.056 | 0.155 | 0.133 |
+| V2S_dualhead | 0.240 / 0.096 / 0.165 | **0.167** | 0.165 |
+| V2S_dualhead_tversky | 0.135 / 0.085 / 0.210 | 0.143 | 0.135 |
+
+Findings:
+1. **No variant effect survives seed noise (n=3).** Mean spread across
+   variants is 0.047 while within-variant seed spread is 0.12–0.24 —
+   seed instability remains the dominant error term, exactly as in the
+   B-series and the scaling round.
+2. **Dual-head (L03) has the highest mean and the tightest range**
+   (0.096–0.240); it is the only variant whose three seeds all land in
+   a band the others only reach with an outlier. Tversky alone produces
+   the best single run (0.277, frozen thr 0.7) but the worst floor
+   (0.056). The combination is NOT better than either component.
+3. **Threshold freezing is nearly a no-op here**: pooled IoU at the
+   frozen threshold differs from thr=0.5 by ≤0.02 in 11/12 runs — the
+   0.30–0.70 sweep on 3 val cells does not buy transfer.
+4. **Selection is still unreliable**: Spearman(val, holdout) = 0.43
+   (n=12) — P2 val ranking does not predict holdout ranking; the
+   val-frozen threshold cannot be trusted to pick the best seed.
+5. **Pool expansion lifted everything**: every variant's best seed
+   (0.17–0.28) exceeds the B-series best on the 24-unit pool
+   (holdout 0.063) by ~3–4×, consistent with §4.2 of
+   DATASET_SCALING_ANALYSIS.md — data, not recipe, moved transfer —
+   but the absolute level (~0.15±0.07) remains far below deployment
+   requirements, so the binding constraint stays data support
+   (Stage D / P6 pretrain), not architecture or loss.

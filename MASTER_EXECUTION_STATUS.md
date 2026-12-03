@@ -1,8 +1,13 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PILOT-83 EXECUTION (updated 2026-12-03, scaling V2 COMPLETE, V2 baseline RUNNING)
+## PILOT-83 EXECUTION (updated 2026-12-03, scaling V2 + V2 baseline matrix COMPLETE)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
+
+### V2 baseline matrix COMPLETE (commits `e2064fc`..`4ae2be4`)
+- 2×2×3 (bce_w/Tversky × single/dual-head × seeds) on the SAME frozen 16-cell holdout as the scaling round; thresholds frozen per run on P2 val sweep; results `phase2/V2_BASELINE_RESULTS.csv`, analysis appended to `CLASS_IMBALANCE_ANALYSIS.md`.
+- **Results** (pooled holdout IoU mean±spread): bce_w 0.120 [0.03–0.17]; tversky 0.155 [0.06–0.28]; **dualhead 0.167 [0.10–0.24, tightest band]**; dualhead+tversky 0.143 [0.08–0.21]. **No variant effect survives seed noise**; dual-head is the steadiest; the combination is not additive. Threshold freezing ≈ no-op (≤0.02 delta in 11/12); Spearman(val,holdout)=0.43 — selection still unreliable.
+- **Pool expansion lifted every variant ~3–4× vs the B-series 24-unit pool best (0.063)** — data, not recipe, moves transfer; absolute level ~0.15±0.07 still far below deployment → binding constraint remains data support (Stage D / P6).
 
 ### Fixed-holdout scaling V2 COMPLETE (commits `bc0bddf`, `c05307a`)
 - §4 design realized: universe = 82 positive-bearing cells (9 panel P1 + 73 pilot, CMSA_2020, byte-checked; 208 items / 709,100 positive px); **holdout FROZEN before training** = 16 cells, seed 2026, `freeze_sha256 0a064242…` (archived in repo: `phase2/DATASET_SCALING_V2_HOLDOUT_FREEZE.json`); thr 0.5; unet/bce_w/balanced; seeds 42/17/2026.
@@ -11,7 +16,7 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
 - Analysis: `DATASET_SCALING_ANALYSIS.md` §4.1 (freeze record) + §4.2 (results/findings); table `phase2/DATASET_SCALING_V2_RESULTS.csv`.
 
 ### V2 baseline matrix RUNNING (harness commit `e2064fc`)
-- 2×2 matrix × 3 seeds on the SAME frozen 16-cell holdout: {bce_w control, Tversky FN0.7/FP0.3} × {single head, L03 dual-head CMSA+GEODATA_2020}; 66 train-eligible cells; thresholds frozen per run on the 3 positive P2 val cells (sweep 0.30–0.70); holdout reported at frozen thr and 0.5. 12 runs on GPU 4 → `phase2/V2_BASELINE_RESULTS.csv`.
+- (executed; see top section)
 
 ### Registry V2 COMPLETE (commit `fd0f677`)
 - `SPARTINASET_REGISTRY_V2.csv` (3,319 rows, sha256 `74e1294d…`): 83 pilot rows promoted — label_tier SILVER, qa PASS_GRID_ALIGNED, dev/eval YES/YES_DEV_VAL, positive_area = max in-cell over 10 landed sources, isolation from acquisition-manifest shortlist; all other rows byte-identical to v1 (builder-asserted). **Registry v1 untouched** (4 files sha-verified f49de5a6/b7b5d0a2/40f99f6a/bc40972e).
@@ -28,11 +33,11 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
 - Manifest status → `LANDED_414_OF_414_QA_PASS_OWNER_APPROVED_2026-12-03`.
 
 ### Next (execution order)
-1. V2 baseline matrix results + analysis (running).
-2. Re-open SpartinaFM gap decision (V3 §5 gates), informed by scaling §4.2 (data lever = Stage D / P6, not recipe).
+1. Re-open SpartinaFM gap decision (V3 §5 gates), informed by scaling §4.2 + V2 baseline (data lever = Stage D / P6, not recipe).
+2. V2 experiment series closure: propagate findings into PHASE_III_FINAL_SCIENTIFIC_REPORT addendum.
 
 ### Resource state
-GEE queue: 0 pending pilot tasks (all terminal). GPU 4: V2 baseline matrix in progress. Drive 10.16/15 GB (v0.2 artifacts untouched on Drive). No Reserve access. No test-cell contact.
+GEE queue: 0 pending pilot tasks (all terminal). GPU 4 idle (V2 matrix done). Drive 10.16/15 GB (v0.2 artifacts untouched on Drive). No Reserve access. No test-cell contact.
 
 ---
 
