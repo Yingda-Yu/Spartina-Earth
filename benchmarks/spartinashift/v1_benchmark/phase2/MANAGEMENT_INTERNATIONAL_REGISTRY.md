@@ -73,3 +73,24 @@ expansion.
   download path; M3/M4 footprint reconstruction from published NNR /
   ecological-redline boundaries.
 - None of these blocks any current deliverable.
+
+## G1 verification record (2026-12-04, Phase IV)
+
+Both project-approval-tier events were re-verified by fetching the primary
+sources:
+
+| entry | document | approval date | cleared area (verified) | status |
+|---|---|---|---|---|
+| M3 | 沪绿容〔2024〕149号 — 关于崇明北沿湿地互花米草综合防治工程实施方案的批复 (shanghai.gov.cn) | **2024-04-11** (printed 2024-04-15) | 4,408 ha total = 刈割+围淹 4,231.03 + 翻耕深埋 327.29 + 管袋覆盖遮荫 225.33 + 挖根清除 22.37 ha; investment 630.98M CNY; zone 崇启大桥→六滧港 north-Chongming tidal flat | **G1-VERIFIED** (areas exact-match registry) |
+| M4 | 沪绿容〔2024〕117号 — 上海市九段沙湿地国家级自然保护区互花米草治理项目实施方案的批复 (lhsr.sh.gov.cn PDF) | **2024-03-19** (printed 2024-03-26) | 7,161 ha total = 刈割+围淹 ≈1,562 + 药剂(高效盖草能 ≈3,123 / 抗米净 ≈2,476); replanting 1,508 ha; investment 1,123.88M CNY; zones 江亚南沙/上沙/中下沙 | **G1-VERIFIED** (areas exact-match registry) |
+
+Pre-treatment baseline coverage already landed (pilot83, year 2020, QA PASS):
+Chongming north-coast cells R00348-C00155 (27.97 km²), R00348-C00156
+(15.52 km²), R00348-C00157 (6.68 km²) — full S1+S2 2020 products on disk;
+Jiuduansha-adjacent cells R00342-C00158 (7.93 km²) and R00341-C00158
+(6.56 km²) also landed. Both events therefore have **archive-consistent
+before/after potential**: 2020 baseline (landed) vs post-2024 (requires new
+acquisition, not yet requested — Owner gate applies).
+
+Treatment polygons remain unpublished (project-level geometry only);
+zone-level attribution for M4 is feasible via the public NNR boundary.
