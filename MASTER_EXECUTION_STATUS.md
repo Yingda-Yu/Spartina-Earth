@@ -1,5 +1,31 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
+## PHASE IV EXECUTION (updated 2026-12-04 — P0 audit PASS; C1/D1/A1/G1/F4 executed; B3 running)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged). Baseline verified at `df10ddc`; Phase IV commits `417296c`, `a1aef24`, `2bc955b`.
+
+### P0 integrity audit — PASS (commit `417296c`)
+- Independent re-verification of the entire pilot83 baseline: 414/414 landed QA PASS (5.46 GB / 100 GB), 621 GEE tasks all COMPLETED (18 historical error records = documented Drive-quota incident), 828 manifest-referenced files all present with grid_verified, sha256 spot-check 24/24 PASS, Registry V2 sha re-verified, v1 registry 4-file shas untouched, Reserve 24 cells zero overlap, scaling V2 + V2 baseline tables re-derived from manifests and match published numbers.
+- Deliverables: `phase2/PILOT83_FINAL_INTEGRITY_REPORT.md` + `phase2/PHASE_IV_VERIFIED_BASELINE.json`.
+- **83↔82 reconciled exactly**: 3 cells with no landed products (R00292-C00147, R00363-C00145, R00406-C00127) + 7 zero-CMSA-2020-positivity cells excluded; universe = 9 panel + 73 pilot. Harness eligibility uses cell-level positivity; 2 included cells carry tiny window-level positives (0.139 / 0.0195 km²) — recorded, not silently absorbed.
+- **Corrections**: prior docs' "821 files" is a miscount → actual 828 (414×2); working-tree deletion of the committed V2-baseline section in CLASS_IMBALANCE_ANALYSIS.md restored from HEAD.
+
+### Workstreams executed (commits `a1aef24`, `2bc955b`)
+- **C1 multi-source disagreement (pilot83 × 10 sources)**: consensus core 68/83 cells positive in ≥8 sources (19 unanimous); geodata-1990 = era outlier (negatively correlated with all modern sources); area-magnitude disagreement up to 194× max/min even in 10-source cells. Matrix `phase2/PILOT83_LABEL_DISAGREEMENT_V1.json`, analysis §5 in LABEL_DISAGREEMENT_REPORT.md.
+- **D1 Prithvi audit**: official ckpt verified (sha faab2c8b, load_exact, 330M params, Apache-2.0); Landsat L30 6-band schema FULL fit; FM02C frozen-encoder transfer ≈0 (val poscell IoU 0.001) → TECHNICALLY_COMPATIBLE_DATA_BOUND. Evidence `docs/data/D1_prithvi_audit.json`.
+- **A1/A2 V3 candidate discovery (PREPARED_NOT_SUBMITTED)**: national CM-SSM 2020 scouting (EXTERNAL_REFERENCE_ONLY usage — never a training label) × CNA10K grid: 3,153 cells scanned, 276 positive-bearing unassigned; stratified shortlist **185 units** (cap 40/province), est. 957 products / 12.6 GB — comfortably within the 300-unit / 2000-product / 100 GB ceiling. `docs/data/PHASE_IV_V3_CANDIDATE_SHORTLIST.json`. **No GEE task created — A3 gate needs Owner approval.**
+- **G1 management events VERIFIED from primary sources**: M3 Chongming N-coast = 沪绿容〔2024〕149号, approval 2024-04-11, 4,408 ha (exact match); M4 Jiuduansha = 沪绿容〔2024〕117号, approval 2024-03-19, 7,161 ha (exact match incl. 1,508 ha replanting). Pilot83 2020 landed products provide pre-treatment baseline for both (R00348-C00155/56/57; R00341/342-C00158).
+- **F4 atlas dashboard**: self-contained `docs/atlas/ATLAS_DASHBOARD_PHASE_IV.html` (coverage, label disagreement, scaling, baselines, verified events, V3 proposal, guardrails).
+- **H1 international dataset survey**: delegated background agent, in progress.
+
+### B3 5-seed stability (RUNNING on GPU 4)
+- dualhead s7 = 0.161, s123 = 0.074 (adds to s42 0.240 / s17 0.096 / s2026 0.165 → 5-seed mean 0.147, spread 0.074–0.240 — seed variance again dominates); tversky s7/s123 still running; collection + analysis when complete.
+
+### Hard constraints unchanged
+GPU 0 disabled; ≤3 GPUs; PR #22 OPEN; Reserve never read; QA thresholds unchanged; no national export / no pretraining without Owner approval.
+
+---
+
 ## PILOT-83 EXECUTION (updated 2026-12-03, scaling V2 + V2 baseline matrix COMPLETE)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
