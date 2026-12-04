@@ -37,3 +37,53 @@ Pooled counts for CMSA_2020 vs GEODATA_2020: intersection 4 133 px, union 14 407
 ## 4. Model-vs-source consistency check (planned)
 
 R04/R05 checkpoint predictions will additionally be scored against each legal source separately (CMSA_2020, GEODATA_2020) on cells where both are defined, to test whether the U-Net learned "Spartina" or "CMSA's Spartina". Result will be appended here when the R-series runs complete.
+
+## 5. Pilot-83 expansion — full 10-source disagreement matrix (2026-12-04, Phase IV C1)
+
+The Phase III analysis above was limited to the panel subset. With the frozen
+pilot-83 label supports (`spartinaset_pilot83_label_supports_v1`, 83 cells ×
+11 source-rows), the disagreement structure is now computed over **all 10
+sources × 83 cells** at cell level (`positive_area_km2`, window-overlap
+semantics; CM-SSM 2020 contributes two windows). Machine-readable matrix:
+`phase2/PILOT83_LABEL_DISAGREEMENT_V1.json` (generated read-only from the
+frozen CSV; sha `0fefc0bb…`).
+
+### Source totals over the 83 cells (km², cell-level)
+
+| source | total km² | positive cells |
+|---|---|---|
+| cmssm-2020 (per window; 2 windows) | 371.0 | 78 |
+| cmsa-2021 | 372.2 | 75 |
+| cmsa-2020 | 361.6 | 76 |
+| cmsa-2019 | 345.3 | 72 |
+| geodata-2015 | 345.3 | 79 |
+| cmsa-2018 | 337.0 | 74 |
+| cmsa-2017 | 331.4 | 75 |
+| geodata-2020 | 295.4 | 76 |
+| geodata-2000 | 120.4 | 44 |
+| geodata-1990 | 13.3 | 24 |
+
+### Findings
+
+1. **A strong consensus core exists at cell level.** 68/83 cells are
+   positive in ≥8 of 10 sources (19 cells unanimous 10/10, 21 at 9/10, 28 at
+   8/10). Only 4 cells are positive in ≤2 sources — the disagreement problem
+   is concentrated in the marginal fringe, not diffuse.
+2. **geodata-1990 is a temporal outlier, not an error.** It correlates
+   *negatively* with every modern source (Pearson −0.04…−0.13, binary
+   agreement 0.29–0.37) — consistent with the much smaller 1990 Spartina
+   extent. It must not be pooled with modern sources as "positive evidence";
+   it is a distinct-era stratum.
+3. **Area magnitude disagreement far exceeds presence disagreement.** Among
+   10-source-positive cells, max/min area ratios reach 194×
+   (R00232-C00086). Source *presence* consensus does not imply source
+   *quantity* consensus — per-cell CV up to 4.3 even in the unanimous core.
+4. **Boundary-pixel disagreement dominates where patches are fragmented**
+   (Phase III finding, now confirmed at 83-cell scale): binary agreement is
+   high on the core while mean |Δkm²| stays 0.5–8.9 km² per cell across
+   modern pairs.
+5. **Consequence for Phase IV scaling/pretraining:** label-noise-aware
+   training (C-workstream) should treat the 8–10-source consensus core as
+   SILVER-stable and the ≤5-source fringe as explicitly uncertainty-weighted;
+   geodata-1990 rows carry era semantics and must never be mixed into a
+   single-era binary target.
