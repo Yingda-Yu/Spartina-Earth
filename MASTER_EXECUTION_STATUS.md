@@ -18,8 +18,11 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged). Baseline v
 - **F4 atlas dashboard**: self-contained `docs/atlas/ATLAS_DASHBOARD_PHASE_IV.html` (coverage, label disagreement, scaling, baselines, verified events, V3 proposal, guardrails).
 - **H1 international dataset survey**: delegated background agent, in progress.
 
-### B3 5-seed stability (RUNNING on GPU 4)
-- dualhead s7 = 0.161, s123 = 0.074 (adds to s42 0.240 / s17 0.096 / s2026 0.165 → 5-seed mean 0.147, spread 0.074–0.240 — seed variance again dominates); tversky s7/s123 still running; collection + analysis when complete.
+### B3 5-seed stability COMPLETE (2026-12-04, GPU 4)
+- Seeds 7/123 added to dualhead + tversky (16 rows in `V2_BASELINE_RESULTS.csv`, same frozen dataset/split checksums). **At n=5 the variant effect fully dissolves: both variants converge to mean 0.147** (dualhead 0.074–0.240; tversky 0.056–0.277). The 3-seed dualhead advantage was seed luck; recipe levers are exhausted at pilot scale → data (Stage D/P6) is the binding investment. Analysis appended to CLASS_IMBALANCE_ANALYSIS.md.
+
+### H1 international dataset survey COMPLETE
+- 11 public datasets catalogued (`docs/data/INTERNATIONAL_SALTMARSH_DATASETS_H1.json`); top candidates for independent out-of-China eval: Worthington 2020 global 10 m tidal marsh (CC-BY), NOAA C-CAP 30 m multi-epoch (public domain), ORNL CONUS 2020 10 m. All generic saltmarsh/tidal-marsh (no species-level Spartina attribute); US Atlantic/Gulf most S. alterniflora-specific; McOwen 2017 non-commercial; "Tuanvu OOD" reference unverifiable — recorded as such.
 
 ### Hard constraints unchanged
 GPU 0 disabled; ≤3 GPUs; PR #22 OPEN; Reserve never read; QA thresholds unchanged; no national export / no pretraining without Owner approval.

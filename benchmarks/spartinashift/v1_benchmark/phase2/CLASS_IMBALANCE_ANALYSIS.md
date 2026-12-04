@@ -109,3 +109,31 @@ Findings:
    but the absolute level (~0.15±0.07) remains far below deployment
    requirements, so the binding constraint stays data support
    (Stage D / P6 pretrain), not architecture or loss.
+
+## B3 — 5-seed stability extension (2026-12-04, Phase IV)
+
+Seeds 7 and 123 added to the two most informative variants (dualhead,
+Tversky) on the identical frozen universe/holdout
+(dataset_checksum `329ad2d7…`, split_checksum `a752e6a5…`, freeze
+`0a064242…`); rows appended to `V2_BASELINE_RESULTS.csv` (16 total).
+
+| variant | pooled holdout IoU per seed (42/17/2026/7/123) | 5-seed mean | range |
+|---|---|---|---|
+| V2S_dualhead | 0.240 / 0.096 / 0.165 / 0.161 / 0.074 | **0.147** | 0.074–0.240 |
+| V2S_tversky | 0.133 / 0.277 / 0.056 / 0.066 / 0.203 | **0.147** | 0.056–0.277 |
+
+Findings:
+1. **At n=5 the variant effect fully dissolves**: the 3-seed ordering
+   (dualhead 0.167 > tversky 0.155) collapses to a 0.0003 difference in
+   means. The apparent dualhead advantage was seed-luck, not a recipe
+   effect — confirming that at this data scale NO loss variant is
+   distinguishable from another.
+2. Seed spread (3.2–4.9× within variant) remains the dominant error term;
+   best single run is still tversky s17 = 0.277, worst tversky s2026 = 0.056.
+3. Val-selected thresholds moved between seeds (0.4–0.7) with no
+   correlation to holdout outcome — consistent with Spearman(val,holdout)
+   ≈ 0.43 from the 12-run matrix; threshold selection remains unreliable.
+4. Consequence for SpartinaFM V4 decision: recipe levers (loss/head) are
+   exhausted at pilot scale; the only lever with demonstrated effect is
+   training-pool size (scaling round) → Stage D / P6 expansion is the
+   binding investment.
