@@ -123,17 +123,24 @@ Tversky) on the identical frozen universe/holdout
 | V2S_tversky | 0.133 / 0.277 / 0.056 / 0.066 / 0.203 | **0.147** | 0.056–0.277 |
 
 Findings:
-1. **At n=5 the variant effect fully dissolves**: the 3-seed ordering
+1. **At n=5 the variant effect no longer stands out**: the 3-seed ordering
    (dualhead 0.167 > tversky 0.155) collapses to a 0.0003 difference in
    means. The apparent dualhead advantage was seed-luck, not a recipe
-   effect — confirming that at this data scale NO loss variant is
-   distinguishable from another.
+   effect. **Correction (Phase V P0): equal 5-seed means do NOT establish
+   statistical equivalence** — with per-variant spread of 3.2–4.9× and
+   n=5, no formal equivalence test is powered here; the correct reading is
+   "no variant distinguishable from another AT THIS DATA SCALE", which is
+   evidence of low detectability, not of equivalence.
 2. Seed spread (3.2–4.9× within variant) remains the dominant error term;
    best single run is still tversky s17 = 0.277, worst tversky s2026 = 0.056.
 3. Val-selected thresholds moved between seeds (0.4–0.7) with no
    correlation to holdout outcome — consistent with Spearman(val,holdout)
    ≈ 0.43 from the 12-run matrix; threshold selection remains unreliable.
 4. Consequence for SpartinaFM V4 decision: recipe levers (loss/head) are
-   exhausted at pilot scale; the only lever with demonstrated effect is
-   training-pool size (scaling round) → Stage D / P6 expansion is the
-   binding investment.
+   not distinguishable at pilot scale — **correction (Phase V P0): the
+   evidence supports PRIORITIZING data expansion, it does not establish
+   data as the only possible improvement mechanism.** Larger training
+   pools are the lever with demonstrated effect (scaling round), but
+   recipe/resolution/representation levers were only tested at a data
+   scale too small to detect their effect; they may re-emerge once data
+   support increases (see Workstream I hypotheses H1–H8).

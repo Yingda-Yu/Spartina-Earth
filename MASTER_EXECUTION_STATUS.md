@@ -1,5 +1,19 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
+## PHASE V EXECUTION (updated 2026-12-05 — P0 corrections done; Stage D A1/A2 executing)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction). HEAD at Phase V start: `e4e8baf`. Owner has APPROVED the 185-cell Stage D acquisition proposal (≈957 products), supplementary acquisition within cumulative 300-unit / 2,000-product / 100-GB limits, and continuous execution of workstreams A–I.
+
+### Phase V P0 — verification + bounded corrections (2026-12-05)
+- Verified: HEAD `e4e8baf` matches task document; PR #22 state OPEN; Phase IV artifacts read (verified baseline JSON, integrity report, V3 shortlist, scaling V2, V2 baseline 16-row CSV, D1 Prithvi audit, management registry, international dataset registry, SpartinaFM gap docs).
+- Six Owner-required corrections applied (bounded, non-blocking):
+  1. "12.6 GB / 100 GB = 12.6%, not 1.3%" — no occurrence of "1.3%" found anywhere in the repo; all committed artifacts (shortlist JSON `ceiling_utilization_pct`, dashboard) already state 12.6%. The 1.3% figure existed only in chat-level prose, never in committed files. No file change needed.
+  2. Equal 5-seed means ≠ statistical equivalence — corrected in CLASS_IMBALANCE_ANALYSIS.md (B3 findings) and in the Phase IV block below; n=5 with 3–5× spread is unpowered for equivalence.
+  3. High CKA ≠ representation sufficiency — caveat added to PHASE_III_FINAL_SCIENTIFIC_REPORT.md headline (the verified-baseline JSON already carried it).
+  4. Evidence supports prioritizing data expansion, not "data is the only mechanism" — corrected in CLASS_IMBALANCE_ANALYSIS.md finding 4 and MASTER line; recipe/resolution levers merely undetectable at pilot scale.
+  5. Spatial cells ≠ independent ecological sites — caveat added to DATASET_SCALING_ANALYSIS.md §4.1 (isolation semantics); Phase V scaling will report cell counts AND ecological-site-cluster counts.
+  6. Management project area ≠ treated Spartina area — semantic caveat added to MANAGEMENT_INTERNATIONAL_REGISTRY.md (approval areas bound footprint only; approval date ≠ treatment date).
+
 ## PHASE IV EXECUTION (updated 2026-12-04 — P0 audit PASS; C1/D1/A1/G1/F4 executed; B3 running)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged). Baseline verified at `df10ddc`; Phase IV commits `417296c`, `a1aef24`, `2bc955b`.
@@ -19,7 +33,7 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged). Baseline v
 - **H1 international dataset survey**: delegated background agent, in progress.
 
 ### B3 5-seed stability COMPLETE (2026-12-04, GPU 4)
-- Seeds 7/123 added to dualhead + tversky (16 rows in `V2_BASELINE_RESULTS.csv`, same frozen dataset/split checksums). **At n=5 the variant effect fully dissolves: both variants converge to mean 0.147** (dualhead 0.074–0.240; tversky 0.056–0.277). The 3-seed dualhead advantage was seed luck; recipe levers are exhausted at pilot scale → data (Stage D/P6) is the binding investment. Analysis appended to CLASS_IMBALANCE_ANALYSIS.md.
+- Seeds 7/123 added to dualhead + tversky (16 rows in `V2_BASELINE_RESULTS.csv`, same frozen dataset/split checksums). **At n=5 the variant effect no longer stands out: both variants converge to mean 0.147** (dualhead 0.074–0.240; tversky 0.056–0.277). Equal means ≠ statistical equivalence (n=5, spread 3–5×; unpowered). The 3-seed dualhead advantage was seed luck; recipe levers are not distinguishable at pilot scale → evidence supports **prioritizing** data (Stage D/P6) as the binding investment, without claiming data is the only possible improvement mechanism. Analysis appended to CLASS_IMBALANCE_ANALYSIS.md.
 
 ### H1 international dataset survey COMPLETE
 - 11 public datasets catalogued (`docs/data/INTERNATIONAL_SALTMARSH_DATASETS_H1.json`); top candidates for independent out-of-China eval: Worthington 2020 global 10 m tidal marsh (CC-BY), NOAA C-CAP 30 m multi-epoch (public domain), ORNL CONUS 2020 10 m. All generic saltmarsh/tidal-marsh (no species-level Spartina attribute); US Atlantic/Gulf most S. alterniflora-specific; McOwen 2017 non-commercial; "Tuanvu OOD" reference unverifiable — recorded as such.

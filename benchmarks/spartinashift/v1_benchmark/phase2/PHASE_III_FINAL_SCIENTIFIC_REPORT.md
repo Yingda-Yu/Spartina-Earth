@@ -15,13 +15,19 @@ now measured from five independent directions, is:
 
 > **Positive-support scarcity (C) is the primary binding constraint;
 > label-source disagreement (B) is co-limiting but manageable in
-> supervision design. Representation quality is NOT the bottleneck:
-> sensors already align (CKA 0.95+), pretrained embeddings add nothing
-> (AnySat pretrained ≈ random; Prithvi at base rate), and within-pool
-> scaling from 2→8 positive cells yields no transfer gain. SpartinaFM
-> architecture work remains correctly frozen; the single
-> highest-value next action is the Owner-approved pilot acquisition
-> (83-unit manifest ready).**
+> supervision design. Representation quality is NOT the observed
+> bottleneck AT THIS DATA SCALE: sensors already align (CKA 0.95+),
+> pretrained embeddings add nothing (AnySat pretrained ≈ random; Prithvi
+> at base rate), and within-pool scaling from 2→8 positive cells yields
+> no transfer gain. **Correction (Phase V P0): high CKA does not
+> establish representation sufficiency** — CKA measures similarity of
+> representation geometry, not whether species-discriminative information
+> is present and decodable; a high-CKA representation may still lack
+> Spartina-specific signal. SpartinaFM architecture work remains
+> correctly frozen at this stage; the single
+> highest-value next action is the Owner-approved data expansion
+> (Stage D), while representation hypotheses are re-tested after data
+> expansion (Workstream I H4/H5).**
 
 ## 2. Evidence by workstream (all run-ID traceable)
 

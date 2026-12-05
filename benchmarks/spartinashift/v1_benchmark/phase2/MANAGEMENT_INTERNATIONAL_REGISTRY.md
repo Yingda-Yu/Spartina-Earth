@@ -94,3 +94,13 @@ acquisition, not yet requested — Owner gate applies).
 
 Treatment polygons remain unpublished (project-level geometry only);
 zone-level attribution for M4 is feasible via the public NNR boundary.
+
+**Semantic caveat (Phase V P0 correction): approved project area is NOT
+the treated Spartina area.** The M3/M4 figures above are project-approval
+areas from the批复 documents — they bound the project footprint, not the
+Spartina-covered area actually treated at treatment time, nor the area
+where Spartina was actually removed (project areas include native-vegetation
+zones, tidal flats, and replanting areas such as M4's 1,508 ha). Approval
+dates are likewise not treatment dates. Any before/after ecological
+comparison (G2/G4) must derive treated footprint from observation evidence
+or published implementation records, never from the approval totals.

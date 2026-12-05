@@ -117,6 +117,16 @@ pilot-83 acquisition (414/414 QA PASS; registry V2 pool P7_PILOT83_LANDED).
   audit); the 250 m buffer rule is satisfied by construction. Holdout
   cells are disjoint from every training subset at every k by the frozen
   cell-level split. No P3/P4/P5 contact; P2 used for early stopping only.
+- **Correction (Phase V P0): spatial cells are not automatically
+  independent ecological sites.** A 10 km CNA cell is an acquisition
+  and evaluation tile; adjacent/contiguous cells may belong to the same
+  continuous marsh system (e.g. Yancheng-type complexes tracked via
+  `complex_id` in the spatial-support report), so "k cells" overstates
+  the count of independent ecological sites wherever cells share one
+  patch system. Grid-level isolation prevents pixel leakage but NOT
+  ecological-site duplication. Phase V scaling (B1) therefore reports
+  both cell counts and independent ecological-site-cluster counts, and
+  site-cluster bootstrap CIs replace naive cell bootstrap.
 
 ## 4.2 V2 fixed-holdout results (2026-12-03, k = 5/10/20/50 × 3 seeds)
 
