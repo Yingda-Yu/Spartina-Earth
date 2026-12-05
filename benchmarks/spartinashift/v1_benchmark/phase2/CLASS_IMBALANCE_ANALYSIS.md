@@ -144,3 +144,78 @@ Findings:
    recipe/resolution/representation levers were only tested at a data
    scale too small to detect their effect; they may re-emerge once data
    support increases (see Workstream I hypotheses H1–H8).
+
+## C2 supervision-design comparison (Phase V)
+
+Bounded label-noise-aware supervision round (2026-12-06) on the EXISTING
+pilot83 data — no new data, nothing re-split. Pool/holdout/val identical
+to the V2 matrix (66 train cells / 172 items; freeze `0a064242…`,
+dataset_checksum `329ad2d7…`, split_checksum `a752e6a5…` — asserted at
+runtime against the `V2S_dualhead_s42` run config); recipe identical to
+`V2S_dualhead` (U-Net resnet18 dual head CMSA+GEODATA_2020, balanced
+sampling, bce_w pos_weight 29.396, 40 epochs / patience 8, P2 val sweep
+0.30–0.70 frozen per run, holdout also at thr 0.5); seeds 42/17/2026.
+12 runs, one idle shared GPU (GPU 4), 50.5 min total, no crashes;
+summaries + checkpoints in `work/experiments_phase3/c2_supervision/`,
+rows in `C2_SUPERVISION_DESIGN_RESULTS.csv`.
+
+Supervision maps come from the frozen pilot83 label supports (10 sources
+landed on EVERY training cell, panel and pilot legs alike, on the shared
+30 m adapter grid): `C2_conf_weight` weights each supervised pixel by
+(# sources whose binary mask equals the training target)/10;
+`C2_disagree_mask` excludes pixels with agreement < 5/10 from the loss
+(mask, not relabel); `C2_soft` trains a single head on the pixel-wise
+mean positive fraction over the 9 modern sources (geodata-1990 era row
+excluded) with the bce_w pos_weight convention generalized to soft
+targets (w = t·pw + (1−t)). Out of scope for this bounded round, recorded
+not run: multi-head-per-source and latent supervision — both confound the
+supervision comparison with head-count/representation changes, and Phase
+IV gives no power to detect their effect at n=3 (deferred to a
+larger-data round, Workstream I).
+
+| variant | pooled holdout IoU per seed 42/17/2026 (thr 0.5 in parens) | mean | range |
+|---|---|---|---|
+| C2_dualhead (anchor) | 0.297 (0.258) / 0.225 (0.233) / 0.116 (0.129) | **0.213** | 0.116–0.297 |
+| C2_conf_weight | 0.057 (0.055) / 0.063 (0.062) / 0.039 (0.039) | 0.053 | 0.039–0.063 |
+| C2_disagree_mask | 0.030 (0.031) / 0.057 (0.072) / 0.129 (0.144) | 0.072 | 0.030–0.129 |
+| C2_soft | 0.005 (0.007) / 0.007 (0.004) / 0.006 (0.007) | 0.006 | 0.005–0.007 |
+
+Findings:
+1. **Anchor reproduction is within seed-noise scale, not bit-exact**:
+   C2_dualhead 0.116–0.297 (mean 0.213) vs the V2 row 0.096–0.240
+   (3-seed mean 0.167, 5-seed 0.147) — ranges overlap and per-seed values
+   differ (GPU nondeterminism; git `becb512` vs `4ae2be4`). The anchor
+   behaves like the same recipe, not the same run.
+2. **With n=3, no variant is distinguishable beyond seed noise** — the
+   standing discipline applies doubly here: within-variant spread in the
+   V2/B3 rounds was 3.2–4.9× (V2S_tversky spanned 0.056–0.277 across 5
+   seeds), i.e. larger than every between-variant gap except soft. In
+   THIS round conf_weight (0.039–0.063) and disagree_mask (0.030–0.129)
+   sit below the anchor's range, but a 5-seed extension is required
+   before any ranking claim; the correct reading is "no C2 supervision
+   lever shows a detectable improvement over the dualhead anchor at this
+   data scale".
+3. **disagree_mask is empirically a near-no-op on this pool**: pooled
+   over head-a supervision, only 0.74% of supervised pixels have
+   agreement < 5/10 (cross-source disagreement concentrates at 7–9/10
+   near positive boundaries); its 3-seed spread straddles conf_weight's,
+   consistent with seed noise dominating a ~0.7% intervention.
+4. **C2_soft failed consistently in all 3 seeds** (all ≤ 0.007, 20–60×
+   below every other variant's worst seed; early stopping fired at
+   ~epoch 13–15 each time). This is a uniform direction, not a ranked
+   win — mechanistic account: the mean-fraction target carries only
+   ~0.029 positive mass over the soft domain (2.85% of pixels ≥ 0.5), so
+   the BCE-optimal logit for a typical conflict pixel is strongly
+   negative and predicted probabilities fall below every swept threshold
+   at transfer. A reformulated soft target (renormalization or a
+   min-fraction rule) would need its own bounded round; the current form
+   is recorded as failed-as-specified.
+5. **Selection machinery unchanged**: frozen-threshold vs thr-0.5 pooled
+   IoU differs by ≤ 0.04 in 12/12 runs; Spearman(val, holdout) = 0.47
+   (n=12) — P2 val ranking still does not predict holdout ranking.
+6. **Operational consequence**: consistent with the V2/B3 conclusion —
+   at pilot83 data scale, supervision-design levers (weighting, masking,
+   soft targets) do not beat the plain dualhead recipe; the binding
+   constraint remains label/data support, and C2 levers should be
+   revisited only once data expansion (Stage D / P6) changes the
+   detectability budget.
