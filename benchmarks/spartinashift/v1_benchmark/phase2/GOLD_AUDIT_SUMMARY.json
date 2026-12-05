@@ -1,0 +1,15 @@
+{
+ "buffer_m": 300.0,
+ "old_conflicts": {
+  "RESERVE_CONFLICT": 13,
+  "SPATIAL_OVERLAP (test)": 1,
+  "SPATIAL_OVERLAP (train)": 14,
+  "SPATIAL_OVERLAP (validation)": 2
+ },
+ "n_new_candidates": 30,
+ "new_candidate_lat_range": [
+  15.815527,
+  40.514233
+ ],
+ "min_dist_to_panel_footprint_m": 4865
+}

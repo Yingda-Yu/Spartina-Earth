@@ -1,0 +1,14 @@
+record_id,verification_status,region,province,treatment_date,treatment_geometry,treatment_method,source_url,original_document,evidence_quality,license,notes
+# MANAGEMENT EVENTS LEDGER V1 - schema v1.0 (2026-11-29)
+# PURPOSE: database of Spartina alterniflora治理 (eradication/management) events for Track H (Management-Shift).
+# ADMISSION RULE (per PHASE I mandate): a record enters with verification_status=VERIFIED_EVENT only when
+#   (1) treatment DATE is documented in a primary source,
+#   (2) treatment GEOMETRY (extent/location) is documented,
+#   (3) evidence quality satisfies the Track H protocol.
+# Records failing (1)-(3) stay CANDIDATE_UNVERIFIED and NEVER enter Track H.
+# CURRENT STATE: zero VERIFIED_EVENT rows (Track H remains BLOCKED - honest status).
+# CANDIDATES below are widely reported treatment programs WITHOUT verified primary documents;
+# every field that cannot be publicly verified is TODO_VERIFY. Nothing here may be cited as fact.
+M001,CANDIDATE_UNVERIFIED,Fujian,TODO_VERIFY,TODO_VERIFY,TODO_VERIFY,mechanical+chemical (program-level TODO_VERIFY),TODO_VERIFY,TODO_VERIFY,MISSING,UNKNOWN,Fujian coastal Spartina eradication program - primary documents not yet collected
+M002,CANDIDATE_UNVERIFIED,Zhejiang,TODO_VERIFY,TODO_VERIFY,TODO_VERIFY,mechanical+follow-up (program-level TODO_VERIFY),TODO_VERIFY,TODO_VERIFY,MISSING,UNKNOWN,Zhejiang coastal Spartina treatment program - primary documents not yet collected
+M003,CANDIDATE_UNVERIFIED,Jiangsu,TODO_VERIFY,TODO_VERIFY,TODO_VERIFY,TODO_VERIFY,TODO_VERIFY,TODO_VERIFY,MISSING,UNKNOWN,Jiangsu Yancheng/Nantong coastal Spartina program - primary documents not yet collected

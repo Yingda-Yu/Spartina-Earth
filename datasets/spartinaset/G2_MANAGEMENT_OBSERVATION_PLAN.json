@@ -1,0 +1,215 @@
+{
+  "product": "SPARTINASET_G2_MANAGEMENT_OBSERVATION_PLAN",
+  "workstream": "Phase V G2 (management before/after observation)",
+  "purpose": "Prepared post-treatment add-on acquisition batch for the two G1-VERIFIED management events (M3 Chongming N-coast, M4 Jiuduansha NNR), enabling archive-consistent before/after comparison against the landed pilot83 2020 baselines. PREPARATION ONLY: no GEE task is submitted from this plan.",
+  "status": "PREPARED_NOT_SUBMITTED",
+  "submission_gate": "Submission waits until Stage D selection + export completes; no overlapping GEE sessions (Stage D selection is running as of 2026-12-06 and must not be disturbed). Owner approval is required before this plan becomes a submitted batch.",
+  "management_events": [
+    {
+      "entry_id": "M3",
+      "name": "Chongming north-coast wetland Spartina integrated control project",
+      "region": "Shanghai Chongming north-coast tidal flat (崇启大桥→六滧港)",
+      "registry_source": "benchmarks/spartinashift/v1_benchmark/phase2/MANAGEMENT_INTERNATIONAL_REGISTRY.md (G1 verification table 2026-12-04) + MANAGEMENT_INTERNATIONAL_REGISTRY.csv",
+      "document": "沪绿容〔2024〕149号 — 关于崇明北沿湿地互花米草综合防治工程实施方案的批复 (shanghai.gov.cn)",
+      "approval_date": "2024-04-11",
+      "printed_date": "2024-04-15",
+      "approved_area_ha_total": 4408,
+      "approved_area_breakdown": "刈割+围淹 4,231.03 + 翻耕深埋 327.29 + 管袋覆盖遮荫 225.33 + 挖根清除 22.37 ha",
+      "verification_status": "G1-VERIFIED (areas exact-match registry)"
+    },
+    {
+      "entry_id": "M4",
+      "name": "Jiuduansha Wetland NNR Spartina treatment project",
+      "region": "Shanghai Jiuduansha National Nature Reserve (江亚南沙/上沙/中下沙)",
+      "registry_source": "benchmarks/spartinashift/v1_benchmark/phase2/MANAGEMENT_INTERNATIONAL_REGISTRY.md (G1 verification table 2026-12-04) + MANAGEMENT_INTERNATIONAL_REGISTRY.csv",
+      "document": "沪绿容〔2024〕117号 — 上海市九段沙湿地国家级自然保护区互花米草治理项目实施方案的批复 (lhsr.sh.gov.cn PDF)",
+      "approval_date": "2024-03-19",
+      "printed_date": "2024-03-26",
+      "approved_area_ha_total": 7161,
+      "approved_area_breakdown": "刈割+围淹 ≈1,562 + 药剂(高效盖草能 ≈3,123 / 抗米净 ≈2,476) ha; replanting 1,508 ha",
+      "verification_status": "G1-VERIFIED (areas exact-match registry)"
+    }
+  ],
+  "semantic_caveats": {
+    "approved_area_vs_treated_area": "Approved project area is NOT the treated Spartina area (Phase V P0 correction). The M3/M4 areas are project-approval areas from the 批复 documents — they bound the project footprint, not the Spartina-covered area actually treated, nor the area where Spartina was actually removed (project areas include native-vegetation zones, tidal flats, and replanting areas such as M4's 1,508 ha).",
+    "approval_date_vs_treatment_date": "Approval dates (M3 2024-04-11, M4 2024-03-19) are NOT treatment dates; actual treatment happened in implementation phases after approval.",
+    "treatment_polygons": "Treatment polygons remain unpublished (project-level geometry only); zone-level attribution for M4 is feasible via the public NNR boundary. No artificial treatment boundaries are created.",
+    "evidence_use_rule": "G2/G3 analyses use only verified evidence (Phase I admission rule: an event enters the ledger as VERIFIED_EVENT only with a real treatment footprint — polygon or authoritative point + method + date; M3/M4 are recorded as candidates, not verified). Any before/after ecological comparison must derive treated footprint from observation evidence or published implementation records, never from the approval totals."
+  },
+  "rules": {
+    "acquisition_years_post_treatment": [
+      2024,
+      2025
+    ],
+    "phenology_window_doy": [
+      260,
+      320
+    ],
+    "conventions_source": "pilot83 conventions copied verbatim (except years) from work/spartinaset/pilot/plan/PILOT83_S2_ACQUISITION_PLAN.json rules and PILOT83_S1_PAIRING_LEDGER.json rules, produced by scripts/benchmarks/spartinashift/build_spartinaset_pilot_plan.py (v0.2 Phase D/G rule set; thresholds never widened)",
+    "s2_plan_rules": {
+      "years": [
+        2024,
+        2025
+      ],
+      "phenology_window_doy": [
+        260,
+        320
+      ],
+      "tertiles": [
+        {
+          "name": "EARLY",
+          "doy_min": 260,
+          "doy_max": 279,
+          "preferred_center_doy": 269
+        },
+        {
+          "name": "MID",
+          "doy_min": 280,
+          "doy_max": 299,
+          "preferred_center_doy": 289
+        },
+        {
+          "name": "LATE",
+          "doy_min": 300,
+          "doy_max": 320,
+          "preferred_center_doy": 310
+        }
+      ],
+      "max_datatakes_per_cell_year": 3,
+      "one_event_per_tertile": true,
+      "no_cross_tertile_borrowing": true,
+      "composite": "same-datatake ordered union; no cross-date",
+      "scene_cloud_max": 0.3,
+      "required_bands_for_observed_mask": [
+        "B2",
+        "B3",
+        "B4",
+        "B8"
+      ],
+      "actual_mask_gate": 0.95,
+      "valid_qa_policy_preserved_for_export": "s2_scl_qa_v1_1",
+      "nominal_geometry_role": "discovery_prefilter_only",
+      "within_tertile_rank": [
+        "cloud_fraction asc",
+        "|doy - tertile_center| asc",
+        "event_id asc"
+      ],
+      "label_independent": true,
+      "threshold_relaxation_forbidden": true
+    },
+    "s1_pairing_rules": {
+      "primary_gap_days_max": 7,
+      "sensitivity_gap_days_frozen": 14,
+      "sensitivity_usage": "predeclared sensitivity tier only; never back-fills the primary view",
+      "mode": "IW",
+      "polarization": "VV+VH",
+      "validity_token": "s1_dualpol_valid_v2",
+      "actual_mask_gate": 0.95,
+      "asc_desc_preserved": true,
+      "relative_orbit_preserved": true,
+      "pass_fusion": "FORBIDDEN",
+      "gap_convention": "absolute difference of UTC calendar dates",
+      "simultaneous_token_requires_gap_zero": true,
+      "rank": [
+        "min |gap| among gate-passing candidates",
+        "higher actual observed fraction",
+        "ASC before DESC",
+        "deterministic source id"
+      ]
+    },
+    "s1_pairing_rule_text": "per selected S2 event, the ASC/DESC pairing scan with primary <= 7 d and s1_dualpol_valid_v2 actual-mask gate >= 0.95 -- the exact v0.2 Phase G rule set",
+    "label_independent": true,
+    "threshold_relaxation_forbidden": true
+  },
+  "cells": [
+    {
+      "cell_id": "CNA10K-R00348-C00155",
+      "event": "M3",
+      "role": "Chongming N-coast post-treatment observation; pre-treatment 2020 baseline landed (pilot83, QA PASS)",
+      "area_km2": 27.97
+    },
+    {
+      "cell_id": "CNA10K-R00348-C00156",
+      "event": "M3",
+      "role": "Chongming N-coast post-treatment observation; pre-treatment 2020 baseline landed (pilot83, QA PASS)",
+      "area_km2": 15.52
+    },
+    {
+      "cell_id": "CNA10K-R00348-C00157",
+      "event": "M3",
+      "role": "Chongming N-coast post-treatment observation; pre-treatment 2020 baseline landed (pilot83, QA PASS)",
+      "area_km2": 6.68
+    },
+    {
+      "cell_id": "CNA10K-R00341-C00158",
+      "event": "M4",
+      "role": "Jiuduansha-adjacent post-treatment observation; pre-treatment 2020 baseline landed (pilot83, QA PASS)",
+      "area_km2": 6.56
+    },
+    {
+      "cell_id": "CNA10K-R00342-C00158",
+      "event": "M4",
+      "role": "Jiuduansha-adjacent post-treatment observation; pre-treatment 2020 baseline landed (pilot83, QA PASS)",
+      "area_km2": 7.93
+    }
+  ],
+  "baseline_note": "Pre-treatment 2020 baselines already landed (pilot83 products, QA PASS) for all 5 cells; this plan adds post-treatment 2024/2025 observations only.",
+  "budget": {
+    "basis": "pilot83 landed actuals: 414 products / 80 cells = 5.17 products/cell; 13.19 MB/product (reused exactly as in STAGE_D_ACQUISITION_MANIFEST.json central estimate)",
+    "n_cells": 5,
+    "n_years": 2,
+    "n_cell_years": 10,
+    "est_products_central": 52,
+    "est_products_upper_bound_slots": 60,
+    "est_bytes_central": 719197307,
+    "est_gb_central": 0.67,
+    "est_gb_central_rounded_task_stated": 0.7,
+    "ceiling_phase_v_cumulative": {
+      "units": 300,
+      "products": 2000,
+      "bytes_gb": 100
+    },
+    "stage_d_batch": {
+      "n_units": 183,
+      "est_products_central": 947,
+      "est_products_upper_bound_slots": 1098,
+      "est_bytes_central": 13097689415,
+      "est_gb_central": 12.2,
+      "source": "datasets/spartinaset/STAGE_D_ACQUISITION_MANIFEST.json budget block (frozen 2026-12-05)"
+    },
+    "combined_with_stage_d": {
+      "n_units": 188,
+      "est_products_central": 999,
+      "est_products_upper_bound_slots": 1158,
+      "est_gb_central": 12.87,
+      "ceiling_utilization_pct_units": 62.7,
+      "ceiling_utilization_pct_products": 50.0,
+      "ceiling_utilization_pct_products_upper_bound": 57.9,
+      "ceiling_utilization_pct_bytes": 12.9,
+      "fits_within_ceiling": true,
+      "verification_note": "combined Stage D + G2 stays inside all three Phase V cumulative ceilings (units 188/300, products 999/2000 central and 1158/2000 upper bound, bytes ~12.9/100 GB); upper bound assumes 6 products per cell-year (3 S2 slots + 3 S1 primary pairs), still < 2000"
+    }
+  },
+  "provenance": {
+    "registry_md_sha256": "70abd04d002041ef5c9bbb854b8ac3704fe9ae210f8b19bdde9f21bb198ea147",
+    "registry_csv_sha256": "f9778e5d3009daa7db2dcf78a2da63351f2a28a082ce44a1c78395640cb2122a",
+    "registry_csv_note": "checked-in phase2 CSV currently contains only the header + M1 row (702 bytes); M3/M4 row content is cited from the G1 verification table in the companion .md (MISSING-in-CSV recorded per integrity rules, not guessed)",
+    "stage_d_manifest_sha256": "0dbb7caa8bfb422f40267f178b591fff0a294912484dfaa0a148c1c31cb34d0f",
+    "pilot83_s2_plan_sha256": "111998a69a6d5ef6192aa6b2d280f09ff7e21a50f0883693ffeb1d5a459756fe",
+    "pilot83_s1_ledger_sha256": "e61e2eb6bfc99b0573446b74dc8aac0311f9546ef8df934fd726f20462d118ed",
+    "pilot83_actuals_source": "benchmarks/spartinashift/v1_benchmark/phase2/PILOT83_FINAL_INTEGRITY_REPORT.md (414/414 products landed, QA PASS) + STAGE_D manifest budget note (5.17 products/cell, 13.19 MB/product)",
+    "management_registry": "benchmarks/spartinashift/v1_benchmark/phase2/MANAGEMENT_INTERNATIONAL_REGISTRY.{md,csv}"
+  },
+  "plan_csv": "datasets/spartinaset/g2_management_observation_plan.csv",
+  "cell_ids": [
+    "CNA10K-R00348-C00155",
+    "CNA10K-R00348-C00156",
+    "CNA10K-R00348-C00157",
+    "CNA10K-R00341-C00158",
+    "CNA10K-R00342-C00158"
+  ],
+  "generated_utc": "2026-12-05T17:16:13.975671+00:00",
+  "git_commit": "344565d2a18e7c2162e300d0521c2afd1073eade",
+  "plan_csv_sha256": "a33ed70af04e4759bc419ae4af086e0752f0e0effe777a2adc4b750522a4444f",
+  "document_checksum": "36fcb13ef8242f0406a5e8baf16a694d6fe0b99fcf210b66b6129b4ddb9fce62"
+}

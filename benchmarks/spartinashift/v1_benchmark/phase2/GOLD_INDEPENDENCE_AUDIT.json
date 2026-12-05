@@ -1,0 +1,247 @@
+{
+ "generated_utc": "2026-11-30T09:33:46.225394+00:00",
+ "rule": ">=4.9 km to any panel footprint; disjoint from Reserve membership and split membership",
+ "sites": [
+  {
+   "slot": "N2-1",
+   "cell_id": "CNA10K-R00188-C00050",
+   "min_dist_to_panel_km": 143.457,
+   "min_dist_to_reserve_center_km": 354.727,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-2",
+   "cell_id": "CNA10K-R00250-C00120",
+   "min_dist_to_panel_km": 156.325,
+   "min_dist_to_reserve_center_km": 342.918,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-3",
+   "cell_id": "CNA10K-R00305-C00157",
+   "min_dist_to_panel_km": 31.791,
+   "min_dist_to_reserve_center_km": 62.965,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-4",
+   "cell_id": "CNA10K-R00350-C00144",
+   "min_dist_to_panel_km": 54.489,
+   "min_dist_to_reserve_center_km": 86.741,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-5",
+   "cell_id": "CNA10K-R00415-C00139",
+   "min_dist_to_panel_km": 97.081,
+   "min_dist_to_reserve_center_km": 118.139,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-6",
+   "cell_id": "CNA10K-R00442-C00141",
+   "min_dist_to_panel_km": 77.886,
+   "min_dist_to_reserve_center_km": 262.461,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-7",
+   "cell_id": "CNA10K-R00188-C00046",
+   "min_dist_to_panel_km": 123.285,
+   "min_dist_to_reserve_center_km": 349.102,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-8",
+   "cell_id": "CNA10K-R00252-C00122",
+   "min_dist_to_panel_km": 128.191,
+   "min_dist_to_reserve_center_km": 370.276,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-9",
+   "cell_id": "CNA10K-R00308-C00152",
+   "min_dist_to_panel_km": 14.177,
+   "min_dist_to_reserve_center_km": 42.538,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-10",
+   "cell_id": "CNA10K-R00375-C00132",
+   "min_dist_to_panel_km": 22.09,
+   "min_dist_to_reserve_center_km": 22.252,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-11",
+   "cell_id": "CNA10K-R00418-C00136",
+   "min_dist_to_panel_km": 134.691,
+   "min_dist_to_reserve_center_km": 150.475,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-12",
+   "cell_id": "CNA10K-R00440-C00124",
+   "min_dist_to_panel_km": 116.24,
+   "min_dist_to_reserve_center_km": 116.24,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-13",
+   "cell_id": "CNA10K-R00189-C00048",
+   "min_dist_to_panel_km": 123.623,
+   "min_dist_to_reserve_center_km": 341.187,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-14",
+   "cell_id": "CNA10K-R00253-C00124",
+   "min_dist_to_panel_km": 108.386,
+   "min_dist_to_reserve_center_km": 392.469,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-15",
+   "cell_id": "CNA10K-R00309-C00158",
+   "min_dist_to_panel_km": 36.098,
+   "min_dist_to_reserve_center_km": 36.098,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-16",
+   "cell_id": "CNA10K-R00377-C00135",
+   "min_dist_to_panel_km": 20.298,
+   "min_dist_to_reserve_center_km": 20.298,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-17",
+   "cell_id": "CNA10K-R00439-C00137",
+   "min_dist_to_panel_km": 84.199,
+   "min_dist_to_reserve_center_km": 212.85,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-18",
+   "cell_id": "CNA10K-R00442-C00127",
+   "min_dist_to_panel_km": 149.984,
+   "min_dist_to_reserve_center_km": 149.984,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-19",
+   "cell_id": "CNA10K-R00189-C00046",
+   "min_dist_to_panel_km": 113.909,
+   "min_dist_to_reserve_center_km": 338.845,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-20",
+   "cell_id": "CNA10K-R00253-C00121",
+   "min_dist_to_panel_km": 127.242,
+   "min_dist_to_reserve_center_km": 367.304,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-21",
+   "cell_id": "CNA10K-R00163-C00068",
+   "min_dist_to_panel_km": 456.369,
+   "min_dist_to_reserve_center_km": 645.105,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-22",
+   "cell_id": "CNA10K-R00222-C00052",
+   "min_dist_to_panel_km": 14.185,
+   "min_dist_to_reserve_center_km": 31.322,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-23",
+   "cell_id": "CNA10K-R00275-C00148",
+   "min_dist_to_panel_km": 130.29,
+   "min_dist_to_reserve_center_km": 174.762,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-24",
+   "cell_id": "CNA10K-R00330-C00152",
+   "min_dist_to_panel_km": 71.303,
+   "min_dist_to_reserve_center_km": 101.517,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-25",
+   "cell_id": "CNA10K-R00383-C00125",
+   "min_dist_to_panel_km": 71.42,
+   "min_dist_to_reserve_center_km": 100.019,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-26",
+   "cell_id": "CNA10K-R00448-C00144",
+   "min_dist_to_panel_km": 112.308,
+   "min_dist_to_reserve_center_km": 319.067,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-27",
+   "cell_id": "CNA10K-R00200-C00042",
+   "min_dist_to_panel_km": 14.145,
+   "min_dist_to_reserve_center_km": 224.682,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-28",
+   "cell_id": "CNA10K-R00223-C00052",
+   "min_dist_to_panel_km": 9.867,
+   "min_dist_to_reserve_center_km": 29.603,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-29",
+   "cell_id": "CNA10K-R00275-C00147",
+   "min_dist_to_panel_km": 122.001,
+   "min_dist_to_reserve_center_km": 172.741,
+   "in_split_cells": false,
+   "in_reserve": false
+  },
+  {
+   "slot": "N2-30",
+   "cell_id": "CNA10K-R00334-C00147",
+   "min_dist_to_panel_km": 122.965,
+   "min_dist_to_reserve_center_km": 152.682,
+   "in_split_cells": false,
+   "in_reserve": false
+  }
+ ],
+ "all_independent": true
+}

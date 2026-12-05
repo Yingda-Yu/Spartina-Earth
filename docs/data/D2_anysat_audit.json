@@ -1,0 +1,71 @@
+{
+  "audit": "D2_AnySat_readiness_audit",
+  "generated_utc": "2026-12-06",
+  "checkpoint": {
+    "repo": "gastruc/AnySat (torch.hub entrypoint `anysat`; weights hosted at huggingface.co/g-astruc/AnySat)",
+    "hub_commit_pinned": "UNRECORDED at download time (torch.hub main-branch archive; clone carries no .git). Local clone hubconf.py sha256 d3c53acdd3da9c736277f973630c9f410457c2a38a40ee58b6b2c572d254ead8 is byte-identical to upstream main commit 5f6f475e1a22ce5e3a56a5b18f4ed6d24eca2a4a (2025-10-16, checked 2026-12-06) - no entrypoint drift detected.",
+    "sha256": "ce1246527a28bade624048c448a1fa473ca85791b998f562ce2bcc3dcac93d4f",
+    "bytes": 503756453,
+    "load_exact": true,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "n_tensors": 418,
+    "params": 125905447,
+    "embed_dim": 768,
+    "license": "MIT (code repo, Copyright (c) 2023 Damien ROBERT; weights MIT per official release)"
+  },
+  "official_source": {
+    "torch_hub_entry": "torch.hub.load('gastruc/AnySat', 'anysat', flash_attn=False, pretrained=True)",
+    "hazard_recorded": "hub entrypoint defaults to pretrained=False; the Phase II FM01 first pass omitted the flag and ran a random encoder (PHASE_II_INTEGRITY_CLOSURE item 5). All reruns must pass pretrained=True.",
+    "weights_url": "https://huggingface.co/g-astruc/AnySat/resolve/main/models/AnySat.pth",
+    "weights_loaded_from": "/data/yingda/.cache/torch/hub/checkpoints/AnySat.pth",
+    "code_clone": "/data/yingda/.cache/torch/hub/gastruc_AnySat_main",
+    "vendored_copy_in_repo": "NONE (no AnySat files under the repository tree)",
+    "attention_fallback": "flash_attn=False official non-flash fallback (mathematically equivalent attention); flash-attn not installable for our torch build - recorded in FM01 compatibility matrix"
+  },
+  "schema_fit": {
+    "pretrained_modalities": ["s2 (10 bands @10 m)", "s1-asc/s1-des (VV,VH @10 m)", "l7 (6 bands @30 m)", "l8", "alos", "aerial/spot/naip", "modis"],
+    "s2_path": "PARTIAL (4/10 bands landed B2,B3,B4,B8; missing 6 zero-filled AFTER normalization -> DEGRADED input, metrics reported as such)",
+    "sar": "FULL (s1-asc VV/VH 2-ch; 30 m grid nearest-upsampled x3 to nominal 10 m so the extent invariant holds - documented degradation)",
+    "landsat_path": "FULL via l7 modality (B1..B5,B7 at 30 m native) - not exercised by FM01"
+  },
+  "input_contract": [
+    {"item": "s2 band schema", "requirement": "10 channels (B2,B3,B4,B5,B6,B7,B8,B8A,B11,B12) on the nominal 10 m grid", "ours": "S2 products land 4 bands (B2,B3,B4,B8) on the 30 m analysis grid via observed-mask + VALID mask", "verdict": "GAP", "evidence": "hubconf projector config in_channels=10; harness slots {B2:0,B3:1,B4:2,B8:6}, zero-fill"},
+    {"item": "S1 VV/VH", "requirement": "s1-asc 2 channels @10 m", "ours": "VV/VH 2-ch, 30 m x3 nearest upsample", "verdict": "COMPATIBLE", "evidence": "hubconf s1-asc in_channels=2; FM01 s1_asc variant ran end-to-end"},
+    {"item": "patch size 30 m", "requirement": "patch_size passed in meters; forward() divides by 10; multi-modality extent (px * res) must match; square inputs asserted", "ours": "patch_size=30 -> one patch token per 30 m analysis pixel; tiles zero-padded to 96x96 @10 m and cropped back", "verdict": "COMPATIBLE", "evidence": "hubconf forward asserts; harness PATCH_M=30, TILE_PX=96, UP=3"},
+    {"item": "normalization stats", "requirement": "user-side (data - mean)/std required (README L74); no canonical per-modality stats shipped through the hub path", "ours": "per-band z-score with train-pool stats computed from our train cells only", "verdict": "COMPATIBLE_BY_CONVENTION", "evidence": "README L74; dataset.compute_band_statistics; D2 probe deviation (single-sample stats) recorded"},
+    {"item": "temporal token handling", "requirement": "s2 projector is a temporal LTAE with T=367 DOY positions; `_dates` companion tensor of day-of-year (01/01=0)", "ours": "single-date T=1 with nominal DOY 274 from product metadata", "verdict": "GAP", "evidence": "hubconf 'T': 367, positional_encoding=True; README L74; multi-temporal capability unused in the frozen path"},
+    {"item": "validity handling", "requirement": "none prescribed upstream", "ours": "invalid pixels zeroed after normalization (observed-mask semantics), NaN->0", "verdict": "COMPATIBLE", "evidence": "harness x[:, ~valid]=0; probe valid_fraction 0.947"}
+  ],
+  "executed_evidence": {
+    "run": "D2_anysat_sanity_single_product",
+    "evidence_json": "work/experiments_phase3/D2_anysat_audit/d2_anysat_sanity_probe.json",
+    "gpu": "CUDA_VISIBLE_DEVICES=4 (RTX 3090), torch 2.5.1+cu118",
+    "sample": "CNA10K-R00344-C00157 / V02_R00344-C00157_S2_2020_E / CMSA_2020 (Shanghai), bands B2,B3,B4,B8, 383x394 @30 m, valid 94.7%",
+    "feature_shape": [768, 383, 394],
+    "all_finite": true,
+    "valid_px_std": 0.1942,
+    "valid_px_absmean": 0.1546,
+    "model_load_sec": 3.7,
+    "feature_extract_sec": 7.5,
+    "peak_gpu_MiB": 770.7,
+    "scope": "ONE frozen-feature extraction via phase2_fm_anysat.py conventions; NO retraining, NO FM01 suite rerun; Reserve cells untouched"
+  },
+  "negative_result_preservation": {
+    "conclusion": "AnySat pretrained ~ random init ~ base rate on pilot83 frozen transfer; stands as recorded",
+    "run_records": [
+      "work/experiments_phase2/FM01_anysat_pretrained/summary.json (git 10aa84a6; probe pooled IoU 0.0136 s1_asc / 0.0260 s2_degraded; seg head 0.0022 / 0.0053; val positive-cell AP 0.0436 / 0.0249)",
+      "work/experiments_phase2/FM01_anysat_pretrained_s1_asc/summary.json",
+      "work/experiments_phase2/FM01_anysat_pretrained_s2_degraded/summary.json",
+      "work/experiments_phase2/FM01_anysat/summary.json + FM01_anysat_s1_asc/summary.json + FM01_anysat_s2_degraded/summary.json (random-init cohort, git 962b0dff)"
+    ],
+    "csv_rows": [
+      "benchmarks/spartinashift/v1_benchmark/phase2/FOUNDATION_MODEL_RESULTS.csv rows FM01_anysat_pretrained_s1_asc (probe pooled IoU 0.0444, seg 0.0027) and FM01_anysat_pretrained_s2_degraded (probe 0.0361, seg 0.0059), corrective rerun git 1fb7ff9a; random-init cohorts 0.0112 / 0.0316",
+      "benchmarks/spartinashift/v1_benchmark/phase2/FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv row 'AnySat (base)'"
+    ],
+    "integrity_closure": "benchmarks/spartinashift/v1_benchmark/phase2/PHASE_II_INTEGRITY_CLOSURE.md item 5 (pretrained flag omission finding)",
+    "supplementary": "work/experiments_phase3/representation/rq_a_results.json (AnySat CKA probe failed with a matmul dimension mismatch; not re-attempted)"
+  },
+  "verdict": "TECHNICALLY_COMPATIBLE_DATA_BOUND",
+  "note": "Official checkpoint fully verified: weights sha256 matches the value recorded at the FM01 corrective rerun (2026-11-30), strict=True reload gives 0 missing / 0 unexpected keys over 418 tensors (125,905,447 params, embed dim 768), and the hub code clone is byte-identical to upstream main - no version drift. The input contract is satisfied mechanically (patch_size=30 m maps one token to one 30 m analysis pixel; S1 path is fully compatible) but the S2 path remains DEGRADED (4/10 bands, zero-filled) and single-date only, and the Phase III finding that pretrained AnySat performs at ~base rate (probe pooled IoU 0.014-0.044, seg head <= 0.006, AP 0.025-0.044) stands. The minimal GPU sanity probe confirms finite [768,H,W] features in seconds at <0.8 GB, so the harness is ready, but re-evaluation of AnySat as a representation backbone is deferred until the Stage D data expansion lands; the binding constraint is training support and label quality, not the model recipe."
+}

@@ -1,0 +1,58 @@
+{
+ "CMSA_2020_vs_GEODATA_2020": {
+  "n_cells": 29,
+  "n_cells_with_any_positive": 12,
+  "cells_with_both_positive": 9,
+  "cells_a_only_positive": 1,
+  "cells_b_only_positive": 2,
+  "pooled_intersection": 3843,
+  "pooled_union": 13399,
+  "pooled_a_only": 5712,
+  "pooled_b_only": 3844,
+  "pooled_disagreement_px": 9556,
+  "pooled_boundary_disagreement_px": 9556,
+  "pooled_jaccard": 0.2868124486902008
+ },
+ "CMSA_2020_vs_CM-SSM_2020": {
+  "n_cells": 29,
+  "n_cells_with_any_positive": 13,
+  "cells_with_both_positive": 9,
+  "cells_a_only_positive": 2,
+  "cells_b_only_positive": 2,
+  "pooled_intersection": 4757,
+  "pooled_union": 17350,
+  "pooled_a_only": 1345,
+  "pooled_b_only": 11248,
+  "pooled_disagreement_px": 12593,
+  "pooled_boundary_disagreement_px": 12593,
+  "pooled_jaccard": 0.274178674351585
+ },
+ "CMSA_2020_vs_CMSA_2021": {
+  "n_cells": 29,
+  "n_cells_with_any_positive": 12,
+  "cells_with_both_positive": 10,
+  "cells_a_only_positive": 1,
+  "cells_b_only_positive": 1,
+  "pooled_intersection": 6557,
+  "pooled_union": 9178,
+  "pooled_a_only": 2086,
+  "pooled_b_only": 535,
+  "pooled_disagreement_px": 2621,
+  "pooled_boundary_disagreement_px": 2621,
+  "pooled_jaccard": 0.7144258008280672
+ },
+ "GEODATA_2015_vs_GEODATA_2020": {
+  "n_cells": 29,
+  "n_cells_with_any_positive": 11,
+  "cells_with_both_positive": 10,
+  "cells_a_only_positive": 0,
+  "cells_b_only_positive": 1,
+  "pooled_intersection": 4146,
+  "pooled_union": 15068,
+  "pooled_a_only": 6041,
+  "pooled_b_only": 4881,
+  "pooled_disagreement_px": 10922,
+  "pooled_boundary_disagreement_px": 10922,
+  "pooled_jaccard": 0.2751526413591718
+ }
+}

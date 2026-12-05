@@ -1,0 +1,296 @@
+# MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
+
+## PHASE V EXECUTION (updated 2026-12-06 — A2 EXPORT SUBMITTED: 813 products / 1223 tasks / 172 units)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### A2 Stage D export — SUBMITTED (2026-12-06)
+- Selection COMPLETE and FROZEN (checksums `9c970c8a…` S2 plan / `95bcafcda…` S1 ledger, committed): **410 S2 eligible slots** (183 cells: 103 full-3, 11 with 0 — the ≥0.95 actual-mask gate honestly rejects) + **403 S1 pairings ≤7 d** (33 same-day; max gap 7; 4 sensitivity-tier, 3 modality-unavailable) = **813 products ≈ 10.7 GB across 172 units** (1223 GEE tasks).
+- Dry-run verified → real submission via `export_spartinaset_stage_d_products.py` (SPARTINA_STAGE_D_EXPORT=1): task prefixes `spartinaset_staged_*`, Drive folder `SpartinaSetStageD`, cumulative caps enforced (813+414=1227/2000 products; est 16.2/100 GB), pending-task allowance checked, resumable task store, atomic landing, sha256, per-product provenance with manifest checksum `02f166d9…`.
+- Early state: first products LANDED (S1 lands fast), scheduler running at concurrency 20. Progress: `work/spartinaset/stage_d/export/export_progress_stage_d.json`.
+
+### H2 international downloads — DONE
+- `docs/data/INTERNATIONAL_DATASET_DOWNLOADS_H2.json` + `work/external/international/` (~2.39 GiB, not in git): Worthington 2020 (192 MB zip + tile index, MD5 = Zenodo release, CC-BY), NOAA C-CAP 1996+2016 CONUS 30 m (844 MB, public domain), McOwen 2017 (2,469 polygons via Ocean+ REST, gzipped 735 MB), DEA Coastal Ecosystems AU (748 MB, CC-BY) — DOWNLOADED with checksums. ORNL DAAC 2348 FAILED_AUTH (NASA Earthdata registration required, not bypassed); USGS CMU / Isacch METADATA_ONLY; UK NCEA / Copernicus CZ / USFWS NWI UNREACHABLE (429/503/DNS); NZ LCDB FAILED_AUTH. No fabricated statuses.
+
+### G1 deep-dive — DONE (commit)
+
+### C1 disagreement decomposition — DONE (commit)
+- `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json` + LABEL_DISAGREEMENT_REPORT.md §6: disagreement is structured, not noise — same-resolution pairs median ratio 1.19 vs cross-resolution 1.39; at matched year 2020, 30 m GEODATA under-measures 20.5% vs 0.9 m CM-SSM (10 m CMSA only −2.7%); CMSA within-family 2017→2021 = +12.3% (upper bound incl. possible per-year transfer drift); geodata-2015↔2020 confounded (family+year). CM-SSM dual windows aggregated by per-cell MAX (no double count). Implication recorded for C2 supervision design: do not naively mix 30 m and ≤10 m positives into one binary target without tier weights.
+
+### D2 AnySat audit — DONE (TECHNICALLY_COMPATIBLE_DATA_BOUND)
+- `docs/data/D2_anysat_audit.json` + `D2_ANY_SAT_AUDIT.md`: official torch.hub gastruc/AnySat (MIT), weights sha `ce124652…` strict load (418 tensors, 125.9M params, 768-d); input contract COMPATIBLE with 2 GAPs (S2 4/10 bands zero-padded, single-date T=1 vs temporal LTAE); GPU4 sanity finite [768,383,394] fp16 (no collapse); Phase III negative result (pretrained ≈ random ≈ base rate) stands; re-evaluation deferred until Stage D expansion lands.
+
+### G1 deep-dive — DONE (commit)
+- Registry addendum + `G1_DEEP_DIVE_SOURCES.json` (32 URLs, honest statuses): **M3 Chongming N-coast treatment actually STARTED 2024-12** (approval scheduled 2024-07; delayed by 用岛/用海/flood-control/redline permits); 2025 self-eval reports 4,408 ha completed (cofferdam 150 km, 6-month inundation). **M4 Jiuduansha**: contractor decided 2024-08; 2024 herbicide treatment 3,159.48 ha (44.12%); 2025 self-eval 7,834 ha treated > 7,161 approved (strict APPROVED/REPORTED separation; approval includes "actual spread area" clause). Treatment polygons remain unpublished.
+- **G2 timing implication**: M3 2024-autumn observations = immediate PRE-treatment state (treatment started 2024-12); M4 2024-autumn = MID-treatment (herbicide active); 2025-autumn = post-treatment for both. Recorded for G2/G3 interpretation; G2 plan unchanged (its window design captures both).
+
+### G2 management observation plan — DONE (commit)
+- `datasets/spartinaset/G2_MANAGEMENT_OBSERVATION_PLAN.{json,csv}` (checksum `36fcb13e…` self-verified): 5 pilot cells × 2024/2025 autumn, pilot83 conventions verbatim, ~52 products / 0.67 GB central. Combined with Stage D: 188/300 units, 999/2000 products, 12.9/100 GB — within cumulative caps. Status PREPARED_NOT_SUBMITTED; submission waits for Stage D completion (no overlapping GEE sessions).
+
+### A1 Stage D batch FROZEN (commit, manifest checksum `02f166d9…`)
+- `datasets/spartinaset/STAGE_D_ACQUISITION_MANIFEST.{json,csv}` + builder `scripts/data/spartinaset/build_stage_d_freeze.py`, frozen BEFORE any GEE submission.
+- **183 units** (Owner approved 185; 2 dropped by the A1 isolation gate — grid tiles touching the sealed P4 Reserve footprint: R00223-C00048, R00223-C00050; recorded in manifest `a1_eligibility_verification.removed_cells`).
+- Checks: CM-SSM 2020 positive support re-verified per cell (exact UTM 50N intersection, max drift < 0.05 km²); zero overlap with P1/P2/P3/P5/P7/holdout; Reserve zero overlap AND zero adjacency; 60 ecological-site clusters (2 km union-find); **cluster-disjoint** dev/eval split seed 2026 → dev_train 130 / dev_val 27 / stage_d_eval 26 (confirmation-cohort candidates, frozen at A4, never used for model selection); acquisition year 2020 autumn doy 260–320 (pilot83 conventions, thresholds unchanged); census-based S2/S1 availability on all 183 cells; budget 947 products central / 12.2 GB → 47.4% / 12.2% of Phase V cumulative ceiling.
+- Namespace semantics recorded: positive-enriched acquisition batch, NOT a representative population benchmark; per-cell grid-adjacency flags to holdout16/P3/P7 recorded for coupling analysis.
+
+### A2 GEE acquisition — IN PROGRESS
+- GEE auth restored 2026-12-06 (Owner provided OAuth authorization code after refresh-token expiry).
+- Selection running in background (`build_spartinaset_stage_d_plan.py`, SPARTINA_STAGE_D_SELECT=1): 183 cells, live reduceRegion actual-mask gates on locked export grids (v0.2 rule set verbatim; nothing forked, thresholds never widened), resumable per-cell progress + coverage cache. Progress: see `work/spartinaset/stage_d/derived/stage_d_acquisition_progress.json`. After freeze (S2 plan + S1 pairing ledger with checksums) → export driver submission (pilot83 conventions: task store, adoption, dup detection, quota-aware, atomic landing, sha256, per-product provenance).
+- Early signal: eligible-slot histogram on first ~18 cells = {0:1, 1:1, 3:16}; gate honestly rejecting sub-0.95 actual_observed_fraction candidates.
+
+### C1 disagreement decomposition — DONE (commit)
+- `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json` + LABEL_DISAGREEMENT_REPORT.md §6: disagreement is structured, not noise — same-resolution pairs median ratio 1.19 vs cross-resolution 1.39; at matched year 2020, 30 m GEODATA under-measures 20.5% vs 0.9 m CM-SSM (10 m CMSA only −2.7%); CMSA within-family 2017→2021 = +12.3% (upper bound incl. possible per-year transfer drift); geodata-2015↔2020 confounded (family+year). CM-SSM dual windows aggregated by per-cell MAX (no double count). Implication recorded for C2 supervision design: do not naively mix 30 m and ≤10 m positives into one binary target without tier weights.
+
+### In flight
+- A2 export campaign running (see top section); after landing completes → A3 acceptance QA → A4 Registry V3.
+
+## PHASE V P0 — verification + bounded corrections (2026-12-05)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction). HEAD at Phase V start: `e4e8baf`. Owner has APPROVED the 185-cell Stage D acquisition proposal (≈957 products), supplementary acquisition within cumulative 300-unit / 2,000-product / 100-GB limits, and continuous execution of workstreams A–I.
+
+### Phase V P0 — verification + bounded corrections (2026-12-05)
+- Verified: HEAD `e4e8baf` matches task document; PR #22 state OPEN; Phase IV artifacts read (verified baseline JSON, integrity report, V3 shortlist, scaling V2, V2 baseline 16-row CSV, D1 Prithvi audit, management registry, international dataset registry, SpartinaFM gap docs).
+- Six Owner-required corrections applied (bounded, non-blocking):
+  1. "12.6 GB / 100 GB = 12.6%, not 1.3%" — no occurrence of "1.3%" found anywhere in the repo; all committed artifacts (shortlist JSON `ceiling_utilization_pct`, dashboard) already state 12.6%. The 1.3% figure existed only in chat-level prose, never in committed files. No file change needed.
+  2. Equal 5-seed means ≠ statistical equivalence — corrected in CLASS_IMBALANCE_ANALYSIS.md (B3 findings) and in the Phase IV block below; n=5 with 3–5× spread is unpowered for equivalence.
+  3. High CKA ≠ representation sufficiency — caveat added to PHASE_III_FINAL_SCIENTIFIC_REPORT.md headline (the verified-baseline JSON already carried it).
+  4. Evidence supports prioritizing data expansion, not "data is the only mechanism" — corrected in CLASS_IMBALANCE_ANALYSIS.md finding 4 and MASTER line; recipe/resolution levers merely undetectable at pilot scale.
+  5. Spatial cells ≠ independent ecological sites — caveat added to DATASET_SCALING_ANALYSIS.md §4.1 (isolation semantics); Phase V scaling will report cell counts AND ecological-site-cluster counts.
+  6. Management project area ≠ treated Spartina area — semantic caveat added to MANAGEMENT_INTERNATIONAL_REGISTRY.md (approval areas bound footprint only; approval date ≠ treatment date).
+
+## PHASE IV EXECUTION (updated 2026-12-04 — P0 audit PASS; C1/D1/A1/G1/F4 executed; B3 running)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged). Baseline verified at `df10ddc`; Phase IV commits `417296c`, `a1aef24`, `2bc955b`.
+
+### P0 integrity audit — PASS (commit `417296c`)
+- Independent re-verification of the entire pilot83 baseline: 414/414 landed QA PASS (5.46 GB / 100 GB), 621 GEE tasks all COMPLETED (18 historical error records = documented Drive-quota incident), 828 manifest-referenced files all present with grid_verified, sha256 spot-check 24/24 PASS, Registry V2 sha re-verified, v1 registry 4-file shas untouched, Reserve 24 cells zero overlap, scaling V2 + V2 baseline tables re-derived from manifests and match published numbers.
+- Deliverables: `phase2/PILOT83_FINAL_INTEGRITY_REPORT.md` + `phase2/PHASE_IV_VERIFIED_BASELINE.json`.
+- **83↔82 reconciled exactly**: 3 cells with no landed products (R00292-C00147, R00363-C00145, R00406-C00127) + 7 zero-CMSA-2020-positivity cells excluded; universe = 9 panel + 73 pilot. Harness eligibility uses cell-level positivity; 2 included cells carry tiny window-level positives (0.139 / 0.0195 km²) — recorded, not silently absorbed.
+- **Corrections**: prior docs' "821 files" is a miscount → actual 828 (414×2); working-tree deletion of the committed V2-baseline section in CLASS_IMBALANCE_ANALYSIS.md restored from HEAD.
+
+### Workstreams executed (commits `a1aef24`, `2bc955b`)
+- **C1 multi-source disagreement (pilot83 × 10 sources)**: consensus core 68/83 cells positive in ≥8 sources (19 unanimous); geodata-1990 = era outlier (negatively correlated with all modern sources); area-magnitude disagreement up to 194× max/min even in 10-source cells. Matrix `phase2/PILOT83_LABEL_DISAGREEMENT_V1.json`, analysis §5 in LABEL_DISAGREEMENT_REPORT.md.
+- **D1 Prithvi audit**: official ckpt verified (sha faab2c8b, load_exact, 330M params, Apache-2.0); Landsat L30 6-band schema FULL fit; FM02C frozen-encoder transfer ≈0 (val poscell IoU 0.001) → TECHNICALLY_COMPATIBLE_DATA_BOUND. Evidence `docs/data/D1_prithvi_audit.json`.
+- **A1/A2 V3 candidate discovery (PREPARED_NOT_SUBMITTED)**: national CM-SSM 2020 scouting (EXTERNAL_REFERENCE_ONLY usage — never a training label) × CNA10K grid: 3,153 cells scanned, 276 positive-bearing unassigned; stratified shortlist **185 units** (cap 40/province), est. 957 products / 12.6 GB — comfortably within the 300-unit / 2000-product / 100 GB ceiling. `docs/data/PHASE_IV_V3_CANDIDATE_SHORTLIST.json`. **No GEE task created — A3 gate needs Owner approval.**
+- **G1 management events VERIFIED from primary sources**: M3 Chongming N-coast = 沪绿容〔2024〕149号, approval 2024-04-11, 4,408 ha (exact match); M4 Jiuduansha = 沪绿容〔2024〕117号, approval 2024-03-19, 7,161 ha (exact match incl. 1,508 ha replanting). Pilot83 2020 landed products provide pre-treatment baseline for both (R00348-C00155/56/57; R00341/342-C00158).
+- **F4 atlas dashboard**: self-contained `docs/atlas/ATLAS_DASHBOARD_PHASE_IV.html` (coverage, label disagreement, scaling, baselines, verified events, V3 proposal, guardrails).
+- **H1 international dataset survey**: delegated background agent, in progress.
+
+### B3 5-seed stability COMPLETE (2026-12-04, GPU 4)
+- Seeds 7/123 added to dualhead + tversky (16 rows in `V2_BASELINE_RESULTS.csv`, same frozen dataset/split checksums). **At n=5 the variant effect no longer stands out: both variants converge to mean 0.147** (dualhead 0.074–0.240; tversky 0.056–0.277). Equal means ≠ statistical equivalence (n=5, spread 3–5×; unpowered). The 3-seed dualhead advantage was seed luck; recipe levers are not distinguishable at pilot scale → evidence supports **prioritizing** data (Stage D/P6) as the binding investment, without claiming data is the only possible improvement mechanism. Analysis appended to CLASS_IMBALANCE_ANALYSIS.md.
+
+### H1 international dataset survey COMPLETE
+- 11 public datasets catalogued (`docs/data/INTERNATIONAL_SALTMARSH_DATASETS_H1.json`); top candidates for independent out-of-China eval: Worthington 2020 global 10 m tidal marsh (CC-BY), NOAA C-CAP 30 m multi-epoch (public domain), ORNL CONUS 2020 10 m. All generic saltmarsh/tidal-marsh (no species-level Spartina attribute); US Atlantic/Gulf most S. alterniflora-specific; McOwen 2017 non-commercial; "Tuanvu OOD" reference unverifiable — recorded as such.
+
+### Hard constraints unchanged
+GPU 0 disabled; ≤3 GPUs; PR #22 OPEN; Reserve never read; QA thresholds unchanged; no national export / no pretraining without Owner approval.
+
+---
+
+## PILOT-83 EXECUTION (updated 2026-12-03, scaling V2 + V2 baseline matrix COMPLETE)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
+
+### V2 baseline matrix COMPLETE (commits `e2064fc`..`4ae2be4`)
+- 2×2×3 (bce_w/Tversky × single/dual-head × seeds) on the SAME frozen 16-cell holdout as the scaling round; thresholds frozen per run on P2 val sweep; results `phase2/V2_BASELINE_RESULTS.csv`, analysis appended to `CLASS_IMBALANCE_ANALYSIS.md`.
+- **Results** (pooled holdout IoU mean±spread): bce_w 0.120 [0.03–0.17]; tversky 0.155 [0.06–0.28]; **dualhead 0.167 [0.10–0.24, tightest band]**; dualhead+tversky 0.143 [0.08–0.21]. **No variant effect survives seed noise**; dual-head is the steadiest; the combination is not additive. Threshold freezing ≈ no-op (≤0.02 delta in 11/12); Spearman(val,holdout)=0.43 — selection still unreliable.
+- **Pool expansion lifted every variant ~3–4× vs the B-series 24-unit pool best (0.063)** — data, not recipe, moves transfer; absolute level ~0.15±0.07 still far below deployment → binding constraint remains data support (Stage D / P6).
+
+### Fixed-holdout scaling V2 COMPLETE (commits `bc0bddf`, `c05307a`)
+- §4 design realized: universe = 82 positive-bearing cells (9 panel P1 + 73 pilot, CMSA_2020, byte-checked; 208 items / 709,100 positive px); **holdout FROZEN before training** = 16 cells, seed 2026, `freeze_sha256 0a064242…` (archived in repo: `phase2/DATASET_SCALING_V2_HOLDOUT_FREEZE.json`); thr 0.5; unet/bce_w/balanced; seeds 42/17/2026.
+- **Results**: pooled holdout IoU means k=5/10/20/50 = 0.053 / 0.123 / 0.085 / 0.117 (seed ranges up to 4.6×) — **no in-range scaling signal; seed instability dominates**. Val/holdout ratio 5.4× at k=5 but ~1.0× at k≥10 (P2 val optimism disappears once training spans ≥10 cells/provinces). k=100/200 DATA_BOUND_NOT_RUN (66 train-eligible) — scaling above k=50 requires Stage D expansion or P6 pretrain pool.
+- Harness extensions: `pilot_data.py` (landed P83 bytes ↔ frozen supports, shared `binary_label` semantics; unified panel↔pilot dispatcher) + `train_balanced` positivity fix (pilot positives were being sampled as negatives under the panel-only lookup).
+- Analysis: `DATASET_SCALING_ANALYSIS.md` §4.1 (freeze record) + §4.2 (results/findings); table `phase2/DATASET_SCALING_V2_RESULTS.csv`.
+
+### V2 baseline matrix RUNNING (harness commit `e2064fc`)
+- (executed; see top section)
+
+### Registry V2 COMPLETE (commit `fd0f677`)
+- `SPARTINASET_REGISTRY_V2.csv` (3,319 rows, sha256 `74e1294d…`): 83 pilot rows promoted — label_tier SILVER, qa PASS_GRID_ALIGNED, dev/eval YES/YES_DEV_VAL, positive_area = max in-cell over 10 landed sources, isolation from acquisition-manifest shortlist; all other rows byte-identical to v1 (builder-asserted). **Registry v1 untouched** (4 files sha-verified f49de5a6/b7b5d0a2/40f99f6a/bc40972e).
+- `POOL_MANIFEST_V2`: P6 2933→2850, new **P7_PILOT83_LANDED = 83**. `LEAKAGE_AUDIT_V2`: pairwise disjoint TRUE (7 pools); P7 min inter-pool center distances 9.84–10.11 km.
+- Schema doc: V2 addendum (pilot-row field semantics; unknown-area = max over landed 30 m sources × 900 m², source-window basis; source_disagreement = NOT_COMPUTED honest).
+
+### Export COMPLETE — 414/414 products LANDED, QA PASS (2026-12-03)
+- `pilot83_export_index.json`: n_scope=414, n_landed=414, open_failures=0, 5.46 GB landed (cap 100 GB). 621 GEE tasks across 80 units (207 S2 sr+valid, 207 S1 vvvh + locally derived dualpol_valid_v2).
+- **QA gate PASS (all 414)**: v0.2 driver QA blocks unchanged — `actual_observed_fraction >= 0.95` min 0.9634 / median 1.0; S2 band observed_fraction 1.0; grid_verified + sha256 present on all 821 landed files; physical_audit + server_identity_check per product.
+- **Label supports FROZEN**: `datasets/spartinaset/spartinaset_pilot83_label_supports_v1.{csv,json}` (checksum `0fefc0bb…`, commit `1ac4abd`) — 83 cells × 11 sources = 913 rows; positive areas consistent across sources (CM-SSM 2020 371.5 km² / CMSA 2020 361.6 km² / GEODATA 2015 345.3 km² / GEODATA 2020 295.4 km²).
+- **Incidents (both fixed, documented honestly)**:
+  1. Panel-metadata KeyError (7 products) — V2 manifest builder needs `region_province`/`coastal_segment`; pilot panel enriched from the frozen Stage A registry (commit `c8ca09e`); task store adopted prior tasks, zero quota waste.
+  2. Google Drive quota exhaustion (18 products) — consumer Drive 15 GB shared quota filled mid-export; 396 landed products deleted from Drive after local-integrity spot-check (8/8 sha256 pass; local copies canonical, 4.87 GB freed). GEE-side stale quota view caused 2 wasted resubmission rounds; attempt counters then blocked retry — 18 FAILED records reset to PENDING + 9 completed-but-deleted valid records reset, final pass landed everything (task store history retains all error records).
+- Manifest status → `LANDED_414_OF_414_QA_PASS_OWNER_APPROVED_2026-12-03`.
+
+### Next (execution order)
+1. Re-open SpartinaFM gap decision (V3 §5 gates), informed by scaling §4.2 + V2 baseline (data lever = Stage D / P6, not recipe).
+2. V2 experiment series closure: propagate findings into PHASE_III_FINAL_SCIENTIFIC_REPORT addendum.
+
+### Resource state
+GEE queue: 0 pending pilot tasks (all terminal). GPU 4 idle (V2 matrix done). Drive 10.16/15 GB (v0.2 artifacts untouched on Drive). No Reserve access. No test-cell contact.
+
+---
+
+## PHASE III STATUS (updated 2026-11-30, execution hour ~6 — CLOSING)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged).
+
+### Phase III COMPLETE (deliverable status in PHASE_III_FINAL_SCIENTIFIC_REPORT.md §4)
+All P0/P1 executed and analyzed; P2 executed bounded; P3 reports written.
+- L01–L06 (dual-head best; consensus catastrophic; tolerance transfers best) + LABEL_UNCERTAINTY_REPORT.md.
+- Scaling k=2/4/8 ×3 seeds (no in-range gain; val overestimates ≤15×; k≥10 DATA_BOUND) + analysis; pre-registered fixed-holdout design.
+- Imbalance B01–B06 (Tversky FN0.7/FP0.3 best val 0.080 + holdout 0.063; pw500 retired; hard-mining contraindicated) + analysis; V2 readiness READY_FOR_DESIGN.
+- Representation RQ-A bounded (CKA 0.95–0.97; sensor identity ≈ chance; label AP 2–3.6× base rate → alignment NOT the failure point) + RQ-D synthesis (no FM robustness advantage under disagreement).
+- Management/international registry (13 real-source entries; Chongming 4,408 ha + Jiuduansha 7,161 ha = first spatial-event candidates).
+- SPARTINAFM_GAP_ANALYSIS_V3.md (C primary + B co-limiting; SpartinaFM gate unmet; retraction of random-encoder "recall 83%") + PHASE_III_FINAL_SCIENTIFIC_REPORT.md.
+- Atlas: Phase I pilot retained, Hainan 6.2271 km² explicitly UNVERIFIED; improved-recipe re-map NOT_RUN (recipe + ckpts ready).
+
+### Sole blocker
+Owner approval of the 83-unit pilot export (PREPARED_NOT_SUBMITTED) — unblocks k≥20 scaling, V2 execution, RQ-B/D at scale, Atlas re-map, SpartinaFM re-evaluation.
+
+### Resource state
+GPU 4 idle (B-series done, ~7 min/variant). GPU 0 unused. No new GEE exports. No Reserve access. No test-cell contact in any Phase III run.
+
+---
+
+# PHASE I STATUS (2026-11-29, retained)
+
+Date: 2026-11-29. Branch: `reboot/spartina-earth-m2-7-repair`. PR #22: **OPEN, not merged** (per Owner mandate).
+Mandate: SPARTINA EARTH — RESEARCH EXECUTION PHASE I (protocol activation, dataset freeze, real benchmark training, foundation-model preparation, failure science).
+Acceptance basis: real, reproducible model-experiment results and scientific findings — NOT document count.
+
+## 1. P0 — Protocol activation and governance (COMPLETE)
+
+| Item | Status | Evidence |
+|---|---|---|
+| v0.2.2 activated | **EFFECTIVE** | `docs/roadmap/V022_PROTOCOL_ACTIVATION_RECORD.md`, `docs/roadmap/V022_PROTOCOL_CHECKSUM.json` (document_checksum `f056294f5a82e926…`), decision `docs/roadmap/V0_2_2_READINESS_DECISION.json`, recomputed by `docs/roadmap/reevaluate_readiness_v022.py`. Verdict: READY_FOR_SPARTINASHIFT_V0_2_2_PROTOCOL — computed, not forced; 151,285/151,285 QA_RADSAT pixel-agreement evidence verified before activation |
+| Label governance conflict resolved | **DONE** | `docs/data/LABEL_USAGE_POLICY_V1.md`: three result classes (SILVER-SUPERVISED / REFERENCE-PRODUCT AGREEMENT / INDEPENDENT GOLD VALIDATION). GOLD stays 0 (Class 3 BLOCKED). History-frozen protocols untouched. CM-SSM_2020 = EXTERNAL_REFERENCE_ONLY → never trained on |
+| Benchmark datasets frozen | **DONE** | `benchmarks/spartinashift/v1_benchmark/`: BENCHMARK_V1_DATASET_CARD.md (+§7 addendum: L8 7-band SR harmonized to frozen 6-band schema), BENCHMARK_V1_SUPPORT_MATRIX.csv, BENCHMARK_V1_LABEL_COVERAGE.csv, BENCHMARK_V1_SPLIT_MANIFEST.json (sha `3f0f51a98f510f02…`), BENCHMARK_V1_DATASET_CHECKSUM.json, BENCHMARK_V1_CELL_GEOMETRY.geojson, BENCHMARK_V1_RESERVE_CELLS.txt. Freeze built by REAL reads of all 757 landed products (722 panel + 35 repair, 0 errors); honest-rejection products excluded from denominators |
+| Leakage audit | **PASS** | A1/A2/A3/A5 checks (250 m buffer, 29 spatial units) inside freeze; 24-cell Reserve sealed, labels never read |
+| Track readiness (individual, not inherited) | A READY · B READY · C READY · D READY (classical; deep NOT_SUPPORTED) · E READY · F PARTIAL (n=1,2,3) · G READY-optical-only-recorded · **H BLOCKED** | `BENCHMARK_V1_READINESS_REPORT.md` |
+
+## 2. P1 — Training system, smoke tests, and executed runs (COMPLETE)
+
+### Training system
+`train.py` (deep), `train_classical.py` (RF/XGB), `dataset.py`, `tasks.py`, `features.py`, `evaluate.py` — real local-bytes training only, no GEE at any point. Config-driven; seeded (42/17/2026); train-pool-only normalization (`train_band_stats.json` per run) and train-pool-only pos_weight (recorded per run, e.g. 348–500 for LORO pools); validation-only threshold freezing; resumable checkpoints; run provenance (git SHA, config sha256, GPU snapshot). Track support added this phase: `cells_train/cells_test` overrides (Track C), `--obs-limit` (Track F), `train_task` resolution for cross-year tasks (Track B), optical+SAR fusion pairing (same cell/year/tertile; `load_fusion_sample`), cross-sensor common schema (Track D; SWIR-dropped, identical feature names across sensors, **no zero-fill**).
+
+### Smoke tests
+`SMOKE_TEST_REPORT.json`: **5/5 model families × 8 checks PASS** (re-run after all dataset-layer changes: fusion dispatch, L8 band harmonization, common schema). Real data loading, spatial alignment, finite loss/grads, tiny-batch overfit, checkpoint roundtrip, metrics, GeoTIFF export. Smoke metrics never reported as results. Engineering suite: **32/32 pass**.
+
+### Executed formal runs (43 real runs, all frozen data, all seeds recorded)
+
+**Track A (in-domain, ID_S2_CMSA2020)** — 24 runs (E01 RF raw/indices/both × s42/17/2026; E02 XGB × 3; E03 U-Net / E04 DeepLabV3+ / E05 SegFormer-B0 / E06 SegFormer-B2 × 3). Aggregate: BASELINE_RESULTS.csv 84 rows (42 run-splits + 1 non-evaluable test), PER_*.csv per run × stratum (395 test observations).
+
+**Track C (leave-one-province-out, seed 42)** — 8 runs:
+
+| Province | RF val→test IoU | U-Net val→test IoU |
+|---|---|---|
+| Zhejiang | 0.0019 → 0.0009 | 0.0514 → 0.0000 |
+| Fujian | 0.0030 → 0.0007 | 0.0521 → 0.0013 |
+| Jiangsu | 0.0048 → 0.0000 | 0.0293 → 0.0014 |
+| Shandong | 0.0000 → 0.0006 | 0.0440 → 0.0188 |
+
+**Track B (cross-year, seed 42)** — S2 CMSA 2020→2021: RF test 0.0, U-Net test 0.0018 (val 0.048). L8 GEODATA 2015→2020: RF val 0.0, **test NOT_EVALUABLE** (test-year GEODATA support has no evaluable pixels on the test cells — honest None, recorded).
+
+**Track D (cross-sensor L8→S2, common schema, seed 42)** — RF test 0.0000 (val no evaluable pixels: GEODATA task val cells lack 2020 Landsat products — threshold defaulted 0.5, recorded). **Deep cross-sensor = NOT_SUPPORTED** (band-schema mismatch; zero-fill prohibited).
+
+**Track E (modality, seed 42)** — SAR-only: RF test 0.0 / **U-Net val 0.0998 (highest validation IoU of ANY configuration) but test 0.0008**; Optical+SAR fusion: RF test 0.0 / U-Net val 0.0813, test 0.0008. Modality signal exists in-domain but does not survive cross-cell transfer.
+
+**Track F (sparse temporal, seed 42)** — n=1: val 0.0/test 0.0; n=2: 0.0032/0.0; n=3: 0.0024/0.0. Observation count 1→3 does NOT improve transfer — collapse is domain shift, not sampling. n≥4 NOT_RUN (recorded, no fabricated runs).
+
+**Track G** — controlled-dropout NOT_RUN this phase; natural missing modality covered by Track E pairing (tertile-matched).
+**Track H** — BLOCKED (0 verified governance events; ledger scaffold: `docs/governance/MANAGEMENT_EVENTS_LEDGER_V1.csv`, admission rules in-file, zero VERIFIED_EVENT rows).
+
+## 3. P2 — Failure science, Atlas pilot, foundation models, independent validation
+
+### Failure analysis (CORE deliverable)
+`FAILURE_CASE_REGISTRY.csv` — **64 rows** mined from real runs, stratified by the pre-declared 10-class taxonomy: LORO collapse per province × model, cross-year collapse, missing-observations invariance, modality comparison, complete-miss per run, small-fragmented-patches, label-source disagreement. Key findings (all recomputable):
+1. **Cross-region/sensor collapse is the dominant failure** — reproduced by RF AND U-Net across all 4 holdout provinces (LORO) and across years; RF in-cell 0.9996 → cross-cell ≤0.01.
+2. **SAR-only U-Net has the best validation IoU (0.0998) of any configuration** — yet test ≈0: modality value exists but does not transfer across cells.
+3. **Observation count (n=1→3) does not matter** — the collapse is domain shift, not sampling.
+4. **Seeds agree with each other and can be wrong together** (Atlas pilot disagreement 0.056 with 6.23 km² predicted against a zero-positive reference).
+5. Positive evidence recorded honestly: S2-2020 test pool holds only ~118 positive px — all Track A test IoU≈0 is a support limitation, reported, not hidden.
+
+### Regional Atlas pilot (COMPLETE — 1 cell, real predictions)
+`benchmarks/spartinashift/v1_benchmark/REGIONAL_ATLAS_PILOT_REPORT.md` + `work/atlas_pilot/`: 8-band layer GeoTIFF (prob/binary/uncertainty/disagreement/valid/FP/FN/reference-label), RGB reference, cartographic map (real Natural Earth context, graticule, scale bar, north arrow, legend, source line), area-stats CSV. Pilot cell **CNA10K-R00223-C00051 (Hainan)** chosen by coverage-first rule (never performance): ensemble predicts **6.2271 km² Spartina where CMSA-2020 reference has 0 positives** → honest finding F1: either confounder over-prediction (pond/flats edges in RGB) or label-source disagreement; GOLD required to arbitrate. NO_VALID_OBSERVATION flag implemented (not triggered in pilot cell). REGIONAL PILOT ONLY — explicitly not a national Atlas.
+
+### Foundation models (compatibility VERIFIED; experiments honestly NOT_RUN)
+`docs/models/FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv` + `FOUNDATION_MODEL_VERIFICATION_LOG.md` (commit 03ee08b): Prithvi-EO-2.0 (Apache-2.0, native 30 m 6-band HLS — HIGH L8 compat, no SAR), SatMAE/SatMAE++ (mixed licenses; Zenodo 7369796 UNVERIFIED — flagged), **AnySat (MIT, native S1 — best match for Track E)**.
+`docs/models/FOUNDATION_MODEL_RESULTS.csv`: all E07–E09 probe modes **NOT_RUN** (adapters not implemented; no fabricated rows); deep cross-sensor inference **NOT_SUPPORTED** (zero-fill prohibited). Per mandate, adapter verification on landed imagery is the next concrete step (AnySat first).
+
+### SPARTINAFM gate decision
+`docs/research/SPARTINAFM_GAP_ANALYSIS.md` — verdict **AMBIGUOUS → escalated to Owner** per pre-registered plan §4: candidate gaps G1 (radiometric/sensor identity unmodelled; conditions a/b/d met, strengthened by formal LORO results) and G2 (SILVER label-source disagreement caps every upper bound) satisfy measurable recurrence, but condition (c) "persists for the best foundation-model run" is NOT EVALUABLE while E07–E09 are NOT_RUN. No build decision made. Cheap discriminator identified: Prithvi-EO-2.0 adapter (E07) tests whether harmonized-input FMs close part of the cross-cell gap before any SpartinaFM work.
+
+### Independent validation acquisition
+- **GOLD**: 4 Tier-1 candidate sites audited for spatial isolation → **all CONFLICT_WITH_DEV_SPLIT** (`docs/roadmap/v0_2/V02_GOLD_TIER1_ISOLATION_AUDIT.json`); GOLD stays 0. No purchases/flights/external contact (per mandate).
+- **Management**: ledger scaffold with admission rules; 0 verified events; candidates explicitly CANDIDATE_UNVERIFIED.
+- **International**: `docs/atlas/GLOBAL_TRANSFER_DATA_INVENTORY_V2.md` (commit 7f10915) — resolved beyond UNKNOWN: UK EA Saltmarsh Species (OGL, directly usable), AU Victoria VBAFLORA25 (CC-BY 4.0), NL RWS VEGWAD (CC-0); SF Bay ISP partially verified; NZ BLOCKED.
+
+## 4. Resource compliance
+
+GPU 0 disabled; ≤3 GPUs policy respected (single GPU 4 used for all deep training, shared with a resident llama-server; checked idle before each launch); resumable checkpoints; no re-download of existing weights; no overwriting of historical run dirs; storage used ≈ run dirs only. No new external spend, no permissions changes, no Reserve unsealing.
+
+## 5. Deliverable index (mandate's 18 items)
+
+| # | Deliverable | Status / path |
+|---|---|---|
+| 1 | V022_PROTOCOL_ACTIVATION_RECORD.md | DONE — docs/roadmap/ |
+| 2 | BENCHMARK_V1_READINESS_REPORT.md | DONE — benchmarks/spartinashift/v1_benchmark/ |
+| 3 | LABEL_USAGE_POLICY_V1.md | DONE — docs/data/ |
+| 4 | BENCHMARK_V1_DATASET_CARD.md | DONE (+§7 addendum) |
+| 5 | BENCHMARK_V1_SUPPORT_MATRIX.csv | DONE |
+| 6 | Training code & configs | DONE — benchmarks/spartinashift/v1_benchmark/ (train.py, train_classical.py, dataset.py, tasks.py, features.py, evaluate.py, models.py, configs/, run_*.sh) |
+| 7 | Smoke test report | DONE — SMOKE_TEST_REPORT.json (5/5×8, re-passed after changes) |
+| 8 | BASELINE_RESULTS.csv | DONE — 84 rows (43 real runs) |
+| 9 | PER_REGION_RESULTS.csv | DONE — 109 rows |
+| 10 | PER_SENSOR_RESULTS.csv | DONE — 42 rows |
+| 11 | PER_YEAR_RESULTS.csv | DONE — 42 rows |
+| 12 | FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv | DONE — docs/models/ |
+| 13 | FOUNDATION_MODEL_RESULTS.csv | DONE (honest NOT_RUN/NOT_SUPPORTED) — docs/models/ |
+| 14 | FAILURE_CASE_REGISTRY.csv | DONE — 64 rows |
+| 15 | SPARTINAFM_GAP_ANALYSIS.md | DONE — docs/research/ (verdict AMBIGUOUS→Owner) |
+| 16 | REGIONAL_ATLAS_PILOT_REPORT.md | DONE — benchmarks/spartinashift/v1_benchmark/ |
+| 17 | Scientific maps + prediction GeoTIFFs | DONE — work/atlas_pilot/ + work/experiments/*/predictions/ |
+| 18 | MASTER_EXECUTION_STATUS.md | THIS FILE |
+
+NOT_RUN / BLOCKED register (no estimates filled): E07–E09 adapters & probes; Track G controlled dropout; Track F n≥4; Track H (BLOCKED); GOLD validation (BLOCKED, GOLD=0); Track D deep (NOT_SUPPORTED); CY_L8 GEODATA test-side evaluation (no evaluable support pixels).
+
+## 6. Key commits
+
+- `03ee08b` FM compatibility verification (web-verified)
+- `7f10915` global transfer data inventory V2
+- `763da95` Tracks B/C/D/E/F execution + Atlas pilot + gap analysis (this phase core)
+- (final) results aggregation fix + registry + MASTER status (this commit)
+
+PR #22 remains OPEN. No paper submission, no national export, Reserve untouched.
+
+---
+
+# PHASE II — RESEARCH EXECUTION PHASE II (LIVE STATUS)
+
+Date: 2026-11-30. Branch `reboot/spartina-earth-m2-7-repair` (PR #22 OPEN). Phase I artifacts untouched; Phase II outputs in `benchmarks/spartinashift/v1_benchmark/phase2/` + `work/experiments_phase2/`.
+
+## Completed (evidence on disk, rerunnable scripts)
+
+| Work | Verdict | Artifacts |
+|---|---|---|
+| P0-A Phase I integrity audit (Owner Q1–Q8) | PASS — 19/19 deep ckpts real; 84/84 run-splits independently recomputed; no pre-fix L8 runs; no old/new prediction mixing; 3 pre-freeze RF runs byte-equivalent | `PHASE_I_RESULT_INTEGRITY_AUDIT.md`, `PHASE_I_RUN_INTEGRITY.csv`, `PHASE_I_INDEPENDENT_RECOMPUTE.csv` |
+| H-DATA-01..05, H-EVAL-01 | Misalignment/schema/evaluation ruled out; label semantics matrix (145 rows): only 10/29 dev cells have any CMSA positives; val cell R00198 = 0 positives in every source; test = 120 positive px total | `LABEL_SEMANTICS_MATRIX.csv`, `SPATIAL_ALIGNMENT_CHECK.json`, `SPECTRAL_SCHEMA_VERIFICATION.md` |
+| H-DATA-03/04 | L0→L4 pooled positive retention 76.5%; 40/61 observations have ZERO positives; pooled train positive rate 0.249% | `POSITIVE_PIXEL_RETENTION.csv`, `TRAINING_BATCH_DISTRIBUTION.csv` |
+| H-EVAL-01 | Independent evaluator reproduces Phase I TP/FP/FN/TN exactly (36/39; 3 TN-only deltas benign); Track A test pixel-pooled IoU 6.6e-05 is a real measurement | `INDEPENDENT_METRIC_VERIFICATION.md` |
+| ROOT CAUSE | Near-zero IoU = RC-1 structural test-support collapse (2/3 test cells zero positives) + RC-2 positive starvation (0.249%) + RC-3 in-domain imbalance learning failure; domain shift NOT the default explanation | `ZERO_IOU_ROOT_CAUSE_REPORT.md` |
+| R00 oracle / R01 single-obs overfit / R06 spectral separability | oracle IoU=1 on positive obs; single obs overfit to IoU 0.897 (pipeline learns); held-out AP=0.065 (base rate 3.1%), AUC=0.629, NDVI shift 1.17 — signal real but weak | `work/experiments_phase2/R00..R06/` |
+| P2-B label disagreement | Cross-source Jaccard 0.27–0.29 vs CMSA self-drift 0.714; Atlas Hainan "disagreement" is label-source disagreement | `LABEL_DISAGREEMENT_REPORT.md` |
+| P2-A GOLD | 30/30 old candidates conflicted (17 dev + 13 Reserve); 30 new candidates selected (min 4.9 km from any panel footprint); promotion gate unchanged | `GOLD_SPATIAL_CONFLICT_AUDIT.md`, `GOLD_NEW_CANDIDATE_REGISTRY.csv`, `GOLD_ACQUISITION_FEASIBILITY.md` |
+
+## In flight → COMPLETED (Phase II full execution)
+
+- **R-series complete** (12 runs): oracle 1.0; single-obs overfit 0.897; single-cell 0.94; multi-cell in-pool ~0.52, holdout positive cells 0.0004–0.019 → `CONTROLLED_LEARNING_RESULTS.csv`
+- **FM01 AnySat complete** (official torch.hub, MIT): probe recall up to 83% on the positive val cell, but probe IoU ≤ 0.032 / AP ≈ base rate; seg heads collapsed → `FOUNDATION_MODEL_RESULTS.csv`, `FOUNDATION_MODEL_COMPATIBILITY_MATRIX.csv` (Prithvi Landsat-path FULL-compat recorded for next step; SatMAE lowest fit)
+- **P1-A ablations complete** (12 runs, dev-only): weighted BCE necessary (unweighted collapses); balanced sampling + bce_w → val positive-cell IoU **0.190** (Phase I ~0.05); SegFormer-B0 0.146; PR-AUC ~0.22–0.24 ceiling → `BASELINE_RECOVERY_RESULTS.csv`
+- **P2 complete**: label disagreement (cross-source Jaccard 0.27–0.29), GOLD audit (30/30 conflicted; 30 new candidates ≥4.9 km from panel), 4 diagnostic maps + 6 alignment maps
+- **P3 complete**: `SPARTINAFM_GAP_ANALYSIS_V2.md` — **decision C (INSUFFICIENT_TRAINING_SUPPORT) + B co-limiter; E NOT met; SpartinaFM 架构立项不启动**; `PHASE_II_FINAL_SCIENTIFIC_REPORT.md` finalized
+
+## Next-phase recommendations (evidence-bound)
+
+1. Label support expansion via GOLD new candidates (independent evidence, no purchase) — the identifiable bottleneck.
+2. FM02 Prithvi-EO-2.0 on the Landsat 6-band path (full schema match) once support expands.
+3. Re-run gap analysis after ≥30 positive-bearing dev cells exist; only then revisit option E.
+4. Any future confirmatory evaluation requires a new sealed split (Owner approval).

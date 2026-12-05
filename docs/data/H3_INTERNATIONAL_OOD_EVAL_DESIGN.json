@@ -1,0 +1,287 @@
+{
+  "product": "H3_INTERNATIONAL_OOD_EVAL_DESIGN",
+  "generated_utc": "2026-12-06T00:00:00Z",
+  "status": "DESIGN_ONLY_NO_RUNS - all metrics are TODO_EXPERIMENT; no model inference, no GEE tasks, no downloads were executed for this design",
+  "upstream": {
+    "h1_survey": "docs/data/INTERNATIONAL_SALTMARSH_DATASETS_H1.json",
+    "h2_downloads": "docs/data/INTERNATIONAL_DATASET_DOWNLOADS_H2.json",
+    "download_status_downloaded": ["worthington_2020", "noaa_ccap_30m", "mcowen_saltmarsh_2017", "dea_coastal_ecosystems"],
+    "download_status_not_usable_for_eval_now": {
+      "ornl_saltmarsh_conus_2020": "FAILED_AUTH (rasters need NASA Earthdata Login; guide PDF only)",
+      "usgs_cmu_sab": "METADATA_ONLY (ScienceBase Cloudflare block)",
+      "uk_ncea_saltmarsh": "UNREACHABLE (HTTP 429 per-egress-IP)",
+      "copernicus_cz_2018": "UNREACHABLE (HTTP 503)",
+      "usfws_nwi": "UNREACHABLE (DNS/bot wall)",
+      "nz_lcdb_v5": "FAILED_AUTH (Koordinates account required)"
+    },
+    "h2_total_stored_bytes": 2566139115,
+    "storage_rule": "raw files stay under work/external/international/ (not git-tracked); H3 does NOT move, rename, or re-download them"
+  },
+  "namespace": {
+    "value": "INTERNATIONAL_OOD_EVAL",
+    "discipline_statement": "Following the namespace convention recorded in datasets/spartinaset/STAGE_D_ACQUISITION_MANIFEST.json (namespace field) and benchmarks/spartinashift/v1_benchmark/phase2/STAGE_D_UNIT_RECONCILIATION.md: this evaluation namespace is fully disjoint from the STAGE_D positive-enriched China namespace. No unit, cell, tile, product or result from this design may be merged into spartinaset/STAGE_D manifests, dev/eval splits, or any training input. Conversely, STAGE_D eval cells remain confirmation-cohort candidates frozen at A4 and are never used for model selection; the same write-once, selection-free discipline applies here.",
+    "separation_of_roles": "STAGE_D/spartinashift = in-distribution (China) generalization benchmark; INTERNATIONAL_OOD_EVAL = independent out-of-China geography used only after checkpoints are frozen."
+  },
+  "grid_convention": {
+    "project_convention_30m": "Per-region UTM (EPSG:326xx / 327xx) 30 m analysis grid with pixel grid locked to GEE-style crsTransform (origin offsets snapped to exact multiples of 30 m), cf. docs/roadmap/QA_RADSAT_GRID_ALIGNMENT_REPORT.md (EPSG:32651 affine (30.0, 0.0, 255330.0, 0.0, -30.0, 3765570.0); 255330/30 = 8511 exact) and the fixed 10 km analysis-cell convention (ZJ_U51_FIXED_V0 lineage).",
+    "international_adaptation": "Each OOD region gets its own UTM zone set (US Atlantic/Gulf: EPSG:32617/18/19 + 32614/15/16 Gulf; UK/NW Europe: EPSG:32629/30/31/32/33; Australia: EPSG:32750-32756). Eval grid origin is snapped to 30 m multiples inside each UTM zone; scoring is reported per 10 km cell, cluster-disjoint.",
+    "no_upsampling_rule": "AGENTS.md integrity rule 7: never upsample a 30 m product to present it as 10 m, and symmetrically never present 10 m reference masks as native 30 m. All 10 m references (Worthington, DEA) are AGGREGATED DOWN (majority / fraction-of-positive within each 30 m cell) to the 30 m eval grid; C-CAP is natively 30.0 m (verified) and only needs a CRS warp (EPSG:5070 -> UTM, nearest-neighbour)."
+  },
+  "regions": [
+    {
+      "rank": 1,
+      "region_id": "US_ATLANTIC_GULF",
+      "name": "US Atlantic & Gulf coasts (CONUS)",
+      "species_relevance": "HIGHEST - S. alterniflora is native and the dominant low-marsh species on the US Atlantic and Gulf coasts (H1: NWI/C-CAP entries). This is the primary out-of-China test region per H1 notes.",
+      "coverage_files": [
+        {
+          "dataset_short_name": "noaa_ccap_30m",
+          "h2_status": "DOWNLOADED",
+          "local_paths": [
+            "work/external/international/noaa_ccap_30m/conus_2016_ccap_landcover_20200311.tif",
+            "work/external/international/noaa_ccap_30m/conus_1996_ccap_landcover_20200311.tif",
+            "work/external/international/noaa_ccap_30m/CCAP_Parent_2016.xml"
+          ],
+          "sha256_verified_in_h2": true,
+          "years": ["1996", "2016"],
+          "resolution_m": 30,
+          "crs_verified": "EPSG:5070 (NAD83 / Conus Albers) - read from GeoKey 3072 of conus_2016_ccap_landcover_20200311.tif; pixel scale exactly 29.9999999998 m; 154951 x 97471 px CONUS mosaic",
+          "eval_class": "Estuarine Emergent Wetland (saltmarsh class per H2 download note); exact raster legend code TODO_VERIFY from the file legend at eval time (no fabrication)",
+          "tile_ids": "single CONUS mosaic per epoch (no tiles)"
+        },
+        {
+          "dataset_short_name": "worthington_2020",
+          "h2_status": "DOWNLOADED",
+          "local_paths": [
+            "work/external/international/worthington_2020/tidal_marsh_v2_6.zip",
+            "work/external/international/worthington_2020/TidalMarsh_Exports.shp"
+          ],
+          "sha256_verified_in_h2": true,
+          "years": ["2020"],
+          "resolution_m": 10,
+          "crs_verified": "Geographic degrees (pixel scale 8.983152841e-05 deg = 10 m-equivalent; tiepoint corners read from inside the zip); EPSG:4326 assumed from degree units, geokey label TODO_VERIFY",
+          "tile_naming_convention_verified": "Final_Rasters/tidal_marsh_<LON><E|W>_<LAT><N|S>_v2_6.tif; name is the SW corner; tile covers [lon, lon+10] x [lat, lat+10]; 111321 x 111321 px, 8-bit",
+          "tile_ids_coastal_relevant": [
+            "tidal_marsh_100W_20N_v2_6 (TX coast)",
+            "tidal_marsh_90W_20N_v2_6 (TX-LA-MS-AL-FL west coast)",
+            "tidal_marsh_90W_30N_v2_6 (FL panhandle / LA delta north)",
+            "tidal_marsh_80W_20N_v2_6 (FL peninsula + keys)",
+            "tidal_marsh_80W_30N_v2_6 (GA-SC-NC-Delmarva-Chesapeake-NJ)",
+            "tidal_marsh_80W_40N_v2_6 (NY-CT-RI-MA coast)",
+            "tidal_marsh_70W_40N_v2_6 (MA east of 70W - ME coast)"
+          ],
+          "tile_selection_note": "7 coastal-relevant tiles from the 154-tile zip; bbox-intersection list derived from verified tiepoints; final subset fixed at eval time by raster-intersection check against the AOI"
+        },
+        {
+          "dataset_short_name": "mcowen_saltmarsh_2017",
+          "h2_status": "DOWNLOADED",
+          "role": "coarse polygon cross-check only (NOT pixel-accurate enough alone for segmentation IoU, per H1)",
+          "local_paths": [
+            "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset0.geojson.gz",
+            "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset1000.geojson.gz",
+            "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset2000.geojson.gz"
+          ],
+          "polygon_count_iso3_USA": "41 polygons (indicative attribute-stream regex count over the three gz pages; exact count recomputed with a real JSON parser at eval time)",
+          "years": ["2017 compilation, mixed vintage"],
+          "crs": "GeoJSON WGS84 (EPSG:4326)"
+        }
+      ],
+      "not_available": {
+        "ornl_saltmarsh_conus_2020": "2020-epoch 10 m CONUS reference would be the best time-matched third source; blocked on NASA Earthdata registration (H2 FAILED_AUTH) - listed as future acquisition, not part of this design's minimal eval",
+        "usfws_nwi": "E2EM polygons blocked (DNS/bot wall); C-CAP Estuarine Emergent Wetland substitutes"
+      },
+      "grid_compatibility": "C-CAP is natively 30.0 m (verified) but in Conus Albers EPSG:5070 - warp (nearest) onto per-scene UTM 30 m grid with 30 m-snapped origin; Worthington 10 m geographic tiles aggregated down to 30 m majority; both land on the same 10 km eval cells for cluster-disjoint scoring. C-CAP is methodologically closest to the project (Landsat 30 m lineage per H1).",
+      "minimal_gEE_free_eval_sketch": "1) unzip the 7 Worthington coastal tiles to a scratch dir (zip is stored, no full re-extract of all 154); 2) gdalwarp C-CAP 2016 epoch clipped to Atlantic+Gulf coastal AOI onto per-UTM-zone 30 m eval grids (nearest; Estuarine Emergent Wetland -> binary marsh mask after legend verification); 3) majority-aggregate Worthington 10 m -> 30 m on the same grid; 4) run FROZEN China-trained checkpoint inference on the identical grid (no fine-tuning); 5) per-10km-cell IoU/F1/precision/recall vs each reference separately (C-CAP and Worthington are reported as two independent references, never fused), plus McOwen presence/absence polygon cross-check; 6) 1996 vs 2016 C-CAP change used only as ancillary context, never as training signal."
+    },
+    {
+      "rank": 2,
+      "region_id": "UK_NW_EUROPE",
+      "name": "UK / NW Europe (England, Ireland, NL/DE/DK North Sea coast, Atlantic France)",
+      "species_relevance": "GENERIC SALTMARSH ONLY - SPECIES-DEFINITION GAP RECORDED HONESTLY: these marshes are dominated by native European communities; the Spartina present is S. anglica (different allopolyploid of the same clade, contains S. alterniflora as one genomic parent per H1 UK entry), NOT S. alterniflora itself. A 'saltmarsh' label here cannot be treated as Spartina-alterniflora-positive.",
+      "coverage_files": [
+        {
+          "dataset_short_name": "worthington_2020",
+          "h2_status": "DOWNLOADED",
+          "years": ["2020"],
+          "tile_ids_coastal_relevant": [
+            "tidal_marsh_10W_50N_v2_6 (Ireland, W Scotland, Wales, SW England)",
+            "tidal_marsh_10W_40N_v2_6 (Atlantic France: Brittany-Aquitaine)",
+            "tidal_marsh_0E_50N_v2_6 (E England, NL, N Germany, W Denmark)",
+            "tidal_marsh_0E_60N_v2_6 (N Scotland, Orkney, Shetland)",
+            "tidal_marsh_10E_50N_v2_6 (E Denmark, German Baltic coast)"
+          ],
+          "tile_selection_note": "5 coastal-relevant tiles; final subset fixed at eval time"
+        },
+        {
+          "dataset_short_name": "mcowen_saltmarsh_2017",
+          "h2_status": "DOWNLOADED",
+          "role": "primary regional reference (no national gridded EU/UK product was downloadable in H2)",
+          "polygon_count_iso3": {
+            "GBR": "385 (indicative regex count)",
+            "IRL": "457 (indicative regex count)",
+            "DEU": "57 (indicative regex count)",
+            "NLD": "5 (indicative regex count)",
+            "DNK": "2 (indicative regex count)",
+            "FRA": "3 (indicative regex count)"
+          },
+          "years": ["2017 compilation, mixed vintage"]
+        }
+      ],
+      "not_available": {
+        "uk_ncea_saltmarsh": "England national polygon layer (would be the best UK source, 2016-2024 imagery, OGL v3): UNREACHABLE in H2 (HTTP 429 per-egress-IP) - future acquisition item",
+        "copernicus_cz_2018": "pan-European VHR polygons: UNREACHABLE (503) + registration required - low eval priority per H2"
+      },
+      "grid_compatibility": "No native 30 m raster in this region after the UK NCEA failure: Worthington 10 m geographic -> aggregate to 30 m majority on EPSG:32629-32633 grids; McOwen polygons rasterized at 30 m on the same grid (polygon-scale caveat: 1:50k-to-national scale heterogeneity, min-unit far coarser than 30 m).",
+      "minimal_gEE_free_eval_sketch": "1) unzip the 5 Worthington tiles; 2) aggregate to 30 m majority per UTM zone; 3) filter McOwen features by iso3 in {GBR, IRL, NLD, DEU, DNK, FRA} and rasterize to 30 m presence mask; 4) frozen-checkpoint inference on identical grid; 5) report cell-level IoU/F1 vs Worthington, and presence/absence + area-agreement statistics vs McOwen (NOT segmentation IoU, per H1 suitability note); 6) every table carries the species-definition gap caveat (see species_ledger)."
+    },
+    {
+      "rank": 3,
+      "region_id": "AUSTRALIA",
+      "name": "Australia continental coastal zone",
+      "species_relevance": "OOD NEGATIVE CONTROL - NO Spartina: H1 DEA entry states Australian saltmarsh = Sarcocornia/Suaeda/Tecticornia/Juncus communities and S. alterniflora is absent from Australia. The model MUST NOT fire Spartina-positive here; any positive prediction measures class conflation between Spartina-specific and generic-marsh features. (Note: H1 records invasive S. anglica for NEW ZEALAND marshes, not for the Australian DEA saltmarsh class.)",
+      "coverage_files": [
+        {
+          "dataset_short_name": "dea_coastal_ecosystems",
+          "h2_status": "DOWNLOADED",
+          "local_paths": [
+            "work/external/international/dea_coastal_ecosystems/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_classification.tif",
+            "work/external/international/dea_coastal_ecosystems/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_saltmarsh-prob.tif",
+            "work/external/international/dea_coastal_ecosystems/stac_item_sample.json"
+          ],
+          "sha256_verified_in_h2": true,
+          "years": ["2021"],
+          "resolution_m": 10,
+          "crs_verified": "EPSG:3577 (GDA94 / Australian Albers) from STAC proj:epsg/proj:code; proj:shape [384000, 416000] at 10 m; STAC bbox [109.01, -44.83, 158.71, -8.46]",
+          "eval_class": "classification band class 4 = saltmarsh (per H2 download note); saltmarsh-prob probability band as auxiliary",
+          "tile_ids": "single continental raster per band (no tiles)"
+        },
+        {
+          "dataset_short_name": "mcowen_saltmarsh_2017",
+          "h2_status": "DOWNLOADED",
+          "role": "coarse polygon cross-check",
+          "polygon_count_iso3_AUS": "1030 polygons (indicative regex count)"
+        }
+      ],
+      "grid_compatibility": "DEA 10 m Albers EPSG:3577 -> aggregate down to 30 m majority on EPSG:32750-32756 UTM grids; Albers-to-UTM warp avoided by aggregating in the native CRS and resampling once onto each eval cell window (nearest).",
+      "minimal_gEE_free_eval_sketch": "1) window the continental classification + saltmarsh-prob rasters to coastal AOI tiles; 2) aggregate class 4 mask to 30 m majority per 10 km eval cell; 3) frozen-checkpoint inference; 4) NEGATIVE-CONTROL scoring: report Spartina-positive prediction rate on DEA saltmarsh cells and on DEA non-saltmarsh coastal cells (expected ~0 positives; any positive rate is an over-prediction / class-conflation diagnostic, reported with the species-gap caveat, not as an IoU)."
+    }
+  ],
+  "species_ledger": [
+    {
+      "region_id": "US_ATLANTIC_GULF",
+      "label_treatment": "YES-WITH-CAVEAT (Spartina-positive-lean)",
+      "verdict": "The generic tidal-marsh/saltmarsh label MAY be treated as Spartina-relevant positive because S. alterniflora is native and dominates the US Atlantic/Gulf low marsh - BUT the evaluated quantity is generic-marsh agreement, never species-level S. alterniflora IoU.",
+      "h1_citations": [
+        "noaa_ccap_30m.includes_spartina_alterniflora: \"Generic 'Estuarine Emergent Wetland' class - on Atlantic/Gulf this is overwhelmingly S. alterniflora/S. patens/Juncus marsh; no species attribute\"",
+        "worthington_2020.includes_spartina_alterniflora: \"Generic tidal marsh (saltmarsh class); includes S. alterniflora-dominated US Atlantic/Gulf marshes as tidal marsh pixels, but no species-level distinction\""
+      ],
+      "caveats": [
+        "High-marsh communities (S. patens, Juncus) are inside the same generic class - a model trained specifically on Chinese S. alterniflora may legitimately disagree on high marsh; disagreement cells are analysed, not silently counted as error",
+        "No species attribute exists in any acquired dataset; species-level claims are FORBIDDEN from this eval"
+      ]
+    },
+    {
+      "region_id": "UK_NW_EUROPE",
+      "label_treatment": "NO (generic saltmarsh; species-definition gap)",
+      "verdict": "The 'saltmarsh' label is NOT Spartina-positive. European marshes contain S. anglica (different species; S. alterniflora is one genomic parent per H1 UK entry). Any result from this region is reported as generic-saltmarsh structure agreement only.",
+      "h1_citations": [
+        "uk_ncea_saltmarsh.includes_spartina_alterniflora: \"Generic saltmarsh; S. alterniflora (as S. anglica, common cordgrass) is widespread in England and included within the extent polygons - closest 'Spartina-relevant' European national dataset\"",
+        "copernicus_cz_2018.includes_spartina_alterniflora: \"Generic saltmarsh class; includes S. anglica marshes in Europe; no species attribute\""
+      ],
+      "caveats": [
+        "H1 survey wording conflates S. alterniflora with S. anglica in one field; the H3 ledger treats them as DIFFERENT species (S. anglica = allopolyploid including an S. alterniflora genome but not the species itself) - standing Owner decision recorded as open question OQ-3",
+        "Region-wide datasets here are Worthington (generic) + McOwen (generic); both carry no species attribute"
+      ]
+    },
+    {
+      "region_id": "AUSTRALIA",
+      "label_treatment": "NO - NEGATIVE CONTROL (no Spartina at all)",
+      "verdict": "Australian saltmarsh label is definitively NOT Spartina-positive; the region is used to measure over-prediction (false-positive-dominated metrics).",
+      "h1_citations": [
+        "dea_coastal_ecosystems.includes_spartina_alterniflora: \"NO Spartina - Australian 'saltmarsh' = Sarcocornia/Suaeda/Tecticornia/Juncus communities (S. alterniflora absent from Australia)\"",
+        "dea_coastal_ecosystems.eval_suitability: \"GOOD as OOD NEGATIVE/reference: ... tests whether the model over-predicts Spartina on visually similar non-Spartina marshes\""
+      ],
+      "caveats": [
+        "A low-but-nonzero positive rate on structurally similar Australian marsh is an expected failure mode of a generic-marsh model, NOT proof of Spartina presence - reported strictly as class-conflation diagnostic",
+        "NZ (S. anglica present) is NOT covered by any acquired file; NZ LCDB blocked (FAILED_AUTH) - NZ claims are out of scope for this design"
+      ]
+    }
+  ],
+  "license_compliance": [
+    {
+      "dataset_short_name": "worthington_2020",
+      "regions": ["US_ATLANTIC_GULF", "UK_NW_EUROPE", "AUSTRALIA"],
+      "license": "CC-BY 4.0 (Zenodo record 10.5281/zenodo.8420753, per H2)",
+      "attribution_string_required": "Tidal marsh extent (c) Worthington et al. 2024, Global tidal marshes 2020 v2_6, Zenodo DOI 10.5281/zenodo.8420753, CC-BY 4.0",
+      "notes": "attribution must appear in every derived figure/table/results file using Worthington tiles"
+    },
+    {
+      "dataset_short_name": "noaa_ccap_30m",
+      "regions": ["US_ATLANTIC_GULF"],
+      "license": "Public domain (US Government; NOAA Office for Coastal Management)",
+      "attribution_string_required": "NOAA Coastal Change Analysis Program (C-CAP) Regional Land Cover, CONUS 1996 & 2016 epochs, 30 m - public domain; citation as professional courtesy",
+      "notes": "no redistribution restriction; CCAP_Parent_2016.xml notes imagery-era nuances (actual Landsat dates may be a few years off the nominal epoch)"
+    },
+    {
+      "dataset_short_name": "mcowen_saltmarsh_2017",
+      "regions": ["US_ATLANTIC_GULF", "UK_NW_EUROPE", "AUSTRALIA"],
+      "license": "CC-BY-NC 4.0 per current UNEP-WCMC ArcGIS portal item (H1 catalog said CC BY-NC 3.0; H2 verified the live item states Attribution-NonCommercial 4.0)",
+      "attribution_string_required": "Global Distribution of Saltmarsh (c) UNEP-WCMC, McOwen et al. 2017 (Biodiversity Data Journal 5: e11764), Data DOI 10.34892/07vk-ws51, CC-BY-NC 4.0",
+      "notes": "NON-COMMERCIAL clause: fine for research evaluation; derived redistributed bytes (rasterized masks, clipped extracts) must NOT ship in public model/data releases without Owner review; use restricted to internal evaluation artifacts"
+    },
+    {
+      "dataset_short_name": "dea_coastal_ecosystems",
+      "regions": ["AUSTRALIA"],
+      "license": "CC-BY 4.0 (DOI 10.26186/150770)",
+      "attribution_string_required": "Derived from Digital Earth Australia Coastal Ecosystems v1.0 (ga_s2_coastalecosystems_cyear_3_v1) (c) Commonwealth of Australia (Geoscience Australia) 2021, CC-BY 4.0, DOI 10.26186/150770",
+      "notes": "product is non-ongoing (2021-2022 only per H1)"
+    },
+    {
+      "dataset_short_name": "not_used_blocked_sources",
+      "regions": [],
+      "license": "n/a",
+      "attribution_string_required": "n/a",
+      "notes": "ORNL CONUS 2020 (NASA open, needs Earthdata auth), USFWS NWI + USGS CMU (public domain, bot-blocked), UK NCEA (OGL v3, 429), Copernicus CZ (registration, 503), NZ LCDB (open licence, login) - none acquired, none used in this design"
+    }
+  ],
+  "protocol_sketch": {
+    "principle": "Minimal GEE-free, byte-level evaluation: every step runs on local bytes already under work/external/international/ plus frozen checkpoint bytes; no GEE account, no new downloads, no auth-gated access.",
+    "steps": [
+      "S1 AOI + tile subset: define coastal AOI bboxes per region; derive the exact Worthington tile subset (7 US / 5 EU / AU subset of 15) from verified tiepoints; extract only those zip members to a scratch dir (never into git)",
+      "S2 reference normalization to the 30 m eval grid: per-region UTM zones, origin snapped to 30 m multiples; 10 m refs (Worthington, DEA) aggregated down by 30 m-cell majority fraction; C-CAP warped EPSG:5070 -> UTM nearest (natively 30.0 m, verified); McOwen polygons rasterized at 30 m; all normalization commands logged verbatim (gdalwarp/gdal_translate argv)",
+      "S3 frozen inference: frozen China-trained checkpoint (sha256 recorded) tiled over each eval grid; OOD eval is read-only with respect to the model - no fine-tuning, no adapter updates, no threshold re-tuning on OOD data (thresholds frozen from China dev split)",
+      "S4 tiled scoring: 10 km eval cells, cluster-disjoint reporting (leakage-check discipline reused from src/spartina/evaluation/splits.py); metrics per cell: IoU, F1, precision, recall vs each reference separately; Australia gets negative-control metrics (positive-prediction rate on saltmarsh / non-saltmarsh); region aggregates with cell-level bootstrap CI; NO metric fusion across references or regions",
+      "S5 byte-level provenance: sha256 of every consumed file (already recorded in H2, re-verified at eval), checkpoint sha256, git commit, GDAL argv logs, grid affines, seed - one run record per docs/experiments/EXPERIMENT_STANDARD.md",
+      "S6 write-once results: outputs land in a dedicated INTERNATIONAL_OOD_EVAL results namespace; every results table repeats the species_ledger verdict + license attribution strings; results are reported to the Owner once and never fed back into training or model selection"
+    ],
+    "status": "SKETCH ONLY - all steps TODO_EXPERIMENT; expected outcomes may be stated only as hypotheses per AGENTS.md rule 8",
+    "hypotheses_only_clearly_marked": [
+      "HYPOTHESIS: US Atlantic/Gulf agreement with C-CAP will be the strongest OOD signal (native S. alterniflora, 30 m Landsat-lineage reference) - NOT RUN",
+      "HYPOTHESIS: Australia positive-prediction rate will be low-but-nonzero if the model learned generic marsh texture - NOT RUN",
+      "HYPOTHESIS: UK/NW Europe agreement will be intermediate and hard to interpret because of the species gap + polygon-vintage mismatch - NOT RUN"
+    ]
+  },
+  "hard_rules": [
+    "HARD-1: OOD eval never feeds training - results, error maps, tile selections and thresholds derived from these regions are never used for training data curation, feature selection, hyperparameter choice, or model selection (one-way read-once reporting to the Owner)",
+    "HARD-2: No fine-tuning, continued pretraining, or adapter training on ANY international dataset without explicit Owner approval; this design authorizes evaluation only",
+    "HARD-3: Honest species-gap caveats are carried into EVERY result derived from these regions - each table/figure quoting US (generic-marsh caveat), UK/NW Europe (S. anglica gap), or Australia (no-Spartina negative control) must repeat the ledger verdict verbatim",
+    "HARD-4: Namespace isolation - INTERNATIONAL_OOD_EVAL is disjoint from STAGE_D/spartinaset/spartinashift namespaces; no manifest row, split, or cell may mix across namespaces (namespace discipline per STAGE_D_ACQUISITION_MANIFEST.json)",
+    "HARD-5: No upsampling presentations (AGENTS.md rule 7): 10 m references aggregated down to 30 m; C-CAP 30 m kept at native resolution through CRS warp only",
+    "HARD-6: No fabricated numbers - every metric field is TODO_EXPERIMENT until an executed run record exists (AGENTS.md rule 8); no GEE tasks are submitted as part of this workstream",
+    "HARD-7: Raw files stay in place under work/external/international/ (no moves/renames); git tracks only manifests and design docs (1 MiB pre-commit cap)"
+  ],
+  "open_questions": [
+    "OQ-1: exact C-CAP raster legend code for Estuarine Emergent Wetland in the downloaded CONUS GeoTIFFs (verify from file at eval time; no fabricated class code)",
+    "OQ-2: Worthington v2_6 class encoding (binary marsh vs multi-class) + CRS geokey label (degree units verified; EPSG:4326 assumed)",
+    "OQ-3: species-ledger treatment of S. anglica ancestry (S. alterniflora as one genomic parent) for UK/NW Europe - Owner decision whether 'Spartina-clade' soft positive is ever allowed (current design: NO)",
+    "OQ-4: whether the US Pacific coast (native S. foliosa, different species) is excluded (current design: excluded, out of species scope) - Owner confirmation",
+    "OQ-5: McOwen per-country polygon counts in this file are indicative attribute-stream regex counts; exact counts to be recomputed with a full JSON parser at eval time",
+    "OQ-6: future acquisition decisions: NASA Earthdata registration for ORNL CONUS 2020 (best 2020-epoch US reference), UK NCEA retry from a different egress IP, manual ScienceBase download for USGS CMU SAB",
+    "OQ-7: final UTM zone partition per region (which zone hosts each 10 km cell) and whether eval cells follow the China 10 km cell convention or a coastal-segment convention for non-China coastlines"
+  ],
+  "summary": {
+    "candidate_regions_ranked": ["US_ATLANTIC_GULF (native S. alterniflora; C-CAP 30 m + Worthington 10 m + McOwen polygons)", "UK_NW_EUROPE (generic saltmarsh only; S. anglica species gap recorded honestly; Worthington + McOwen)", "AUSTRALIA (no-Spartina negative control; DEA 10 m + McOwen)"],
+    "datasets_used": ["noaa_ccap_30m (1996/2016, EPSG:5070, 30 m verified)", "worthington_2020 (2020, 10 m geographic, tile naming verified SW-corner)", "dea_coastal_ecosystems (2021, EPSG:3577, 10 m)", "mcowen_saltmarsh_2017 (2469 polygons, CC-BY-NC)"],
+    "runs_executed": 0
+  }
+}
