@@ -1,8 +1,18 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-06 — P0/A1/C1/D2/G1/G2 done; A2 selection running; H2 moving)
+## PHASE V EXECUTION (updated 2026-12-06 — A2 EXPORT SUBMITTED: 813 products / 1223 tasks / 172 units)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### A2 Stage D export — SUBMITTED (2026-12-06)
+- Selection COMPLETE and FROZEN (checksums `9c970c8a…` S2 plan / `95bcafcda…` S1 ledger, committed): **410 S2 eligible slots** (183 cells: 103 full-3, 11 with 0 — the ≥0.95 actual-mask gate honestly rejects) + **403 S1 pairings ≤7 d** (33 same-day; max gap 7; 4 sensitivity-tier, 3 modality-unavailable) = **813 products ≈ 10.7 GB across 172 units** (1223 GEE tasks).
+- Dry-run verified → real submission via `export_spartinaset_stage_d_products.py` (SPARTINA_STAGE_D_EXPORT=1): task prefixes `spartinaset_staged_*`, Drive folder `SpartinaSetStageD`, cumulative caps enforced (813+414=1227/2000 products; est 16.2/100 GB), pending-task allowance checked, resumable task store, atomic landing, sha256, per-product provenance with manifest checksum `02f166d9…`.
+- Early state: first products LANDED (S1 lands fast), scheduler running at concurrency 20. Progress: `work/spartinaset/stage_d/export/export_progress_stage_d.json`.
+
+### H2 international downloads — DONE
+- `docs/data/INTERNATIONAL_DATASET_DOWNLOADS_H2.json` + `work/external/international/` (~2.39 GiB, not in git): Worthington 2020 (192 MB zip + tile index, MD5 = Zenodo release, CC-BY), NOAA C-CAP 1996+2016 CONUS 30 m (844 MB, public domain), McOwen 2017 (2,469 polygons via Ocean+ REST, gzipped 735 MB), DEA Coastal Ecosystems AU (748 MB, CC-BY) — DOWNLOADED with checksums. ORNL DAAC 2348 FAILED_AUTH (NASA Earthdata registration required, not bypassed); USGS CMU / Isacch METADATA_ONLY; UK NCEA / Copernicus CZ / USFWS NWI UNREACHABLE (429/503/DNS); NZ LCDB FAILED_AUTH. No fabricated statuses.
+
+### G1 deep-dive — DONE (commit)
 
 ### C1 disagreement decomposition — DONE (commit)
 - `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json` + LABEL_DISAGREEMENT_REPORT.md §6: disagreement is structured, not noise — same-resolution pairs median ratio 1.19 vs cross-resolution 1.39; at matched year 2020, 30 m GEODATA under-measures 20.5% vs 0.9 m CM-SSM (10 m CMSA only −2.7%); CMSA within-family 2017→2021 = +12.3% (upper bound incl. possible per-year transfer drift); geodata-2015↔2020 confounded (family+year). CM-SSM dual windows aggregated by per-cell MAX (no double count). Implication recorded for C2 supervision design: do not naively mix 30 m and ≤10 m positives into one binary target without tier weights.
@@ -32,8 +42,7 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner i
 - `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json` + LABEL_DISAGREEMENT_REPORT.md §6: disagreement is structured, not noise — same-resolution pairs median ratio 1.19 vs cross-resolution 1.39; at matched year 2020, 30 m GEODATA under-measures 20.5% vs 0.9 m CM-SSM (10 m CMSA only −2.7%); CMSA within-family 2017→2021 = +12.3% (upper bound incl. possible per-year transfer drift); geodata-2015↔2020 confounded (family+year). CM-SSM dual windows aggregated by per-cell MAX (no double count). Implication recorded for C2 supervision design: do not naively mix 30 m and ≤10 m positives into one binary target without tier weights.
 
 ### In flight
-- A2 Stage D selection: background, resumable per-cell progress (`work/spartinaset/stage_d/derived/stage_d_acquisition_progress.json`); freeze → S2 plan + S1 ledger → export submission.
-- H2 international dataset downloads (background agent): Worthington 2020 / NOAA C-CAP / ORNL CONUS et al., honest-status manifest `docs/data/INTERNATIONAL_DATASET_DOWNLOADS_H2.json` on completion.
+- A2 export campaign running (see top section); after landing completes → A3 acceptance QA → A4 Registry V3.
 
 ## PHASE V P0 — verification + bounded corrections (2026-12-05)
 
