@@ -1,8 +1,21 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-06 — P0 done; A1 frozen; A2 selection running; C1 done; H1/H2 moving)
+## PHASE V EXECUTION (updated 2026-12-06 — P0/A1/C1/D2/G1/G2 done; A2 selection running; H2 moving)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### C1 disagreement decomposition — DONE (commit)
+- `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json` + LABEL_DISAGREEMENT_REPORT.md §6: disagreement is structured, not noise — same-resolution pairs median ratio 1.19 vs cross-resolution 1.39; at matched year 2020, 30 m GEODATA under-measures 20.5% vs 0.9 m CM-SSM (10 m CMSA only −2.7%); CMSA within-family 2017→2021 = +12.3% (upper bound incl. possible per-year transfer drift); geodata-2015↔2020 confounded (family+year). CM-SSM dual windows aggregated by per-cell MAX (no double count). Implication recorded for C2 supervision design: do not naively mix 30 m and ≤10 m positives into one binary target without tier weights.
+
+### D2 AnySat audit — DONE (TECHNICALLY_COMPATIBLE_DATA_BOUND)
+- `docs/data/D2_anysat_audit.json` + `D2_ANY_SAT_AUDIT.md`: official torch.hub gastruc/AnySat (MIT), weights sha `ce124652…` strict load (418 tensors, 125.9M params, 768-d); input contract COMPATIBLE with 2 GAPs (S2 4/10 bands zero-padded, single-date T=1 vs temporal LTAE); GPU4 sanity finite [768,383,394] fp16 (no collapse); Phase III negative result (pretrained ≈ random ≈ base rate) stands; re-evaluation deferred until Stage D expansion lands.
+
+### G1 deep-dive — DONE (commit)
+- Registry addendum + `G1_DEEP_DIVE_SOURCES.json` (32 URLs, honest statuses): **M3 Chongming N-coast treatment actually STARTED 2024-12** (approval scheduled 2024-07; delayed by 用岛/用海/flood-control/redline permits); 2025 self-eval reports 4,408 ha completed (cofferdam 150 km, 6-month inundation). **M4 Jiuduansha**: contractor decided 2024-08; 2024 herbicide treatment 3,159.48 ha (44.12%); 2025 self-eval 7,834 ha treated > 7,161 approved (strict APPROVED/REPORTED separation; approval includes "actual spread area" clause). Treatment polygons remain unpublished.
+- **G2 timing implication**: M3 2024-autumn observations = immediate PRE-treatment state (treatment started 2024-12); M4 2024-autumn = MID-treatment (herbicide active); 2025-autumn = post-treatment for both. Recorded for G2/G3 interpretation; G2 plan unchanged (its window design captures both).
+
+### G2 management observation plan — DONE (commit)
+- `datasets/spartinaset/G2_MANAGEMENT_OBSERVATION_PLAN.{json,csv}` (checksum `36fcb13e…` self-verified): 5 pilot cells × 2024/2025 autumn, pilot83 conventions verbatim, ~52 products / 0.67 GB central. Combined with Stage D: 188/300 units, 999/2000 products, 12.9/100 GB — within cumulative caps. Status PREPARED_NOT_SUBMITTED; submission waits for Stage D completion (no overlapping GEE sessions).
 
 ### A1 Stage D batch FROZEN (commit, manifest checksum `02f166d9…`)
 - `datasets/spartinaset/STAGE_D_ACQUISITION_MANIFEST.{json,csv}` + builder `scripts/data/spartinaset/build_stage_d_freeze.py`, frozen BEFORE any GEE submission.
@@ -18,12 +31,9 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner i
 ### C1 disagreement decomposition — DONE (commit)
 - `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json` + LABEL_DISAGREEMENT_REPORT.md §6: disagreement is structured, not noise — same-resolution pairs median ratio 1.19 vs cross-resolution 1.39; at matched year 2020, 30 m GEODATA under-measures 20.5% vs 0.9 m CM-SSM (10 m CMSA only −2.7%); CMSA within-family 2017→2021 = +12.3% (upper bound incl. possible per-year transfer drift); geodata-2015↔2020 confounded (family+year). CM-SSM dual windows aggregated by per-cell MAX (no double count). Implication recorded for C2 supervision design: do not naively mix 30 m and ≤10 m positives into one binary target without tier weights.
 
-### P0 corrections — DONE (commit `3ea6704`)
-- Six Owner-required corrections applied (see Phase V P0 block below for the full list; 1.3% figure had no occurrence in committed files — docs already correct at 12.6%).
-
 ### In flight
+- A2 Stage D selection: background, resumable per-cell progress (`work/spartinaset/stage_d/derived/stage_d_acquisition_progress.json`); freeze → S2 plan + S1 ledger → export submission.
 - H2 international dataset downloads (background agent): Worthington 2020 / NOAA C-CAP / ORNL CONUS et al., honest-status manifest `docs/data/INTERNATIONAL_DATASET_DOWNLOADS_H2.json` on completion.
-- G2 preparation: M3/M4 post-treatment (2024–2025) observation plan — small add-on batch (5–6 cells), queued AFTER Stage D selection completes to avoid overlapping GEE sessions; pre-treatment 2020 baselines already landed (Phase IV G1).
 
 ## PHASE V P0 — verification + bounded corrections (2026-12-05)
 
