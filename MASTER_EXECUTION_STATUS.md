@@ -1,6 +1,31 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-05 — P0 corrections done; Stage D A1/A2 executing)
+## PHASE V EXECUTION (updated 2026-12-06 — P0 done; A1 frozen; A2 selection running; C1 done; H1/H2 moving)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### A1 Stage D batch FROZEN (commit, manifest checksum `02f166d9…`)
+- `datasets/spartinaset/STAGE_D_ACQUISITION_MANIFEST.{json,csv}` + builder `scripts/data/spartinaset/build_stage_d_freeze.py`, frozen BEFORE any GEE submission.
+- **183 units** (Owner approved 185; 2 dropped by the A1 isolation gate — grid tiles touching the sealed P4 Reserve footprint: R00223-C00048, R00223-C00050; recorded in manifest `a1_eligibility_verification.removed_cells`).
+- Checks: CM-SSM 2020 positive support re-verified per cell (exact UTM 50N intersection, max drift < 0.05 km²); zero overlap with P1/P2/P3/P5/P7/holdout; Reserve zero overlap AND zero adjacency; 60 ecological-site clusters (2 km union-find); **cluster-disjoint** dev/eval split seed 2026 → dev_train 130 / dev_val 27 / stage_d_eval 26 (confirmation-cohort candidates, frozen at A4, never used for model selection); acquisition year 2020 autumn doy 260–320 (pilot83 conventions, thresholds unchanged); census-based S2/S1 availability on all 183 cells; budget 947 products central / 12.2 GB → 47.4% / 12.2% of Phase V cumulative ceiling.
+- Namespace semantics recorded: positive-enriched acquisition batch, NOT a representative population benchmark; per-cell grid-adjacency flags to holdout16/P3/P7 recorded for coupling analysis.
+
+### A2 GEE acquisition — IN PROGRESS
+- GEE auth restored 2026-12-06 (Owner provided OAuth authorization code after refresh-token expiry).
+- Selection running in background (`build_spartinaset_stage_d_plan.py`, SPARTINA_STAGE_D_SELECT=1): 183 cells, live reduceRegion actual-mask gates on locked export grids (v0.2 rule set verbatim; nothing forked, thresholds never widened), resumable per-cell progress + coverage cache. Progress: see `work/spartinaset/stage_d/derived/stage_d_acquisition_progress.json`. After freeze (S2 plan + S1 pairing ledger with checksums) → export driver submission (pilot83 conventions: task store, adoption, dup detection, quota-aware, atomic landing, sha256, per-product provenance).
+- Early signal: eligible-slot histogram on first ~18 cells = {0:1, 1:1, 3:16}; gate honestly rejecting sub-0.95 actual_observed_fraction candidates.
+
+### C1 disagreement decomposition — DONE (commit)
+- `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json` + LABEL_DISAGREEMENT_REPORT.md §6: disagreement is structured, not noise — same-resolution pairs median ratio 1.19 vs cross-resolution 1.39; at matched year 2020, 30 m GEODATA under-measures 20.5% vs 0.9 m CM-SSM (10 m CMSA only −2.7%); CMSA within-family 2017→2021 = +12.3% (upper bound incl. possible per-year transfer drift); geodata-2015↔2020 confounded (family+year). CM-SSM dual windows aggregated by per-cell MAX (no double count). Implication recorded for C2 supervision design: do not naively mix 30 m and ≤10 m positives into one binary target without tier weights.
+
+### P0 corrections — DONE (commit `3ea6704`)
+- Six Owner-required corrections applied (see Phase V P0 block below for the full list; 1.3% figure had no occurrence in committed files — docs already correct at 12.6%).
+
+### In flight
+- H2 international dataset downloads (background agent): Worthington 2020 / NOAA C-CAP / ORNL CONUS et al., honest-status manifest `docs/data/INTERNATIONAL_DATASET_DOWNLOADS_H2.json` on completion.
+- G2 preparation: M3/M4 post-treatment (2024–2025) observation plan — small add-on batch (5–6 cells), queued AFTER Stage D selection completes to avoid overlapping GEE sessions; pre-treatment 2020 baselines already landed (Phase IV G1).
+
+## PHASE V P0 — verification + bounded corrections (2026-12-05)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction). HEAD at Phase V start: `e4e8baf`. Owner has APPROVED the 185-cell Stage D acquisition proposal (≈957 products), supplementary acquisition within cumulative 300-unit / 2,000-product / 100-GB limits, and continuous execution of workstreams A–I.
 
