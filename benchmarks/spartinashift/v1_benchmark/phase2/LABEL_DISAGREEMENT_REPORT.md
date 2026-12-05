@@ -87,3 +87,52 @@ frozen CSV; sha `0fefc0bb…`).
    SILVER-stable and the ≤5-source fringe as explicitly uncertainty-weighted;
    geodata-1990 rows carry era semantics and must never be mixed into a
    single-era binary target.
+
+## 6. Disagreement decomposition by source covariates (2026-12-06, Phase V C1)
+
+Machine-readable: `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json`
+(built from the frozen supports, sha `0fefc0bb…`; CM-SSM two window rows
+aggregated by per-cell MAX, consistent with registry "max over landed
+sources" semantics; geodata-1990 excluded from modern strata). Covariates
+per source transcribed from `LABEL_SOURCE_REGISTRY.csv`.
+
+### Headline numbers (modern sources, 83 cells)
+
+| stratum | pairs | median mean-\|Δkm²\| | median max/min ratio |
+|---|---|---|---|
+| same resolution (10 m CMSA family) | 11 | 0.633 | 1.19 |
+| cross resolution | 17 | 1.191 | 1.39 |
+| cross year | 25 | 1.055 | 1.31 |
+| cross method family | 18 | 1.195 | 1.40 |
+| geodata 2015↔2020 (family+year) | 1 | 1.295 | 1.64 |
+
+**Resolution effect at matched year 2020** (national totals over the 83
+cells): 0.9 m CM-SSM 371.5 km², 10 m CMSA 361.6 (−2.7% vs sub-meter), 30 m
+GEODATA 295.4 (−20.5% vs sub-meter). The 0.9→10 m gap is small; the
+30 m GEODATA product misses ~1/5 of Spartina area, consistent with
+boundary/fragment omission at coarse resolution.
+
+**Year effect, same 10 m DeepLabv3+ family** (isolates year/phenology from
+method): CMSA 2017→2021 totals 331.4 → 337.0 → 345.3 → 361.6 → 372.2 km²
+(+12.3% over 4 years, monotonic). This is the genuine Spartina expansion
+signal in the CMSA series — but a per-year model-transfer drift of the same
+DeepLabv3+ pipeline cannot be excluded from totals alone; treat the +12.3%
+as an upper bound on real expansion.
+
+**GEODATA 2015 (345.3) vs GEODATA 2020 (295.4)** differ in year AND family
+metadata (2020 product has title-only provenance and a known mangrove
+contradiction caveat); the −14.5% is family+year confounded, not a pure
+year effect.
+
+### Findings
+
+1. Disagreement magnitude is **structured, not noise**: same-resolution
+   pairs agree ~2× tighter (median ratio 1.19) than cross-resolution pairs
+   (1.39); boundary-pixel asymmetry at 30 m is the dominant covariate.
+2. At the 30 m label tier, expect **~20% area under-measurement** vs
+   sub-meter reference — supervisory designs (C2) must not naively mix
+   30 m and ≤10 m positives into one binary target without tier weights.
+3. The CMSA annual series provides a **within-family expansion curve**;
+   cross-year pairs (median ratio 1.31) set the era-semantics bound for
+   any multi-year supervision mixing (already prohibited for geodata-1990;
+   now quantified for the modern era too).
