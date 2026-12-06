@@ -189,9 +189,16 @@ def main() -> int:
                                and pid not in role_fail)
         products.append(rec)
 
-    failures = json.loads(FAILURES_JSON.read_text("utf-8")) \
+    raw_failures = json.loads(FAILURES_JSON.read_text("utf-8")) \
         if FAILURES_JSON.exists() else []
-    open_failures = [f for f in failures if not f.get("superseded")]
+    open_failures = []
+    for f in raw_failures:
+        if isinstance(f, dict) and f.get("superseded"):
+            continue
+        open_failures.append(
+            f if isinstance(f, str)
+            else f"{f.get('product_id','?')}:{f.get('stage','?')}:"
+                 f"{f.get('detail','')[:80]}")
 
     n_scope = len(scope)
     n_landed = len(landed_pids)
