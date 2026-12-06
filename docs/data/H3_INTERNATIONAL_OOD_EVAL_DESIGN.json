@@ -207,6 +207,18 @@
       ]
     }
   ],
+  "species_label_verification": {
+    "reference": "docs/data/H_INTERNATIONAL_SPECIES_LABEL_VERIFICATION.json",
+    "added_utc": "2026-12-06T13:00:00Z",
+    "additive_update_note": "Additive-only pointer key inserted after species_ledger; no existing H3 key or value was modified. This design file has no document_checksum self-verification scheme (verified by search at update time), so the additive key does not break any checksum semantics. The pre-update sha256 of this file is recorded inside the referenced verification JSON.",
+    "headline_verdicts": {
+      "noaa_ccap_30m": "MARSH_GENERIC_REGION_PLAUSIBLE (US_ATLANTIC_GULF only; Estuarine Emergent Wetland = legend code 18, resolves OQ-1)",
+      "worthington_2020": "MARSH_GENERIC_REGION_PLAUSIBLE (generic binary 0/1 tidal-marsh mask, EPSG:4326 - partially resolves OQ-2)",
+      "mcowen_saltmarsh_2017": "MARSH_GENERIC_NOT_SPECIES_TRUTH (no class scheme; 3/2469 free-text genus mentions; species DB linked exclusively to the point layer, not downloaded)",
+      "dea_coastal_ecosystems": "MARSH_GENERIC_NOT_SPECIES_TRUTH (class 4 = saltmarsh file-verified via saltmarsh_prob coherence; negative-control use unaffected)"
+    },
+    "species_ledger_impact": "The species_ledger above remains UNCHANGED and CORRECT: no acquired dataset is species-level or genus-level Spartina truth; all H3 tracks stay DATA_BOUND to generic-marsh semantics with the mandated caveats (HARD-3)."
+  },
   "license_compliance": [
     {
       "dataset_short_name": "worthington_2020",
