@@ -320,6 +320,24 @@ def main() -> int:
         else:
             usage, limit = drive_quota()
             free_gb = (limit - usage) / 1024**3
+            if free_gb < SAFETY_MARGIN_GB:
+                # purge BEFORE launching: never start a round without
+                # enough Drive space for the first downloads
+                prog_pre = progress()
+                pre_landed = landed_pids(prog_pre)
+                pre_verified, pre_vfail = verify_landed(pre_landed)
+                print(f"[rotate] round {rnd}: pre-launch rotation "
+                      f"(free {free_gb:.2f} GB; verified {len(pre_verified)},"
+                      f" verify-fail {len(pre_vfail)})", flush=True)
+                purge_verified(pre_verified)
+                reset_exhausted_tasks()
+                usage, limit = drive_quota()
+                free_gb = (limit - usage) / 1024**3
+                if free_gb < SAFETY_MARGIN_GB:
+                    print("[rotate] insufficient free space even after "
+                          "pre-launch purge; stopping for Owner decision",
+                          flush=True)
+                    break
             conc = 20 if free_gb >= 1.0 else 8
             print(f"[rotate] round {rnd}: launch driver (conc {conc}, "
                   f"free {free_gb:.2f} GB)", flush=True)
