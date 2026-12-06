@@ -1,8 +1,18 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-06 — A2 EXPORT SUBMITTED: 813 products / 1223 tasks / 172 units)
+## PHASE V EXECUTION (updated 2026-12-06 — AUTOMATED STORAGE ROTATION ONLINE; export round 2 running: 482/813 landed)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### Automated Drive storage rotation — ONLINE (2026-12-06, Owner P0)
+- Supervisor `scripts/benchmarks/spartinashift/stage_d_rotation_supervisor.py` running in background: loops EXPORT → DOWNLOAD → VERIFY → BACKUP/RECOVERY CHECK → CLEANUP → RESUME around the resumable export driver. Live Drive quota queries; adaptive concurrency (20 when free ≥ 1 GB, 8 below); per-campaign VERIFY cache recomputes sha256+size of every landed file; CLEANUP deletes ONLY Drive transfer files with a sha256-verified canonical local copy (never in-flight downloads, failed-verification files, sole copies, other projects, v0.2 historical artifacts, or trash); every deletion appended to `work/spartinaset/stage_d/qa/DRIVE_CLEANUP_LEDGER.jsonl` (Drive ID/name/local path/size/sha256/time); FAILED task records reset to PENDING with errors history retained; quota re-queried after each purge; report → `GEE_STORAGE_ROTATION_REPORT.md`. Quota errors classified QUOTA_FAILURE, never as data quality. Recovery test = round-2 resume already demonstrated idempotency (task store adopted 1004 COMPLETED tasks, zero duplicate submission).
+- Round 2 progress at last check: 482/813 LANDED (5.91 GB), 320 EXPORT_FAILED (quota-round collateral), 11 SUBMITTED; Drive free 1.49 GB — supervisor will rotate on driver exit.
+
+### A3 FINAL acceptance harness — READY (2026-12-06)
+- `qa_spartinaset_stage_d.py --final` extends the preview harness with Owner's FINAL checklist: independent rasterio re-read of every landed file (CRS / affine transform / width/height vs manifest grid), retry lineage from the task store (1,223 tasks + retries reported WITHOUT product double-count — products counted from landed manifests only), Drive cleanup-ledger reconciliation (purged temp files explicitly counted as 0 products), sensor identity re-read (S1 server-identity dB block per manifest; S2 scene_ids + build_revision contract). Outputs: `STAGE_D_FINAL_ACQUISITION_REPORT.md`, `STAGE_D_FINAL_QA_REPORT.json`, `STAGE_D_EXPORT_INDEX.json`. Runs as soon as all 813 products reach terminal state; any unexplained missing eligible slot blocks FINAL PASS.
+
+### C3 soft-supervision verification-first investigation — RUNNING (background agent)
+- Verifying C2 soft-supervision implementation correctness before any new experiments: soft positive mass 0.029 definition/denominator, soft target distribution, loss normalization, positive gradient contribution, threshold calibration, UNKNOWN handling, source correlation. No new experiments until implementation is verified correct.
 
 ### A2 Stage D export — SUBMITTED; Drive-quota incident ROUND 2 handled per Phase IV playbook (2026-12-06)
 - Selection COMPLETE and FROZEN (checksums `9c970c8a…` S2 plan / `95bcafcda…` S1 ledger, committed): **410 S2 eligible slots** (183 cells: 103 full-3, 11 with 0 — the ≥0.95 actual-mask gate honestly rejects) + **403 S1 pairings ≤7 d** (33 same-day; max gap 7; 4 sensitivity-tier, 3 modality-unavailable) = **813 products across 172 units** (1,223 GEE tasks). Reconciliation of 183→172 units and 947 planning estimate→813 actual: `phase2/STAGE_D_UNIT_RECONCILIATION.md` (11 zero-eligible cells listed per-tertile with live-gate evidence).
