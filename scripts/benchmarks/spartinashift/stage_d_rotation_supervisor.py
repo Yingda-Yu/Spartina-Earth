@@ -99,6 +99,11 @@ def failure_class(detail: str) -> str:
     d = detail.lower()
     if "not enough space" in d or "storage quota" in d:
         return "QUOTA_FAILURE"
+    if "no drive file matching" in d:
+        # GEE task COMPLETED but transfer file absent (purged in an
+        # earlier full-folder cleanup while the product was not yet
+        # downloaded) -> recoverable: resubmit the deterministic export
+        return "DOWNLOAD_MISSING_RECOVERABLE"
     if "deadline exceeded" in d or "timed out" in d or "timeout" in d \
             or "connection" in d or "unreachable" in d or "reset" in d:
         return "NETWORK_FAILURE"
@@ -255,6 +260,77 @@ def purge_verified(verified_pids: set[str]) -> tuple[int, int, int]:
 
 # ---------------------------------------------------------------- reset
 
+def reset_orphan_completed_tasks() -> int:
+    """Recover products whose GEE tasks completed but whose Drive
+    transfer files no longer exist (purged in an earlier full-folder
+    cleanup while the product was not yet downloaded). Such tasks are
+    stuck: adoption re-checks the Drive file and fails again. Reset
+    their records to PENDING (errors history retained) so the driver
+    resubmits the deterministic export. A component whose LOCAL file
+    already exists is left alone -- it will be re-verified at landing.
+    Returns count."""
+    from spartina.data.gee import driveio as _dio
+    service = _dio._service()
+    fres = service.files().list(
+        q=("name = 'SpartinaSetStageD' and mimeType = "
+           "'application/vnd.google-apps.folder' and trashed = false"),
+        fields="files(id,name)", pageSize=5).execute()
+    if not fres.get("files"):
+        return 0
+    folder_id = fres["files"][0]["id"]
+    drive_names: set[str] = set()
+    page_token = None
+    while True:
+        resp = service.files().list(
+            q=f"'{folder_id}' in parents and trashed = false",
+            fields="nextPageToken, files(name)", pageSize=200,
+            pageToken=page_token).execute()
+        for f in resp.get("files", []):
+            drive_names.add(f["name"])
+        page_token = resp.get("nextPageToken")
+        if not page_token:
+            break
+
+    prog_doc = progress()
+    failed = {r["product_id"] for r in prog_doc.get("products", [])
+              if r.get("state") == "EXPORT_FAILED"}
+    ts_doc = json.loads(TASK_STORE.read_text("utf-8"))
+    tasks = ts_doc["tasks"]
+    n = 0
+    for rec in tasks.values():
+        if rec.get("state") != "COMPLETED":
+            continue
+        rid = str(rec.get("request_id", ""))
+        parts = rid.split(":")
+        if len(parts) < 3 or parts[0] != "sd" or parts[1] not in failed:
+            continue
+        result = rec.get("result") or {}
+        fname = str(result.get("description") or "")
+        if not fname.startswith("spartinaset_staged_"):
+            continue
+        if fname in drive_names:
+            continue  # file still on Drive: adoption can proceed
+        local = PRODUCT_DIR / fname
+        if local.exists():
+            continue  # already downloaded locally: keep COMPLETED
+        rec["errors"] = (rec.get("errors") or []) + [{
+            "utc": utcnow(),
+            "note": "reset to PENDING by rotation supervisor: task "
+                    "COMPLETED but Drive file missing (recoverable "
+                    "DOWNLOAD_MISSING; deterministic export, safe "
+                    "resubmission)"}]
+        rec["state"] = "PENDING"
+        rec["attempts"] = 0
+        rec["result"] = {}
+        n += 1
+    if n:
+        ts_doc["updated_utc"] = utcnow()
+        TASK_STORE.write_text(json.dumps(ts_doc, indent=1), "utf-8")
+    print(f"[rotate] orphan recovery: reset {n} COMPLETED task record(s) "
+          f"with missing Drive+local files to PENDING", flush=True)
+    return n
+
+
 def reset_exhausted_tasks() -> int:
     """Reset FAILED task records (quota-exhausted) to PENDING so the
     driver resubmits them; errors history is retained. Returns count."""
@@ -386,8 +462,13 @@ def main() -> int:
                       "purge; stopping for Owner decision", flush=True)
                 break
         elif classes and classes.get("QUOTA_FAILURE", 0) == 0:
+            if classes.get("DOWNLOAD_MISSING_RECOVERABLE", 0) > 0:
+                # stuck orphaned tasks: recover and re-enter the loop
+                reset_orphan_completed_tasks()
+                continue
             nonquota = sum(v for k, v in classes.items()
-                           if k != "QUOTA_FAILURE")
+                           if k not in ("QUOTA_FAILURE",
+                                        "DOWNLOAD_MISSING_RECOVERABLE"))
             if nonquota >= MAX_NONQUOTA_FAILURES_BLOCK:
                 print(f"[rotate] {nonquota} non-quota failures block "
                       f"progress; stopping", flush=True)
