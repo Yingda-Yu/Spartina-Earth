@@ -1,6 +1,6 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-07 — STAGE D COMPLETE 813/813; A3 FINAL PASS; A4 NEXT)
+## PHASE V EXECUTION (updated 2026-12-07 — STAGE D COMPLETE 813/813; A3 FINAL PASS; A4 DONE)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
 
@@ -13,7 +13,12 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner i
 - `qa_spartinaset_stage_d.py --final` over the full 813 scope: **813/813 landed, 0 unlanded, 0 open failures**; **1626/1626 files sha256+size recomputed OK**; **independent rasterio re-read 1626/1626 OK (CRS + affine transform + width/height vs manifest grid, 0 failures)**; embedded QA blocks (actual-mask 0.95 gate, min landed fraction 0.9675 / physical audit / S1 server-identity dB) 0 failures; component roles complete per sensor; provenance complete; **retry lineage: 1,223 task records (all COMPLETED), 813 distinct products, 410 multi-task products = per-role tasks, NO product double-count**; purge-ledger reconciliation: 177 deleted transfer files counted as **0 products**; 172/172 in-scope cells with all products landed; 11 zero-eligible cells honestly recorded; Phase V cumulative: 1,227 products / 15.53 GB vs 2,000 / 100 GB caps.
 - Outputs: `benchmarks/spartinashift/v1_benchmark/phase2/STAGE_D_FINAL_ACQUISITION_REPORT.md`, `STAGE_D_FINAL_QA_REPORT.json`, `STAGE_D_EXPORT_INDEX.json` (committed).
 
-### A4 Registry V3 — NEXT (immediately after A3 PASS, no further Owner gate required)
+### A4 Registry V3 — DONE (2026-12-07, no further Owner gate required)
+- `scripts/data/spartinaset/build_spartinaset_registry_v3.py` → `datasets/spartinaset/SPARTINASET_REGISTRY_V3.{json,csv}` (self-checksumming, document checksum `e351270e…`) + `datasets/spartinaset/SPARTINASET_V3_DATASET_CARD.md`. All frozen inputs checksum-asserted at build (manifest `02f166d9…`, S2 plan `9c970c8a…`, S1 ledger `95bcafcd…`, FINAL QA `998f84ca…`, G2 `36fcb13e…`); every headline number recomputed from artifacts, self-verified after write.
+- **Unit funnel explicit, never conflated**: 185 candidates → 183 frozen (−2 Reserve-adjacent tiles R00223-C00048/C00050) → 172 submitted (−11 zero-eligible: 10 dev_train + 1 stage_d_eval, honest live-gate NO_ELIGIBLE/NO_SCENE outcomes) → 172 landed (813/813) → **172 QA-accepted (computed from FINAL QA, not assumed)** → train_eligible **157** (dev_train 130 + dev_val 27, role-based partition of the 183 frozen units — NOT a funnel stage) + confirmation_eval **26** (stage_d_eval); 157+26=183 vs landed 172 distinguished by design.
+- **60 ecological-site clusters** (2 km union-find, sizes 1×22…13×3; cells ≠ sites everywhere — every cell count paired with cluster count, e.g. EAST_CHINA_SEA 80 cells / 22 clusters); cluster-disjoint split re-asserted: 0 clusters mix roles (36 dev / 24 eval clusters).
+- Coverage matrices: sensor (S2+S1 119/27/24 by role, S2-only 1/0/1, no-EO 10/0/1), tertiles LATE 316 / MID 292 / EARLY 205, segments + provinces; label-source coverage: Stage D per-unit raster supports **NOT_YET_DERIVED** (scouting positives only, 236.99 km² total, EXTERNAL_REFERENCE_ONLY); pilot83 per-source support panel (CMSA×5, CM-SSM 10 m+30 m, GEODATA×4) embedded with positive/background/UNKNOWN binary_label semantics (no verified negatives; GEODATA background = WEAK; gridcode-0 = UNKNOWN) + C1 disagreement (same-res median ratio 1.19 vs cross-res 1.39, recomputed from strata tags, matches stratum_summary).
+- **stage_d_eval FROZEN at A4** as the confirmation cohort (never for model/threshold/hyperparameter selection); Reserve statement: 24-cell sealed, 0 cells listed, min distance 0.0524 km; G2 recorded as PLANNED_NOT_ACQUIRED; namespace = positive-enriched batch, not a representative population benchmark; I1 international claims DATA_BOUND per `INTERNATIONAL_BENCHMARK_SUPPORT_MATRIX.csv`.
 
 ### Automated Drive storage rotation — ONLINE (2026-12-06, Owner P0) — superseded by A2 COMPLETE above
 - Supervisor `scripts/benchmarks/spartinashift/stage_d_rotation_supervisor.py` running in background: loops EXPORT → DOWNLOAD → VERIFY → BACKUP/RECOVERY CHECK → CLEANUP → RESUME around the resumable export driver. Live Drive quota queries; adaptive concurrency (20 when free ≥ 1 GB, 8 below); per-campaign VERIFY cache recomputes sha256+size of every landed file; CLEANUP deletes ONLY Drive transfer files with a sha256-verified canonical local copy (never in-flight downloads, failed-verification files, sole copies, other projects, v0.2 historical artifacts, or trash); every deletion appended to `work/spartinaset/stage_d/qa/DRIVE_CLEANUP_LEDGER.jsonl` (Drive ID/name/local path/size/sha256/time); FAILED task records reset to PENDING with errors history retained; quota re-queried after each purge; report → `GEE_STORAGE_ROTATION_REPORT.md`. Quota errors classified QUOTA_FAILURE, never as data quality. Recovery test = round-2 resume already demonstrated idempotency (task store adopted 1004 COMPLETED tasks, zero duplicate submission).
@@ -74,7 +79,7 @@ Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner i
 - `phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json` + LABEL_DISAGREEMENT_REPORT.md §6: disagreement is structured, not noise — same-resolution pairs median ratio 1.19 vs cross-resolution 1.39; at matched year 2020, 30 m GEODATA under-measures 20.5% vs 0.9 m CM-SSM (10 m CMSA only −2.7%); CMSA within-family 2017→2021 = +12.3% (upper bound incl. possible per-year transfer drift); geodata-2015↔2020 confounded (family+year). CM-SSM dual windows aggregated by per-cell MAX (no double count). Implication recorded for C2 supervision design: do not naively mix 30 m and ≤10 m positives into one binary target without tier weights.
 
 ### In flight
-- A2 export campaign running (see top section); after landing completes → A3 acceptance QA → A4 Registry V3.
+- Phase V A-block complete: A1 frozen → A2 813/813 landed → A3 FINAL QA_PASS → A4 Registry V3 DONE (see top section).
 
 ## PHASE V P0 — verification + bounded corrections (2026-12-05)
 
