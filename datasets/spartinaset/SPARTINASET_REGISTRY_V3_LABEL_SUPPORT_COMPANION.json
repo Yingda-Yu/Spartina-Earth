@@ -1,0 +1,3553 @@
+{
+  "product": "SPARTINASET_REGISTRY_V3_LABEL_SUPPORT_COMPANION",
+  "generated_utc": "2026-12-07T08:46:04.622149+00:00",
+  "git_commit": "d2580ae074f701bafb567021e42761a909b7b26e",
+  "status": "Registry V3 remains A4_FROZEN and byte-frozen; this companion is the designated place for the Stage D label-support status update (regeneration of the frozen registry is not designed for supports inputs)",
+  "frozen_registry_reference": {
+    "path": "datasets/spartinaset/SPARTINASET_REGISTRY_V3.json",
+    "document_checksum": "e351270e8ee8a3726d225bb6c7f412c9012b47c57d5c4748ca09039ae77bf3c9",
+    "frozen_marker": "A4_FROZEN_2026-12-07: Stage D registry frozen after A3 FINAL QA_PASS; stage_d_eval confirmation cohort frozen; Reserve untouched",
+    "per_unit_field_before": "NOT_YET_DERIVED at A4 -- Stage D per-unit multi-source label supports are a later task; semantics per label_support_semantics"
+  },
+  "label_supports_derivation": {
+    "supports_csv": {
+      "path": "datasets/spartinaset/spartinaset_staged_label_supports_v1.csv",
+      "sha256": "10dbe376ca6257a3dd2239066f24601d95821d0e6d8912a86d08d33a0b26f13b"
+    },
+    "supports_json": {
+      "path": "datasets/spartinaset/spartinaset_staged_label_supports_v1.json",
+      "document_checksum": "b69d27514bf99b3369c2da9c82be79d5e70197d8af52c11d0140bbba2461a759"
+    },
+    "panel_csv": {
+      "path": "datasets/spartinaset/spartinaset_staged_cells.csv",
+      "sha256": "dd3e3a132d049f9451a99a0f9565a88266f973667a53ff14cf9ac72f231ef8ca"
+    },
+    "builder_scripts": [
+      "scripts/data/spartinaset/build_stage_d_label_supports.py",
+      "scripts/data/spartinaset/merge_stage_d_label_shards.py"
+    ],
+    "adapter_version": "PILOT_LABEL_ADAPTER_V1",
+    "grid_alignment": "cell-local covering_grid on densified cell UTM bounds -- identical to the Stage D EO export grid",
+    "n_rows": 2013,
+    "n_cells": 183,
+    "roles": {
+      "dev_train": 130,
+      "dev_val": 27,
+      "stage_d_eval": 26
+    },
+    "units_with_usable_modern_source": 183,
+    "units_without_usable_modern_source": [],
+    "usable_modern_source_rule": "a modern source (year >= 2015: cmsa-2017..2021, cmssm-2020, geodata-2015, geodata-2020) is DEFINING for a unit when its support row provides in-domain information beyond UNKNOWN: BINARY_RASTER sources (GEODATA) when source_window_overlap is true (in-window pixels carry WEAK-negative/positive semantics); POSITIVE_POLYGONS sources (CMSA, CM-SSM) when positive_parts > 0 or gridcode0_parts > 0 (mapped features intersect the cell). A unit has a usable modern source when at least one modern source is DEFINING. Units without one keep manifest scouting positives only; no values are fabricated",
+    "cmssm_dual_window_rule": "CM-SSM 2020 ships two support-window rows per cell (10 m, 30 m, same polygons); per-cell CM-SSM positives aggregate with MAX over the two windows -- never SUM -- consistent with LABEL_DISAGREEMENT_DECOMPOSITION_V1.json semantics",
+    "era_stratum_rule": "geodata-1990 (and geodata-2000) rows are retained verbatim but flagged ERA_STRATUM and excluded from modern-source summaries (pre-2015 era-outlier strata)",
+    "cmssm2020_positive_km2_total_max_dual_window": 334.5472
+  },
+  "per_unit_label_raster_supports": [
+    {
+      "cell_id": "CNA10K-R00218-C00057",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.008289,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00222-C00050",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.102416,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00222-C00051",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.061263,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00223-C00044",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.071424,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00224-C00040",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.125306,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00225-C00040",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.118602,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00226-C00070",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.108806,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00227-C00072",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.101899,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00229-C00078",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.27927,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00230-C00077",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.177935,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00230-C00080",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.053659,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00231-C00081",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.114029,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00234-C00086",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.038328,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00235-C00083",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.046121,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00236-C00083",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.090421,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00240-C00087",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.275075,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00241-C00087",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.031419,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00257-C00126",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.339089,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00257-C00127",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.396899,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00257-C00128",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.314899,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00258-C00129",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.041619,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00258-C00130",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.968328,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00263-C00129",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.926611,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00263-C00130",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 5.076306,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00264-C00130",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.909655,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00264-C00135",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.566831,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00265-C00134",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.955242,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00266-C00135",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.124712,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00267-C00135",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.102611,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00269-C00137",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 6.439584,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00270-C00137",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.180218,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00273-C00139",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.436317,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00273-C00141",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.441907,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00274-C00141",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.391181,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00276-C00142",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.596376,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00277-C00142",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.533238,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00277-C00146",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.298326,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00279-C00144",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 5.356861,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00283-C00144",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.329355,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00283-C00145",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.484789,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00284-C00144",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.363074,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00284-C00145",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.35462,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00286-C00145",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.420063,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00288-C00144",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.348705,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00288-C00145",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.064242,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00288-C00146",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.642063,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00289-C00143",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.011335,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00289-C00146",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.535833,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00290-C00143",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.126357,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00290-C00145",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.139586,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00290-C00146",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.559403,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00290-C00147",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.14436,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00291-C00143",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.710484,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00291-C00145",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.700591,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00291-C00146",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.737924,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00291-C00147",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.422428,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00293-C00148",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.562301,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00304-C00153",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.878841,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00306-C00154",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.62107,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00306-C00155",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.619373,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00306-C00156",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.40237,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00307-C00155",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.215329,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00308-C00155",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.777541,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00309-C00156",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.706795,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00315-C00157",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.498306,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00315-C00158",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.700758,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00318-C00158",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.579213,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00318-C00159",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.597797,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00318-C00160",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.074226,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00319-C00158",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.787058,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00319-C00159",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.265119,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00320-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 4.170847,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00320-C00159",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.682537,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00320-C00160",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.040929,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00320-C00162",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.432809,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00321-C00160",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 3.442506,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00321-C00161",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.187386,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00322-C00158",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.907133,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00322-C00160",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 3.221749,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00323-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.764563,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00323-C00160",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 4.093746,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00324-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.713701,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00324-C00158",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.945178,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00325-C00158",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.042896,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00325-C00159",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 3.84154,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00326-C00160",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.974038,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00326-C00161",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.688979,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00330-C00158",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.639484,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00331-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.097275,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00331-C00159",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.758671,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00332-C00147",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.671288,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00332-C00156",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.794967,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00333-C00151",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.788908,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00333-C00152",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 8.967561,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00333-C00155",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.445026,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00334-C00153",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 9.766648,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00334-C00161",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.261666,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00337-C00153",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.085892,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00338-C00153",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.044169,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00339-C00154",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2018",
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.187959,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00339-C00156",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.540191,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00340-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.088082,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00340-C00158",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.225907,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00340-C00159",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.242794,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00341-C00159",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 17.573252,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00342-C00159",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.43835,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00343-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.386097,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00344-C00156",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.195442,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00345-C00156",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.298966,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00345-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.501464,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00345-C00158",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.509857,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00346-C00153",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.319351,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00346-C00154",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.324126,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00346-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.077085,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00347-C00151",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.299065,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00347-C00152",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 3.155153,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00347-C00153",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.823473,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00348-C00150",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.326781,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00348-C00151",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 4.74225,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00348-C00152",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.099974,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00349-C00150",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 6.914514,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00349-C00152",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.340412,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00349-C00154",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 8.595511,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00349-C00155",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 16.597362,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00349-C00156",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.248364,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00350-C00150",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 6.977404,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00350-C00151",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.978109,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00350-C00152",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.853945,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00350-C00157",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.059073,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00351-C00156",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.305582,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00352-C00155",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.518435,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00353-C00152",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.530521,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00353-C00154",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.365899,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00353-C00155",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.773399,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00354-C00152",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 4.19621,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00356-C00149",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.532972,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00357-C00148",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.674223,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00357-C00149",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 3.636489,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00358-C00146",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 7.632865,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00359-C00145",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.087995,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00359-C00146",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 9.001394,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00361-C00145",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 8.337687,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00362-C00144",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.755732,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00363-C00144",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 7.179238,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00364-C00144",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.418959,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00365-C00143",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 4.717893,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00365-C00144",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 3.890862,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00368-C00141",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 15.593784,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00370-C00140",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 3.83513,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00370-C00141",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.937695,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00371-C00139",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.516011,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00371-C00140",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 5.949396,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00372-C00139",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.757899,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00376-C00136",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.222427,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00376-C00137",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.061126,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00378-C00131",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.071693,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00380-C00127",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 3.772436,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00381-C00126",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.411506,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00381-C00127",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.386162,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00382-C00126",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.313592,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00389-C00129",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.194239,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00390-C00130",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.170785,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00396-C00132",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 2.378788,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00397-C00133",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2019",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.002722,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00397-C00134",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.887599,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00403-C00138",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.763819,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00403-C00140",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.246268,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00405-C00125",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.789619,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00406-C00125",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.222076,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00406-C00126",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.842891,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00406-C00144",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.179866,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00407-C00127",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 1.578984,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00408-C00128",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.055848,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00408-C00129",
+      "dev_eval_role": "dev_train",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.311584,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00408-C00149",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.043733,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00409-C00120",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.041646,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00409-C00149",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.109794,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00411-C00120",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2020",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.026064,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00415-C00113",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.081859,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00416-C00112",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.081946,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": false
+    },
+    {
+      "cell_id": "CNA10K-R00416-C00113",
+      "dev_eval_role": "dev_val",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.736815,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00426-C00107",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.161776,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    },
+    {
+      "cell_id": "CNA10K-R00428-C00111",
+      "dev_eval_role": "stage_d_eval",
+      "label_raster_supports": "DERIVED post-A4 (spartinaset_staged_label_supports_v1; frozen Registry V3 byte-frozen with NOT_YET_DERIVED marker; this companion carries the update)",
+      "usable_modern_source": true,
+      "defining_modern_sources": [
+        "cmsa-2017",
+        "cmsa-2018",
+        "cmsa-2019",
+        "cmsa-2020",
+        "cmsa-2021",
+        "cmssm-2020",
+        "geodata-2015",
+        "geodata-2020"
+      ],
+      "cmssm2020_positive_km2_max_dual_window": 0.278521,
+      "geodata2015_source_window_overlap": true,
+      "geodata2020_source_window_overlap": true,
+      "cmsa2020_defining": true
+    }
+  ],
+  "document_checksum": "afba7a3e804db5a79ec18d9b25e4d3d41032f004b6862888bb34066e897957f5"
+}
