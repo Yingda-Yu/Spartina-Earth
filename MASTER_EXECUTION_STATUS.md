@@ -1,10 +1,21 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-06 — AUTOMATED STORAGE ROTATION ONLINE; export round 2 running: 482/813 landed)
+## PHASE V EXECUTION (updated 2026-12-07 — STAGE D COMPLETE 813/813; A3 FINAL PASS; A4 NEXT)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
 
-### Automated Drive storage rotation — ONLINE (2026-12-06, Owner P0)
+### A2 Stage D export — COMPLETE (2026-12-07): 813/813 LANDED, 10.45 GB
+- Automated rotation loop completed the campaign. Final states: LANDED 813 / EXPORT_FAILED 0; **813/813 products sha256+size verified, 0 failures** (campaign verify cache).
+- **Four live recovery events** documented in `work/spartinaset/stage_d/qa/STAGE_D_RECOVERY_TEST_REPORT.md` (force-added to git): R1 resume idempotency (1004 COMPLETED tasks adopted, zero duplicate submission), R2 supervisor process-loss + managed relaunch, R3 pre-launch purge fix (commit 652ab1c) + manual rotation cycle (547 verified → 177 verified files purged 1.95 GB → 178 unverified KEPT → 89 FAILED reset), R4 orphaned-COMPLETED-task recovery (223 products whose Drive transfer files were purged pre-download; 446 task records reset; recoverable DOWNLOAD_MISSING class integrated; commit 076bcaa).
+- Deliverables: `work/spartinaset/stage_d/qa/GEE_STORAGE_ROTATION_REPORT.md` + `DRIVE_CLEANUP_LEDGER.jsonl` (every deletion: Drive ID/name/local path/size/sha256/time; v0.2 historical artifacts and trash untouched; quota errors classified QUOTA_FAILURE, never data quality).
+
+### A3 FINAL acceptance — **QA_PASS** (2026-12-07, FINAL mode)
+- `qa_spartinaset_stage_d.py --final` over the full 813 scope: **813/813 landed, 0 unlanded, 0 open failures**; **1626/1626 files sha256+size recomputed OK**; **independent rasterio re-read 1626/1626 OK (CRS + affine transform + width/height vs manifest grid, 0 failures)**; embedded QA blocks (actual-mask 0.95 gate, min landed fraction 0.9675 / physical audit / S1 server-identity dB) 0 failures; component roles complete per sensor; provenance complete; **retry lineage: 1,223 task records (all COMPLETED), 813 distinct products, 410 multi-task products = per-role tasks, NO product double-count**; purge-ledger reconciliation: 177 deleted transfer files counted as **0 products**; 172/172 in-scope cells with all products landed; 11 zero-eligible cells honestly recorded; Phase V cumulative: 1,227 products / 15.53 GB vs 2,000 / 100 GB caps.
+- Outputs: `benchmarks/spartinashift/v1_benchmark/phase2/STAGE_D_FINAL_ACQUISITION_REPORT.md`, `STAGE_D_FINAL_QA_REPORT.json`, `STAGE_D_EXPORT_INDEX.json` (committed).
+
+### A4 Registry V3 — NEXT (immediately after A3 PASS, no further Owner gate required)
+
+### Automated Drive storage rotation — ONLINE (2026-12-06, Owner P0) — superseded by A2 COMPLETE above
 - Supervisor `scripts/benchmarks/spartinashift/stage_d_rotation_supervisor.py` running in background: loops EXPORT → DOWNLOAD → VERIFY → BACKUP/RECOVERY CHECK → CLEANUP → RESUME around the resumable export driver. Live Drive quota queries; adaptive concurrency (20 when free ≥ 1 GB, 8 below); per-campaign VERIFY cache recomputes sha256+size of every landed file; CLEANUP deletes ONLY Drive transfer files with a sha256-verified canonical local copy (never in-flight downloads, failed-verification files, sole copies, other projects, v0.2 historical artifacts, or trash); every deletion appended to `work/spartinaset/stage_d/qa/DRIVE_CLEANUP_LEDGER.jsonl` (Drive ID/name/local path/size/sha256/time); FAILED task records reset to PENDING with errors history retained; quota re-queried after each purge; report → `GEE_STORAGE_ROTATION_REPORT.md`. Quota errors classified QUOTA_FAILURE, never as data quality. Recovery test = round-2 resume already demonstrated idempotency (task store adopted 1004 COMPLETED tasks, zero duplicate submission).
 - Round 2 progress at last check: 482/813 LANDED (5.91 GB), 320 EXPORT_FAILED (quota-round collateral), 11 SUBMITTED; Drive free 1.49 GB — supervisor will rotate on driver exit.
 
