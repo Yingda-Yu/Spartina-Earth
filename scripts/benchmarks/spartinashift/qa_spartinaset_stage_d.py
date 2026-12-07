@@ -296,8 +296,10 @@ def main() -> int:
                                and pid not in role_fail)
         products.append(rec)
 
-    raw_failures = json.loads(FAILURES_JSON.read_text("utf-8")) \
-        if FAILURES_JSON.exists() else []
+    raw_doc = json.loads(FAILURES_JSON.read_text("utf-8")) \
+        if FAILURES_JSON.exists() else {"failures": []}
+    raw_failures = raw_doc.get("failures", raw_doc) \
+        if isinstance(raw_doc, dict) else raw_doc
     open_failures = []
     for f in raw_failures:
         if isinstance(f, dict) and f.get("superseded"):
