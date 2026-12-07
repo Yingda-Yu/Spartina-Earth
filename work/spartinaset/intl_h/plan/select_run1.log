@@ -1,0 +1,14 @@
+/data/yingda/software/miniconda3/envs/spartina-earth/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.16) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+candidates: 12 cells ({'US_ATLANTIC_GULF': 4, 'UK_NW_EUROPE': 4, 'US_PACIFIC': 2, 'AUSTRALIA': 2}); rejects 5; checksum 978173c11014
+Traceback (most recent call last):
+  File "/data/yingda/Spartina-Earth/scripts/benchmarks/spartinashift/build_spartinaset_intl_h_plan.py", line 1021, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/data/yingda/Spartina-Earth/scripts/benchmarks/spartinashift/build_spartinaset_intl_h_plan.py", line 774, in main
+    v2 = _load_module("issue19_v2_plan",
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/yingda/Spartina-Earth/scripts/benchmarks/spartinashift/build_spartinaset_intl_h_plan.py", line 187, in _load_module
+    spec = importlib.util.spec_from_file_location(name, path)
+           ^^^^^^^^^
+NameError: name 'importlib' is not defined
