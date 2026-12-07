@@ -1,8 +1,15 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-08 — P0 VERIFIED; P1 SCALING SCIENCE DONE; P6 INTERNATIONAL OOD DONE; AGENTS B/C RUNNING)
+## PHASE V EXECUTION (updated 2026-12-08 — P0 VERIFIED; P1 DONE; P2 GEOGRAPHIC DIVERSITY DONE 90/90; P6 DONE; AGENTS C/D RUNNING)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### P2 geographic diversity — COMPLETE (2026-12-08, commit 7a72d03, pushed)
+- Full matrix executed: {G01 concentrated, G02 dispersed, G03 ecological} × k∈{20,50,100} × 5 seeds × {U-Net, RF} = **90/90 runs, 0 failures**, ~4h (GPUs 1/2 U-Net, CPU RF workers). Machinery reused via module import from run_phase5_b_scaling.py (no fork); same frozen 16-cell holdout + val threshold sweep. Runner: `scripts/benchmarks/spartinashift/run_phase5_p2_geographic_diversity.py`; run dirs work/experiments_phase3/p2_geographic_diversity/.
+- **Headline (answers the P2 research question)**: naive "diversity wins" hypothesis REJECTED at small budgets, partially restored at k=100 — k=20 G01 (concentrated) IoU 0.0713 vs G02 0.0123 / G03 0.0132; k=50 G01 0.1015 vs G03 0.0115 (G03−G01 −0.090, paired-t p=.014, dz=−1.87); k=100 REVERSAL for U-Net only (G03 0.0718 / G02 0.0672 > G01 0.0499, n.s. at n=5); RF keeps G01 advantage at all budgets.
+- **Mechanism**: G01's advantage is spatially LOCAL — per-cell IoU decays 0.130 (<200 km) → 0.010 (>1600 km) from its training centroid (r=−0.33); G01 pooled score dominated by 1–2 holdout regions adjacent to its seed-dependent training ball (seed 42 Jiangsu → Jiangsu/Yellow_Sea 0.27, South China Sea ~0.01). G02/G03 flat.
+- **Matching audit (honest residuals)**: exact on k, unit universe, seeds, recipe, eval provenance, year, label-source union; approximate sensor mix (±10%), S2-bearing units (±2); UNMATCHED by design: cluster count (1–22 vs 20–44) and positive km² (G01 2–4× more, intrinsic to clumping) — these residuals BLOCK causal attribution of the k=20/50 G01 advantage (support-density + holdout-layout confounds); the k=100 diversity reversal is conservative w.r.t. support but directional only.
+- Outputs: GEOGRAPHIC_DIVERSITY_RESULTS.csv (90 rows + covariates), GEOGRAPHIC_DIVERSITY_MATCHING_AUDIT.md, GEOGRAPHIC_DIVERSITY_SCIENTIFIC_REPORT.md.
 
 ### P6 international evidence & OOD science — COMPLETE (2026-12-08, commit 67c3b04, pushed)
 - Deliverables (phase2/ + 4 scripts `scripts/benchmarks/spartinashift/run_phase6_intl_*.py`): GLOBAL_SPECIES_EVIDENCE_DEDUPLICATED.csv (27,583 rows), INTERNATIONAL_PRESENCE_ONLY_RESULTS.csv, INTERNATIONAL_REPRESENTATION_ANALYSIS.md, SF_BAY_MANAGEMENT_CASE_STUDY.md, INTERNATIONAL_OOD_SCIENTIFIC_REPORT.md (12-item explicit not-claimable list; HARD-3/OQ-3/OQ-4 semantics verbatim).
