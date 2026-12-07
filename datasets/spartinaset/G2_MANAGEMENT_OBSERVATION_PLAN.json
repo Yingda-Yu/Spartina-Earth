@@ -2,7 +2,7 @@
   "product": "SPARTINASET_G2_MANAGEMENT_OBSERVATION_PLAN",
   "workstream": "Phase V G2 (management before/after observation)",
   "purpose": "Prepared post-treatment add-on acquisition batch for the two G1-VERIFIED management events (M3 Chongming N-coast, M4 Jiuduansha NNR), enabling archive-consistent before/after comparison against the landed pilot83 2020 baselines. PREPARATION ONLY: no GEE task is submitted from this plan.",
-  "status": "PREPARED_NOT_SUBMITTED",
+  "status": "ACCEPTED",
   "submission_gate": "Submission waits until Stage D selection + export completes; no overlapping GEE sessions (Stage D selection is running as of 2026-12-06 and must not be disturbed). Owner approval is required before this plan becomes a submitted batch.",
   "management_events": [
     {
@@ -210,6 +210,6 @@
   ],
   "generated_utc": "2026-12-05T17:16:13.975671+00:00",
   "git_commit": "344565d2a18e7c2162e300d0521c2afd1073eade",
-  "plan_csv_sha256": "a33ed70af04e4759bc419ae4af086e0752f0e0effe777a2adc4b750522a4444f",
-  "document_checksum": "36fcb13ef8242f0406a5e8baf16a694d6fe0b99fcf210b66b6129b4ddb9fce62"
+  "plan_csv_sha256": "43946e5595e046e5f0ab0efd2d6ede828fb443487d58b58d5ae0315b2dc634a7",
+  "document_checksum": "2afbd0aed1458bf904b79da9a67446f88ac507cc0a462a9da0ee39ea0a9e4b59"
 }

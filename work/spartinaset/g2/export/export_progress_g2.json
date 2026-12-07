@@ -1,0 +1,259 @@
+{
+  "product": "spartinaset_g2_export_progress",
+  "event_selection_revision": "SPARTINASET_G2_MANAGEMENT_OBSERVATION",
+  "plan_checksums": {
+    "g2_plan_json_sha256": "9185c079ef032a881983f7459600b1c35ec75e44648dfddf5fe62e157aa5c54f",
+    "g2_plan_document_checksum": "8c51b9233c1bf2ab4e048306810ff3aa727e0c28ef3684e0ba8533e907d992b6",
+    "g2_s2_plan": "34f4c45bf82b4bb32741b594f1927908207ca9ae433dccc823c1af67615cbd8e",
+    "g2_s2_plan_csv": "f0ebc20cd8233e90c738348cd05489133e90cb59336a8eee63bb30f0726a71d3",
+    "g2_s1_pairing_ledger": "d376347d471077b35e9a3f4de41d564af428b6e2ce3127bd2256f1e1d5c1f829",
+    "g2_s1_pairing_csv": "ffbdffa5b7484d44d1e6a30307513cc2ed712970ac3076c12b6fc5659e448ed1"
+  },
+  "updated_utc": "2026-12-07T10:31:18.627523+00:00",
+  "gdrive_folder": "SpartinaSetG2",
+  "revision": "g2r1",
+  "s1_validity_token_revision": "v2",
+  "states": {
+    "SELECTED": 0,
+    "SUBMITTED": 0,
+    "RUNNING": 0,
+    "LANDED": 20,
+    "EXPORT_FAILED": 0
+  },
+  "total_landed_bytes": 314962055,
+  "campaign_cap_bytes": 90694169304,
+  "phase_v_cumulative_bytes": 16994975151,
+  "hard_stop": false,
+  "products": [
+    {
+      "product_id": "G2_R00342-C00158_S1_2024_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2024,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 1,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2024_L.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2024_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2024,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 1,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2024_M.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_E",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 1,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2025_E.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 1,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2025_L.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 1,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2025_M.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2024_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2024_L.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2024_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2024_M.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_E",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2025_E.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2025_L.json"
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2025_M.json"
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2024_L",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2024_L.json"
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2024_M",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2024_M.json"
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_E",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2025_E.json"
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_L",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2025_L.json"
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_M",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2025_M.json"
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2024_L",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2024_L.json"
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2024_M",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2024_M.json"
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_E",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2025_E.json"
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_L",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2025_L.json"
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_M",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_components": 2,
+      "n_export_tasks": 2,
+      "manifest": "/data/yingda/Spartina-Earth/work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2025_M.json"
+    }
+  ],
+  "failures": [],
+  "git": {
+    "git_commit": "fc9042e563bf4ceb3ccdbd20977dc218fa918d3f",
+    "dirty_tree": true
+  },
+  "environment": {
+    "python": "3.11.16",
+    "earthengine_api": "1.7.46",
+    "rasterio": "1.4.3"
+  }
+}
