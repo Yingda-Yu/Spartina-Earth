@@ -1,8 +1,15 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-08 — P0 VERIFIED; P1 DONE; P2 GEOGRAPHIC DIVERSITY DONE 90/90; P6 DONE; AGENTS C/D RUNNING)
+## PHASE V EXECUTION (updated 2026-12-08 — P0/P1/P2/P6/P7 DONE; AGENTS C/D/P5 RUNNING)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### P7 Spartina Atlas real inference maps — COMPLETE (2026-12-08, commit 92b1ac0, pushed)
+- Checkpoint `B_unet_k200_clu_s42_20261207` (frozen thr 0.30), uncertainty proxy vs seed-17 checkpoint; train-pool normalization reproduced via the exact run_phase5_b_scaling code path with dataset-checksum re-verification (True, 476 items) — the provenance anchor. CPU-only inference on the frozen 30 m analysis grid (10 m products aggregated down, never upsampled).
+- 6 China regions (deterministic max-CMSA-positive selection), 8-panel figures + 48 stable-name panels with full cartography (NE 50m coastline/admin/ocean, graticule, scale bar, north arrow, China inset, legends, obs date/sensor/res/attribution, NO_VALID_OBSERVATION grey ≠ absence, "CMSA_2020-trained, NOT species truth" caveats). Predicted vs CMSA-evaluable km²: Shanghai/Yangtze 28.24 vs 29.48; Jiangsu 3.70 vs 23.68 (large FN 20.3 km² — model under-prediction); Shandong 0.51 vs 3.47; Fujian 2.11 vs 0.15 (FP-dominated, ref mostly in no-obs areas); Guangdong 0.40 vs 0.41; Guangxi 0.33 vs 1.96.
+- Management cases (real dates; predicted km² 2020→2024→2025): Chongming M3 R00348-C00155 5.68→1.01→0.72, R00348-C00156 8.40→2.64→0.79; Jiuduansha M4 R00342-C00158 11.81→13.59→7.06 (decline after MID-treatment). Treatment-confound caveats throughout (M3 2024=PRE, M4 2024=MID, 2025=post; phenology/tide; 2020-vintage reference). Note: G2 plan had 5 event cells, only 3 S2-bearing cells landed products (honest rejects for the rest) — Atlas covers all 3.
+- International exploratory: 10 cells zero-shot inference + PRESENCE_ONLY GBIF S3 point overlays (labeled as such; I1 DATA_BOUND). Low primary-checkpoint holdout IoU (0.079) means pred-vs-ref gaps are model+label error, never species change.
+- Outputs: benchmarks/spartinashift/v1_benchmark/phase2/atlas_phase_v/ (70 files incl. REGIONAL_PREDICTION_MANIFEST.json with product/checkpoint sha256s + ATLAS_UNCERTAINTY_REPORT.md) + docs/atlas/ATLAS_DASHBOARD_PHASE_V_FINAL.html (4.4 MB self-contained). 9 combined figures >1 MB stay out of git; manifest records paths.
 
 ### P2 geographic diversity — COMPLETE (2026-12-08, commit 7a72d03, pushed)
 - Full matrix executed: {G01 concentrated, G02 dispersed, G03 ecological} × k∈{20,50,100} × 5 seeds × {U-Net, RF} = **90/90 runs, 0 failures**, ~4h (GPUs 1/2 U-Net, CPU RF workers). Machinery reused via module import from run_phase5_b_scaling.py (no fork); same frozen 16-cell holdout + val threshold sweep. Runner: `scripts/benchmarks/spartinashift/run_phase5_p2_geographic_diversity.py`; run dirs work/experiments_phase3/p2_geographic_diversity/.
