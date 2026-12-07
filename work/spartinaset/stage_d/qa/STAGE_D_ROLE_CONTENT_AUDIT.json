@@ -1,0 +1,9 @@
+{
+  "audit": "role-vs-content consistency check (drive name-fuzziness incident class)",
+  "trigger": "H international acquisition found Drive 'name contains' token-fuzzy matching could land a product's valid bytes under its sr name (3 AU products, caught by QA --drive-recheck); same driver code family used for Stage D",
+  "method": "rasterio band-count check: _valid_/_dualpol_valid_v2_ == 1 band; _sr_ >= 3 bands; _vvvh_ == 2 bands",
+  "files_checked": 1626,
+  "mismatches": 0,
+  "conclusion": "Stage D landed files are role-content consistent; no cross-contamination",
+  "audited_utc": "2026-12-07"
+}
