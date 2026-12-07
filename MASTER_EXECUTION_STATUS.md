@@ -1,8 +1,16 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-08 — B-SCALING MATRIX COMPLETE 180/180; P1 SCALING SCIENCE DONE; P0 INTEGRITY VERIFIED; AGENTS B/C/E RUNNING)
+## PHASE V EXECUTION (updated 2026-12-08 — P0 VERIFIED; P1 SCALING SCIENCE DONE; P6 INTERNATIONAL OOD DONE; AGENTS B/C RUNNING)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### P6 international evidence & OOD science — COMPLETE (2026-12-08, commit 67c3b04, pushed)
+- Deliverables (phase2/ + 4 scripts `scripts/benchmarks/spartinashift/run_phase6_intl_*.py`): GLOBAL_SPECIES_EVIDENCE_DEDUPLICATED.csv (27,583 rows), INTERNATIONAL_PRESENCE_ONLY_RESULTS.csv, INTERNATIONAL_REPRESENTATION_ANALYSIS.md, SF_BAY_MANAGEMENT_CASE_STUDY.md, INTERNATIONAL_OOD_SCIENTIFIC_REPORT.md (12-item explicit not-claimable list; HARD-3/OQ-3/OQ-4 semantics verbatim).
+- **43-record discrepancy solved exactly**: raw 29,250 = GBIF 24,469 + iNat 4,659 + ALA 122; registered 29,207 = records with non-null coordinates. All 43 = ALA records with LOCATION_NOT_SUPPLIED assertion (37 ×townsendii AU/NZ herbarium, 5 alterniflora, 1 maritima); GBIF was pre-filtered server-side (`has_coordinate=true`), ALA dumps were not; dedup/taxon filters account for zero of the gap; no coordinate-uncertainty filter was applied upstream (finding recorded, uncertainty carried per record).
+- **Per-species dedup counts (27,540 kept)**: anglica 13,593 · alterniflora 5,855 · ×townsendii 3,679 · maritima 3,080 · foliosa 1,333. Dedup: 1,593 GBIF↔iNat (GBIF copy kept), 34 GBIF↔ALA, 40 coord+date+taxon fallback.
+- **I2 presence-only** (checkpoint B_unet_k200_clu_s42, frozen thr 0.30, no IoU/FPR anywhere): native US Atlantic/Gulf alterniflora detection 0.008 @0 px → 0.034 @150 m; UK anglica 0.087 → **0.317**; UK maritima 0.207; US Pacific foliosa **0.000**; AU 0.069. Interpreted ONLY as conflation diagnostics of a weak-transfer checkpoint (China holdout IoU 0.079), never as species detection. Best tertile E (Sep); cell-wide ≥0.30 tops 8.3%.
+- **I3/I5 descriptive only**: marsh-strata NDVI medians US 0.21/0.26 vs UK 0.40 vs AU 0.56 (sampling artifact + vegetation mix); Worthington cell fractions 0.0000–0.19 (Calais 0 despite 1,901 points — points ≠ mapped extent); DEA saltmarsh 2.6%/0.6%; establishmentMeans unreliable (all 188 "introduced" US alterniflora records are Alaska). I1 remains DATA_BOUND.
+- **I4 SF Bay**: ISP peak years 2004–2009 verified; 2025 residue 72,869 m² (853 m² hybrid); Landsat 5/7 metadata: 1,280 scenes 2004–2009 (path/row 44/34 = 257; growing-season 786, 418 <20% cloud) — peak era coverable; L7 SLC-off caveat; NO pixels downloaded, no GEE.
 
 ### P1 scaling scientific analysis — COMPLETE (2026-12-08, commit 4ad2fd9, pushed)
 - Deliverables (all under `benchmarks/spartinashift/v1_benchmark/phase2/`, 27 files): `SPATIAL_SCALING_FINAL_RESULTS.csv` (180×38), `SCALING_VARIANCE_DECOMPOSITION.csv`, `SPATIAL_SCALING_SCIENTIFIC_REPORT.md`, `SCALING_PUBLICATION_FIGURES/` (7 figures, 300 dpi PNG+PDF), reproducible scripts `phase5_p1_scaling_analysis.py` + `phase5_p1_figures.py`, machine-readable summary JSON.
