@@ -1,0 +1,211 @@
+{
+  "product": "F_ATLAS_BUILD_LOG",
+  "generated_utc": "2026-12-07 11:07:07Z",
+  "git_commit": "476faf33200aaa90957ac5327cfe53dbbdb564d7",
+  "python": "3.11.16",
+  "grouping_rules": {
+    "province": "verbatim from spartinaset_pilot83_cells.csv / spartinaset_staged_cells.csv region_province (== Registry V3 units[].province)",
+    "estuary_boxes_approximate_grouping_aids_only": {
+      "Yalu_estuary": {
+        "name_zh": "鸭绿江口",
+        "bbox_lonlat": [
+          124.0,
+          124.7,
+          39.55,
+          40.15
+        ]
+      },
+      "Liaohe_estuary": {
+        "name_zh": "辽河口",
+        "bbox_lonlat": [
+          121.55,
+          122.45,
+          40.55,
+          41.35
+        ]
+      },
+      "Bohai_Bay_NW_Haihe": {
+        "name_zh": "渤海湾西北岸（海河口一带）",
+        "bbox_lonlat": [
+          117.35,
+          118.65,
+          38.05,
+          39.5
+        ]
+      },
+      "Yellow_River_delta": {
+        "name_zh": "黄河口—黄河三角洲",
+        "bbox_lonlat": [
+          118.35,
+          119.75,
+          37.15,
+          38.45
+        ]
+      },
+      "Yangtze_estuary": {
+        "name_zh": "长江口",
+        "bbox_lonlat": [
+          121.35,
+          122.35,
+          30.95,
+          32.05
+        ]
+      },
+      "Hangzhou_Bay": {
+        "name_zh": "杭州湾",
+        "bbox_lonlat": [
+          120.55,
+          121.95,
+          30.15,
+          30.95
+        ]
+      },
+      "Minjiang_estuary": {
+        "name_zh": "闽江口",
+        "bbox_lonlat": [
+          119.3,
+          119.95,
+          25.7,
+          26.5
+        ]
+      },
+      "Pearl_estuary": {
+        "name_zh": "珠江口",
+        "bbox_lonlat": [
+          112.85,
+          114.25,
+          21.65,
+          23.15
+        ]
+      },
+      "Beibu_Gulf_GX": {
+        "name_zh": "北部湾广西段（南流江口—北仑河口）",
+        "bbox_lonlat": [
+          108.35,
+          109.9,
+          21.05,
+          21.95
+        ]
+      }
+    },
+    "estuary_assignment": "cell centroid in box; first matching box in listed order wins",
+    "site_clusters": "Registry V3 clusters; counted in a region when ANY member centroid is in it",
+    "cmssm_dual_window_rule": "per-cell MAX over 10m/30m support rows, never SUM (spartinaset_staged_label_supports_v1.json cmssm_dual_window_rule)",
+    "headline_area_semantics": "positive_area_km2 = full export grid (registry headline); positive_area_km2_in_cell = pixel-centre-in-cell (map choropleth)"
+  },
+  "inputs": {
+    "datasets/spartinaset/spartinaset_pilot83_label_supports_v1.csv": {
+      "sha256": "0fefc0bb49a29d574e766579c320f1e4815d6b30493c2eb1c6d79f03f7b8290b",
+      "bytes": 808642
+    },
+    "datasets/spartinaset/spartinaset_staged_label_supports_v1.csv": {
+      "sha256": "10dbe376ca6257a3dd2239066f24601d95821d0e6d8912a86d08d33a0b26f13b",
+      "bytes": 1783201
+    },
+    "datasets/spartinaset/spartinaset_staged_label_supports_v1.json": {
+      "sha256": "b188d6bfde7cbd459c4de5b0b05b18c535c678d53e5f7b4f859ec87c3f5cf4ad",
+      "bytes": 3464923
+    },
+    "datasets/spartinaset/spartinaset_pilot83_cells.csv": {
+      "sha256": "e78cd2ef9af391ffe018235721cca6dcd433248bce092b6f7b96babf85ba9657",
+      "bytes": 5453
+    },
+    "datasets/spartinaset/spartinaset_staged_cells.csv": {
+      "sha256": "dd3e3a132d049f9451a99a0f9565a88266f973667a53ff14cf9ac72f231ef8ca",
+      "bytes": 11798
+    },
+    "datasets/spartinaset/SPARTINASET_REGISTRY_V3.json": {
+      "sha256": "0b430658c140cf5aa3a944a9592d7c5b82522adede3cb483683e3f9994aec0ed",
+      "bytes": 505765
+    },
+    "work/spartinaset/pilot/export/pilot83_export_index.json": {
+      "sha256": "6299a80624d0ead15160220f1ed386ee5edef5c4a60ce5eab24151e601288e73",
+      "bytes": 136079
+    },
+    "work/spartinaset/stage_d/export/stage_d_export_index.json": {
+      "sha256": "c03ce2ca5a360b0249e5662395b81ad80d7a81dc181cdb9f9afac518fe39f5d1",
+      "bytes": 266574
+    },
+    "work/spartinaset/g2/export/g2_export_index.json": {
+      "sha256": "aa569a3d51f846b8e467696c7ff68be0e2fd59549f702eed1e9f8741584ec8d6",
+      "bytes": 8038
+    },
+    "benchmarks/spartinashift/v1_benchmark/phase2/LABEL_DISAGREEMENT_DECOMPOSITION_V1.json": {
+      "sha256": "ed587d749f7e651b912f31113a922a37290b2b8e1135f9cb5004fd5941cf626c",
+      "bytes": 21397
+    },
+    "benchmarks/spartinashift/v1_benchmark/phase2/LABEL_DISAGREEMENT_REPORT.md": {
+      "sha256": "2055d2b36eeb9d1b1fa54399e28fdaa79ce7ef0a8fb703dbeb323ab38f0b34f1",
+      "bytes": 9149
+    },
+    "benchmarks/spartinashift/v1_benchmark/phase2/MANAGEMENT_INTERNATIONAL_REGISTRY.md": {
+      "sha256": "7e055f253dcfdfa045365c2c9dafb1967c207ba8a78ee23d71dae70eb319795b",
+      "bytes": 25461
+    },
+    "datasets/spartinaset/G2_MANAGEMENT_OBSERVATION_PLAN.json": {
+      "sha256": "fec2037e7d3365ed2af714bffdec9cec297783ef74d7015054d0e246678dd1ff",
+      "bytes": 10948
+    }
+  },
+  "raster_coverage": {
+    "n_cells_total": 266,
+    "n_cells_with_local_cmssm2020_10m": 266,
+    "raster_overlay_rule": "any mapped occupancy fraction > 0 (CM-SSM positive-only product)"
+  },
+  "counts": {
+    "n_cells": 266,
+    "n_units_staged": 183,
+    "n_site_clusters": 60,
+    "pilot_products": 414,
+    "staged_products": 813,
+    "g2_products": 20,
+    "pilot_bytes": 5459596800,
+    "staged_bytes": 11220416296,
+    "g2_bytes": 314962055,
+    "pilot_cmssm_headline_km2": 371.5231,
+    "staged_cmssm_headline_km2": 334.5472
+  },
+  "g2_event_cells": {
+    "CNA10K-R00342-C00158": "M4",
+    "CNA10K-R00348-C00155": "M3",
+    "CNA10K-R00348-C00156": "M3"
+  },
+  "g2_products_per_cell": {
+    "CNA10K-R00342-C00158": 10,
+    "CNA10K-R00348-C00155": 5,
+    "CNA10K-R00348-C00156": 5
+  },
+  "c1_extracted": {
+    "cmsa_series_km2_2017_2021": [
+      331.4,
+      337.0,
+      345.3,
+      361.6,
+      372.2
+    ],
+    "cmssm2020_total_km2_83cells": 371.5,
+    "geodata2020_total_km2_83cells": 295.4,
+    "same_resolution_median_ratio": 1.19,
+    "cross_resolution_median_ratio": 1.39
+  },
+  "headline": {
+    "cmssm2020_dualwin_max_full_km2": 706.0703,
+    "cmssm2020_dualwin_max_incell_km2": 513.54,
+    "registry_stage_d_headline_km2": 334.5472,
+    "landed_gb_products_total": 16.995
+  },
+  "outputs": {
+    "benchmarks/spartinashift/v1_benchmark/phase2/F_ATLAS_REGIONAL_STATISTICS.csv": {
+      "sha256": "aa58363dcf1bcdc52848bac92881d1ed3e87c64b0d3d0630464f7ff3a6570b37",
+      "bytes": 3445
+    },
+    "docs/atlas/F_ATLAS_NATIONAL_MAP.png": {
+      "sha256": "0660b97a2a631c5ebb58766cf4bbda95be379134f3802d83078fcfd2b71aacf9",
+      "bytes": 420780
+    },
+    "docs/atlas/F_ATLAS_REGION_PANELS.png": {
+      "sha256": "72b98d8e4036208efa12ff7280d4c965947bbfbf6a87ff538161098b08c2943c",
+      "bytes": 778357
+    }
+  }
+}
