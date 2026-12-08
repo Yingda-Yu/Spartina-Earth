@@ -72,5 +72,58 @@
     "Does the 2025 peer-reviewed study area polygon actually contain cell CNA10K-R00308-C00152? (requirement: evidence resolvable to ~20 km; reviewer must verify)",
     "Current (2020-window) Spartina state after the documented clearance campaigns: PRESENCE at what residual cover? Reviewer decides on imagery, not on the historical claim.",
     "Journal license for reproducing site-identifying figures in the evidence pack: TODO_VERIFY"
-  ]
+  ],
+  "phase_vii_annotation_evidence_checklist": {
+    "checklist_version": "PHASE_VII_8_ELEMENT_V1 (2026-12-09)",
+    "audit_note": "Phase VII audit of this Phase VI package against the 8-element annotation-evidence checklist: elements 1-4 were PARTIAL (imagery planned but no explicit scene-ID/acquisition-date fields; species evidence present but no explicit species-scope/on-image-decision-rule field; no explicit observation-date field; geometry implied but no explicit accuracy block), elements 5-8 were MISSING (no labeling-instruction template; reviewer slots not explicitly empty; no adjudication slot; no agreement-computation fields). Gaps are FILLED below WITHOUT inventing expert review: reviewer/adjudicator/agreement slots remain explicitly EMPTY/pending.",
+    "element_1_original_imagery_reference": {
+      "imagery_source": "Copernicus Sentinel-2 L1C/L2A (free/open; planned)",
+      "planned_year": 2020,
+      "planned_window": "autumn DOY 260-320 (frozen protocol)",
+      "scene_ids": "MISSING (imagery NOT_LANDED; requires Owner approval)",
+      "acquisition_dates": "MISSING (verified from landed scene metadata only)"
+    },
+    "element_2_species_identification_evidence": {
+      "type": "Documentary PEER_REVIEWED, S. alterniflora-specific: Yueqing Bay marsh once dominated by 互花米草 (peak >3,300 ha) + 2023 patch inventory (439 patches / 29,370 mu across 15 towns) + Zhejiang Forestry review",
+      "species_scope": "Spartina alterniflora-specific (互花米草); generic saltmarsh habitat is NEVER a species label (S5 rule, GLOBAL_SPECIES_EVIDENCE_REGISTRY)",
+      "documentary_chain": "evidence block + GOLD_SITE_EVIDENCE_PACKS/N2-9.md",
+      "on_image_decision_rule": "MISSING (written S. alterniflora on-image decision rule to be pinned per campaign before annotation)"
+    },
+    "element_3_observation_date": "MISSING (to be verified from landed scene metadata; no undated evidence enters GoldSet)",
+    "element_4_spatial_geometry_and_accuracy": {
+      "geometry_format": "CNA10K grid cell_id + WGS84 center point; cell footprint = 10 km x 10 km CNA10K grid cell",
+      "center_lon": 120.718779,
+      "center_lat": 28.145823,
+      "crs_site_coords": "EPSG:4326",
+      "crs_label_export": "EPSG:32651 (UTM 51N; confirm at export)",
+      "polygon_note": "authoritative cell polygon not stored per-cell in repo for candidate cells; export from national grid definition at annotation time; label polygons to GOLD_ANNOTATIONS/N2-9.geojson",
+      "accuracy": "30 m analysis grid; MMU 16 px (~144 m2); 1-px boundary buffer LOW_CONFIDENCE; isolation rule >=4.9 km (recomputed min 9.867 km; this cell >=20.3 km to Reserve, 14.177 km to panel)"
+    },
+    "element_5_labeling_instructions": {
+      "template": "Per GOLD_ANNOTATION_WORKFLOW.md (Phase III) sections 3-4, pending campaign pinning. Classes SPARTINA / NON_SPARTINA / UNCERTAIN / NON_EVALUABLE; polygon labels, MMU 16 px (~144 m2) at 30 m analysis grid; 1-px boundary buffer marked LOW_CONFIDENCE, never excluded; UNCERTAIN/NON_EVALUABLE kept first-class (never silently 0). Annotators see ONLY dated imagery + documentary evidence pack (never model predictions, GEODATA/CMSA/CM-SSM labels, dev-split labels, Reserve data, or performance numbers). Annotator B labels independently without seeing annotator A's output. Output GOLD_ANNOTATIONS/N2-9.geojson + sha256 per file + appended GOLD_REVIEW_STATUS.csv rows.",
+      "status": "TEMPLATE_PREPARED (awaiting campaign pinning + imagery)"
+    },
+    "element_6_double_review_fields": {
+      "annotator_a": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "annotator_b": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "annotation_date_a": "",
+      "annotation_date_b": "",
+      "engagement_status": "no human reviewers engaged; identities must never be fabricated"
+    },
+    "element_7_adjudication_fields": {
+      "adjudicator": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "adjudication_date": "",
+      "adjudication_decision": "",
+      "engagement_status": "third-expert adjudicator slot reserved; identities must never be fabricated"
+    },
+    "element_8_reviewer_agreement_computation": {
+      "metric": "polygon IoU per class (annotator A vs B) + point-level class confusion; reported as a dataset statistic, never a threshold for hiding disagreement",
+      "annotator_a_output_path": "",
+      "annotator_b_output_path": "",
+      "agreement_iou_spartina": "",
+      "agreement_point_confusion": "",
+      "disagreement_route": "residual disagreements -> third-expert adjudication (dated, named adjudicator)",
+      "status": "PENDING_ANNOTATION"
+    }
+  }
 }
