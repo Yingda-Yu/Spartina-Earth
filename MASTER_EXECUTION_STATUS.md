@@ -1,8 +1,14 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-08 — P0/P1/P2/P6/P7 DONE; AGENTS C/D/P5 RUNNING)
+## PHASE V EXECUTION (updated 2026-12-08 — P0/P1/P2/P3/P6/P7 DONE; AGENTS D/P5 RUNNING; P8 FINAL SYNTHESIS NEXT)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### P3 foundation models — COMPLETE (2026-12-08, commit 0d96285, pushed)
+- Official weights acquired + checksum-verified (work/external/foundation_weights/WEIGHT_PROVENANCE.json, not in git): Prithvi-EO-2.0-300M (HF ibm-nasa-geospatial, snapshot 9eb1b110, sha faab2c8b…, 1.33 GB, Apache-2.0, strict load 330,419,712 params 0 missing/unexpected — per D1 audit, NOT the brief's EO-1.0 guess); AnySat base (HF g-astruc/AnySat + torch.hub 5f6f475, sha ce124652…, 504 MB, MIT, pretrained=True enforced). Band-mapping caveats recorded (Prithvi 4/6 bands SWIR mean-filled; AnySat 4/10 zero-filled; S1 fully compatible) — FM numbers are lower bounds under documented degradation.
+- 8/8 FM runs on GPUs 1-2 (frozen backbone + trainable conv head; k∈{20,100} × seeds{42,17} × {Prithvi, AnySat}; dataset_checksum asserted equal to scratch counterparts; frozen holdout + P2 val sweep). Scratch results REUSED from B-scaling, not retrained.
+- **Headline (all honest negatives)**: Q1 sample efficiency NO — best FM k=20 IoU 0.0024 (Prithvi)/0.0008 (AnySat) vs best scratch dual-head 0.0594±0.069; k=100 AnySat 0.0103±0.0028 vs scratch U-Net 0.0410±0.033. Q2 cross-region no improvement (all deltas negative). Q3 SMALL PATCHES (real measurement, 5,575 components): median patch 0.27 ha, 96.5% of components < one Prithvi token (23.04 ha), 14.9-19.2% of positive pixels sub-token → patch-based ViT tokens architecturally unresolvable; AnySat 30 m tokens unbounded by this. Q4 SAR complementarity NOT RUN (S2-only lineage preserves checksum comparability) — recorded open. Q5 ranking flips with k (dual-head best k=20 → U-Net best k=100); FM never top-ranked. Q6 per-cell FM-vs-scratch table (145 rows) in report.
+- Blocked/not run: LoRA (peft absent), full fine-tuning (out of budget, estimated in report). Outputs: FOUNDATION_MODEL_COMPARISON_FINAL.csv (188 rows), FOUNDATION_MODEL_DATA_EFFICIENCY_REPORT.md, SMALL_PATCH_RESOLUTION_ANALYSIS.md, FOUNDATION_MODEL_PUBLICATION_FIGURES/ (6).
 
 ### P7 Spartina Atlas real inference maps — COMPLETE (2026-12-08, commit 92b1ac0, pushed)
 - Checkpoint `B_unet_k200_clu_s42_20261207` (frozen thr 0.30), uncertainty proxy vs seed-17 checkpoint; train-pool normalization reproduced via the exact run_phase5_b_scaling code path with dataset-checksum re-verification (True, 476 items) — the provenance anchor. CPU-only inference on the frozen 30 m analysis grid (10 m products aggregated down, never upsampled).
