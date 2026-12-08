@@ -1,0 +1,630 @@
+{
+ "stage": "phase6_prototype_A_analysis",
+ "generated_utc": "2026-12-08T16:32:16.739189+00:00",
+ "git_sha": "95baa5e",
+ "paired_a4_vs_a1": {
+  "comparison": "A4 vs A1",
+  "note": "paired over seeds where BOTH arms exist; the pre-registered n=5 paired design is infeasible because anchors exist only at seeds {42,17} and retraining anchors is prohibited \u2014 reported honestly as underpowered",
+  "n_pairs": 2,
+  "paired_seeds": [
+   17,
+   42
+  ],
+  "exact_wilcoxon_floor_p": 0.5,
+  "per_seed_deltas": {
+   "17": 0.0382086687756381,
+   "42": 0.026937336177513288
+  },
+  "losing_seeds_listed": true,
+  "wilcoxon_p_exact_two_sided": 0.5,
+  "dz": 4.08693306390848,
+  "sign_test_p_two_sided": 0.5,
+  "n_seeds_a4_better": 2
+ },
+ "paired_a4_vs_a2": {
+  "comparison": "A4 vs A2",
+  "note": "paired over seeds where BOTH arms exist; the pre-registered n=5 paired design is infeasible because anchors exist only at seeds {42,17} and retraining anchors is prohibited \u2014 reported honestly as underpowered",
+  "n_pairs": 2,
+  "paired_seeds": [
+   17,
+   42
+  ],
+  "exact_wilcoxon_floor_p": 0.5,
+  "per_seed_deltas": {
+   "17": 0.051530023168285595,
+   "42": 0.1088692861315397
+  },
+  "losing_seeds_listed": true,
+  "wilcoxon_p_exact_two_sided": 0.5,
+  "dz": 1.9780414578441619,
+  "sign_test_p_two_sided": 0.5,
+  "n_seeds_a4_better": 2
+ },
+ "seed_variance": {
+  "A4": {
+   "n_seeds": 5,
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "mean": 0.09551000658558051,
+   "std_ddof1": 0.026348061528490997,
+   "min": 0.06369472548918904,
+   "max": 0.12849552718656382,
+   "range": 0.06480080169737477,
+   "per_seed": {
+    "7": 0.08219077555313659,
+    "17": 0.0869998564537578,
+    "42": 0.11616914824525533,
+    "123": 0.06369472548918904,
+    "2026": 0.12849552718656382
+   }
+  },
+  "A1": {
+   "n_seeds": 2,
+   "seeds": [
+    17,
+    42
+   ],
+   "mean": 0.06901149987293087,
+   "std_ddof1": 0.02859583974132004,
+   "min": 0.0487911876781197,
+   "max": 0.08923181206774204,
+   "range": 0.04044062438962234,
+   "per_seed": {
+    "17": 0.0487911876781197,
+    "42": 0.08923181206774204
+   }
+  },
+  "A2": {
+   "n_seeds": 2,
+   "seeds": [
+    17,
+    42
+   ],
+   "mean": 0.021384847699593916,
+   "std_ddof1": 0.019919177641378627,
+   "min": 0.00729986211371563,
+   "max": 0.0354698332854722,
+   "range": 0.02816997117175657,
+   "per_seed": {
+    "17": 0.0354698332854722,
+    "42": 0.00729986211371563
+   }
+  }
+ },
+ "site_variability": {
+  "A4_5seeds": {
+   "n_cells": 16,
+   "mean_cell_iou_std_across_seeds": 0.05382706030443877,
+   "max_cell_iou_std_across_seeds": 0.21762035021413736,
+   "per_cell": {
+    "CNA10K-R00223-C00047": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0067,
+      "2026": 0.0,
+      "7": 0.0195,
+      "123": 0.0
+     },
+     "std": 0.008497901032762505
+    },
+    "CNA10K-R00228-C00077": {
+     "ious_by_seed": {
+      "42": 0.0569,
+      "17": 0.0074,
+      "2026": 0.1162,
+      "7": 0.0335,
+      "123": 0.0287
+     },
+     "std": 0.04170938266899982
+    },
+    "CNA10K-R00230-C00081": {
+     "ious_by_seed": {
+      "42": 0.1407,
+      "17": 0.0133,
+      "2026": 0.1376,
+      "7": 0.2048,
+      "123": 0.0975
+     },
+     "std": 0.0703614599284812
+    },
+    "CNA10K-R00232-C00086": {
+     "ious_by_seed": {
+      "42": 0.0046,
+      "17": 0.0019,
+      "2026": 0.0,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "std": 0.0020073187785170092
+    },
+    "CNA10K-R00232-C00087": {
+     "ious_by_seed": {
+      "42": 0.111,
+      "17": 0.0281,
+      "2026": 0.1203,
+      "7": 0.0167,
+      "123": 0.0648
+     },
+     "std": 0.046950399372432436
+    },
+    "CNA10K-R00252-C00121": {
+     "ious_by_seed": {
+      "42": 0.025,
+      "17": 0.012,
+      "2026": 0.0007,
+      "7": 0.0186,
+      "123": 0.0194
+     },
+     "std": 0.009300580437892366
+    },
+    "CNA10K-R00287-C00145": {
+     "ious_by_seed": {
+      "42": 0.2764,
+      "17": 0.1597,
+      "2026": 0.3708,
+      "7": 0.0444,
+      "123": 0.0851
+     },
+     "std": 0.1353335305510633
+    },
+    "CNA10K-R00310-C00157": {
+     "ious_by_seed": {
+      "42": 0.0175,
+      "17": 0.0055,
+      "2026": 0.0961,
+      "7": 0.1047,
+      "123": 0.0398
+     },
+     "std": 0.04533447967849165
+    },
+    "CNA10K-R00320-C00161": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0039,
+      "2026": 0.0,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "std": 0.001744759549742698
+    },
+    "CNA10K-R00324-C00160": {
+     "ious_by_seed": {
+      "42": 0.043,
+      "17": 0.0,
+      "2026": 0.0057,
+      "7": 0.0043,
+      "123": 0.2146
+     },
+     "std": 0.0917039559454791
+    },
+    "CNA10K-R00338-C00154": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0001,
+      "2026": 0.0076,
+      "7": 0.0,
+      "123": 0.0016
+     },
+     "std": 0.0032990258810924817
+    },
+    "CNA10K-R00343-C00158": {
+     "ious_by_seed": {
+      "42": 0.1858,
+      "17": 0.588,
+      "2026": 0.211,
+      "7": 0.0524,
+      "123": 0.063
+     },
+     "std": 0.21762035021413736
+    },
+    "CNA10K-R00369-C00141": {
+     "ious_by_seed": {
+      "42": 0.1169,
+      "17": 0.2329,
+      "2026": 0.0853,
+      "7": 0.2241,
+      "123": 0.0636
+     },
+     "std": 0.07900393353356575
+    },
+    "CNA10K-R00374-C00138": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0008,
+      "2026": 0.0,
+      "7": 0.0,
+      "123": 0.0
+     },
+     "std": 0.00035711220278150267
+    },
+    "CNA10K-R00377-C00131": {
+     "ious_by_seed": {
+      "42": 0.0456,
+      "17": 0.0176,
+      "2026": 0.0535,
+      "7": 0.0127,
+      "123": 0.1124
+     },
+     "std": 0.039860740807263685
+    },
+    "CNA10K-R00421-C00107": {
+     "ious_by_seed": {
+      "42": 0.091,
+      "17": 0.0609,
+      "2026": 0.0617,
+      "7": 0.0584,
+      "123": 0.2174
+     },
+     "std": 0.06814803428831746
+    }
+   }
+  },
+  "A1_2seeds": {
+   "n_cells": 16,
+   "mean_cell_iou_std_across_seeds": 0.021283446491498603,
+   "max_cell_iou_std_across_seeds": 0.1327801542670637,
+   "per_cell": {
+    "CNA10K-R00223-C00047": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.011
+     },
+     "std": 0.007753595168911121
+    },
+    "CNA10K-R00228-C00077": {
+     "ious_by_seed": {
+      "42": 0.0103,
+      "17": 0.0
+     },
+     "std": 0.0072810995290495985
+    },
+    "CNA10K-R00230-C00081": {
+     "ious_by_seed": {
+      "42": 0.045,
+      "17": 0.0078
+     },
+     "std": 0.026305490522758632
+    },
+    "CNA10K-R00232-C00086": {
+     "ious_by_seed": {
+      "42": 0.0029,
+      "17": 0.0001
+     },
+     "std": 0.0020103295087638712
+    },
+    "CNA10K-R00232-C00087": {
+     "ious_by_seed": {
+      "42": 0.03,
+      "17": 0.0952
+     },
+     "std": 0.04612875128302967
+    },
+    "CNA10K-R00252-C00121": {
+     "ious_by_seed": {
+      "42": 0.0338,
+      "17": 0.0119
+     },
+     "std": 0.015508040020671262
+    },
+    "CNA10K-R00287-C00145": {
+     "ious_by_seed": {
+      "42": 0.2764,
+      "17": 0.0886
+     },
+     "std": 0.1327801542670637
+    },
+    "CNA10K-R00310-C00157": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0
+     },
+     "std": 0.0
+    },
+    "CNA10K-R00320-C00161": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0037
+     },
+     "std": 0.0026222921585441136
+    },
+    "CNA10K-R00324-C00160": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0011
+     },
+     "std": 0.0007694306650560909
+    },
+    "CNA10K-R00338-C00154": {
+     "ious_by_seed": {
+      "42": 0.0092,
+      "17": 0.0014
+     },
+     "std": 0.005527791359679499
+    },
+    "CNA10K-R00343-C00158": {
+     "ious_by_seed": {
+      "42": 0.2108,
+      "17": 0.2928
+     },
+     "std": 0.0579806820546123
+    },
+    "CNA10K-R00369-C00141": {
+     "ious_by_seed": {
+      "42": 0.1222,
+      "17": 0.13
+     },
+     "std": 0.005470848613328323
+    },
+    "CNA10K-R00374-C00138": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0005
+     },
+     "std": 0.0003808622427563144
+    },
+    "CNA10K-R00377-C00131": {
+     "ious_by_seed": {
+      "42": 0.0587,
+      "17": 0.0167
+     },
+     "std": 0.029696261379875483
+    },
+    "CNA10K-R00421-C00107": {
+     "ious_by_seed": {
+      "42": 0.0629,
+      "17": 0.0633
+     },
+     "std": 0.0003195150898776941
+    }
+   }
+  },
+  "A2_2seeds": {
+   "n_cells": 16,
+   "mean_cell_iou_std_across_seeds": 0.012671123921603206,
+   "max_cell_iou_std_across_seeds": 0.07910713481703036,
+   "per_cell": {
+    "CNA10K-R00223-C00047": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0002
+     },
+     "std": 0.00013181224367351057
+    },
+    "CNA10K-R00228-C00077": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0
+     },
+     "std": 0.0
+    },
+    "CNA10K-R00230-C00081": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0
+     },
+     "std": 0.0
+    },
+    "CNA10K-R00232-C00086": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0
+     },
+     "std": 0.0
+    },
+    "CNA10K-R00232-C00087": {
+     "ious_by_seed": {
+      "42": 0.0133,
+      "17": 0.0025
+     },
+     "std": 0.007673483018335404
+    },
+    "CNA10K-R00252-C00121": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0066
+     },
+     "std": 0.004681194718656587
+    },
+    "CNA10K-R00287-C00145": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0278
+     },
+     "std": 0.019656917805224192
+    },
+    "CNA10K-R00310-C00157": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0083
+     },
+     "std": 0.0059034422899971115
+    },
+    "CNA10K-R00320-C00161": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0
+     },
+     "std": 0.0
+    },
+    "CNA10K-R00324-C00160": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0
+     },
+     "std": 0.0
+    },
+    "CNA10K-R00338-C00154": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0076
+     },
+     "std": 0.005344488757797005
+    },
+    "CNA10K-R00343-C00158": {
+     "ious_by_seed": {
+      "42": 0.0027,
+      "17": 0.0859
+     },
+     "std": 0.05879159907861285
+    },
+    "CNA10K-R00369-C00141": {
+     "ious_by_seed": {
+      "42": 0.0163,
+      "17": 0.1282
+     },
+     "std": 0.07910713481703036
+    },
+    "CNA10K-R00374-C00138": {
+     "ious_by_seed": {
+      "42": 0.0,
+      "17": 0.0005
+     },
+     "std": 0.0003253908155108129
+    },
+    "CNA10K-R00377-C00131": {
+     "ious_by_seed": {
+      "42": 0.0232,
+      "17": 0.0066
+     },
+     "std": 0.011741938891768076
+    },
+    "CNA10K-R00421-C00107": {
+     "ious_by_seed": {
+      "42": 0.0013,
+      "17": 0.0146
+     },
+     "std": 0.009380580309045424
+    }
+   }
+  }
+ },
+ "bootstrap_pooled_iou": {
+  "A4_s42": {
+   "point": 0.11616914824525533,
+   "ci95_lo": 0.04501714714325752,
+   "ci95_hi": 0.158407102165523,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A4_s17": {
+   "point": 0.0869998564537578,
+   "ci95_lo": 0.01497465833715289,
+   "ci95_hi": 0.19362379415529885,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A4_s2026": {
+   "point": 0.12849552718656382,
+   "ci95_lo": 0.055728528156594924,
+   "ci95_hi": 0.19965160645569718,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A4_s7": {
+   "point": 0.08219077555313659,
+   "ci95_lo": 0.01451291579559583,
+   "ci95_hi": 0.17170659677704586,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A4_s123": {
+   "point": 0.06369472548918904,
+   "ci95_lo": 0.0394152159575719,
+   "ci95_hi": 0.08686169029259232,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A1_s42": {
+   "point": 0.08923181206774204,
+   "ci95_lo": 0.03868925149426195,
+   "ci95_hi": 0.1352547683272763,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A1_s17": {
+   "point": 0.0487911876781197,
+   "ci95_lo": 0.01066052466671776,
+   "ci95_hi": 0.1165197881668011,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A2_s42": {
+   "point": 0.00729986211371563,
+   "ci95_lo": 0.0006542020789145821,
+   "ci95_hi": 0.014252606953061282,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A2_s17": {
+   "point": 0.0354698332854722,
+   "ci95_lo": 0.0059629290153894446,
+   "ci95_hi": 0.06884296294735989,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  },
+  "A4_mean_across_5_seeds": {
+   "point": 0.09551000658558051,
+   "ci95_lo": 0.043632846203880006,
+   "ci95_hi": 0.13218064953833755,
+   "n_boot": 10000,
+   "bootstrap_seed": 2026,
+   "n_site_clusters": 16,
+   "method": "cell-cluster bootstrap on pooled IoU (cells resampled with replacement; multi-seed replicates use identical cell indices across seeds)"
+  }
+ },
+ "mechanism": {
+  "question": "does A4's advantage survive seeds, or was s42 lucky?",
+  "a4_per_seed_iou": {
+   "7": 0.08219077555313659,
+   "17": 0.0869998564537578,
+   "42": 0.11616914824525533,
+   "123": 0.06369472548918904,
+   "2026": 0.12849552718656382
+  },
+  "a4_mean_iou": 0.09551000658558051,
+  "a4_min_seed_iou": 0.06369472548918904,
+  "a4_max_seed_iou": 0.12849552718656382,
+  "a4_seed_std": 0.026348061528490997,
+  "a1_anchor_iou": {
+   "17": 0.0487911876781197,
+   "42": 0.08923181206774204
+  },
+  "a1_mean_iou": 0.06901149987293087,
+  "a2_anchor_iou": {
+   "17": 0.0354698332854722,
+   "42": 0.00729986211371563
+  },
+  "a2_mean_iou": 0.021384847699593916,
+  "n_a4_seeds_above_a1_best": 2,
+  "n_a4_seeds_above_a1_mean": 4,
+  "s42_rank_within_a4": 2,
+  "finding": null
+ },
+ "verdict": {
+  "value": "NOT_DISTINGUISHABLE",
+  "basis": "paired test not significant (or infeasible at the available number of paired seeds); non-significant is reported as NOT_DISTINGUISHABLE, never 'equivalent'"
+ }
+}

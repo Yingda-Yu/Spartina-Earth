@@ -1,0 +1,11 @@
+PA_A4_k100_s2026: units=100 items=237 usable=237 skipped_empty=0
+ep0: loss=1.5997 best_val_iou=0.0023
+ep5: loss=1.2214 best_val_iou=0.0225
+ep10: loss=1.1352 best_val_iou=0.0146
+ep15: loss=1.0601 best_val_iou=0.0360
+ep20: loss=0.9330 best_val_iou=0.0443
+ep25: loss=0.9002 best_val_iou=0.0544
+ep30: loss=0.9066 best_val_iou=0.0260
+ep35: loss=0.8666 best_val_iou=0.0000
+ep39: loss=0.8586 best_val_iou=0.0194
+DONE PA_A4_k100_s2026 val_iou: 0.05439791986484919 thr: 0.3 holdout_iou: 0.12849552718656382 pw_rec: 559.493205529824 wall=174.8s

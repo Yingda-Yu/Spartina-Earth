@@ -1,0 +1,53 @@
+{
+ "stage": "phase6_prototype_A_reuse_verification",
+ "generated_utc": "2026-12-08T16:31:05.417827+00:00",
+ "git_sha": "95baa5e",
+ "runs": {
+  "A4_s42": {
+   "run_id": "MS_A4pwsoft_k100_s42_20261208",
+   "verified": true,
+   "dataset_checksum": "d7c1473dd5412a86",
+   "metrics_vs_config_checksum_match": true,
+   "holdout_iou": 0.11616914824525533,
+   "holdout_f1": 0.2081568880987016,
+   "dir": "work/experiments_phase3/p5_multisource"
+  },
+  "A1_s42": {
+   "run_id": "B_unet_k100_clu_s42_20261207",
+   "verified": true,
+   "dataset_checksum": "d7c1473dd5412a86",
+   "metrics_vs_config_checksum_match": true,
+   "holdout_iou": 0.08923181206774204,
+   "holdout_f1": 0.16384356585830692,
+   "dir": "work/experiments_phase3/b_scaling_v3"
+  },
+  "A1_s17": {
+   "run_id": "B_unet_k100_clu_s17_20261207",
+   "verified": true,
+   "dataset_checksum": "f4268a69288df525",
+   "metrics_vs_config_checksum_match": true,
+   "holdout_iou": 0.0487911876781197,
+   "holdout_f1": 0.09304271098260601,
+   "dir": "work/experiments_phase3/b_scaling_v3"
+  },
+  "A2_s42": {
+   "run_id": "B_dualhead_k100_clu_s42_20261207",
+   "verified": true,
+   "dataset_checksum": "d7c1473dd5412a86",
+   "metrics_vs_config_checksum_match": true,
+   "holdout_iou": 0.00729986211371563,
+   "holdout_f1": 0.014493920605523793,
+   "dir": "work/experiments_phase3/b_scaling_v3"
+  },
+  "A2_s17": {
+   "run_id": "B_dualhead_k100_clu_s17_20261207",
+   "verified": true,
+   "dataset_checksum": "f4268a69288df525",
+   "metrics_vs_config_checksum_match": true,
+   "holdout_iou": 0.0354698332854722,
+   "holdout_f1": 0.06850964102532844,
+   "dir": "work/experiments_phase3/b_scaling_v3"
+  }
+ },
+ "all_verified": true
+}
