@@ -1,0 +1,64 @@
+{
+ "run_id": "V7E_k100_s42",
+ "stage": "phase7_v7_prototype_joint_ablation",
+ "arm": "E",
+ "arm_description": "U-Net resnet18 (models.make_model, the deployed P2-B baseline) + six-channel + A4 soft supervision",
+ "architecture": "UNet_resnet18",
+ "input_channels": 6,
+ "supervision": "A4_soft_pw",
+ "supervision_definition": "A4: C2_soft semantics (soft target = mean positive fraction over the 9 modern sources, geodata-1990 excluded; CM-SSM never used) with pw recomputed POOL-EXACT on the actual matched training pool so the weighted-BCE fixed point is p* = 0.5 (p5_multisource formula + infeasibility hard error; no clamp, no fallback). Loss c2_bce_soft (w = t*pw + (1-t)).",
+ "k": 100,
+ "mode": "clu",
+ "mode_meaning": "cluster_stratified_random (main matrix)",
+ "seed": 42,
+ "task_convention": "ID_S2_CMSA2020 (FHS convention)",
+ "target_source": "CMSA_2020",
+ "inputs": {
+  "training_queue": {
+   "path": "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json",
+   "sha256": "e6e336f65baecde33d37f539d0fe1ea8ba7aa9c7d0c99a2d97f5bac2a559744b",
+   "n_units": 227
+  },
+  "holdout_freeze": {
+   "path": "work/experiments_phase3/scaling_v2/holdout_freeze.json",
+   "sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d",
+   "n_cells": 16
+  },
+  "stage_d_eval_units": "EXCLUDED (never read, asserted disjoint)",
+  "reserve_cells": "EXCLUDED (sealed; asserted disjoint)"
+ },
+ "selection": {
+  "function": "cluster_stratified_sample(units, k, seed) restricted to units with same-tertile 2020 S1+S2 QA-passed pairs (P4.fusion_pairs_for_unit) \u2014 identical matched cohort for ALL arms",
+  "n_units_selected": 100,
+  "n_units_matched_s1s2": 98,
+  "n_units_excluded_no_s1_pair": 2,
+  "excluded_cell_ids": [
+   "CNA10K-R00307-C00155",
+   "CNA10K-R00341-C00159"
+  ],
+  "n_observation_pairs": 245
+ },
+ "train_cohort": {
+  "n_items": 245,
+  "n_units": 98,
+  "item_kind": "S2+S1 fusion pairs (6ch)"
+ },
+ "validation_cohort": "3 same-tertile fusion val pairs (dropped without pairs: [])",
+ "eval_cohort": "frozen 16-cell holdout same-tertile S2+S1 fusion pairs: 36 items on 16 cells (cells without pairs: [])",
+ "eval_flag": "exploratory (SILVER CMSA_2020 labels; frozen P2-val threshold protocol inherited; NOT the stage_d_eval confirmation cohort; Reserve sealed)",
+ "dataset_checksum": "1087709ec9cd3bc59a86b8aab0dcb85f8036f32b6e25a03568263eb77bafbe86",
+ "recipe": {
+  "max_epochs": 40,
+  "patience": 8,
+  "optimizer": "AdamW lr=1e-3 weight_decay=1e-4",
+  "loss": "c2_bce_soft with pool-exact pw_rec (A4)",
+  "threshold_sweep_val": "0.30-0.70 step 0.05 on the arm's val items (NOT the eval cohort)",
+  "normalization": "train-pool-only band statistics",
+  "balanced_sampling": "pos/neg observation pairs"
+ },
+ "code_reuse": "PC.build_model (C4/C5), B.make_model (unet), P5.p5_supervision_maps + p5 pw-recal formula, P4.load_fusion_any, PBF.pair_rows, B.deep_train structure, B.holdout_eval, PC.small_patch_metrics \u2014 imported, NOT forked; new here: orchestration only",
+ "git_commit": "cb55756b157e0ba5e42a566bd8b24dae365cfed7",
+ "git_sha": "cb55756",
+ "generated_utc": "2026-12-08T22:41:03.573771+00:00",
+ "python": "3.11.16"
+}

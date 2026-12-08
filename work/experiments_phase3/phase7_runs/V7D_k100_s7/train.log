@@ -1,0 +1,12 @@
+V7D_k100_s7: arm=D arch=C4 in_ch=6 sup=A4_soft_pw units=100 matched=95 excluded_no_s1=5 pairs=234 usable=234 skipped_empty=0
+eval_items=36 :: frozen 16-cell holdout same-tertile S2+S1 fusion pairs: 36 items on 16 cells (cells without pairs: [])
+ep0: loss=2.0073 best_val_iou=0.0240
+ep5: loss=1.3439 best_val_iou=0.0420
+ep10: loss=1.1645 best_val_iou=0.1718
+ep15: loss=0.9919 best_val_iou=0.0386
+ep20: loss=0.9350 best_val_iou=0.0586
+ep25: loss=0.9255 best_val_iou=0.0231
+ep30: loss=0.8439 best_val_iou=0.0211
+ep35: loss=0.8699 best_val_iou=0.0389
+ep39: loss=0.8306 best_val_iou=0.0173
+DONE V7D_k100_s7 thr: 0.6 holdout_iou: 0.16985903460059804 holdout_f1: 0.29039231151228345 wall=217.8s
