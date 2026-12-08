@@ -1,0 +1,56 @@
+{
+ "stage": "phase5_P5_A3_domain_preflight",
+ "note": "CPU pre-flight of A3 observation-domain composition on the exact k=100 clu pools (label-valid domains, full unit grids; training-time domains additionally restricted per-item by usable products). Numbers quantify the intervention magnitude BEFORE GPU spend.",
+ "pools": {
+  "seed_42": {
+   "dataset_checksum": "d7c1473dd5412a86b2b7f24ff8ae5124f62eb3cd41f5f13a3927abfe3ad432e6",
+   "matches_reused_B_run": true,
+   "n_cells": 100,
+   "pos_a": 217289,
+   "pos_b": 198937,
+   "shared": 13866242,
+   "neg_a_bin": 13909904,
+   "neg_b_bin": 14013738,
+   "cmsa_only": 78940,
+   "geo_only": 42786,
+   "km2": {
+    "pos_a": 195.56,
+    "pos_b": 179.04,
+    "shared": 12479.62,
+    "neg_a_bin": 12518.91,
+    "neg_b_bin": 12612.36,
+    "cmsa_only": 71.05,
+    "geo_only": 38.51
+   },
+   "pooled_pw_A2_style": 67.09,
+   "pooled_pw_A3_domain": 66.63,
+   "excluded_share_of_A2_neg_domain_head_a": 0.00568,
+   "excluded_share_of_A2_neg_domain_head_b": 0.00305
+  },
+  "seed_17": {
+   "dataset_checksum": "f4268a69288df52519e06146d963bc4546b6ee62c6799016df4de53e3866b5ca",
+   "matches_reused_B_run": true,
+   "n_cells": 100,
+   "pos_a": 208607,
+   "pos_b": 200292,
+   "shared": 13762338,
+   "neg_a_bin": 13889603,
+   "neg_b_bin": 13905608,
+   "cmsa_only": 74675,
+   "geo_only": 46754,
+   "km2": {
+    "pos_a": 187.75,
+    "pos_b": 180.26,
+    "shared": 12386.1,
+    "neg_a_bin": 12500.64,
+    "neg_b_bin": 12515.05,
+    "cmsa_only": 67.21,
+    "geo_only": 42.08
+   },
+   "pooled_pw_A2_style": 67.98,
+   "pooled_pw_A3_domain": 67.31,
+   "excluded_share_of_A2_neg_domain_head_a": 0.00538,
+   "excluded_share_of_A2_neg_domain_head_b": 0.00336
+  }
+ }
+}

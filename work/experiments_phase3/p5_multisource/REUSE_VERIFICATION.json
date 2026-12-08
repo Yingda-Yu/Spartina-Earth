@@ -1,0 +1,30 @@
+{
+ "stage": "phase5_P5_reuse_verification",
+ "generated_utc": "2026-12-08T01:20:00.857685+00:00",
+ "runs": {
+  "A1_s42": {
+   "run_id": "B_unet_k100_clu_s42_20261207",
+   "verified": true,
+   "dataset_checksum": "d7c1473dd5412a86",
+   "holdout_iou": 0.08923181206774204
+  },
+  "A1_s17": {
+   "run_id": "B_unet_k100_clu_s17_20261207",
+   "verified": true,
+   "dataset_checksum": "f4268a69288df525",
+   "holdout_iou": 0.0487911876781197
+  },
+  "A2_s42": {
+   "run_id": "B_dualhead_k100_clu_s42_20261207",
+   "verified": true,
+   "dataset_checksum": "d7c1473dd5412a86",
+   "holdout_iou": 0.00729986211371563
+  },
+  "A2_s17": {
+   "run_id": "B_dualhead_k100_clu_s17_20261207",
+   "verified": true,
+   "dataset_checksum": "f4268a69288df525",
+   "holdout_iou": 0.0354698332854722
+  }
+ }
+}

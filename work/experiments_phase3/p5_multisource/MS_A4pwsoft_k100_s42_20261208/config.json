@@ -1,0 +1,749 @@
+{
+ "run_id": "MS_A4pwsoft_k100_s42_20261208",
+ "stage": "phase5_P5_multisource_label_science",
+ "arm": "A4",
+ "arm_definition": "C2_soft semantics with pw recalibrated on the actual training pool to weighted-BCE fixed point p*=0.5 (C3-authorized minimal retrain; C2/C3 runs untouched)",
+ "kind": "soft_pw",
+ "seed": 42,
+ "k": 100,
+ "mode": "clu",
+ "task_convention": "ID_S2_CMSA2020 (FHS convention)",
+ "target_source": "CMSA_2020",
+ "selection": {
+  "function": "run_phase5_b_scaling.select_units (cluster_stratified_sample, REUSED)",
+  "n_units": 100,
+  "units": [
+   {
+    "cell_id": "CNA10K-R00218-C00056",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00218-C00056",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00222-C00050",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00222-C00050",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00222-C00051",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00222-C00050",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00040",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00224-C00040",
+    "province": "Guangxi",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00042",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00224-C00040",
+    "province": "Guangxi",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00043",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00224-C00040",
+    "province": "Guangxi",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00048",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00223-C00045",
+    "province": "Guangxi",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00050",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00224-C00050",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00225-C00047",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00223-C00045",
+    "province": "Guangxi",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00228-C00078",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00228-C00078",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00229-C00077",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00228-C00078",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00235-C00083",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00235-C00083",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00236-C00083",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00235-C00083",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00240-C00087",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00240-C00087",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00241-C00087",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00240-C00087",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00251-C00121",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00251-C00121",
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00257-C00126",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00257-C00126",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00257-C00127",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00257-C00126",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00263-C00129",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00263-C00129",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00263-C00131",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00263-C00129",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00264-C00130",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00263-C00129",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00265-C00134",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00264-C00135",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00266-C00135",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00264-C00135",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00269-C00137",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00269-C00137",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00270-C00137",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00269-C00137",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00273-C00141",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00273-C00141",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00274-C00141",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00273-C00141",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00276-C00142",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00276-C00142",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00277-C00142",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00276-C00142",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00283-C00144",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00283-C00144",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00283-C00145",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00283-C00144",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00284-C00145",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00283-C00144",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00289-C00144",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00288-C00144",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00291-C00146",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00288-C00144",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00292-C00148",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00288-C00144",
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00307-C00155",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00306-C00154",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00308-C00155",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00306-C00154",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00309-C00156",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00306-C00154",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00315-C00157",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00315-C00157",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00315-C00158",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00315-C00157",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00319-C00158",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00318-C00158",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00321-C00160",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00318-C00158",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00331-C00157",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00330-C00158",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00333-C00152",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00330-C00158",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00333-C00154",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00330-C00158",
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00340-C00158",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00337-C00153",
+    "province": "Shanghai",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00341-C00159",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00337-C00153",
+    "province": "Shanghai",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00343-C00157",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00337-C00153",
+    "province": "Shanghai",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00346-C00154",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00346-C00153",
+    "province": "Shanghai",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00347-C00151",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00346-C00153",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00348-C00155",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00348-C00155",
+    "province": "Shanghai",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00349-C00154",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00348-C00155",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00349-C00155",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00348-C00155",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00350-C00157",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00350-C00157",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00351-C00156",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00350-C00157",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00352-C00155",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00350-C00157",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00353-C00152",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00353-C00152",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00354-C00152",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00353-C00152",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00356-C00151",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00356-C00151",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00357-C00147",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00356-C00149",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00357-C00149",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00356-C00149",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00358-C00147",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00356-C00149",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00364-C00144",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00361-C00145",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00365-C00144",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00361-C00145",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00368-C00142",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00361-C00145",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00370-C00140",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00370-C00140",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00370-C00141",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00370-C00140",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00371-C00139",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00370-C00140",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00376-C00136",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00376-C00136",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00376-C00137",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00376-C00136",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00380-C00127",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00380-C00127",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00382-C00126",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00380-C00127",
+    "province": "Jiangsu",
+    "coastal_segment": "YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00383-C00127",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00380-C00127",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00389-C00129",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00389-C00129",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00390-C00130",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00389-C00129",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00396-C00133",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00396-C00132",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00397-C00134",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00396-C00132",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00402-C00138",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00402-C00138",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00402-C00139",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00402-C00138",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00405-C00125",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00405-C00125",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00405-C00143",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00405-C00143",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00405-C00144",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00405-C00143",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00120",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00408-C00120",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00121",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00408-C00120",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00128",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00405-C00125",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00129",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00405-C00125",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00149",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00408-C00149",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00409-C00149",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00408-C00149",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00415-C00113",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00415-C00113",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00416-C00113",
+    "cohort_leg": "stage_d_dev",
+    "queue_cluster_id": "TQ3-R00415-C00113",
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00417-C00109",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00417-C00109",
+    "province": "Hebei",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00418-C00109",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00417-C00109",
+    "province": "Hebei",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00419-C00108",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00417-C00109",
+    "province": "Hebei",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00422-C00107",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00422-C00107",
+    "province": "Tianjin",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00423-C00107",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00422-C00107",
+    "province": "Tianjin",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00425-C00108",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00425-C00108",
+    "province": "Tianjin",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00426-C00112",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00426-C00112",
+    "province": "Hebei",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00426-C00113",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00426-C00112",
+    "province": "Hebei",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00427-C00109",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00425-C00108",
+    "province": "Tianjin",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   },
+   {
+    "cell_id": "CNA10K-R00427-C00111",
+    "cohort_leg": "pilot83_dev",
+    "queue_cluster_id": "TQ3-R00426-C00112",
+    "province": "Hebei",
+    "coastal_segment": "BOHAI_YELLOW_SEA"
+   }
+  ]
+ },
+ "items": {
+  "n_items": 249,
+  "n_units_with_s2_items": 99
+ },
+ "dataset_checksum": "d7c1473dd5412a86b2b7f24ff8ae5124f62eb3cd41f5f13a3927abfe3ad432e6",
+ "expected_dataset_checksum_match": {
+  "n/a": "A3/A4 use the identical k=100 clu selection; dataset_checksum must equal the corresponding B_unet/B_dualhead run's value (same seeds) \u2014 verified at collect time"
+ },
+ "identifiability": "NO independent GOLD labels exist. Under the latent-ecological-state + source-specific observation-process reading, the latent state is identifiable only up to the calibration of each observation process; no claim of recovering the true ecological distribution is made or tested.",
+ "license": "CM-SSM-2020 NEVER used for training or soft targets",
+ "eval": {
+  "holdout_freeze_sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d",
+  "val_threshold_sweep": "0.30-0.70 step 0.05 (P2 val items)",
+  "holdout": "16 frozen cells, pooled + per-cell, frozen thr and 0.5"
+ },
+ "correctness_tests": {
+  "all_pass": true,
+  "path": "work/experiments_phase3/p5_multisource/CORRECTNESS_TESTS.json"
+ },
+ "recipe": {
+  "max_epochs": 40,
+  "patience": 8,
+  "optimizer": "AdamW lr=1e-3 weight_decay=1e-4",
+  "loss": "bce_w with pooled train-pool pos_weight (A3); c2_bce_soft with pool-recalibrated pw (A4)",
+  "code_reuse": "run_phase5_b_scaling imported (selection, eval, loaders, holdout_eval); training loop mirrors B.deep_train with arm-specific supervision construction only",
+  "C2_runs_untouched": true
+ },
+ "git_commit": "68ab43043907b4f37ac39badf6e0f5fa496ca402",
+ "git_sha": "68ab430",
+ "generated_utc": "2026-12-08T01:14:07.656144+00:00",
+ "python": "3.11.16"
+}
