@@ -1,8 +1,15 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-08 — P0/P1/P2/P3/P4/P6/P7 DONE; P5 RUNNING; P8 FINAL SYNTHESIS NEXT)
+## PHASE V EXECUTION (updated 2026-12-08 — ALL WORKSTREAMS P0-P7 COMPLETE; P8 FINAL SYNTHESIS IN PROGRESS)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### P5 multi-source label science — COMPLETE (2026-12-08, commit 4161dd5, pushed)
+- Source agreement (227-unit FULL census, shared 30 m grid): CMSA↔GEODATA positive Jaccard 0.515; contradiction = **48.5% of shared positive pixels** (285 km²); asymmetric precision (0.63/0.74) + one-sided coverage (GEODATA +46 km² where CMSA invalid); SCS worst (Jaccard 0.145). **Per-cell holdout IoU correlates with source Jaccard (r=0.66-0.80, perm-p≤0.002) for EVERY supervision design — source disagreement predicts error.**
+- Collapse mechanism verified exactly (no GPU): C2_soft weighted-BCE fixed point p*=0.3204 with pw=31.267 = bottom edge of the frozen grid; pool-exact pw for p*=0.5 = 108.55 (C3's ≈104 = same formula, ratio 0.6567); C3 rescore IoU peaks BELOW the grid (thr 0.05-0.10).
+- Arms (k=100, checksums verified vs reuse runs; holdout IoU @ frozen thr): A1 single-source 0.0892/0.0488 (s42/s17, reused+re-verified); A2 dual-head 0.0073/0.0355 (reused); **A3 observation heads 0.0174/0.0085 — honest negative**: vs A2 deltas +0.010/−0.027 flip signs (Wilcoxon p=1.0, not distinguishable at n=2); contradiction supervision removed by construction (183k+119k px) yet disagreement→error correlation survives (r≈0.67) → residual error is NOT loss-contradiction. **A4 pw-recalibrated soft 0.1162 / F1 0.2082 — best run in the matrix** (C2_soft ≤0.005 all seeds): recalibration fixes the collapse; pool-exact pw_rec=219 (p*=0.5000 achieved; ≈104 was the C3-pool value; clamp deviation documented); A4-vs-A1 rests on one seed (delta 0.027 < A1 spread 0.040).
+- UNKNOWN sensitivity: all arms protocol-robust (|ΔIoU|≤0.0024). GPU contention handled by 900 s gating + GPU-attributed run counting (policy in PROGRESS.json); 1 orphaned + 2 stale dirs quarantined; C2's 12 runs + C3 artifacts untouched.
+- Outputs: MULTISOURCE_LABEL_{RESULTS.csv, SCIENTIFIC_REPORT.md, LABEL_FIGURES/} + runner run_phase5_p5_multisource.py (imports B-scaling machinery, no forks).
 
 ### P4 SpartinaShift V2 — COMPLETE (2026-12-08, commit 6dd0638, pushed)
 - Support matrix verdicts (SPARTINASHIFT_V2_SUPPORT_MATRIX.csv + cohort JSON with real unit IDs/clusters/km²/sensors/dates/provenance): T01/T02/T03/T06/T07 EXECUTABLE · T04 PARTIAL (label-free only) · T08 PARTIAL · **T05 DATA_BOUND** (dev EO = S1 520 + S2 526 QA-pass products, all 2020; labels exist only under ID_S2_CMSA2020; no Landsat with labels anywhere).
