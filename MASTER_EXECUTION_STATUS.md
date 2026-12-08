@@ -1,8 +1,13 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-08 — P0/P1/P2/P3/P6/P7 DONE; AGENTS D/P5 RUNNING; P8 FINAL SYNTHESIS NEXT)
+## PHASE V EXECUTION (updated 2026-12-08 — P0/P1/P2/P3/P4/P6/P7 DONE; P5 RUNNING; P8 FINAL SYNTHESIS NEXT)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### P4 SpartinaShift V2 — COMPLETE (2026-12-08, commit 6dd0638, pushed)
+- Support matrix verdicts (SPARTINASHIFT_V2_SUPPORT_MATRIX.csv + cohort JSON with real unit IDs/clusters/km²/sensors/dates/provenance): T01/T02/T03/T06/T07 EXECUTABLE · T04 PARTIAL (label-free only) · T08 PARTIAL · **T05 DATA_BOUND** (dev EO = S1 520 + S2 526 QA-pass products, all 2020; labels exist only under ID_S2_CMSA2020; no Landsat with labels anywhere).
+- Executed (all EXPLORATORY; 26-unit stage_d_eval confirmation cohort never read; 8-item not-claimable list in report): **T01** pooled IoU 0.083±0.044 over 5 seeds (seed 2026 collapsed to 0.0018 — real instability finding). **T02 cross-estuary LOO** (seed 42): northseg 0.0264, centralseg 0.0096, southseg 0.0322 — cross-sea transfer essentially negative. **T03 cross-province LOO**: Jiangsu 0.1057 (only transferring fold), provse 0.0096, provsouth 0.0477. **T04 cross-year**: 2020 ckpt (checksum-reverified) on 15 G2 S2 products, 3 cells, predicted 4.3-22.7 km² (2024 PRE) vs 3.2-20.1 km² (2025 POST) — treatment-confounded, never drift, no accuracy claimed. **T06 fusion k=100 s42**: S2+S1 6-ch 0.0596 [0.0172-0.0911] vs S2-only 0.0076 [0.0021-0.0128] — ~8× gain, the phase's main POSITIVE result. **T07 modality drop**: full 0.0405, S1-missing 0.0098 (−76%), S2-missing 0.0282 (−30%) — SAR carries most of the fusion signal (padding-artifact discrepancy vs T06 documented). **T08** per-tertile stratification only (EARLY 0.0471 / MID 0.0697 / LATE 0.0527); training contrast NOT RUN.
+- GPU compliance: waited through P2; foreign DPO job occupied GPUs 1/2 → 7 runs via policy-compliant CPU fallback + 1 fold on policy GPU 1; GPUs 0/3/7 and foreign processes untouched. Outputs: SPARTINASHIFT_V2_FINAL_RESULTS.csv (41 evaluation rows), SUPPORT_MATRIX.csv, SCIENTIFIC_REPORT.md + cohort JSON.
 
 ### P3 foundation models — COMPLETE (2026-12-08, commit 0d96285, pushed)
 - Official weights acquired + checksum-verified (work/external/foundation_weights/WEIGHT_PROVENANCE.json, not in git): Prithvi-EO-2.0-300M (HF ibm-nasa-geospatial, snapshot 9eb1b110, sha faab2c8b…, 1.33 GB, Apache-2.0, strict load 330,419,712 params 0 missing/unexpected — per D1 audit, NOT the brief's EO-1.0 guess); AnySat base (HF g-astruc/AnySat + torch.hub 5f6f475, sha ce124652…, 504 MB, MIT, pretrained=True enforced). Band-mapping caveats recorded (Prithvi 4/6 bands SWIR mean-filled; AnySat 4/10 zero-filled; S1 fully compatible) — FM numbers are lower bounds under documented degradation.
