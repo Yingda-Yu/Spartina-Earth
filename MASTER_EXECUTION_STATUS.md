@@ -1,6 +1,19 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE VI EXECUTION (2026-12-08 — P0 INTEGRITY AUDIT COMPLETE; PROTOTYPES A/B + PREREGISTRATION/GOLD + INTERNATIONAL AGENTS RUNNING)
+## PHASE VI — COMPLETE (2026-12-08: ALL WORKSTREAMS DONE AND PUSHED; PR #22 OPEN, NEVER MERGE)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### Phase VI Atlas — COMPLETE (2026-12-08, commit 6778f50, pushed) — PHASE VI FULLY CLOSED
+- 8 regions mapped + 1 DATA_BOUND: Jiangsu, Shanghai, Zhejiang (NEW, verified on-disk products + both label supports), Fujian, Guangdong, Guangxi, Chongming M3 (2 cells), Jiuduansha M4, 2 US_PACIFIC zero-shot cells. **SF Bay = DATA_BOUND** honestly recorded: no on-disk 10 m S2 product covers its bbox; the on-disk US_PACIFIC intl_h cells are San Diego estuaries (−117.2/32.6), labeled NOT SF Bay; SF Bay evidence = Landsat 30 m trajectory only (no 10 m claims).
+- Dual-checkpoint as mandated: Phase V frozen confirmatory B_unet_k200_clu_s7 (sha 50c18825…, thr 0.4) + Phase VI PC_C5_k100_s42 (sha 3f782ea7…, thr 0.7); both normalizations reproduced with dataset-checksum re-verification; HARD guard cell ∉ 26 stage_d_eval asserted before EVERY inference; post-hoc leak check CLEAN.
+- Headline extents (V5 | PC_C5 | CMSA_2020 eval km²): Jiangsu 16.75|0.00|23.68; Shanghai 33.67|0.16|29.48; Zhejiang 5.70|0.20|0.80 (valid coverage 36.6%); Fujian 1.37|0.00|0.15; Guangdong 0.49|0.05|0.41; Guangxi 0.01|0.00|1.96. PC_C5 near-zero extents at its conservative 0.7 threshold drive the dual-checkpoint disagreement panels (means 0.09-0.22).
+- Outputs: atlas_phase_vi/ (76 files: 60×300dpi panels + manifest VI + uncertainty report + SF Bay DATA_BOUND context figure; large combined panels out of git, paths in manifest) + docs/atlas/ATLAS_DASHBOARD_PHASE_VI.html (1.98 MB) + runners run_phase6_atlas.py + build_atlas_dashboard_phase_vi.py.
+
+### Phase VI commit chain (all pushed): 3dcff51 (P0 audit) → 16a10de (prereg+GOLD) → a0eb75a (A) → 1118800 (intl) → 9f14fae (B) → c3f64fc (C) → 75d292b (P3 decision V7) → 6778f50 (Atlas VI) + MASTER updates. Phase VI added 58 new training/inference runs (A 4 + B 41 + C 13), 0 failures, all on physical GPU 1, GPU 0 zero touches with scheduler-level assertion.
+- **Owner decisions requested**: (1) one-time confirmatory evaluation approval (protocol frozen, gate verified, 26-unit labels never read); (2) V7 minimum-architecture endorsement (C5-class hybrid + 6ch stem + A4 recipe; NO pretraining without separate approval).
+
+## PHASE VI EXECUTION HISTORY (2026-12-08 — P0 INTEGRITY AUDIT COMPLETE; PROTOTYPES A/B/C + PREREGISTRATION/GOLD + INTERNATIONAL + ATLAS ALL DONE)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction). Phase V baseline: HEAD f1cb782 (all P0-P8 done, pushed).
 
