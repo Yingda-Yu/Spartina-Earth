@@ -1,0 +1,11 @@
+PC_C4_k100_s2026: units=100 items=237 usable=237 skipped_empty=0
+ep0: loss=1.0785 best_val_iou=0.0018
+ep5: loss=0.5136 best_val_iou=0.0409
+ep10: loss=0.3726 best_val_iou=0.0205
+ep15: loss=0.2520 best_val_iou=0.0153
+ep20: loss=0.1686 best_val_iou=0.0027
+ep25: loss=0.1520 best_val_iou=0.0011
+ep30: loss=0.0976 best_val_iou=0.0282
+ep35: loss=0.0846 best_val_iou=0.0000
+ep39: loss=0.1148 best_val_iou=0.0160
+DONE PC_C4_k100_s2026 val_iou: 0.040921839809325726 thr: 0.7 holdout_iou: 0.060638841991390975 min_detectable_ha: 0.0 wall=256.0s

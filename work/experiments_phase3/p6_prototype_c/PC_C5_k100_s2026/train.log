@@ -1,0 +1,11 @@
+PC_C5_k100_s2026: units=100 items=237 usable=237 skipped_empty=0
+ep0: loss=0.6267 best_val_iou=0.0102
+ep5: loss=0.4009 best_val_iou=0.0432
+ep10: loss=0.3427 best_val_iou=0.0058
+ep15: loss=0.2010 best_val_iou=0.0051
+ep20: loss=0.1893 best_val_iou=0.0146
+ep25: loss=0.1452 best_val_iou=0.0119
+ep30: loss=0.0992 best_val_iou=0.0036
+ep35: loss=0.0727 best_val_iou=0.0098
+ep39: loss=0.0627 best_val_iou=0.0110
+DONE PC_C5_k100_s2026 val_iou: 0.04317658974898227 thr: 0.45 holdout_iou: 0.06211816641046865 min_detectable_ha: 0.0 wall=164.1s
