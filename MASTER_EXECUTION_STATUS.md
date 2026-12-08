@@ -1,8 +1,18 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE V EXECUTION (updated 2026-12-08 — ALL WORKSTREAMS P0-P7 COMPLETE; P8 FINAL SYNTHESIS IN PROGRESS)
+## PHASE V EXECUTION — COMPLETE (2026-12-08: ALL WORKSTREAMS P0-P8 DONE AND PUSHED; PR #22 OPEN, NEVER MERGE)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
+
+### P8 SpartinaFM decision + final scientific report — COMPLETE (2026-12-08, commit bed9fb3, pushed)
+- Deliverables (phase2/, every number verified against P1-P7 files before citation): SPARTINAFM_EVIDENCE_BASED_DECISION_V6.md (197 lines), SCIENTIFIC_CLAIM_REGISTRY.csv (40 claims × 8 cols incl. forbidden_overreach), PHASE_V_FINAL_SCIENTIFIC_REPORT.md (368 lines: exec summary, methods/provenance, per-P sections, 8-answer table, decision, limitations, negative-results register, reproducibility index, budget accounting).
+- **The 8 answers**: Q1 DIRECTIONAL (U-Net 0.011→0.083 k=20→200 but k ns, seed variance 67.6%, DualHead hurt) · Q2 REJECTED at k≤50 / ns reversal k=100 (locality mechanism, confounds unmatched) · Q3 SUPPORTED — 48.5% contradiction predicts error across ALL designs (r 0.41-0.80); A4 fix 0.0048→0.1162; the strongest bottleneck evidence · Q4 SUPPORTED (negative) — best FM 0.0024 vs scratch 0.0594; band-degradation lower bounds; LoRA/full-FT NOT RUN · Q5 SUPPORTED — median patch 0.27 ha, 96.5% < 1 Prithvi token (architectural) · Q6 SUPPORTED (supervised) — fusion ~8×, S1-drop −76%; FM level NOT RUN · Q7 DIRECTIONAL weak (tertiles; T04 treatment-confounded) · Q8 SUPPORTED (diagnostics)/DATA_BOUND — clade conflation; native-range detection 0.034.
+- **SpartinaFM decision headline**: bottleneck is label quality/consistency, NOT scale or pretraining; SpartinaFM must resolve 0.27 ha sub-token patches + fuse optical+SAR (both justified); large pretraining NOT justified; exactly 2 targeted prototypes authorized (pw-recalibrated soft supervision at scale ≥5 seeds; S2+S1 fusion at larger k ≥5 seeds); everything else NOT JUSTIFIED; 26-unit stage_d_eval cohort reserved for a pre-specified confirmatory protocol as the next phase's first action.
+
+### PHASE V BUDGET/INTEGRITY CLOSE-OUT
+- New compute this phase: ~291 runs (180 B-scaling + 90 P2 + 8 P3 + 8 P4 + 5 P5 arms), 0 fabricated metrics, 0 result overwrites, sealed Reserve untouched, 26-unit confirmation cohort never read, all headline claims carry status labels (SUPPORTED/DIRECTIONAL/NOT_DISTINGUISHABLE/DATA_BOUND/NOT_RUN/REJECTED) in the claim registry.
+- Cumulative acquisition unchanged: 1,298 products / 16.31 GB / 198 units vs caps 2,000 / 100 GB / 300 (NO new acquisition in Phase V).
+- Commit chain (all pushed): 63f8388 (P0) → 4ad2fd9 (P1) → 67c3b04 (P6) → 7a72d03 (P2) → 92b1ac0 (P7) → 0d96285 (P3) → 6dd0638 (P4) → 4161dd5 (P5) → bed9fb3 (P8) + MASTER updates (6ca77d4, 08aa3ec, 66c3d00, 3ce8409, 5b6364e, 68ab430, bc9094d).
 
 ### P5 multi-source label science — COMPLETE (2026-12-08, commit 4161dd5, pushed)
 - Source agreement (227-unit FULL census, shared 30 m grid): CMSA↔GEODATA positive Jaccard 0.515; contradiction = **48.5% of shared positive pixels** (285 km²); asymmetric precision (0.63/0.74) + one-sided coverage (GEODATA +46 km² where CMSA invalid); SCS worst (Jaccard 0.145). **Per-cell holdout IoU correlates with source Jaccard (r=0.66-0.80, perm-p≤0.002) for EVERY supervision design — source disagreement predicts error.**
