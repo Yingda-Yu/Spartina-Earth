@@ -1,5 +1,23 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
+## PHASE VI EXECUTION (2026-12-08 — P0 INTEGRITY AUDIT COMPLETE; PROTOTYPES A/B + PREREGISTRATION/GOLD + INTERNATIONAL AGENTS RUNNING)
+
+Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction). Phase V baseline: HEAD f1cb782 (all P0-P8 done, pushed).
+
+### Phase VI P0 — final evidence and resource-policy audit — COMPLETE (2026-12-08, commit 3dcff51, pushed)
+- Deliverable: `PHASE_V_FINAL_INTEGRITY_AUDIT.md` (repo root). Key resolutions:
+- **"289 vs ~291" resolved exactly**: 289 newly trained runs (P1 180 + P2 90 + P3 8 FM + P4 8 training [T02×3, T03×3, T06×2] + P5 3 [A3×2, A4×1]) + 2 inference-only runs (P4 T04/T07) = 291 artifact dirs. The P8 report's "5 P5 arms" included 2 reused anchors — counting-convention difference, now exact. No missing/phantom runs; quarantines enumerated (134 incomplete + 3 smoke in P1; 1 orphan + 2 stale in P5).
+- **Completeness**: 199/199 expected checkpoints (45 RF + 2 inference dirs correctly none); 290/291 predictions (sole gap = documented B_rf_k5_clu_s42 train.log loss).
+- **Claim traceability 40/40**: 77 file refs in SCIENTIFIC_CLAIM_REGISTRY.csv all resolve; status labels on all rows.
+- **GPU 0 audit — NO violation, labeling convention identified**: scheduler-level physical-GPU records (PROGRESS.json) show GPU 0 scheduled ZERO times (P1: 1→48, 2→43, 3→44, cpu→44; P2: 1/2/cpu; P3: 1/2; P4: 1/cpu; P5: 1). The "cuda:0" strings in 192 metrics files are PyTorch's renumbered first-visible device under CUDA_VISIBLE_DEVICES (= physical GPU 1/2/3; runner line 1142 sets CVD from the authorized set; line 130 labels it cuda:0). Applicable policy at execution time = Phase V P9 (GPU 0 forbidden, ≤3 GPUs). Verdict: no authorization or configuration discrepancy with data impact; historical logs untouched; Phase VI enforces GPU 0 prohibition with explicit scheduler-level assertion (cuda_id ∈ {1,2,3}).
+
+### Phase VI workstreams LAUNCHED (2026-12-08)
+- **Agent VA — Prototype A**: A4 pw-recalibrated soft supervision on ≥5 seeds (exact existing implementation, pw logic preserved; A1/A2 anchors reused + re-verified; paired exact-Wilcoxon stats, no best-seed selection). GPU 1 (cheap, ~3 min/run). Outputs: PHASE_VI_A4_RESULTS.csv + PHASE_VI_A4_SCIENTIFIC_REPORT.md.
+- **Agent VB — Prototype B**: optical+SAR fusion replication, 5 arms (S2-only / S1-only / fusion / S1-zeroed / S2-zeroed) × seeds, matched-pair subset parity, unique-information vs distribution-shift analysis, regional heterogeneity. GPU-gated queue (2/3 carry foreign jobs). Outputs: PHASE_VI_FUSION_RESULTS.csv + PHASE_VI_FUSION_SCIENTIFIC_REPORT.md.
+- **Agent VD — protocol**: CONFIRMATORY_EVALUATION_PREREGISTRATION.md (frozen model-selection rule + checkpoint sha256 + threshold + preprocessing + manifest + metrics + subgroups + cluster bootstrap + missing-data + honest-rejection policies; analysis script with SPARTINA_CONFIRMATORY_APPROVED=1 gate — 26-unit labels NEVER read) + GOLD_PHASE_VI_ACQUISITION_REPORT.md (20-30 site plan, CANDIDATE_NOT_GOLD packages, no auto-promotion). CPU only.
+- **Agent VE — international**: 5 priority analyses (species-specific response depth with presence-background AUC-style separation per species; native-vs-invaded representation shift with CIs; SF Bay Landsat 5/7 2004-2009 trajectory via GEE compositing if auth live — metadata-level plan if not; management-change linkage; cross-region marsh separability). I1 stays DATA_BOUND; species never merged.
+- Queued: Prototype C (high-resolution representation, 5 architectures + stratified real patch geometries) launches when GPU frees after A; Atlas Phase VI (9 regions incl. SF Bay) after validated checkpoints; P3 final architecture decision (V7 + claim registry V2 + PHASE_VI_FINAL_SCIENTIFIC_REPORT.md) after A/B/C.
+
 ## PHASE V EXECUTION — COMPLETE (2026-12-08: ALL WORKSTREAMS P0-P8 DONE AND PUSHED; PR #22 OPEN, NEVER MERGE)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
