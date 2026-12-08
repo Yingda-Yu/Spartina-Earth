@@ -1,0 +1,76 @@
+{
+  "site_id": "GOLD-PKG-N2-24",
+  "status": "CANDIDATE_NOT_GOLD",
+  "status_note": "Documentary evidence only. NOT a GOLD label. Promotion requires imagery landing, dual annotation, named reviewers, adjudication and license verification (see GOLD_PHASE_VI_ACQUISITION_REPORT.md sections 2.1/4). GOLD count remains 0.",
+  "generated_utc": "2026-12-08",
+  "generated_by": "Phase VI protocol agent (repo-internal records only; nothing fabricated)",
+  "site": {
+    "slot": "N2-24",
+    "cell_id": "CNA10K-R00330-C00152",
+    "center_lon": 121.082993,
+    "center_lat": 30.08527,
+    "nearest_locality": "South shore of Hangzhou Bay, Cixi/Yuyao, Ningbo, Zhejiang",
+    "nearest_locality_cn": "\u6d59\u6c5f\u7701\u5b81\u6ce2\u6148\u6eaa\u2014\u4f59\u59da\u676d\u5dde\u6e7e\u5357\u5cb8",
+    "candidate_type": "BACKGROUND_PRIOR_SITE",
+    "admin_class": "MAINLAND_CHINA",
+    "isolation": {
+      "dist_to_nearest_panel_footprint_m": 65233,
+      "rule_km": 4.9,
+      "verdict": "INDEPENDENT_GEOMETRY_CONFIRMED",
+      "recomputed_min_distance_km": 9.867,
+      "source": "GOLD_INDEPENDENCE_AUDIT.md (Phase III, recomputed)"
+    }
+  },
+  "eo_products": {
+    "planned_sensor": "sentinel2",
+    "planned_year": 2020,
+    "window": "autumn DOY 260-320 (frozen protocol)",
+    "grid": "CNA10K cell 30 m analysis grid, 10 m aggregated DOWN, never upsampled",
+    "landed_status": "NOT_LANDED (requires Owner approval; no new authorization class per GOLD_ACQUISITION_FEASIBILITY.md section 1)"
+  },
+  "label_raster_spec": {
+    "format": "GOLD_ANNOTATIONS/<slot>.geojson polygon labels -> 30 m rasterized support at freeze",
+    "classes": ["SPARTINA", "NON_SPARTINA", "UNCERTAIN", "NON_EVALUABLE"],
+    "mmu_px": 16,
+    "boundary_rule": "1-px buffer marked LOW_CONFIDENCE, not excluded",
+    "crs": "cell UTM zone (EPSG:32651 for this longitude, confirm at export)",
+    "annotated": false
+  },
+  "evidence": {
+    "evidence_class": "PEER_REVIEWED",
+    "evidence_count": 3,
+    "claim_direction": "PRESENCE",
+    "spartina_claim": "Peer-reviewed Cixi study area (30.02-30.24N, 121.02-121.42E) contains the cell; Hangzhou Bay Spartina invasion well documented",
+    "strongest_source_url": "https://www.hjkx.ac.cn/hjkx/ch/html/20230531.htm",
+    "strongest_source_year": 2023,
+    "search_date": "2026-11-30",
+    "registry_row": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_EVIDENCE_REGISTRY.csv slot N2-24",
+    "evidence_pack": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_SITE_EVIDENCE_PACKS/N2-24.md"
+  },
+  "provenance_chain": [
+    "SPARTINASET_REGISTRY_V3.json (cell grid geometry, isolation metadata)",
+    "GOLD_NEW_CANDIDATE_REGISTRY.csv (slot registration, NEW_CANDIDATE_PENDING_EVIDENCE)",
+    "GOLD_INDEPENDENCE_AUDIT.md (isolation recomputation)",
+    "GOLD_SITE_EVIDENCE_PACKS/N2-24.md (documentary evidence pack)",
+    "GOLD_REVIEW_STATUS.csv (append-only stages; SITE_REGISTERED/EVIDENCE_SEARCHED/EVIDENCE_FINAL rows exist; no annotation rows)"
+  ],
+  "reviewer_fields": {
+    "annotator_a": "UNKNOWN (no human reviewer engaged)",
+    "annotator_b": "UNKNOWN (no human reviewer engaged)",
+    "adjudicator": "UNKNOWN (no human reviewer engaged)",
+    "annotation_date": "UNKNOWN",
+    "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+    "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+  },
+  "license_block": {
+    "documentary_source": "peer-reviewed environmental-science journal (hjkx.ac.cn); redistribution/derivation terms TODO_VERIFY (license NOT confirmed)",
+    "imagery_planned": "Copernicus Sentinel-2 (free/open; acknowledgement required; KNOWN-POLICY per DATA_LICENSE.md)",
+    "annotation_output": "original work of the project; label release terms decided at freeze",
+    "permission_level": "internal-only until per-source verification completes"
+  },
+  "open_questions": [
+    "Cell containment: the study-area bbox (30.02-30.24N, 121.02-121.42E) contains the cell center (30.0853N, 121.0830E); the reviewer must confirm the Spartina stands specifically intersect the CELL, not merely the bbox.",
+    "This slot is registered BACKGROUND_PRIOR_SITE with murray_intertidal_30km=False (aquaculture/terrestrial context); annotation must therefore include NON_SPARTINA coverage of the confuser space, per the candidate typology.",
+    "Journal license for reproducing site-identifying figures in the evidence pack: TODO_VERIFY"
+  ]
+}

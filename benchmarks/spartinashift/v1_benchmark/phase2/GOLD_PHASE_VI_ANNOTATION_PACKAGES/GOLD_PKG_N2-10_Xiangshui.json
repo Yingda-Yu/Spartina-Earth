@@ -1,0 +1,76 @@
+{
+  "site_id": "GOLD-PKG-N2-10",
+  "status": "CANDIDATE_NOT_GOLD",
+  "status_note": "Documentary evidence only. NOT a GOLD label. Promotion requires imagery landing, dual annotation, named reviewers, adjudication and license verification (see GOLD_PHASE_VI_ACQUISITION_REPORT.md sections 2.1/4). GOLD count remains 0.",
+  "generated_utc": "2026-12-08",
+  "generated_by": "Phase VI protocol agent (repo-internal records only; nothing fabricated)",
+  "site": {
+    "slot": "N2-10",
+    "cell_id": "CNA10K-R00375-C00132",
+    "center_lon": 119.703116,
+    "center_lat": 34.308352,
+    "nearest_locality": "Xiangshui County coast (Chenjiagang), northern Yancheng, Jiangsu",
+    "nearest_locality_cn": "\u6c5f\u82cf\u7701\u76d0\u57ce\u5e02\u54cd\u6c34\u53bf\u6cbf\u6d77",
+    "candidate_type": "HABITAT_PRIOR_SITE",
+    "admin_class": "MAINLAND_CHINA",
+    "isolation": {
+      "dist_to_nearest_panel_footprint_m": 15225,
+      "rule_km": 4.9,
+      "verdict": "INDEPENDENT_GEOMETRY_CONFIRMED",
+      "recomputed_min_distance_km": 9.867,
+      "source": "GOLD_INDEPENDENCE_AUDIT.md (Phase III, recomputed)"
+    }
+  },
+  "eo_products": {
+    "planned_sensor": "sentinel2",
+    "planned_year": 2020,
+    "window": "autumn DOY 260-320 (frozen protocol)",
+    "grid": "CNA10K cell 30 m analysis grid, 10 m aggregated DOWN, never upsampled",
+    "landed_status": "NOT_LANDED (requires Owner approval; no new authorization class per GOLD_ACQUISITION_FEASIBILITY.md section 1)"
+  },
+  "label_raster_spec": {
+    "format": "GOLD_ANNOTATIONS/<slot>.geojson polygon labels -> 30 m rasterized support at freeze",
+    "classes": ["SPARTINA", "NON_SPARTINA", "UNCERTAIN", "NON_EVALUABLE"],
+    "mmu_px": 16,
+    "boundary_rule": "1-px buffer marked LOW_CONFIDENCE, not excluded",
+    "crs": "cell UTM zone (EPSG:32650 for this longitude, confirm at export)",
+    "annotated": false
+  },
+  "evidence": {
+    "evidence_class": "GOV_BULLETIN",
+    "evidence_count": 3,
+    "claim_direction": "PRESENCE",
+    "spartina_claim": "Yancheng action plan quotas: Xiangshui 1,892 mu, Binhai 2,660 mu; county Spartina task force active (2023)",
+    "strongest_source_url": "https://www.yancheng.gov.cn/art/2023/5/31/art_25891_4014945.html",
+    "strongest_source_year": 2023,
+    "search_date": "2026-11-30",
+    "registry_row": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_EVIDENCE_REGISTRY.csv slot N2-10",
+    "evidence_pack": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_SITE_EVIDENCE_PACKS/N2-10.md"
+  },
+  "provenance_chain": [
+    "SPARTINASET_REGISTRY_V3.json (cell grid geometry, isolation metadata)",
+    "GOLD_NEW_CANDIDATE_REGISTRY.csv (slot registration, NEW_CANDIDATE_PENDING_EVIDENCE)",
+    "GOLD_INDEPENDENCE_AUDIT.md (isolation recomputation)",
+    "GOLD_SITE_EVIDENCE_PACKS/N2-10.md (documentary evidence pack)",
+    "GOLD_REVIEW_STATUS.csv (append-only stages; SITE_REGISTERED/EVIDENCE_SEARCHED/EVIDENCE_FINAL rows exist; no annotation rows)"
+  ],
+  "reviewer_fields": {
+    "annotator_a": "UNKNOWN (no human reviewer engaged)",
+    "annotator_b": "UNKNOWN (no human reviewer engaged)",
+    "adjudicator": "UNKNOWN (no human reviewer engaged)",
+    "annotation_date": "UNKNOWN",
+    "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+    "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+  },
+  "license_block": {
+    "documentary_source": "Yancheng municipal government action plan (public bulletin); government open-data redistribution terms UNKNOWN — verify per document before any redistribution",
+    "imagery_planned": "Copernicus Sentinel-2 (free/open; acknowledgement required; KNOWN-POLICY per DATA_LICENSE.md)",
+    "annotation_output": "original work of the project; label release terms decided at freeze",
+    "permission_level": "internal-only until per-source verification completes"
+  },
+  "open_questions": [
+    "Do the quota figures (Xiangshui 1,892 mu) localize to the cell's Chenjiagang coastal section specifically, or to the county as a whole? Reviewer must verify ~20 km resolvability.",
+    "2020-window Spartina presence/absence on the ground: quotas describe clearance targets, not necessarily standing 2020 cover. Reviewer decides on imagery.",
+    "Government bulletin redistribution/derivation terms: UNKNOWN (DATA_LICENSE.md rule 3 applies until verified)."
+  ]
+}
