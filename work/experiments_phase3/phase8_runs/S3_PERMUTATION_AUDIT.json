@@ -1,0 +1,548 @@
+{
+ "generated_utc": "2026-12-09T08:24:17.274598+00:00",
+ "rule": "SAR channels 4:6 (S1 VV/VH) spatially permuted AFTER train-pool normalization: per-image circular shift np.roll(shift=(dy,dx), axis=(1,2)) applied identically to BOTH SAR channels; dy,dx derived deterministically from SHA-256 of 'phase8-S3-spatial-permutation-v1|<product_id>' mapped to fractions of tile H/W in [0.31, 0.47] (min 8 px, never 0); applied on train, val AND holdout inputs. Preserves per-image per-channel marginals (mean/std) EXACTLY (circular shift = permutation of the pixel multiset); destroys spatial correspondence with optical. Validity/eval masks and labels unchanged (paired evaluation pixels identical to S1/S2).",
+ "rule_tag": "phase8-S3-spatial-permutation-v1",
+ "n_items_checked": 12,
+ "marginals_preserved_max_abs_d": {
+  "mean": 4.4215560990323866e-08,
+  "std": 1.1920928955078125e-07
+ },
+ "spatial_corr_vv_vs_optical_mean_abs": {
+  "before": 0.47081,
+  "after": 0.145114
+ },
+ "all_optical_identical": true,
+ "all_deterministic": true,
+ "all_shifts_in_range": true,
+ "verdict": "PASS",
+ "items": [
+  {
+   "kind": "train_pool",
+   "product_id": "P83_R00218-C00056_S2_2020_L+P83_R00218-C00056_S1_2020_L",
+   "cell_id": "CNA10K-R00218-C00056",
+   "H": 357,
+   "W": 349,
+   "shift_dy": 129,
+   "shift_dx": 133,
+   "frac_y": 0.36,
+   "frac_x": 0.38,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": 4.898762728799966e-09,
+     "mean_perm": 9.797525457599932e-09,
+     "std_orig": 0.9980838298797607,
+     "std_perm": 0.998083770275116,
+     "abs_d_mean": 4.898762728799966e-09,
+     "abs_d_std": 5.960464477539063e-08
+    },
+    "ch5": {
+     "mean_orig": 7.446119809628726e-08,
+     "mean_perm": 7.348144492880238e-08,
+     "std_orig": 0.998083770275116,
+     "std_perm": 0.998083770275116,
+     "abs_d_mean": 9.79753167484887e-10,
+     "abs_d_std": 0.0
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    -0.469153,
+    -0.307565,
+    0.381449,
+    0.86887
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    0.101316,
+    0.038473,
+    -0.154416,
+    -0.267748
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "train_pool",
+   "product_id": "P83_R00218-C00056_S2_2020_M+P83_R00218-C00056_S1_2020_M",
+   "cell_id": "CNA10K-R00218-C00056",
+   "H": 357,
+   "W": 349,
+   "shift_dy": 161,
+   "shift_dx": 108,
+   "frac_y": 0.45,
+   "frac_x": 0.31,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": -1.9252138372394256e-07,
+     "mean_perm": -1.8762261788651813e-07,
+     "std_orig": 0.9981881976127625,
+     "std_perm": 0.9981881976127625,
+     "abs_d_mean": 4.898765837424435e-09,
+     "abs_d_std": 0.0
+    },
+    "ch5": {
+     "mean_orig": -1.1561080270894308e-07,
+     "mean_perm": -1.4500338352263498e-07,
+     "std_orig": 0.9981882572174072,
+     "std_perm": 0.9981882572174072,
+     "abs_d_mean": 2.9392580813691893e-08,
+     "abs_d_std": 0.0
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    -0.53888,
+    -0.445195,
+    -0.162045,
+    0.808857
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    0.163435,
+    0.177906,
+    0.100094,
+    -0.17682
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "train_pool",
+   "product_id": "SD_R00222-C00050_S2_2020_E+SD_R00222-C00050_S1_2020_E",
+   "cell_id": "CNA10K-R00222-C00050",
+   "H": 357,
+   "W": 348,
+   "shift_dy": 125,
+   "shift_dx": 160,
+   "frac_y": 0.35,
+   "frac_x": 0.45999999999999996,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": 1.1987329173734906e-07,
+     "mean_perm": 1.0415219975357104e-07,
+     "std_orig": 0.9946974515914917,
+     "std_perm": 0.9946975111961365,
+     "abs_d_mean": 1.5721091983778024e-08,
+     "abs_d_std": 5.960464477539063e-08
+    },
+    "ch5": {
+     "mean_orig": -8.548341412506488e-08,
+     "mean_perm": -4.126785313474102e-08,
+     "std_orig": 0.9946974515914917,
+     "std_perm": 0.9946973919868469,
+     "abs_d_mean": 4.4215560990323866e-08,
+     "abs_d_std": 5.960464477539063e-08
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    -0.118149,
+    0.180206,
+    0.441884,
+    0.88415
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    -0.050196,
+    -0.191985,
+    -0.201645,
+    -0.281616
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "train_pool",
+   "product_id": "P83_R00218-C00056_S2_2020_L+P83_R00218-C00056_S1_2020_L",
+   "cell_id": "CNA10K-R00218-C00056",
+   "H": 357,
+   "W": 349,
+   "shift_dy": 129,
+   "shift_dx": 133,
+   "frac_y": 0.36,
+   "frac_x": 0.38,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": 4.898762728799966e-09,
+     "mean_perm": 9.797525457599932e-09,
+     "std_orig": 0.9980838298797607,
+     "std_perm": 0.998083770275116,
+     "abs_d_mean": 4.898762728799966e-09,
+     "abs_d_std": 5.960464477539063e-08
+    },
+    "ch5": {
+     "mean_orig": 7.446119809628726e-08,
+     "mean_perm": 7.348144492880238e-08,
+     "std_orig": 0.998083770275116,
+     "std_perm": 0.998083770275116,
+     "abs_d_mean": 9.79753167484887e-10,
+     "abs_d_std": 0.0
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    -0.469153,
+    -0.307565,
+    0.381449,
+    0.86887
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    0.101316,
+    0.038473,
+    -0.154416,
+    -0.267748
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "train_pool",
+   "product_id": "P83_R00218-C00056_S2_2020_M+P83_R00218-C00056_S1_2020_M",
+   "cell_id": "CNA10K-R00218-C00056",
+   "H": 357,
+   "W": 349,
+   "shift_dy": 161,
+   "shift_dx": 108,
+   "frac_y": 0.45,
+   "frac_x": 0.31,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": -1.9252138372394256e-07,
+     "mean_perm": -1.8762261788651813e-07,
+     "std_orig": 0.9981881976127625,
+     "std_perm": 0.9981881976127625,
+     "abs_d_mean": 4.898765837424435e-09,
+     "abs_d_std": 0.0
+    },
+    "ch5": {
+     "mean_orig": -1.1561080270894308e-07,
+     "mean_perm": -1.4500338352263498e-07,
+     "std_orig": 0.9981882572174072,
+     "std_perm": 0.9981882572174072,
+     "abs_d_mean": 2.9392580813691893e-08,
+     "abs_d_std": 0.0
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    -0.53888,
+    -0.445195,
+    -0.162045,
+    0.808857
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    0.163435,
+    0.177906,
+    0.100094,
+    -0.17682
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "train_pool",
+   "product_id": "SD_R00222-C00050_S2_2020_E+SD_R00222-C00050_S1_2020_E",
+   "cell_id": "CNA10K-R00222-C00050",
+   "H": 357,
+   "W": 348,
+   "shift_dy": 125,
+   "shift_dx": 160,
+   "frac_y": 0.35,
+   "frac_x": 0.45999999999999996,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": 1.1987329173734906e-07,
+     "mean_perm": 1.0415219975357104e-07,
+     "std_orig": 0.9946974515914917,
+     "std_perm": 0.9946975111961365,
+     "abs_d_mean": 1.5721091983778024e-08,
+     "abs_d_std": 5.960464477539063e-08
+    },
+    "ch5": {
+     "mean_orig": -8.548341412506488e-08,
+     "mean_perm": -4.126785313474102e-08,
+     "std_orig": 0.9946974515914917,
+     "std_perm": 0.9946973919868469,
+     "abs_d_mean": 4.4215560990323866e-08,
+     "abs_d_std": 5.960464477539063e-08
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    -0.118149,
+    0.180206,
+    0.441884,
+    0.88415
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    -0.050196,
+    -0.191985,
+    -0.201645,
+    -0.281616
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "holdout",
+   "product_id": "P83_R00223-C00047_S2_2020_E+P83_R00223-C00047_S1_2020_E",
+   "cell_id": "CNA10K-R00223-C00047",
+   "H": 356,
+   "W": 348,
+   "shift_dy": 117,
+   "shift_dx": 132,
+   "frac_y": 0.33,
+   "frac_x": 0.38,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": -1.4090190347815224e-07,
+     "mean_perm": -1.266146512080013e-07,
+     "std_orig": 0.9307774305343628,
+     "std_perm": 0.9307774901390076,
+     "abs_d_mean": 1.428725227015093e-08,
+     "abs_d_std": 5.960464477539063e-08
+    },
+    "ch5": {
+     "mean_orig": -5.271504832649043e-08,
+     "mean_perm": -3.941311987887275e-08,
+     "std_orig": 0.9307774901390076,
+     "std_perm": 0.9307774901390076,
+     "abs_d_mean": 1.3301928447617684e-08,
+     "abs_d_std": 0.0
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    0.428384,
+    0.512037,
+    0.619115,
+    0.784181
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    -0.023026,
+    -0.031638,
+    -0.08091,
+    -0.131605
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "holdout",
+   "product_id": "P83_R00223-C00047_S2_2020_L+P83_R00223-C00047_S1_2020_L",
+   "cell_id": "CNA10K-R00223-C00047",
+   "H": 356,
+   "W": 348,
+   "shift_dy": 132,
+   "shift_dx": 108,
+   "frac_y": 0.37,
+   "frac_x": 0.31,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": -5.813435066670536e-08,
+     "mean_perm": -3.153049377146999e-08,
+     "std_orig": 0.9971099495887756,
+     "std_perm": 0.9971099495887756,
+     "abs_d_mean": 2.6603856895235367e-08,
+     "abs_d_std": 0.0
+    },
+    "ch5": {
+     "mean_orig": 7.488492315133044e-08,
+     "mean_perm": 9.951812529607196e-08,
+     "std_orig": 0.9971099495887756,
+     "std_perm": 0.9971100091934204,
+     "abs_d_mean": 2.4633202144741517e-08,
+     "abs_d_std": 5.960464477539063e-08
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    0.328796,
+    0.423031,
+    0.571701,
+    0.743809
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    -0.062101,
+    -0.100111,
+    -0.170714,
+    -0.249563
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "holdout",
+   "product_id": "P83_R00223-C00047_S2_2020_M+P83_R00223-C00047_S1_2020_M",
+   "cell_id": "CNA10K-R00223-C00047",
+   "H": 356,
+   "W": 348,
+   "shift_dy": 153,
+   "shift_dx": 164,
+   "frac_y": 0.43,
+   "frac_x": 0.47,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": -6.022817444772954e-08,
+     "mean_perm": -5.9119678041952284e-08,
+     "std_orig": 0.9930987358093262,
+     "std_perm": 0.9930987358093262,
+     "abs_d_mean": 1.1084964057772595e-09,
+     "abs_d_std": 0.0
+    },
+    "ch5": {
+     "mean_orig": 1.1528337040545011e-07,
+     "mean_perm": 8.86795206156421e-08,
+     "std_orig": 0.993098795413971,
+     "std_perm": 0.9930988550186157,
+     "abs_d_mean": 2.660384978980801e-08,
+     "abs_d_std": 5.960464477539063e-08
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    0.179442,
+    0.241416,
+    0.375084,
+    0.555833
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    -0.054405,
+    -0.066154,
+    -0.089146,
+    -0.125646
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "holdout",
+   "product_id": "P83_R00228-C00077_S2_2020_L+P83_R00228-C00077_S1_2020_L",
+   "cell_id": "CNA10K-R00228-C00077",
+   "H": 359,
+   "W": 351,
+   "shift_dy": 126,
+   "shift_dx": 154,
+   "frac_y": 0.35,
+   "frac_x": 0.44,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": -6.587450940287454e-08,
+     "mean_perm": -5.4249596814770484e-08,
+     "std_orig": 0.9980179667472839,
+     "std_perm": 0.9980178475379944,
+     "abs_d_mean": 1.1624912588104053e-08,
+     "abs_d_std": 1.1920928955078125e-07
+    },
+    "ch5": {
+     "mean_orig": 9.687427748872324e-09,
+     "mean_perm": -3.05153982083084e-08,
+     "std_orig": 0.9980179071426392,
+     "std_perm": 0.9980178475379944,
+     "abs_d_mean": 4.020282595718072e-08,
+     "abs_d_std": 5.960464477539063e-08
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    -0.696955,
+    -0.686711,
+    -0.43369,
+    0.885137
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    0.271291,
+    0.225573,
+    -0.023916,
+    -0.363879
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "holdout",
+   "product_id": "P83_R00228-C00077_S2_2020_M+P83_R00228-C00077_S1_2020_M",
+   "cell_id": "CNA10K-R00228-C00077",
+   "H": 359,
+   "W": 351,
+   "shift_dy": 129,
+   "shift_dx": 119,
+   "frac_y": 0.36,
+   "frac_x": 0.33999999999999997,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": -9.299930781025978e-08,
+     "mean_perm": -8.185876509969603e-08,
+     "std_orig": 0.9983397722244263,
+     "std_perm": 0.9983397722244263,
+     "abs_d_mean": 1.114054271056375e-08,
+     "abs_d_std": 0.0
+    },
+    "ch5": {
+     "mean_orig": -1.5499884398195718e-07,
+     "mean_perm": -1.2593656606441073e-07,
+     "std_orig": 0.9983397722244263,
+     "std_perm": 0.998339831829071,
+     "abs_d_mean": 2.9062277917546453e-08,
+     "abs_d_std": 5.960464477539063e-08
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    -0.653236,
+    -0.558795,
+    -0.218209,
+    0.836626
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    0.274402,
+    0.269215,
+    0.147694,
+    -0.259103
+   ],
+   "deterministic": true
+  },
+  {
+   "kind": "holdout",
+   "product_id": "P83_R00230-C00081_S2_2020_L+P83_R00230-C00081_S1_2020_L",
+   "cell_id": "CNA10K-R00230-C00081",
+   "H": 359,
+   "W": 352,
+   "shift_dy": 147,
+   "shift_dx": 127,
+   "frac_y": 0.41000000000000003,
+   "frac_x": 0.36,
+   "shift_in_range": true,
+   "optical_channels_identical": true,
+   "marginals": {
+    "ch4": {
+     "mean_orig": 1.2159408413481287e-07,
+     "mean_perm": 1.333067132236465e-07,
+     "std_orig": 0.9852712154388428,
+     "std_perm": 0.9852712154388428,
+     "abs_d_mean": 1.1712629088833637e-08,
+     "abs_d_std": 0.0
+    },
+    "ch5": {
+     "mean_orig": -2.5502154699097446e-07,
+     "mean_perm": -2.4439563617306703e-07,
+     "std_orig": 0.9852712750434875,
+     "std_perm": 0.9852712750434875,
+     "abs_d_mean": 1.0625910817907425e-08,
+     "abs_d_std": 0.0
+    }
+   },
+   "spatial_corr_vv_vs_optical_before": [
+    0.00742,
+    -0.009145,
+    0.028865,
+    0.608445
+   ],
+   "spatial_corr_vv_vs_optical_after": [
+    -0.004346,
+    0.018895,
+    0.044657,
+    -0.066165
+   ],
+   "deterministic": true
+  }
+ ]
+}

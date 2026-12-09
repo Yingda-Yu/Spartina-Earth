@@ -1,0 +1,172 @@
+{
+ "agent": "phase8_sar_information_ablation",
+ "created_utc": "2026-12-09T08:27:19.166614+00:00",
+ "host": "GuanchaoTong",
+ "runs": {
+  "S2_zeroed_s42": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 3976233,
+   "started_utc": "2026-12-09T08:27:19.166565+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:30:51.683950+00:00",
+   "ended_utc": "2026-12-09T08:30:51.683875+00:00",
+   "wall_sec": 212.5,
+   "exit_code": 0
+  },
+  "S2_zeroed_s17": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 3999309,
+   "started_utc": "2026-12-09T08:30:52.069400+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:34:24.821131+00:00",
+   "ended_utc": "2026-12-09T08:34:24.821050+00:00",
+   "wall_sec": 212.8,
+   "exit_code": 0
+  },
+  "S2_zeroed_s2026": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 4024845,
+   "started_utc": "2026-12-09T08:34:25.215156+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:37:57.734185+00:00",
+   "ended_utc": "2026-12-09T08:37:57.734096+00:00",
+   "wall_sec": 212.5,
+   "exit_code": 0
+  },
+  "S2_zeroed_s7": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 4056642,
+   "started_utc": "2026-12-09T08:37:58.125617+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:41:30.867122+00:00",
+   "ended_utc": "2026-12-09T08:41:30.867029+00:00",
+   "wall_sec": 212.7,
+   "exit_code": 0
+  },
+  "S2_zeroed_s123": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 4081903,
+   "started_utc": "2026-12-09T08:41:31.261536+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:44:48.656637+00:00",
+   "ended_utc": "2026-12-09T08:44:48.656553+00:00",
+   "wall_sec": 197.4,
+   "exit_code": 0
+  },
+  "S3_permsar_s42": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 4105855,
+   "started_utc": "2026-12-09T08:44:49.094595+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:48:06.443106+00:00",
+   "ended_utc": "2026-12-09T08:48:06.443013+00:00",
+   "wall_sec": 197.3,
+   "exit_code": 0
+  },
+  "S3_permsar_s17": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 4124536,
+   "started_utc": "2026-12-09T08:48:06.835504+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:51:24.171840+00:00",
+   "ended_utc": "2026-12-09T08:51:24.171757+00:00",
+   "wall_sec": 197.3,
+   "exit_code": 0
+  },
+  "S3_permsar_s2026": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 4150481,
+   "started_utc": "2026-12-09T08:51:24.561140+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:54:57.146000+00:00",
+   "ended_utc": "2026-12-09T08:54:57.145906+00:00",
+   "wall_sec": 212.6,
+   "exit_code": 0
+  },
+  "S3_permsar_s7": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 4173952,
+   "started_utc": "2026-12-09T08:54:57.537701+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T08:58:30.157236+00:00",
+   "ended_utc": "2026-12-09T08:58:30.157145+00:00",
+   "wall_sec": 212.6,
+   "exit_code": 0
+  },
+  "S3_permsar_s123": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 5935,
+   "started_utc": "2026-12-09T08:58:30.548693+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T09:01:47.877104+00:00",
+   "ended_utc": "2026-12-09T09:01:47.877011+00:00",
+   "wall_sec": 197.3,
+   "exit_code": 0
+  },
+  "S4_s1only_s42": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 30906,
+   "started_utc": "2026-12-09T09:01:48.271122+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T09:05:05.589789+00:00",
+   "ended_utc": "2026-12-09T09:05:05.589688+00:00",
+   "wall_sec": 197.3,
+   "exit_code": 0
+  },
+  "S4_s1only_s17": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 54295,
+   "started_utc": "2026-12-09T09:05:05.977611+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T09:08:23.317238+00:00",
+   "ended_utc": "2026-12-09T09:08:23.317146+00:00",
+   "wall_sec": 197.3,
+   "exit_code": 0
+  },
+  "S4_s1only_s2026": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 83519,
+   "started_utc": "2026-12-09T09:08:23.706771+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T09:11:56.223954+00:00",
+   "ended_utc": "2026-12-09T09:11:56.223843+00:00",
+   "wall_sec": 212.5,
+   "exit_code": 0
+  },
+  "S4_s1only_s7": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 111239,
+   "started_utc": "2026-12-09T09:11:56.612377+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T09:15:29.295130+00:00",
+   "ended_utc": "2026-12-09T09:15:29.295026+00:00",
+   "wall_sec": 212.7,
+   "exit_code": 0
+  },
+  "S4_s1only_s123": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 138000,
+   "started_utc": "2026-12-09T09:15:29.687236+00:00",
+   "nvidia_smi_used_mib_at_launch": 18,
+   "updated_utc": "2026-12-09T09:18:44.690900+00:00",
+   "ended_utc": "2026-12-09T09:18:44.690792+00:00",
+   "wall_sec": 195.0,
+   "exit_code": 0
+  }
+ }
+}

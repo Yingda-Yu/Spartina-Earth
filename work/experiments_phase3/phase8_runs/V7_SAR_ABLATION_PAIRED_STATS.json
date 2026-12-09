@@ -1,0 +1,726 @@
+{
+ "generated_utc": "2026-12-09T10:07:59.566192+00:00",
+ "endpoint": "pooled holdout IoU @thr_frozen (secondary: thr05 with fallback when the val sweep collapsed at 0.5)",
+ "wilcoxon_note": "exact two-sided Wilcoxon signed-rank on non-zero deltas; attainable minimum p: 0.0625 at n=5, 0.001 at n=10",
+ "per_arm": {
+  "S1": {
+   "iou_thr_frozen": {
+    "42": 0.178591,
+    "17": 0.160135,
+    "2026": 0.162094,
+    "7": 0.200581,
+    "123": 0.213845
+   },
+   "n_seeds": 5,
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "mean_iou": 0.183049,
+   "sd_iou": 0.023663,
+   "thr_source": [
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen"
+   ],
+   "iou_thr05": {
+    "42": 0.251455,
+    "17": 0.124433,
+    "2026": 0.180319,
+    "7": 0.244147,
+    "123": 0.145696
+   }
+  },
+  "S2_zeroed": {
+   "iou_thr_frozen": {
+    "7": 0.241015,
+    "17": 0.087785,
+    "42": 0.109003,
+    "123": 0.026957,
+    "2026": 0.147157
+   },
+   "n_seeds": 5,
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "mean_iou": 0.122383,
+   "sd_iou": 0.079324,
+   "thr_source": [
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen"
+   ],
+   "iou_thr05": {
+    "7": 0.241015,
+    "17": 0.100645,
+    "42": 0.085139,
+    "123": 0.000938,
+    "2026": 0.157301
+   }
+  },
+  "S3_permsar": {
+   "iou_thr_frozen": {
+    "7": 0.036519,
+    "17": 0.106419,
+    "42": 0.008715,
+    "123": 0.041905,
+    "2026": 0.049915
+   },
+   "n_seeds": 5,
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "mean_iou": 0.048694,
+   "sd_iou": 0.035799,
+   "thr_source": [
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen"
+   ],
+   "iou_thr05": {
+    "7": 0.0,
+    "17": 0.106419,
+    "42": 0.0,
+    "123": 0.01904,
+    "2026": 0.0
+   }
+  },
+  "S4_s1only": {
+   "iou_thr_frozen": {
+    "7": 0.028724,
+    "17": 0.094297,
+    "42": 0.184775,
+    "123": 0.198013,
+    "2026": 0.033934
+   },
+   "n_seeds": 5,
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "mean_iou": 0.107949,
+   "sd_iou": 0.080553,
+   "thr_source": [
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen"
+   ],
+   "iou_thr05": {
+    "7": 0.0,
+    "17": 0.094297,
+    "42": 0.216292,
+    "123": 0.196434,
+    "2026": 0.010133
+   }
+  },
+  "S5": {
+   "iou_thr_frozen": {
+    "42": 0.070646,
+    "17": 0.088398,
+    "2026": 0.029831,
+    "7": 0.047979,
+    "123": 0.007078
+   },
+   "n_seeds": 5,
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "mean_iou": 0.048786,
+   "sd_iou": 0.032196,
+   "thr_source": [
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen",
+    "thr_frozen"
+   ],
+   "iou_thr05": {
+    "42": 0.070646,
+    "17": 0.129014,
+    "2026": 0.03699,
+    "7": 0.07072,
+    "123": 0.001966
+   }
+  }
+ },
+ "region_breakdown": {
+  "S1": {
+   "Bohai_Sea": {
+    "mean_iou_thr_frozen": 0.226911,
+    "n_seeds": 5
+   },
+   "East_China_Sea": {
+    "mean_iou_thr_frozen": 0.270408,
+    "n_seeds": 5
+   },
+   "Jiangsu": {
+    "mean_iou_thr_frozen": 0.026944,
+    "n_seeds": 5
+   },
+   "South_China_Sea": {
+    "mean_iou_thr_frozen": 0.057434,
+    "n_seeds": 5
+   },
+   "Yellow_Sea": {
+    "mean_iou_thr_frozen": 0.239072,
+    "n_seeds": 5
+   },
+   "Zhejiang": {
+    "mean_iou_thr_frozen": 0.003702,
+    "n_seeds": 5
+   }
+  },
+  "S2_zeroed": {
+   "Bohai_Sea": {
+    "mean_iou_thr_frozen": 0.143706,
+    "n_seeds": 5
+   },
+   "East_China_Sea": {
+    "mean_iou_thr_frozen": 0.103255,
+    "n_seeds": 5
+   },
+   "Jiangsu": {
+    "mean_iou_thr_frozen": 0.065404,
+    "n_seeds": 5
+   },
+   "South_China_Sea": {
+    "mean_iou_thr_frozen": 0.056952,
+    "n_seeds": 5
+   },
+   "Yellow_Sea": {
+    "mean_iou_thr_frozen": 0.16658,
+    "n_seeds": 5
+   },
+   "Zhejiang": {
+    "mean_iou_thr_frozen": 0.000777,
+    "n_seeds": 5
+   }
+  },
+  "S3_permsar": {
+   "Bohai_Sea": {
+    "mean_iou_thr_frozen": 0.049757,
+    "n_seeds": 5
+   },
+   "East_China_Sea": {
+    "mean_iou_thr_frozen": 0.049819,
+    "n_seeds": 5
+   },
+   "Jiangsu": {
+    "mean_iou_thr_frozen": 0.059356,
+    "n_seeds": 5
+   },
+   "South_China_Sea": {
+    "mean_iou_thr_frozen": 0.013512,
+    "n_seeds": 5
+   },
+   "Yellow_Sea": {
+    "mean_iou_thr_frozen": 0.066841,
+    "n_seeds": 5
+   },
+   "Zhejiang": {
+    "mean_iou_thr_frozen": 0.0,
+    "n_seeds": 5
+   }
+  },
+  "S4_s1only": {
+   "Bohai_Sea": {
+    "mean_iou_thr_frozen": 0.159094,
+    "n_seeds": 5
+   },
+   "East_China_Sea": {
+    "mean_iou_thr_frozen": 0.094292,
+    "n_seeds": 5
+   },
+   "Jiangsu": {
+    "mean_iou_thr_frozen": 0.020542,
+    "n_seeds": 5
+   },
+   "South_China_Sea": {
+    "mean_iou_thr_frozen": 0.014379,
+    "n_seeds": 5
+   },
+   "Yellow_Sea": {
+    "mean_iou_thr_frozen": 0.21759,
+    "n_seeds": 5
+   },
+   "Zhejiang": {
+    "mean_iou_thr_frozen": 0.041023,
+    "n_seeds": 5
+   }
+  },
+  "S5": {
+   "Bohai_Sea": {
+    "mean_iou_thr_frozen": 0.036219,
+    "n_seeds": 5
+   },
+   "East_China_Sea": {
+    "mean_iou_thr_frozen": 0.087797,
+    "n_seeds": 5
+   },
+   "Jiangsu": {
+    "mean_iou_thr_frozen": 0.033311,
+    "n_seeds": 5
+   },
+   "South_China_Sea": {
+    "mean_iou_thr_frozen": 0.058179,
+    "n_seeds": 5
+   },
+   "Yellow_Sea": {
+    "mean_iou_thr_frozen": 0.068686,
+    "n_seeds": 5
+   },
+   "Zhejiang": {
+    "mean_iou_thr_frozen": 0.004281,
+    "n_seeds": 5
+   }
+  }
+ },
+ "paired_comparisons": [
+  {
+   "comparison": "S1 vs S2 [actual vs ZEROED SAR \u2014 identical C5 6ch arch + A4] @thr_frozen",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    -0.040434,
+    0.07235,
+    0.069588,
+    0.186888,
+    0.014937
+   ],
+   "mean_delta": 0.060666,
+   "dz": 0.719,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 13.0,
+    "p_exact_two_sided": 0.1875
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 1,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a_mean": 0.183049,
+   "b_mean": 0.122383
+  },
+  {
+   "comparison": "S1 vs S3 [actual vs SPATIALLY PERMUTED SAR \u2014 marginals preserved] @thr_frozen",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.164062,
+    0.053716,
+    0.169876,
+    0.17194,
+    0.112179
+   ],
+   "mean_delta": 0.134355,
+   "dz": 2.616,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a_mean": 0.183049,
+   "b_mean": 0.048695
+  },
+  {
+   "comparison": "S1 vs S4 [full 6ch vs SAR-only-through-6ch-arch] @thr_frozen",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.171857,
+    0.065838,
+    -0.006184,
+    0.015832,
+    0.12816
+   ],
+   "mean_delta": 0.075101,
+   "dz": 1.004,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 14.0,
+    "p_exact_two_sided": 0.125
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 1,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a_mean": 0.183049,
+   "b_mean": 0.107949
+  },
+  {
+   "comparison": "S4 vs S5 [SAR-only-through-6ch vs dedicated 4ch optical] @thr_frozen",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    -0.019255,
+    0.005899,
+    0.114129,
+    0.190935,
+    0.004103
+   ],
+   "mean_delta": 0.059162,
+   "dz": 0.657,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 12.0,
+    "p_exact_two_sided": 0.3125
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 1,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a_mean": 0.107949,
+   "b_mean": 0.048786
+  },
+  {
+   "comparison": "S1 vs S5 [context: replicates Phase VII V7B vs V7A] @thr_frozen",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.152602,
+    0.071737,
+    0.107945,
+    0.206767,
+    0.132263
+   ],
+   "mean_delta": 0.134263,
+   "dz": 2.659,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a_mean": 0.183049,
+   "b_mean": 0.048786
+  },
+  {
+   "comparison": "S2 vs S5 [architecture/input-distribution effect isolated: zeroed SAR 6ch vs dedicated 4ch] @thr_frozen",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.193036,
+    -0.000613,
+    0.038357,
+    0.019879,
+    0.117326
+   ],
+   "mean_delta": 0.073597,
+   "dz": 0.916,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 14.0,
+    "p_exact_two_sided": 0.125
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 1,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a_mean": 0.122383,
+   "b_mean": 0.048786
+  },
+  {
+   "comparison": "S3 vs S2 [permuted-marginal SAR vs zeroed SAR] @thr_frozen",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    -0.204496,
+    0.018634,
+    -0.100288,
+    0.014948,
+    -0.097242
+   ],
+   "mean_delta": -0.073689,
+   "dz": -0.791,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 3.0,
+    "p_exact_two_sided": 0.3125
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a_mean": 0.048695,
+   "b_mean": 0.122383
+  },
+  {
+   "comparison": "S1 vs S2 [actual vs ZEROED SAR \u2014 identical C5 6ch arch + A4] @thr05",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.003132,
+    0.023788,
+    0.166316,
+    0.144758,
+    0.023018
+   ],
+   "mean_delta": 0.072202,
+   "dz": 0.939,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a_mean": 0.18921,
+   "b_mean": 0.117008
+  },
+  {
+   "comparison": "S1 vs S3 [actual vs SPATIALLY PERMUTED SAR \u2014 marginals preserved] @thr05",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.244147,
+    0.018014,
+    0.251455,
+    0.126656,
+    0.180319
+   ],
+   "mean_delta": 0.164118,
+   "dz": 1.705,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a_mean": 0.18921,
+   "b_mean": 0.025092
+  },
+  {
+   "comparison": "S1 vs S4 [full 6ch vs SAR-only-through-6ch-arch] @thr05",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.244147,
+    0.030136,
+    0.035163,
+    -0.050738,
+    0.170186
+   ],
+   "mean_delta": 0.085779,
+   "dz": 0.722,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 12.0,
+    "p_exact_two_sided": 0.3125
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 1,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a_mean": 0.18921,
+   "b_mean": 0.103431
+  },
+  {
+   "comparison": "S4 vs S5 [SAR-only-through-6ch vs dedicated 4ch optical] @thr05",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    -0.07072,
+    -0.034717,
+    0.145646,
+    0.194468,
+    -0.026857
+   ],
+   "mean_delta": 0.041564,
+   "dz": 0.347,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 9.0,
+    "p_exact_two_sided": 0.8125
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a_mean": 0.103431,
+   "b_mean": 0.061867
+  },
+  {
+   "comparison": "S1 vs S5 [context: replicates Phase VII V7B vs V7A] @thr05",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.173427,
+    -0.004581,
+    0.180809,
+    0.14373,
+    0.143329
+   ],
+   "mean_delta": 0.127343,
+   "dz": 1.683,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 14.0,
+    "p_exact_two_sided": 0.125
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 1,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a_mean": 0.18921,
+   "b_mean": 0.061867
+  },
+  {
+   "comparison": "S2 vs S5 [architecture/input-distribution effect isolated: zeroed SAR 6ch vs dedicated 4ch] @thr05",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    0.170295,
+    -0.028369,
+    0.014493,
+    -0.001028,
+    0.120311
+   ],
+   "mean_delta": 0.05514,
+   "dz": 0.644,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 11.0,
+    "p_exact_two_sided": 0.4375
+   },
+   "n_pairs_improved": 3,
+   "n_pairs_worse": 2,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a_mean": 0.117008,
+   "b_mean": 0.061867
+  },
+  {
+   "comparison": "S3 vs S2 [permuted-marginal SAR vs zeroed SAR] @thr05",
+   "seeds": [
+    7,
+    17,
+    42,
+    123,
+    2026
+   ],
+   "per_seed_delta": [
+    -0.241015,
+    0.005774,
+    -0.085139,
+    0.018102,
+    -0.157301
+   ],
+   "mean_delta": -0.091916,
+   "dz": -0.837,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 3.0,
+    "p_exact_two_sided": 0.3125
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a_mean": 0.025092,
+   "b_mean": 0.117008
+  }
+ ]
+}
