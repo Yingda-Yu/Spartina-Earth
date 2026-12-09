@@ -1,0 +1,712 @@
+{
+ "product": "PHASE6_CONFIRMATORY_EVALUATION_RESULTS",
+ "preregistration": "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_EVALUATION_PREREGISTRATION.md",
+ "preregistration_sha256": "4e2b25f49c492f291a33034d5d25694423de60479f74455c6a1848dc77d540b4",
+ "gate": "SPARTINA_CONFIRMATORY_APPROVED=1",
+ "frozen_checkpoint": {
+  "run_id": "B_unet_k200_clu_s7_20261207",
+  "sha256": "50c18825e4a1773cce1aaaf5990a670ea3d267d8060d73531c2b244c47786fda",
+  "checksum_verified": true,
+  "threshold_frozen": 0.4,
+  "pad_hw": [
+   416,
+   416
+  ]
+ },
+ "preprocessing": {
+  "normalization": "train-pool-only band statistics (reproduction path of the frozen run)",
+  "band_stats": {
+   "B2": {
+    "mean": 0.07172971996540806,
+    "std": 0.037763768838523226,
+    "n": 59086894
+   },
+   "B3": {
+    "mean": 0.09731080712733395,
+    "std": 0.04022891741434318,
+    "n": 59336930
+   },
+   "B4": {
+    "mean": 0.09405045387519195,
+    "std": 0.05325582367687361,
+    "n": 59305686
+   },
+   "B8": {
+    "mean": 0.1555335320996609,
+    "std": 0.11832242782684751,
+    "n": 59114733
+   }
+  },
+  "n_usable_train_samples": 481,
+  "analysis_grid": "30 m, 10 m aggregated DOWN (average, >=5/9 validity), never upsampled"
+ },
+ "cohort": {
+  "n_units_registered": 26,
+  "n_units_usable": 25,
+  "n_units_missing": 1,
+  "missing": [
+   {
+    "cell_id": "CNA10K-R00227-C00072",
+    "status": "MISSING_NO_2020_EO",
+    "n_s2_items": 0
+   }
+  ],
+  "exclusions": [],
+  "n_items_expected": 62,
+  "n_items_evaluated": 62,
+  "verdict": "CONFIRMATION_EXECUTED"
+ },
+ "pooled": {
+  "frozen": {
+   "iou": 0.08189559798826689,
+   "f1": 0.1513927926882184,
+   "precision": 0.09375331605845162,
+   "recall": 0.3930231890712892,
+   "tp": 27389,
+   "fp": 264750,
+   "fn": 42299
+  },
+  "thr05": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 5,
+   "fn": 69688
+  }
+ },
+ "bootstrap": {
+  "frozen": {
+   "n_clusters": 23,
+   "n_resamples": 10000,
+   "seed": 20261208,
+   "method": "site-cluster percentile bootstrap",
+   "iou": {
+    "point": 0.08189559798826689,
+    "ci95": [
+     0.009702951948641294,
+     0.13470129366556244
+    ]
+   },
+   "f1": {
+    "point": 0.1513927926882184,
+    "ci95": [
+     0.019219418792058584,
+     0.2374215917660416
+    ]
+   },
+   "precision": {
+    "point": 0.09375331605845162,
+    "ci95": [
+     0.010783684159417077,
+     0.15696328806147328
+    ]
+   },
+   "recall": {
+    "point": 0.3930231890712892,
+    "ci95": [
+     0.07215748616224262,
+     0.5032202021769269
+    ]
+   }
+  },
+  "thr05": {
+   "n_clusters": 23,
+   "n_resamples": 10000,
+   "seed": 20261208,
+   "method": "site-cluster percentile bootstrap",
+   "iou": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "f1": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "precision": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "recall": {
+    "point": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "per_unit_frozen": {
+  "CNA10K-R00218-C00057": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 187,
+   "fn": 6,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00223-C00044": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 491,
+   "fn": 144,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00226-C00070": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 1371,
+   "fn": 168,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00229-C00078": {
+   "iou": 0.0002978850163836759,
+   "f1": 0.0005955926146515784,
+   "precision": 0.00032414910858995135,
+   "recall": 0.003663003663003663,
+   "tp": 1,
+   "fp": 3084,
+   "fn": 272,
+   "mean_iou_over_items": 0.0002487562189054726
+  },
+  "CNA10K-R00230-C00077": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 625,
+   "fn": 170,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00230-C00080": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 409,
+   "fn": 29,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00231-C00081": {
+   "iou": 0.0006088280060882801,
+   "f1": 0.001216915120170368,
+   "precision": 0.0006283380458686773,
+   "recall": 0.019230769230769232,
+   "tp": 2,
+   "fp": 3181,
+   "fn": 102,
+   "mean_iou_over_items": 0.008620689655172414
+  },
+  "CNA10K-R00234-C00086": {
+   "iou": 0.0002305209774089442,
+   "f1": 0.0004609356994699239,
+   "precision": 0.0002466091245376079,
+   "recall": 0.0035211267605633804,
+   "tp": 1,
+   "fp": 4054,
+   "fn": 283,
+   "mean_iou_over_items": 0.00014823599169878446
+  },
+  "CNA10K-R00273-C00139": {
+   "iou": 0.006734006734006734,
+   "f1": 0.013377926421404682,
+   "precision": 0.007174887892376682,
+   "recall": 0.09876543209876543,
+   "tp": 8,
+   "fp": 1107,
+   "fn": 73,
+   "mean_iou_over_items": 0.004008016032064128
+  },
+  "CNA10K-R00277-C00146": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 258,
+   "fn": 71,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00279-C00144": {
+   "iou": 0.0003221130616846513,
+   "f1": 0.0006440186765416197,
+   "precision": 0.002257336343115124,
+   "recall": 0.0003755868544600939,
+   "tp": 2,
+   "fp": 884,
+   "fn": 5323,
+   "mean_iou_over_items": 0.0003221130616846513
+  },
+  "CNA10K-R00286-C00145": {
+   "iou": 0.10483354673495518,
+   "f1": 0.1897725626539186,
+   "precision": 0.15264507107900258,
+   "recall": 0.2507656967840735,
+   "tp": 655,
+   "fp": 3636,
+   "fn": 1957,
+   "mean_iou_over_items": 0.09638144055397314
+  },
+  "CNA10K-R00293-C00148": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 2554,
+   "fn": 265,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00304-C00153": {
+   "iou": 0.016216029320240646,
+   "f1": 0.0319145316593515,
+   "precision": 0.016723719868777635,
+   "recall": 0.348181143281366,
+   "tp": 469,
+   "fp": 27575,
+   "fn": 878,
+   "mean_iou_over_items": 0.01638860873504943
+  },
+  "CNA10K-R00332-C00147": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 3212,
+   "fn": 336,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00334-C00161": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 4997,
+   "fn": 30,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00368-C00141": {
+   "iou": 0.17057228725751875,
+   "f1": 0.2914340090130528,
+   "precision": 0.19930748262567224,
+   "recall": 0.5419337606837606,
+   "tp": 24348,
+   "fp": 97815,
+   "fn": 20580,
+   "mean_iou_over_items": 0.15550860171408984
+  },
+  "CNA10K-R00378-C00131": {
+   "iou": 0.011116051578479324,
+   "f1": 0.02198768689533861,
+   "precision": 0.011322463768115942,
+   "recall": 0.3787878787878788,
+   "tp": 50,
+   "fp": 4366,
+   "fn": 82,
+   "mean_iou_over_items": 0.009752024007815597
+  },
+  "CNA10K-R00403-C00138": {
+   "iou": 0.018286301448061957,
+   "f1": 0.03591583510856972,
+   "precision": 0.020605073007568774,
+   "recall": 0.13978181818181817,
+   "tp": 961,
+   "fp": 45678,
+   "fn": 5914,
+   "mean_iou_over_items": 0.02974231419368534
+  },
+  "CNA10K-R00403-C00140": {
+   "iou": 0.00014710208884966165,
+   "f1": 0.00029416090601559053,
+   "precision": 0.00014756880395484393,
+   "recall": 0.044444444444444446,
+   "tp": 2,
+   "fp": 13551,
+   "fn": 43,
+   "mean_iou_over_items": 0.00015529155990371923
+  },
+  "CNA10K-R00406-C00144": {
+   "iou": 0.028937792410327498,
+   "f1": 0.056247894914112494,
+   "precision": 0.03716065865598576,
+   "recall": 0.11565096952908588,
+   "tp": 501,
+   "fp": 12981,
+   "fn": 3831,
+   "mean_iou_over_items": 0.029065203580795906
+  },
+  "CNA10K-R00409-C00120": {
+   "iou": 0.07564575645756458,
+   "f1": 0.14065180102915953,
+   "precision": 0.08603117505995204,
+   "recall": 0.38523489932885907,
+   "tp": 287,
+   "fp": 3049,
+   "fn": 458,
+   "mean_iou_over_items": 0.09909730506147568
+  },
+  "CNA10K-R00411-C00120": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 4723,
+   "fn": 96,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00426-C00107": {
+   "iou": 0.0,
+   "f1": 0.0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "tp": 0,
+   "fp": 13338,
+   "fn": 528,
+   "mean_iou_over_items": 0.0
+  },
+  "CNA10K-R00428-C00111": {
+   "iou": 0.0082351041498466,
+   "f1": 0.016335682254964765,
+   "precision": 0.008698618454716017,
+   "recall": 0.13385826771653545,
+   "tp": 102,
+   "fp": 11624,
+   "fn": 660,
+   "mean_iou_over_items": 0.007880296762527453
+  }
+ },
+ "subgroups": {
+  "coastal_segment": {
+   "BOHAI_YELLOW_SEA": {
+    "n_units": 7,
+    "n_items": 21,
+    "frozen": {
+     "iou": 0.015659993070051635,
+     "f1": 0.030837077716758195,
+     "precision": 0.01735067464441885,
+     "recall": 0.13845923933348278,
+     "tp": 1853,
+     "fp": 104944,
+     "fn": 11530
+    },
+    "mean_per_item_iou_frozen": 0.02370577302262687
+   },
+   "EAST_CHINA_SEA": {
+    "n_units": 8,
+    "n_items": 17,
+    "frozen": {
+     "iou": 0.02088782464542273,
+     "f1": 0.04092090069284065,
+     "precision": 0.025001653548515114,
+     "recall": 0.11264527664646866,
+     "tp": 1134,
+     "fp": 44223,
+     "fn": 8933
+    },
+    "mean_per_item_iou_frozen": 0.020391076058404744
+   },
+   "SOUTH_CHINA_SEA": {
+    "n_units": 8,
+    "n_items": 18,
+    "frozen": {
+     "iou": 0.00027434842249657066,
+     "f1": 0.0005485463521667581,
+     "precision": 0.0002983738624496494,
+     "recall": 0.003395585738539898,
+     "tp": 4,
+     "fp": 13402,
+     "fn": 1174
+    },
+    "mean_per_item_iou_frozen": 0.0010019646517529634
+   },
+   "YELLOW_SEA": {
+    "n_units": 2,
+    "n_items": 6,
+    "frozen": {
+     "iou": 0.16570112944084867,
+     "f1": 0.28429436200397346,
+     "precision": 0.19274919220407807,
+     "recall": 0.5414558366622282,
+     "tp": 24398,
+     "fp": 102181,
+     "fn": 20662
+    },
+    "mean_per_item_iou_frozen": 0.08263031286095271
+   }
+  },
+  "province": {
+   "Fujian": {
+    "n_units": 5,
+    "n_items": 10,
+    "frozen": {
+     "iou": 0.03959983326385994,
+     "f1": 0.07618283881315156,
+     "precision": 0.07304481546572934,
+     "recall": 0.0796025855877424,
+     "tp": 665,
+     "fp": 8439,
+     "fn": 7689
+    },
+    "mean_per_item_iou_frozen": 0.029748246678773238
+   },
+   "Guangdong": {
+    "n_units": 7,
+    "n_items": 15,
+    "frozen": {
+     "iou": 0.0002868411617067049,
+     "f1": 0.0005735178148971252,
+     "precision": 0.0003097173828881146,
+     "recall": 0.0038684719535783366,
+     "tp": 4,
+     "fp": 12911,
+     "fn": 1030
+    },
+    "mean_per_item_iou_frozen": 0.0012023575821035561
+   },
+   "Guangxi": {
+    "n_units": 1,
+    "n_items": 3,
+    "frozen": {
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0,
+     "fp": 491,
+     "fn": 144
+    },
+    "mean_per_item_iou_frozen": 0.0
+   },
+   "Hebei": {
+    "n_units": 1,
+    "n_items": 3,
+    "frozen": {
+     "iou": 0.0082351041498466,
+     "f1": 0.016335682254964765,
+     "precision": 0.008698618454716017,
+     "recall": 0.13385826771653545,
+     "tp": 102,
+     "fp": 11624,
+     "fn": 660
+    },
+    "mean_per_item_iou_frozen": 0.007880296762527453
+   },
+   "Jiangsu": {
+    "n_units": 2,
+    "n_items": 6,
+    "frozen": {
+     "iou": 0.16570112944084867,
+     "f1": 0.28429436200397346,
+     "precision": 0.19274919220407807,
+     "recall": 0.5414558366622282,
+     "tp": 24398,
+     "fp": 102181,
+     "fn": 20662
+    },
+    "mean_per_item_iou_frozen": 0.08263031286095271
+   },
+   "Shandong": {
+    "n_units": 5,
+    "n_items": 15,
+    "frozen": {
+     "iou": 0.019017105620418136,
+     "f1": 0.037324409012427257,
+     "precision": 0.021423415266783305,
+     "recall": 0.14479450922021003,
+     "tp": 1751,
+     "fp": 79982,
+     "fn": 10342
+    },
+    "mean_per_item_iou_frozen": 0.031612022879172134
+   },
+   "Tianjin": {
+    "n_units": 1,
+    "n_items": 3,
+    "frozen": {
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0,
+     "tp": 0,
+     "fp": 13338,
+     "fn": 528
+    },
+    "mean_per_item_iou_frozen": 0.0
+   },
+   "Zhejiang": {
+    "n_units": 3,
+    "n_items": 7,
+    "frozen": {
+     "iou": 0.01250766728004907,
+     "f1": 0.02470631617763262,
+     "precision": 0.012936860397760186,
+     "recall": 0.27378867483946295,
+     "tp": 469,
+     "fp": 35784,
+     "fn": 1244
+    },
+    "mean_per_item_iou_frozen": 0.007023689457878327
+   }
+  },
+  "cluster_size": {
+   "1": {
+    "n_units": 21,
+    "n_items": 54,
+    "frozen": {
+     "iou": 0.08386130700661128,
+     "f1": 0.15474545767893114,
+     "precision": 0.09614621695917314,
+     "recall": 0.39625535362889225,
+     "tp": 27386,
+     "fp": 257451,
+     "fn": 41726
+    },
+    "mean_per_item_iou_frozen": 0.024824960659577018
+   },
+   "2": {
+    "n_units": 4,
+    "n_items": 8,
+    "frozen": {
+     "iou": 0.00038095238095238096,
+     "f1": 0.0007616146230007616,
+     "precision": 0.0004108463434675431,
+     "recall": 0.005208333333333333,
+     "tp": 3,
+     "fp": 7299,
+     "fn": 573
+    },
+    "mean_per_item_iou_frozen": 0.0022173614685194716
+   }
+  },
+  "positive_support_quartile": {
+   "0": {
+    "n_units": 6,
+    "n_items": 15,
+    "frozen": {
+     "iou": 0.010492567764500145,
+     "f1": 0.020767233919815404,
+     "precision": 0.011056511056511056,
+     "recall": 0.17061611374407584,
+     "tp": 288,
+     "fp": 25760,
+     "fn": 1400
+    },
+    "mean_per_item_iou_frozen": 0.019839225811188306
+   },
+   "1": {
+    "n_units": 6,
+    "n_items": 17,
+    "frozen": {
+     "iou": 0.016517046600766593,
+     "f1": 0.032497333234104836,
+     "precision": 0.018892959127751015,
+     "recall": 0.11609358383551932,
+     "tp": 655,
+     "fp": 34014,
+     "fn": 4987
+    },
+    "mean_per_item_iou_frozen": 0.009254938374338923
+   },
+   "2": {
+    "n_units": 7,
+    "n_items": 14,
+    "frozen": {
+     "iou": 0.0004291510611735331,
+     "f1": 0.0008579339390866903,
+     "precision": 0.00045078272272764525,
+     "recall": 0.008863819500402902,
+     "tp": 11,
+     "fp": 24391,
+     "fn": 1230
+    },
+    "mean_per_item_iou_frozen": 0.0006413870844035971
+   },
+   "3": {
+    "n_units": 6,
+    "n_items": 16,
+    "frozen": {
+     "iou": 0.1093702162166635,
+     "f1": 0.19717532455423906,
+     "precision": 0.12769297652400735,
+     "recall": 0.4325310470081974,
+     "tp": 26435,
+     "fp": 180585,
+     "fn": 34682
+    },
+    "mean_per_item_iou_frozen": 0.055899063040754864
+   }
+  },
+  "sensor_tertile_vintage": {
+   "E": {
+    "n_units": 15,
+    "n_items": 15,
+    "frozen": {
+     "iou": 0.10770542973286876,
+     "f1": 0.19446583331968087,
+     "precision": 0.12220357653938414,
+     "recall": 0.4758468630988174,
+     "tp": 11870,
+     "fp": 85263,
+     "fn": 13075
+    },
+    "mean_per_item_iou_frozen": 0.03173158113244807
+   },
+   "L": {
+    "n_units": 23,
+    "n_items": 23,
+    "frozen": {
+     "iou": 0.09520330392918394,
+     "f1": 0.17385503419799728,
+     "precision": 0.10302440161123873,
+     "recall": 0.5563595505617978,
+     "tp": 12379,
+     "fp": 107777,
+     "fn": 9871
+    },
+    "mean_per_item_iou_frozen": 0.017911721740964
+   },
+   "M": {
+    "n_units": 24,
+    "n_items": 24,
+    "frozen": {
+     "iou": 0.03333227179601499,
+     "f1": 0.0645141407189012,
+     "precision": 0.04195056780227121,
+     "recall": 0.1395989863513093,
+     "tp": 3140,
+     "fp": 71710,
+     "fn": 19353
+    },
+    "mean_per_item_iou_frozen": 0.019597643764017562
+   }
+  }
+ },
+ "label_access_audit": {
+  "n_opens": 2073,
+  "confirmation_label_opens_gated": 124,
+  "note": "confirmation-unit label rasters were opened ONLY inside this gated path"
+ }
+}

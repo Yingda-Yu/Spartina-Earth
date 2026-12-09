@@ -375,15 +375,20 @@ def pooled_metrics(tp: int, fp: int, fn: int) -> dict:
             "tp": int(tp), "fp": int(fp), "fn": int(fn)}
 
 
-def cluster_bootstrap(rows: list[dict], key: str = "cluster_id") -> dict:
+def cluster_bootstrap(rows: list[dict], key: str = "cluster_id",
+                      suffix: str = "") -> dict:
     """Site-cluster bootstrap over ecological-site clusters: resample clusters
     with replacement, recompute pooled confusion-count metrics, percentile CIs."""
     rng = np.random.default_rng(BOOTSTRAP_SEED)
     by_cluster: dict[str, dict[str, int]] = {}
     for r in rows:
         c = by_cluster.setdefault(r[key], {"tp": 0, "fp": 0, "fn": 0})
+        # fix 2026-12-09 (execution attempt 2 crashed here after all 62
+        # inferences completed, before any aggregation/write): per-item rows
+        # carry threshold-suffixed confusion keys (tp_<tag>); plain-key rows
+        # are handled by suffix="". Frozen bootstrap semantics unchanged.
         for k in c:
-            c[k] += r[k]
+            c[k] += r[k + suffix]
     clusters = sorted(by_cluster)
     mats = np.array([[by_cluster[c][k] for k in ("tp", "fp", "fn")]
                      for c in clusters], dtype=np.int64)
@@ -457,7 +462,12 @@ def run_gated_evaluation(items: list[dict], missing: list[dict],
                                "product_id": it["product_id"],
                                "status": "EXCLUDED_NO_VALID_OBSERVATION"})
             continue
-        x = np.nan_to_num(ds.apply_normalization(s, stats), nan=0.0)
+        # fix 2026-12-09 (execution attempt 1 crashed here before any
+        # inference or metric): apply_normalization expects the per-band
+        # stats dict itself; reproduce_train_pool_stats wraps it as
+        # {"band_stats": ...}. Frozen preprocessing SEMANTICS unchanged.
+        x = np.nan_to_num(ds.apply_normalization(s, stats["band_stats"]),
+                          nan=0.0)
         y = s.label.astype(np.int32)
         v = s.eval_mask.astype(bool)
         xt = pad_x(x)
@@ -498,7 +508,8 @@ def run_gated_evaluation(items: list[dict], missing: list[dict],
                                   sum(r[f"fp_{tag}"] for r in per_item),
                                   sum(r[f"fn_{tag}"] for r in per_item))
               for tag in ("frozen", "thr05")}
-    boot = {tag: cluster_bootstrap(per_item, key="cluster_id")
+    boot = {tag: cluster_bootstrap(per_item, key="cluster_id",
+                                   suffix=f"_{tag}")
             for tag in ("frozen", "thr05")}
 
     def subgroup(field):
