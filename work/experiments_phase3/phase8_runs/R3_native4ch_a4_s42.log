@@ -1,0 +1,12 @@
+R3_native4ch_a4_s42: arm=R3_native4ch_a4 domain=s2leg in_ch=4 sup=A4_soft_pw units=100 matched=98 pairs=245 usable=245 skipped_empty=0
+eval_items=36 :: frozen 16-cell holdout, NATIVE 10 m S2 legs of the SAME fusion pairs: 36 items
+ep0: loss=0.9019 best_val_iou=0.0154
+ep5: loss=0.6888 best_val_iou=0.0241
+ep10: loss=0.7051 best_val_iou=0.0298
+ep15: loss=0.6469 best_val_iou=0.0695
+ep20: loss=0.6037 best_val_iou=0.0872
+ep25: loss=0.4916 best_val_iou=0.0872
+ep30: loss=0.4881 best_val_iou=0.0683
+ep35: loss=0.4765 best_val_iou=0.0566
+ep39: loss=0.4418 best_val_iou=0.0766
+DONE R3_native4ch_a4_s42 thr: 0.3 holdout30m_iou: 0.10365706538598526 holdout30m_f1: 0.1878428882249451 wall=722.3s

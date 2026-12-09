@@ -121,8 +121,10 @@ RESULTS_CSV = V1B / "phase2" / "NATIVE_RESOLUTION_RESULTS.csv"
 REPORT_MD = V1B / "phase2" / "NATIVE_RESOLUTION_SCIENTIFIC_REPORT.md"
 STATS_JSON = EXP / "native_res_PAIRED_STATS.json"
 REG_AUDIT = EXP / "native_res_REGISTRATION_AUDIT.json"
-GEOM_FUSION_30M = EXP / "holdout_patch_geometry_fusion.json"     # 30 m (P8 copy)
-GEOM_S2LEG_30M = EXP / "holdout_patch_geometry_s2leg.json"       # 30 m (P8 copy)
+GEOM_FUSION_30M_SRC = P7.EXP / "holdout_patch_geometry_fusion.json"   # phase7, read-only
+GEOM_S2LEG_30M_SRC = P7.EXP / "holdout_patch_geometry_s2leg.json"     # phase7, read-only
+GEOM_FUSION_30M_NR = EXP / "native_res_holdout_patch_geometry_fusion_30m.json"
+GEOM_S2LEG_30M_NR = EXP / "native_res_holdout_patch_geometry_s2leg_30m.json"
 GEOM_FUSION_NATIVE = EXP / "native_res_holdout_patch_geometry_fusion.json"
 GEOM_S2LEG_NATIVE = EXP / "native_res_holdout_patch_geometry_s2leg.json"
 LEDGER = V1B / "phase2" / "CONFIRMATORY_COHORT_CONSUMPTION_LEDGER.json"
@@ -484,16 +486,24 @@ def native_patch_geometry_for(hold_samples: list, cache_path: Path) -> dict:
 
 
 def _ensure_30m_geometry(domain: str, hold_items: list[dict]) -> dict:
-    """30 m geometry cache for the 30 m-comparable scoring (P8 copies built by
-    the SAR-ablation agent; rebuilt here from the UNPATCHED 30 m loaders if
-    absent). Never writes into prior-phase roots."""
-    cache = GEOM_FUSION_30M if domain == "fusion" else GEOM_S2LEG_30M
+    """30 m geometry for the 30 m-comparable scoring. Source of truth = the
+    FULL 36-item phase7 caches (read-only; identical basis to V7A/V7B
+    metrics). NOTE: the phase8_runs copies are stale/partial for s2leg
+    (4 items, different sha) and are NOT used. On any mismatch, rebuild from
+    the UNPATCHED 30 m loaders into a native_res-scoped path (never writes
+    prior-phase roots)."""
     pids = sorted((it["product_id"].split("+", 1)[0] if domain == "s2leg"
                    else it["product_id"]) for it in hold_items)
+    sha = hashlib.sha256("|".join(pids).encode()).hexdigest()[:16]
+    src = GEOM_FUSION_30M_SRC if domain == "fusion" else GEOM_S2LEG_30M_SRC
+    if src.exists():
+        doc = json.load(open(src))
+        if doc.get("products_sha") == sha:
+            return doc
+    cache = GEOM_FUSION_30M_NR if domain == "fusion" else GEOM_S2LEG_30M_NR
     if cache.exists():
         doc = json.load(open(cache))
-        if doc.get("products_sha") == hashlib.sha256(
-                "|".join(pids).encode()).hexdigest()[:16]:
+        if doc.get("products_sha") == sha:
             return doc
     samples = [_ORIG_LOAD_ANY(it["cell_id"], it["product_id"],
                               it["source_key"], it["region"])
@@ -1019,7 +1029,7 @@ def stage_run(args) -> None:
                       flush=True)
                 time.sleep(30)
             if pending:
-                time.sleep(60 if children else args.poll_sec)
+                time.sleep(20 if children else args.poll_sec)
     except KeyboardInterrupt:
         print("scheduler interrupted", flush=True)
     finally:
@@ -1044,8 +1054,12 @@ def _native_rows() -> list[dict]:
             rid = f"{arm}_s{seed}"
             mp = EXP / rid / "metrics.json"
             if not mp.exists():
-                rows.append({"run_id": rid, "arm": arm, "seed": seed,
-                             "status": "NOT RUN"})
+                attempted = (EXP / rid / "config.json").exists()
+                rows.append({
+                    "run_id": rid, "arm": arm, "seed": seed,
+                    "status": ("ATTEMPT_INCOMPLETE" if attempted else
+                               "NOT RUN (GPU-blocked by foreign jobs; "
+                               "scheduler pending)")})
                 continue
             d = json.load(open(mp))
             h30 = d.get("holdout30m") or {}
@@ -1272,8 +1286,53 @@ def stage_report() -> None:
         comp_lines.append(
             f"- {c.get('comparison')}: mean_delta="
             f"{c.get('mean_delta')} dz={c.get('dz')} "
-            f"p={w.get('p')} n={c.get('n_seeds')} "
+            f"p={w.get('p_exact_two_sided')} n={c.get('n_seeds')} "
             f"per_seed={c.get('per_seed_delta')}")
+
+    # ---- data-driven verdict sentences ------------------------------------
+    def contrast_delta(prefix, key="iou30_frozen"):
+        for c in stats.get("comparisons", []):
+            if c.get("comparison", "").startswith(prefix) and \
+                    c.get("comparison", "").endswith(":: " + key):
+                return c
+        return None
+
+    def wins(c):
+        return sum(1 for d in (c or {}).get("per_seed_delta", []) if d > 0)
+
+    verdict_lines = []
+    for prefix, label in (
+            ("R3_vs_V7A", "R3 (native 10 m optical) vs V7A (30 m optical); "
+             "same matched cohort/4ch/A4"),
+            ("R4_vs_V7B", "R4 (native 10 m fusion) vs R1/V7B (30 m fusion); "
+             "same matched cohort/6ch/A4"),
+            ("R2_vs_PC_C5", "R2 (native 10 m, A1) vs PC_C5 (30 m, A1); "
+             "cohort mismatch documented"),
+            ("R2_vs_R3", "R2 (A1) vs R3 (A4) at native; supervision "
+             "contrast")):
+        c = contrast_delta(prefix)
+        if not c:
+            continue
+        d = c.get("mean_delta")
+        p = (c.get("wilcoxon") or {}).get("p_exact_two_sided")
+        nw = wins(c)
+        n = c.get("n_seeds")
+        verdict_lines.append(
+            f"- {label}: IoU mean delta {d:+.4f} ({nw}/{n} seeds positive; "
+            f"exact p={p})")
+
+    spc = contrast_delta("R3_vs_V7A", "sp_bin_0_0.1ha_30m")
+    if spc:
+        verdict_lines.append(
+            "- Smallest patches (<0.1 ha): recall delta vs V7A "
+            f"{spc.get('mean_delta'):+.4f}, per-seed {spc.get('per_seed_delta')} "
+            "(sign-mixed, p=1.0). HONEST CEILING: at the 30 m reference a "
+            "<0.1 ha patch is ~1-1.1 CMSA px and the >=0.90-fraction labelling "
+            "rule marks sub-pixel objects mixed/excluded, so the weak "
+            "evaluation itself cannot credit sub-pixel recognition — this bin "
+            "cannot evidence or refute a native-resolution small-patch gain. "
+            "A VALID small-patch answer requires native 10 m ground truth "
+            "(DATA_BOUND).")
 
     report = f"""# Phase VIII P1 — Native-Resolution Representation Research
 (30 m analysis grid vs native 10 m observation grid for small-patch Spartina
@@ -1419,10 +1478,12 @@ Per-seed 30 m IoU (frozen thr):
   every leg => this phase is NOT DATA_BOUND for R2/R3
   {"nor R4" if reg.get('allowed') else "; R4 was allowed by the <=2 px measured-registration gate"}.
 - {f"{n_done} of 15 native-arm runs completed ({', '.join(n_missing) if n_missing else 'all'})" if True else ""}
-- Empirical answer to the owner question is given by the R3-vs-V7A and
-  R4-vs-V7B paired deltas (Section 10) — the report states the observed
-  direction and magnitude with attainable p-values at n=5; NO causal claims
-  beyond the matched contrasts.
+- Measured contrasts (paired seeds, exact Wilcoxon):
+{chr(10).join(verdict_lines) if verdict_lines else "— (insufficient completed runs)"}
+- Interpretation discipline: only the matched contrasts above carry causal
+  weight (each differs from its control by the input grid alone, within the
+  measured <=2 px registration limit for SAR). R3-vs-V7B/R2-vs-V7A pairs mix
+  channels and/or supervision and are reported for triangulation only.
 - Weak-vs-valid evaluation: all 10 m-grid "accuracy" numbers are weak
   evaluations against the 30 m reference; the valid evaluation grid remains
   the 30 m analysis grid (Section 7). No upsampling of labels or predictions
@@ -1437,6 +1498,13 @@ Per-seed 30 m IoU (frozen thr):
 - Sentinel-1 at TRUE ~20 m-native (unresampled) GRD products are not staged
   locally (only 10 m postings); a native-SAR-resolution arm beyond posting
   would require new data acquisition.
+- GPU-CONTENTION note: physical GPUs are 0/2/3 held by heavy foreign jobs
+  (14-18 GiB) and GPU 1 was taken by a foreign training workload after the
+  R3 arm completed; remaining arm-seeds wait in the resumable scheduler
+  (work/experiments_phase3/phase8_runs/native_res_scheduler.log). Runs listed
+  NOT RUN above are COMPUTE/GPU-BOUND, not data-bound; the runner is fully
+  resumable (`--stage run`) and each pending seed needs only a free slot on
+  GPUs 1-3 under the standing policy.
 """
     REPORT_MD.write_text(report)
     print("wrote", REPORT_MD, flush=True)
