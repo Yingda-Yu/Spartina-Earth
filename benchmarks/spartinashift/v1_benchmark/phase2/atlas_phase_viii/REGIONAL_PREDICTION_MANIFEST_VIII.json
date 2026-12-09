@@ -1,0 +1,469 @@
+{
+ "stage": "phase8_spartina_atlas_viii",
+ "generated_utc": "2026-12-09T10:55:08.471502+00:00",
+ "git_branch": "reboot/spartina-earth-m2-7-repair",
+ "git_commit": "fc218a4538a8",
+ "extends": "atlas_phase_vi (Phase VI atlas extended, not redone)",
+ "confirmatory_ledger_gate": {
+  "path": "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_COHORT_CONSUMPTION_LEDGER.json",
+  "status_checked": "CONSUMED_CONFIRMATORY",
+  "n_forbidden_units": 26,
+  "rule": "atlas script refuses to run unless the confirmatory cohort is CONSUMED_CONFIRMATORY; stage_d_eval HARD GUARD asserted before every inference call; no label read on the 26 units."
+ },
+ "checkpoints_used": {
+  "primary_phase5_frozen": {
+   "run_id": "B_unet_k200_clu_s7_20261207",
+   "val_thr_frozen": 0.4
+  },
+  "secondary_phase6_validated": {
+   "run_id": "PC_C5_k100_s42",
+   "val_thr_frozen": 0.7
+  },
+  "note": "FROZEN Phase V/VI checkpoints reused through the existing Phase VI atlas machinery (deterministic CPU inference); no new checkpoints, no retraining."
+ },
+ "confirmatory_context": {
+  "pooled_iou_thr040": 0.08189559798826689,
+  "ci95": [
+   0.009702951948641294,
+   0.13470129366556244
+  ],
+  "exploratory_holdout_iou": 0.13282,
+  "province_iou": {
+   "Fujian": 0.03959983326385994,
+   "Guangdong": 0.0002868411617067049,
+   "Guangxi": 0.0,
+   "Hebei": 0.0082351041498466,
+   "Jiangsu": 0.16570112944084867,
+   "Shandong": 0.019017105620418136,
+   "Tianjin": 0.0,
+   "Zhejiang": 0.01250766728004907
+  },
+  "segment_iou": {
+   "BOHAI_YELLOW_SEA": 0.015659993070051635,
+   "EAST_CHINA_SEA": 0.02088782464542273,
+   "SOUTH_CHINA_SEA": 0.00027434842249657066,
+   "YELLOW_SEA": 0.16570112944084867
+  },
+  "source": "CONFIRMATORY_EVALUATION_RESULTS.json (published evidence — cohort not re-read)"
+ },
+ "regions": [
+  {
+   "region_key": "JIANGSU",
+   "province": "Jiangsu",
+   "cell_id": "CNA10K-R00368-C00142",
+   "product_id": "P83_R00368-C00142_S2_2020_E",
+   "coastal_segment": "YELLOW_SEA",
+   "obs_date": "2020-09-20",
+   "pred_km2_v5": 16.7517,
+   "pred_km2_pc_c5": 0.0,
+   "cmsa_km2_eval": 23.6835,
+   "geodata_km2_eval": 24.1128,
+   "valid_frac": 0.9643,
+   "dual_disagreement_mean": 0.13988180458545685,
+   "dual_disagreement_gt05_frac": 0.0,
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: SUPPORTED AT EXPLORATORY LEVEL — Jiangsu province pooled IoU 0.166 (2 units, YELLOW_SEA) ≈ the exploratory level; the ONLY supported province. Even here extents are model-vs-reference agreement on a 2020-vintage SILVER product, not confirmed species area.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over.",
+   "figure": "ATLAS_VIII_REGION_JIANGSU.png"
+  },
+  {
+   "region_key": "SHANGHAI",
+   "province": "Shanghai",
+   "cell_id": "CNA10K-R00344-C00158",
+   "product_id": "P83_R00344-C00158_S2_2020_E",
+   "coastal_segment": "YELLOW_SEA",
+   "obs_date": "2020-10-02",
+   "pred_km2_v5": 33.6672,
+   "pred_km2_pc_c5": 0.1593,
+   "cmsa_km2_eval": 29.475,
+   "geodata_km2_eval": 27.2844,
+   "valid_frac": 0.892,
+   "dual_disagreement_mean": 0.2220267802476883,
+   "dual_disagreement_gt05_frac": 0.0005125919322487185,
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT DIRECTLY CONFIRMED — Shanghai province has no confirmatory-cohort units; nearest segment evidence: Yellow Sea segment IoU 0.166; adjacent to the only supported province (Jiangsu 0.166) but these estuary cells were NOT in the confirmatory cohort. Predictions here are exploratory model outputs.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over.",
+   "figure": "ATLAS_VIII_REGION_SHANGHAI.png"
+  },
+  {
+   "region_key": "ZHEJIANG",
+   "province": "Zhejiang",
+   "cell_id": "CNA10K-R00321-C00158",
+   "product_id": "P83_R00321-C00158_S2_2020_L",
+   "coastal_segment": "EAST_CHINA_SEA",
+   "obs_date": "2020-11-06",
+   "pred_km2_v5": 5.6961,
+   "pred_km2_pc_c5": 0.2043,
+   "cmsa_km2_eval": 0.8046,
+   "geodata_km2_eval": 0.2799,
+   "valid_frac": 0.3659,
+   "dual_disagreement_mean": 0.21856807172298431,
+   "dual_disagreement_gt05_frac": 0.001452300989380049,
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT SUPPORTED — Zhejiang province confirmatory IoU 0.013, far below exploratory level; treat every predicted patch as unverified exploratory output.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over.",
+   "figure": "ATLAS_VIII_REGION_ZHEJIANG.png"
+  },
+  {
+   "region_key": "FUJIAN",
+   "province": "Fujian",
+   "cell_id": "CNA10K-R00292-C00148",
+   "product_id": "P83_R00292-C00148_S2_2020_E",
+   "coastal_segment": "EAST_CHINA_SEA",
+   "obs_date": "2020-09-25",
+   "pred_km2_v5": 1.3716,
+   "pred_km2_pc_c5": 0.0,
+   "cmsa_km2_eval": 0.1485,
+   "geodata_km2_eval": 0.2583,
+   "valid_frac": 0.8239,
+   "dual_disagreement_mean": 0.12082669138908386,
+   "dual_disagreement_gt05_frac": 0.0,
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT SUPPORTED — Fujian province confirmatory IoU 0.040, well below exploratory level; the model over-predicts on unseen geography (pooled precision 0.094).\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over.",
+   "figure": "ATLAS_VIII_REGION_FUJIAN.png"
+  },
+  {
+   "region_key": "GUANGDONG",
+   "province": "Guangdong",
+   "cell_id": "CNA10K-R00218-C00056",
+   "product_id": "P83_R00218-C00056_S2_2020_L",
+   "coastal_segment": "SOUTH_CHINA_SEA",
+   "obs_date": "2020-11-13",
+   "pred_km2_v5": 0.4914,
+   "pred_km2_pc_c5": 0.0486,
+   "cmsa_km2_eval": 0.4077,
+   "geodata_km2_eval": 0.2916,
+   "valid_frac": 0.9962,
+   "dual_disagreement_mean": 0.08780023455619812,
+   "dual_disagreement_gt05_frac": 0.00016113957910341938,
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT SUPPORTED — Guangdong province confirmatory IoU 0.0003 ≈ 0; SOUTH_CHINA_SEA segment 0.0003 ≈ 0; predicted patches are likely dominated by false positives.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over.",
+   "figure": "ATLAS_VIII_REGION_GUANGDONG.png"
+  },
+  {
+   "region_key": "GUANGXI",
+   "province": "Guangxi",
+   "cell_id": "CNA10K-R00224-C00048",
+   "product_id": "P83_R00224-C00048_S2_2020_E",
+   "coastal_segment": "SOUTH_CHINA_SEA",
+   "obs_date": "2020-09-24",
+   "pred_km2_v5": 0.009,
+   "pred_km2_pc_c5": 0.0,
+   "cmsa_km2_eval": 1.962,
+   "geodata_km2_eval": 1.0287,
+   "valid_frac": 0.7484,
+   "dual_disagreement_mean": 0.10287374258041382,
+   "dual_disagreement_gt05_frac": 0.0,
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT SUPPORTED — Guangxi province confirmatory IoU 0.0 (zero TP); SOUTH_CHINA_SEA segment 0.0003 ≈ 0; predictions here must be treated as unvalidated noise, not Spartina maps.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over.",
+   "figure": "ATLAS_VIII_REGION_GUANGXI.png"
+  }
+ ],
+ "management_cases": [
+  {
+   "cell_id": "CNA10K-R00348-C00155",
+   "event": "M3",
+   "reference_cmsa_2020_km2": 30.8691,
+   "series": [
+    {
+     "stage": "2020 baseline (pilot83)",
+     "product_id": "P83_R00348-C00155_S2_2020_M",
+     "obs_date": "2020-10-12",
+     "pred_km2_v5_thr": 1.3131,
+     "pred_km2_pc_c5_thr": 0.4428,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.8045,
+     "dual_disagreement_mean": 0.12297872453927994
+    },
+    {
+     "stage": "2024 (G2, MID)",
+     "product_id": "G2_R00348-C00155_S2_2024_M",
+     "obs_date": "2024-10-11",
+     "pred_km2_v5_thr": 0.0,
+     "pred_km2_pc_c5_thr": 0.0,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.5021,
+     "dual_disagreement_mean": 0.01605013944208622
+    },
+    {
+     "stage": "2025 (G2, MID)",
+     "product_id": "G2_R00348-C00155_S2_2025_M",
+     "obs_date": "2025-10-09",
+     "pred_km2_v5_thr": 0.9,
+     "pred_km2_pc_c5_thr": 0.198,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.5313,
+     "dual_disagreement_mean": 0.1295022815465927
+    }
+   ],
+   "causality_annotation": "UNCONTROLLED BEFORE–AFTER — no management causality inferable; confirmed facts are ONLY the G1-VERIFIED document figures.",
+   "figure": "ATLAS_VIII_CASE_R00348-C00155_M3.png"
+  },
+  {
+   "cell_id": "CNA10K-R00348-C00156",
+   "event": "M3",
+   "reference_cmsa_2020_km2": 15.0111,
+   "series": [
+    {
+     "stage": "2020 baseline (pilot83)",
+     "product_id": "P83_R00348-C00156_S2_2020_M",
+     "obs_date": "2020-10-12",
+     "pred_km2_v5_thr": 7.2477,
+     "pred_km2_pc_c5_thr": 0.954,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.8704,
+     "dual_disagreement_mean": 0.17691048979759216
+    },
+    {
+     "stage": "2024 (G2, MID)",
+     "product_id": "G2_R00348-C00156_S2_2024_M",
+     "obs_date": "2024-10-11",
+     "pred_km2_v5_thr": 0.0279,
+     "pred_km2_pc_c5_thr": 0.0,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.5795,
+     "dual_disagreement_mean": 0.026163728907704353
+    },
+    {
+     "stage": "2025 (G2, MID)",
+     "product_id": "G2_R00348-C00156_S2_2025_M",
+     "obs_date": "2025-10-09",
+     "pred_km2_v5_thr": 0.0045,
+     "pred_km2_pc_c5_thr": 0.1053,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.2151,
+     "dual_disagreement_mean": 0.04025404155254364
+    }
+   ],
+   "causality_annotation": "UNCONTROLLED BEFORE–AFTER — no management causality inferable; confirmed facts are ONLY the G1-VERIFIED document figures.",
+   "figure": "ATLAS_VIII_CASE_R00348-C00156_M3.png"
+  },
+  {
+   "cell_id": "CNA10K-R00342-C00158",
+   "event": "M4",
+   "reference_cmsa_2020_km2": 5.9616,
+   "series": [
+    {
+     "stage": "2020 baseline (pilot83)",
+     "product_id": "P83_R00342-C00158_S2_2020_M",
+     "obs_date": "2020-10-17",
+     "pred_km2_v5_thr": 11.5578,
+     "pred_km2_pc_c5_thr": 0.5643,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.9664,
+     "dual_disagreement_mean": 0.2514599561691284
+    },
+    {
+     "stage": "2024 (G2, MID)",
+     "product_id": "G2_R00342-C00158_S2_2024_M",
+     "obs_date": "2024-10-11",
+     "pred_km2_v5_thr": 0.2646,
+     "pred_km2_pc_c5_thr": 0.9396,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.6884,
+     "dual_disagreement_mean": 0.059470031410455704
+    },
+    {
+     "stage": "2025 (G2, MID)",
+     "product_id": "G2_R00342-C00158_S2_2025_M",
+     "obs_date": "2025-10-24",
+     "pred_km2_v5_thr": 1.5201,
+     "pred_km2_pc_c5_thr": 0.5175,
+     "thr_v5": 0.4,
+     "thr_pc_c5": 0.7,
+     "valid_frac": 0.943,
+     "dual_disagreement_mean": 0.13201740384101868
+    }
+   ],
+   "causality_annotation": "UNCONTROLLED BEFORE–AFTER — no management causality inferable; confirmed facts are ONLY the G1-VERIFIED document figures.",
+   "figure": "ATLAS_VIII_CASE_R00342-C00158_M4.png"
+  }
+ ],
+ "sfbay_data_bound": {
+  "region_key": "SAN_FRANCISCO_BAY",
+  "status": "DATA_BOUND_NO_10M_INFERENCE",
+  "why": "No Sentinel-2 sr/valid product on disk covers the SF Bay bbox — no Phase VI 10 m model inference was run for SF Bay; nothing is fabricated.",
+  "bbox_wgs84": [
+   -122.65,
+   37.15,
+   -121.6,
+   38.35
+  ],
+  "evidence_on_disk": {
+   "landsat_scene_counts": {
+    "path": "benchmarks/spartinashift/v1_benchmark/phase2/PHASE_VI_INTL_SFBAY_LANDSAT_SCENE_COUNTS.csv",
+    "n_years": 12,
+    "years": [
+     "2004",
+     "2005",
+     "2006",
+     "2007",
+     "2008",
+     "2009"
+    ],
+    "platforms": [
+     "LANDSAT_5_TM",
+     "LANDSAT_7_ETM"
+    ],
+    "note": "Landsat 5/7 Collection-2 L2 metadata availability over the SF Bay bbox — 30 m Landsat context; NO 10 m claims."
+   },
+   "landsat_trajectory_regions": {
+    "path": "benchmarks/spartinashift/v1_benchmark/phase2/PHASE_VI_INTL_SFBAY_LANDSAT_TRAJECTORY_REGIONS.csv",
+    "n_regions": 72,
+    "peakyear_counts": {
+     "2004": 18,
+     "2005": 18,
+     "2006": 6,
+     "2007": 12,
+     "2008": 6,
+     "2009": 12
+    },
+    "semantics": "ISP (portal.spartina.org) program-reported peak-year attributes per reporting region — program-derived management bookkeeping, NOT imagery-derived and NOT species truth."
+   },
+   "landsat_trajectory_subareas": {
+    "path": "benchmarks/spartinashift/v1_benchmark/phase2/PHASE_VI_INTL_SFBAY_LANDSAT_TRAJECTORY_SUBAREAS.csv",
+    "n_subareas": 1344
+   }
+  },
+  "nearest_on_disk_uspacific_cells": [
+   "IH10K-Z11N-R00360-C00048",
+   "IH10K-Z11N-R00362-C00047"
+  ]
+ },
+ "sfbay_l89_patch_plan": "L8/9 EXTENSION — PATCH PLAN (documented, NOT executed):\n1. The existing script run_phase6_intl_sfbay_gee.py HARDCODES\n   YEARS=[2004..2009] + LT05/LE07 collections (2004-2010 filter\n   dates) → NOT ready; no ready already-authorized script exists,\n   so per the P2 mandate NO new GEE job was run.\n2. Required diff: collections LANDSAT/LC08/C02/T1_L2 +\n   LANDSAT/LC09/C02/T1_L2; per-year median composites +\n   reduceRegions design unchanged; QA_PIXEL bits 1/3/4 masked;\n   SR scaling ×0.0000275 − 0.2; Apr–Oct; CLOUD_COVER_LAND<20;\n   30 m native (never mixed with 10 m S2); L8/9 SLC-equivalent\n   gap masking not needed (no SLC-off) but keep raw-DN==0 guard.\n3. Recompute rule: Phase VI masking/compositing semantics reused\n   VERBATIM so 2004-2009 and 2013-2025 eras are comparable.\n4. Prerequisites: live GEE auth verification + Owner authorisation\n   (M0 bulk-download rule); per-treatment DATES are MISSING in\n   ISP layers → BACI design blocked until program tables obtained;\n   ISP layer discrepancy (72,869.1 vs 73,122.3 m²) unresolved.\n5. Model-output precondition: no Landsat-lineage transfer\n   evaluation of any frozen checkpoint exists — none may be\n   claimed from this panel.",
+ "native_us_atlantic": {
+  "n_kept_primary_target": 5855,
+  "n_native_atlantic": 3708,
+  "n_us_east": 2943,
+  "n_ca_east": 765,
+  "era_counts": {
+   "1822–1959 (historical specimens)": 425,
+   "1960–1999": 406,
+   "2000–2009": 103,
+   "2010–2019": 544,
+   "2020–2026 (current)": 2202
+  },
+  "year_min": 1822,
+  "year_max": 2026,
+  "bbox": [
+   -97.978473,
+   24.9844,
+   -54.75,
+   50.53658
+  ],
+  "basis": {
+   "HUMAN_OBSERVATION": 2592,
+   "PRESERVED_SPECIMEN": 1057,
+   "LIVING_SPECIMEN": 53,
+   "MATERIAL_SAMPLE": 5,
+   "OCCURRENCE": 1
+  },
+  "establishment": {
+   "unlabelled": 3706,
+   "native": 1,
+   "uncertain": 1
+  },
+  "source_platform": {
+   "gbif": 3708
+  }
+ },
+ "panel_index": [
+  {
+   "region": "Jiangsu (JIANGSU)",
+   "file": "ATLAS_VIII_REGION_JIANGSU.png",
+   "layers_included": "satellite observation coverage; reference product (CMSA_2020); model prediction (V5+PC_C5 dual); model uncertainty (dual-checkpoint disagreement); Natural Earth basemap/admin boundaries; scale bar; north arrow; legend; confidence qualification",
+   "obs_dates": "2020-09-20",
+   "uncertainty_source": "dual-checkpoint disagreement |P(V5)-P(PC_C5)| (frozen Phase V/VI checkpoints)",
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: SUPPORTED AT EXPLORATORY LEVEL — Jiangsu province pooled IoU 0.166 (2 units, YELLOW_SEA) ≈ the exploratory level; the ONLY supported province. Even here extents are model-vs-reference agreement on a 2020-vintage SILVER product, not confirmed species area.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over."
+  },
+  {
+   "region": "Shanghai (SHANGHAI)",
+   "file": "ATLAS_VIII_REGION_SHANGHAI.png",
+   "layers_included": "satellite observation coverage; reference product (CMSA_2020); model prediction (V5+PC_C5 dual); model uncertainty (dual-checkpoint disagreement); Natural Earth basemap/admin boundaries; scale bar; north arrow; legend; confidence qualification",
+   "obs_dates": "2020-10-02",
+   "uncertainty_source": "dual-checkpoint disagreement |P(V5)-P(PC_C5)| (frozen Phase V/VI checkpoints)",
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT DIRECTLY CONFIRMED — Shanghai province has no confirmatory-cohort units; nearest segment evidence: Yellow Sea segment IoU 0.166; adjacent to the only supported province (Jiangsu 0.166) but these estuary cells were NOT in the confirmatory cohort. Predictions here are exploratory model outputs.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over."
+  },
+  {
+   "region": "Zhejiang (ZHEJIANG)",
+   "file": "ATLAS_VIII_REGION_ZHEJIANG.png",
+   "layers_included": "satellite observation coverage; reference product (CMSA_2020); model prediction (V5+PC_C5 dual); model uncertainty (dual-checkpoint disagreement); Natural Earth basemap/admin boundaries; scale bar; north arrow; legend; confidence qualification",
+   "obs_dates": "2020-11-06",
+   "uncertainty_source": "dual-checkpoint disagreement |P(V5)-P(PC_C5)| (frozen Phase V/VI checkpoints)",
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT SUPPORTED — Zhejiang province confirmatory IoU 0.013, far below exploratory level; treat every predicted patch as unverified exploratory output.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over."
+  },
+  {
+   "region": "Fujian (FUJIAN)",
+   "file": "ATLAS_VIII_REGION_FUJIAN.png",
+   "layers_included": "satellite observation coverage; reference product (CMSA_2020); model prediction (V5+PC_C5 dual); model uncertainty (dual-checkpoint disagreement); Natural Earth basemap/admin boundaries; scale bar; north arrow; legend; confidence qualification",
+   "obs_dates": "2020-09-25",
+   "uncertainty_source": "dual-checkpoint disagreement |P(V5)-P(PC_C5)| (frozen Phase V/VI checkpoints)",
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT SUPPORTED — Fujian province confirmatory IoU 0.040, well below exploratory level; the model over-predicts on unseen geography (pooled precision 0.094).\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over."
+  },
+  {
+   "region": "Guangdong (GUANGDONG)",
+   "file": "ATLAS_VIII_REGION_GUANGDONG.png",
+   "layers_included": "satellite observation coverage; reference product (CMSA_2020); model prediction (V5+PC_C5 dual); model uncertainty (dual-checkpoint disagreement); Natural Earth basemap/admin boundaries; scale bar; north arrow; legend; confidence qualification",
+   "obs_dates": "2020-11-13",
+   "uncertainty_source": "dual-checkpoint disagreement |P(V5)-P(PC_C5)| (frozen Phase V/VI checkpoints)",
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT SUPPORTED — Guangdong province confirmatory IoU 0.0003 ≈ 0; SOUTH_CHINA_SEA segment 0.0003 ≈ 0; predicted patches are likely dominated by false positives.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over."
+  },
+  {
+   "region": "Guangxi (GUANGXI)",
+   "file": "ATLAS_VIII_REGION_GUANGXI.png",
+   "layers_included": "satellite observation coverage; reference product (CMSA_2020); model prediction (V5+PC_C5 dual); model uncertainty (dual-checkpoint disagreement); Natural Earth basemap/admin boundaries; scale bar; north arrow; legend; confidence qualification",
+   "obs_dates": "2020-09-24",
+   "uncertainty_source": "dual-checkpoint disagreement |P(V5)-P(PC_C5)| (frozen Phase V/VI checkpoints)",
+   "confidence_qualification": "GEOGRAPHIC CONFIDENCE: NOT SUPPORTED — Guangxi province confirmatory IoU 0.0 (zero TP); SOUTH_CHINA_SEA segment 0.0003 ≈ 0; predictions here must be treated as unvalidated noise, not Spartina maps.\nConfirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over."
+  },
+  {
+   "region": "Chongming M3 (R00348-C00155)",
+   "file": "ATLAS_VIII_CASE_R00348-C00155_M3.png",
+   "layers_included": "satellite observation coverage (per stage); model prediction (V5+PC_C5 per stage); model uncertainty; confirmed management evidence (G1-VERIFIED documents, gold box); trajectory table; Natural Earth basemap; scale bar; north arrow",
+   "obs_dates": "2020 baseline (pilot83) obs 2020-10-12; 2024 (G2, MID) obs 2024-10-11; 2025 (G2, MID) obs 2025-10-09",
+   "uncertainty_source": "dual-checkpoint disagreement per stage + per-stage valid_frac in trajectory table",
+   "confidence_qualification": "Shanghai province not in confirmatory cohort; UNCONTROLLED BEFORE-AFTER — no management causality inferable; confirmed facts = G1-VERIFIED document figures only"
+  },
+  {
+   "region": "Chongming M3 (R00348-C00156)",
+   "file": "ATLAS_VIII_CASE_R00348-C00156_M3.png",
+   "layers_included": "satellite observation coverage (per stage); model prediction (V5+PC_C5 per stage); model uncertainty; confirmed management evidence (G1-VERIFIED documents, gold box); trajectory table; Natural Earth basemap; scale bar; north arrow",
+   "obs_dates": "2020 baseline (pilot83) obs 2020-10-12; 2024 (G2, MID) obs 2024-10-11; 2025 (G2, MID) obs 2025-10-09",
+   "uncertainty_source": "dual-checkpoint disagreement per stage + per-stage valid_frac in trajectory table",
+   "confidence_qualification": "Shanghai province not in confirmatory cohort; UNCONTROLLED BEFORE-AFTER — no management causality inferable; confirmed facts = G1-VERIFIED document figures only"
+  },
+  {
+   "region": "Jiuduansha M4 (R00342-C00158)",
+   "file": "ATLAS_VIII_CASE_R00342-C00158_M4.png",
+   "layers_included": "satellite observation coverage (per stage); model prediction (V5+PC_C5 per stage); model uncertainty; confirmed management evidence (G1-VERIFIED documents, gold box); trajectory table; Natural Earth basemap; scale bar; north arrow",
+   "obs_dates": "2020 baseline (pilot83) obs 2020-10-17; 2024 (G2, MID) obs 2024-10-11; 2025 (G2, MID) obs 2025-10-24",
+   "uncertainty_source": "dual-checkpoint disagreement per stage + per-stage valid_frac in trajectory table",
+   "confidence_qualification": "Shanghai province not in confirmatory cohort; UNCONTROLLED BEFORE-AFTER — no management causality inferable; confirmed facts = G1-VERIFIED document figures only"
+  },
+  {
+   "region": "San Francisco Bay (DATA_BOUND)",
+   "file": "ATLAS_VIII_SFBAY_DATA_BOUND_PATCH_PLAN.png",
+   "layers_included": "ISP reporting regions (program peak-year attribute); SF Bay bbox; Landsat 5/7 2004-2009 trajectory inset; L8/9 extension patch-plan text; Natural Earth basemap; scale bar; north arrow — NO model prediction / NO reference / NO uncertainty layer (none exists)",
+   "obs_dates": "Landsat 5/7 growing-season composites 2004-2009 (30 m); ISP 2025 layer attributes",
+   "uncertainty_source": "NONE — DATA_BOUND_NO_10M_INFERENCE; trajectory is program-region vegetation-proxy context, not model output",
+   "confidence_qualification": "NO model inference (no on-disk 10 m S2 product); L8/9 extension = patch plan only, NOT executed"
+  },
+  {
+   "region": "Native US Atlantic S. alterniflora (NEW in Phase VIII)",
+   "file": "ATLAS_VIII_NATIVE_US_ATLANTIC_PRESENCE.png",
+   "layers_included": "presence-only occurrence points (species-specific, era-coloured); NE 10 m admin-0 + 50 m admin-1/coastline basemap; decade histogram; representation summary; scale bar; north arrow — NO model prediction / NO reference product",
+   "obs_dates": "1822-2026 (n=3708: US east 2943 + CA east 765)",
+   "uncertainty_source": "NONE — presence-only occurrence evidence (coord_unc_m varies by record; sampling-effort bias visible in decade histogram)",
+   "confidence_qualification": "OCCURRENCE CONTEXT ONLY — points ≠ mapped extent; no on-disk imagery → no prediction layer exists or implied"
+  }
+ ],
+ "caveats": {
+  "prediction_semantics": "Model-predicted S. alterniflora probability/extent (CMSA_2020-trained, frozen thresholds) — NOT species ground truth, NOT confirmed area. MODEL PREDICTION — NOT CONFIRMED AREA applies to every prediction layer.",
+  "missing_observation": "Missing observation ≠ species absence (grey = NO_VALID_OBSERVATION, not zero).",
+  "management_area_semantics": "Never publish unverified predicted area as confirmed Spartina area: predicted km² are model outputs at frozen thresholds; confirmed management facts are only the G1-VERIFIED approved/reported document figures (沪绿容〔2024〕149号 M3 Chongming 4,408 ha; 沪绿容〔2024〕117号 M4 Jiuduansha 7,161 ha).",
+  "management_cases_causality": "UNCONTROLLED BEFORE–AFTER — no management causality inferable; predicted-extent change is treatment- AND phenology/tide/coverage-confounded (C00156 2025 valid_frac 0.22; M3 2024 obs physically PREcedes the 2024-12 treatment start; M4 2024 obs is MID-treatment).",
+  "confirmatory_qualification": "Confirmatory basis: one-shot 26-unit stage_d_eval evaluation (CONSUMED_CONFIRMATORY), pooled IoU @thr 0.40 = 0.0819 CI95[0.0097, 0.1347] vs exploratory holdout 0.13282 — cross-region generalization did NOT carry over. Per-region qualifications on panels are descriptive re-analysis of published results only; the confirmatory cohort is never re-read.",
+  "international": "exploratory zero-shot transfer only (see Phase VI for the US_PACIFIC San Diego cells); presence-only points are not segmentation labels; no international reference rasters exist.",
+  "sfbay": "SF Bay is DATA_BOUND for 10 m inference; Landsat 30 m stats and ISP program attributes only — NO 10 m claims; L8/9 extension is a patch plan, NOT executed.",
+  "native_us_atlantic": "Presence-only occurrence context (species-specific S. alterniflora); points ≠ mapped extent; sampling-effort bias (2020s dominate); no model prediction, no reference product, no confirmed area."
+ }
+}
