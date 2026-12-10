@@ -2,7 +2,7 @@
 (30 m analysis grid vs native 10 m observation grid for small-patch Spartina
 alterniflora recognition)
 
-Generated: 2026-12-09T16:13:50.035416+00:00 | git: c3e6953 | agent: phase8_native_resolution
+Generated: 2026-12-10T14:46:08.141562+00:00 | git: d590faf | agent: phase8_native_resolution
 
 ## 1. Owner question
 
@@ -87,13 +87,17 @@ a limit on any SAR-spatial contribution at native grid.
   against the UNCHANGED 30 m reference labels/eval masks (per_cell_metrics,
   pooled counts, PC.small_patch_metrics on the 30 m geometry, boundary F1 at
   1 px = 30 m). Deltas vs R1/V7A/PC_C5 are computed in this protocol.
+  PHYSICAL TOLERANCE: bf1_1px_30m uses a +/-30 m boundary band; bf1_2px_30m
+  uses +/-60 m. These are agreement-with-30m-reference metrics, not
+  validated 10 m boundary accuracy.
 - SECONDARY (native 10 m): v7_deep_train's holdout on the nearest-lifted
   labels; small-patch geometry recomputed at native px (0.01 ha/px;
-  component structure preserved 1:1 by the lift); boundary F1 at 1 px = 10 m.
-  Weak-vs-valid distinction: the native-protocol scores use lifted labels
-  and are therefore WEAK EVALUATION (same 30 m effective reference, finer
-  pixel mesh); they are reported for completeness, never as an independent
-  accuracy claim.
+  component structure preserved 1:1 by the lift); boundary F1 at 1 px = 10 m
+  (+/-10 m band; 2 px = +/-20 m). Weak-vs-valid distinction: the
+  native-protocol scores use lifted labels and are therefore WEAK EVALUATION
+  (same 30 m effective reference, finer pixel mesh); they are reported for
+  completeness, never as an independent accuracy claim. Boundary F1 values
+  at +/-10 m and +/-30 m tolerance are NOT directly comparable.
 - Area-estimation uncertainty: per-unit predicted-positive area vs reference
   area (signed_area_bias_ha) with cluster (cell) bootstrap 95% CI
   (n_boot 2000, seed 2026).
@@ -105,12 +109,12 @@ a limit on any SAR-spatial contribution at native grid.
 
 | arm | iou30_frozen | f1_30_frozen | precision30_frozen | recall30_frozen | bf1_1px_30m | sp_bin_0_0.1ha_30m | sp_bin_0.1_0.5ha_30m | sp_bin_0.5_1ha_30m | sp_bin_1_5ha_30m | sp_bin_gt5ha_30m | objdetrecall_30m |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| R2_native4ch_a1 | — | — | — | — | — | — | — | — | — | — | — |
+| R2_native4ch_a1 | 0.0394 | 0.074 | 0.0778 | 0.1141 | 0.0792 | 0.1113 | 0.1232 | 0.1335 | 0.1563 | 0.1118 | 0.1243 |
 | R3_native4ch_a4 | 0.0844 | 0.1531 | 0.1162 | 0.3075 | 0.1244 | 0.2879 | 0.3928 | 0.4404 | 0.4631 | 0.2972 | 0.3809 |
-| R4_native6ch_a4 | — | — | — | — | — | — | — | — | — | — | — |
-| R1_V7B_30m_6ch_a4 | — | — | — | — | — | — | — | — | — | — | — |
-| V7A_30m_4ch_a4 | — | — | — | — | — | — | — | — | — | — | — |
-| PC_C5_30m_4ch_a1 | — | — | — | — | — | — | — | — | — | — | — |
+| R4_native6ch_a4 | 0.1047 | 0.187 | 0.251 | 0.2334 | 0.1263 | 0.2195 | 0.2363 | 0.3242 | 0.2969 | 0.2293 | 0.2621 |
+| R1_V7B_30m_6ch_a4 | 0.183 | 0.3089 | 0.3738 | 0.3516 | 0.1434 | 0.2109 | 0.2379 | 0.3303 | 0.3293 | 0.3555 | 0.2722 |
+| V7A_30m_4ch_a4 | 0.0488 | 0.0916 | 0.1227 | 0.2194 | 0.1096 | 0.2848 | 0.3576 | 0.3947 | 0.4113 | 0.2056 | 0.3482 |
+| PC_C5_30m_4ch_a1 | 0.057 | 0.1055 | 0.1216 | 0.1442 | — | 0.2444 | 0.2301 | 0.2605 | 0.2804 | 0.1344 | — |
 
 (30 m rows for reused arms come from their own metrics.json; native arms are
 scored with the identical protocol. Boundary F1 px size: 30 m for all rows in
@@ -120,16 +124,14 @@ this table.)
 
 | arm | iou10_native_frozen | f1_10_native_frozen | bf1_1px_10m_native | sp_bin_0_0.1ha_native | objdetrecall_native |
 |---|---|---|---|---|---|
-| R2_native4ch_a1 | — | — | — | — | — |
+| R2_native4ch_a1 | 0.0393 | 0.074 | 0.0664 | 0.1225 | 0.129 |
 | R3_native4ch_a4 | 0.0834 | 0.1515 | 0.1063 | 0.2969 | 0.3654 |
-| R4_native6ch_a4 | — | — | — | — | — |
+| R4_native6ch_a4 | 0.1036 | 0.1853 | 0.0982 | 0.2268 | 0.2543 |
 
 Per-seed 30 m IoU (frozen thr):
+- R2_native4ch_a1: s42=0.04753477007893748, s17=0.02386810162890757, s2026=0.01333031915682118, s7=0.0994224109233833, s123=0.012911438443353337
 - R3_native4ch_a4: s42=0.10365706538598526, s17=0.11112921078462085, s2026=0.04976186522652455, s7=0.13339848034620985, s123=0.02424433249370277
-- R3_native4ch_a4: s42=0.10365706538598526, s17=0.11112921078462085, s2026=0.04976186522652455, s7=0.13339848034620985, s123=0.02424433249370277
-- R3_native4ch_a4: s42=0.10365706538598526, s17=0.11112921078462085, s2026=0.04976186522652455, s7=0.13339848034620985, s123=0.02424433249370277
-- R3_native4ch_a4: s42=0.10365706538598526, s17=0.11112921078462085, s2026=0.04976186522652455, s7=0.13339848034620985, s123=0.02424433249370277
-- R3_native4ch_a4: s42=0.10365706538598526, s17=0.11112921078462085, s2026=0.04976186522652455, s7=0.13339848034620985, s123=0.02424433249370277
+- R4_native6ch_a4: s42=0.1595323814869064, s17=0.0377093715704442, s2026=0.09286137811813634, s7=0.10276911076443057, s123=0.13051482010812154
 
 ## 10. Paired seed-level statistics (exact two-sided Wilcoxon)
 
@@ -140,6 +142,27 @@ Per-seed 30 m IoU (frozen thr):
 - R3_vs_V7A resolution-only contrast (same matched cohort, 4ch, A4) :: sp_bin_0.1_0.5ha_30m: mean_delta=0.0352 dz=0.3 p=0.625 n=5 per_seed=[-0.033333, 0.142667, 0.028, -0.118667, 0.157333]
 - R3_vs_V7A resolution-only contrast (same matched cohort, 4ch, A4) :: sp_bin_0.5_1ha_30m: mean_delta=0.045664 dz=0.735 p=0.1875 n=5 per_seed=[0.049558, 0.035398, 0.00177, -0.00708, 0.148673]
 - R3_vs_V7A resolution-only contrast (same matched cohort, 4ch, A4) :: objdetrecall_30m: mean_delta=0.032698 dz=0.311 p=0.625 n=5 per_seed=[-0.012262, 0.108992, 0.032698, -0.117166, 0.151226]
+- R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: iou30_frozen: mean_delta=-0.078372 dz=-2.033 p=0.0625 n=5 per_seed=[-0.019058, -0.122426, -0.069233, -0.097811, -0.08333]
+- R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: f1_30_frozen: mean_delta=-0.121902 dz=-1.909 p=0.0625 n=5 per_seed=[-0.027892, -0.203385, -0.109027, -0.147756, -0.121449]
+- R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: bf1_1px_30m: mean_delta=-0.017122 dz=-0.461 p=0.4375 n=5 per_seed=[0.00353, 0.017575, -0.008782, -0.078951, -0.018982]
+- R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: sp_bin_0_0.1ha_30m: mean_delta=0.00856 dz=0.093 p=1.0 n=5 per_seed=[0.120623, -0.124514, 0.058366, -0.027237, 0.015564]
+- R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: sp_bin_0.1_0.5ha_30m: mean_delta=-0.0016 dz=-0.02 p=0.8125 n=5 per_seed=[0.118667, -0.102667, -0.021333, -0.017333, 0.014667]
+- R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: sp_bin_0.5_1ha_30m: mean_delta=-0.006018 dz=-0.041 p=1.0 n=5 per_seed=[0.19823, -0.168142, -0.00531, -0.120354, 0.065487]
+- R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: objdetrecall_30m: mean_delta=-0.010082 dz=-0.084 p=1.0 n=5 per_seed=[0.148501, -0.175749, 0.023161, -0.061308, 0.014986]
+- R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: iou30_frozen: mean_delta=-0.017584 dz=-0.754 p=0.1875 n=5 per_seed=[0.012756, -0.005292, -0.048788, -0.028914, -0.017683]
+- R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: f1_30_frozen: mean_delta=-0.031533 dz=-0.742 p=0.1875 n=5 per_seed=[0.023536, -0.010045, -0.09066, -0.046616, -0.033878]
+- R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: sp_bin_0_0.1ha_30m: mean_delta=-0.133074 dz=-0.483 p=0.4375 n=5 per_seed=[0.2607, 0.011673, -0.357977, -0.40856, -0.171206]
+- R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: sp_bin_0.1_0.5ha_30m: mean_delta=-0.106933 dz=-0.471 p=0.4375 n=5 per_seed=[0.222667, 0.008, -0.250667, -0.353333, -0.161333]
+- R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: sp_bin_0.5_1ha_30m: mean_delta=-0.12708 dz=-0.648 p=0.1875 n=5 per_seed=[0.157522, -0.00177, -0.286726, -0.235398, -0.269027]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: iou30_frozen: mean_delta=-0.045025 dz=-1.582 p=0.0625 n=5 per_seed=[-0.056122, -0.087261, -0.036432, -0.033976, -0.011333]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: f1_30_frozen: mean_delta=-0.079074 dz=-1.594 p=0.0625 n=5 per_seed=[-0.097087, -0.153406, -0.068496, -0.054533, -0.021847]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: bf1_1px_30m: mean_delta=-0.045122 dz=-1.006 p=0.125 n=5 per_seed=[-0.048576, -0.108135, 0.015638, -0.055529, -0.029008]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: sp_bin_0_0.1ha_30m: mean_delta=-0.176654 dz=-0.818 p=0.1875 n=5 per_seed=[0.116732, -0.116732, -0.48249, -0.167315, -0.233463]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: sp_bin_0.1_0.5ha_30m: mean_delta=-0.2696 dz=-1.584 p=0.0625 n=5 per_seed=[-0.004, -0.314667, -0.465333, -0.330667, -0.233333]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: sp_bin_0.5_1ha_30m: mean_delta=-0.306903 dz=-1.838 p=0.0625 n=5 per_seed=[-0.100885, -0.4, -0.522124, -0.322124, -0.189381]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: objdetrecall_30m: mean_delta=-0.256676 dz=-1.505 p=0.0625 n=5 per_seed=[-0.012262, -0.313351, -0.485014, -0.250681, -0.222071]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: iou10_native_frozen: mean_delta=-0.044099 dz=-1.572 p=0.0625 n=5 per_seed=[-0.054324, -0.085982, -0.035599, -0.03382, -0.01077]
+- R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: sp_bin_0_0.1ha_native: mean_delta=-0.174428 dz=-0.639 p=0.3125 n=5 per_seed=[0.158859, -0.026066, -0.538922, -0.121522, -0.344487]
 - R3_vs_V7B native-optical vs 30m-fusion (channels+resolution) :: iou30_frozen: mean_delta=-0.098611 dz=-1.766 p=0.0625 n=5 per_seed=[-0.074934, -0.049006, -0.112332, -0.067182, -0.189601]
 - R3_vs_V7B native-optical vs 30m-fusion (channels+resolution) :: f1_30_frozen: mean_delta=-0.155832 dz=-1.682 p=0.0625 n=5 per_seed=[-0.115215, -0.076034, -0.184163, -0.098744, -0.305002]
 - R3_vs_V7B native-optical vs 30m-fusion (channels+resolution) :: bf1_1px_30m: mean_delta=-0.019007 dz=-0.416 p=0.4375 n=5 per_seed=[0.030201, 0.015749, -0.033622, -0.021325, -0.086039]
@@ -169,9 +192,13 @@ Per-seed 30 m IoU (frozen thr):
 - Data availability: native 10 m optical (and SAR posting) EXISTS locally for
   every leg => this phase is NOT DATA_BOUND for R2/R3
   nor R4.
-- 5 of 15 native-arm runs completed (R2_native4ch_a1_s42, R2_native4ch_a1_s17, R2_native4ch_a1_s2026, R2_native4ch_a1_s7, R2_native4ch_a1_s123, R4_native6ch_a4_s42, R4_native6ch_a4_s17, R4_native6ch_a4_s2026, R4_native6ch_a4_s7, R4_native6ch_a4_s123)
+- 15 of 15 native-arm runs completed (all 15)
+- R4 integrity note: attempt 1 (5 seeds) trained to completion but crashed in the 30 m-comparable scoring step (the 30 m fallback loader could not resolve joined fusion pair ids); the loader bug was fixed (fusion items routed through the unpatched P4.load_fusion_any) and the 5 seeds were retrained end-to-end through the identical code path; attempt-1 train logs are retained as R4_native6ch_a4_s*.attempt1_crashed_in_scoring.log.
 - Measured contrasts (paired seeds, exact Wilcoxon):
 - R3 (native 10 m optical) vs V7A (30 m optical); same matched cohort/4ch/A4: IoU mean delta +0.0357 (5/5 seeds positive; exact p=0.0625)
+- R4 (native 10 m fusion) vs R1/V7B (30 m fusion); same matched cohort/6ch/A4: IoU mean delta -0.0784 (0/5 seeds positive; exact p=0.0625)
+- R2 (native 10 m, A1) vs PC_C5 (30 m, A1); cohort mismatch documented: IoU mean delta -0.0176 (1/5 seeds positive; exact p=0.1875)
+- R2 (A1) vs R3 (A4) at native; supervision contrast: IoU mean delta -0.0450 (0/5 seeds positive; exact p=0.0625)
 - Smallest patches (<0.1 ha): recall delta vs V7A +0.0031, per-seed [-0.066148, 0.07393, 0.058366, -0.194553, 0.143969] (sign-mixed, p=1.0). HONEST CEILING: at the 30 m reference a <0.1 ha patch is ~1-1.1 CMSA px and the >=0.90-fraction labelling rule marks sub-pixel objects mixed/excluded, so the weak evaluation itself cannot credit sub-pixel recognition — this bin cannot evidence or refute a native-resolution small-patch gain. A VALID small-patch answer requires native 10 m ground truth (DATA_BOUND).
 - Interpretation discipline: only the matched contrasts above carry causal
   weight (each differs from its control by the input grid alone, within the
@@ -191,10 +218,4 @@ Per-seed 30 m IoU (frozen thr):
 - Sentinel-1 at TRUE ~20 m-native (unresampled) GRD products are not staged
   locally (only 10 m postings); a native-SAR-resolution arm beyond posting
   would require new data acquisition.
-- GPU-CONTENTION note: physical GPUs are 0/2/3 held by heavy foreign jobs
-  (14-18 GiB) and GPU 1 was taken by a foreign training workload after the
-  R3 arm completed; remaining arm-seeds wait in the resumable scheduler
-  (work/experiments_phase3/phase8_runs/native_res_scheduler.log). Runs listed
-  NOT RUN above are COMPUTE/GPU-BOUND, not data-bound; the runner is fully
-  resumable (`--stage run`) and each pending seed needs only a free slot on
-  GPUs 1-3 under the standing policy.
+- GPU-CONTENTION note: All 15 native-arm runs obtained GPU slots under the shared PROGRESS.json flock protocol (<=3 concurrent across phase8 agents, GPUs 1-3 only, GPU 0 prohibited, <4096 MiB free per launch, ONE run per GPU; foreign jobs never touched).

@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-09T16:13:49.949647+00:00",
+ "generated_utc": "2026-12-10T14:46:08.118865+00:00",
  "note": "paired seed-level deltas + exact two-sided Wilcoxon (attainable minimum p 0.0625 at n=5); 30 m-comparable protocol metrics unless stated",
  "comparisons": [
   {
@@ -190,6 +190,573 @@
    },
    "n_pairs_improved": 3,
    "n_pairs_worse": 2
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: iou30_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.019058,
+    -0.122426,
+    -0.069233,
+    -0.097811,
+    -0.08333
+   ],
+   "mean_delta": -0.078372,
+   "dz": -2.033,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: f1_30_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.027892,
+    -0.203385,
+    -0.109027,
+    -0.147756,
+    -0.121449
+   ],
+   "mean_delta": -0.121902,
+   "dz": -1.909,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: bf1_1px_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.00353,
+    0.017575,
+    -0.008782,
+    -0.078951,
+    -0.018982
+   ],
+   "mean_delta": -0.017122,
+   "dz": -0.461,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 4.0,
+    "p_exact_two_sided": 0.4375
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: sp_bin_0_0.1ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.120623,
+    -0.124514,
+    0.058366,
+    -0.027237,
+    0.015564
+   ],
+   "mean_delta": 0.00856,
+   "dz": 0.093,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 8.0,
+    "p_exact_two_sided": 1.0
+   },
+   "n_pairs_improved": 3,
+   "n_pairs_worse": 2
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: sp_bin_0.1_0.5ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.118667,
+    -0.102667,
+    -0.021333,
+    -0.017333,
+    0.014667
+   ],
+   "mean_delta": -0.0016,
+   "dz": -0.02,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 6.0,
+    "p_exact_two_sided": 0.8125
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: sp_bin_0.5_1ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.19823,
+    -0.168142,
+    -0.00531,
+    -0.120354,
+    0.065487
+   ],
+   "mean_delta": -0.006018,
+   "dz": -0.041,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 7.0,
+    "p_exact_two_sided": 1.0
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R4_vs_V7B resolution-only contrast (same matched cohort, 6ch, A4) :: objdetrecall_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.148501,
+    -0.175749,
+    0.023161,
+    -0.061308,
+    0.014986
+   ],
+   "mean_delta": -0.010082,
+   "dz": -0.084,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 7.0,
+    "p_exact_two_sided": 1.0
+   },
+   "n_pairs_improved": 3,
+   "n_pairs_worse": 2
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: iou30_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.012756,
+    -0.005292,
+    -0.048788,
+    -0.028914,
+    -0.017683
+   ],
+   "mean_delta": -0.017584,
+   "dz": -0.754,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 2.0,
+    "p_exact_two_sided": 0.1875
+   },
+   "n_pairs_improved": 1,
+   "n_pairs_worse": 4
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: f1_30_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.023536,
+    -0.010045,
+    -0.09066,
+    -0.046616,
+    -0.033878
+   ],
+   "mean_delta": -0.031533,
+   "dz": -0.742,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 2.0,
+    "p_exact_two_sided": 0.1875
+   },
+   "n_pairs_improved": 1,
+   "n_pairs_worse": 4
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: sp_bin_0_0.1ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.2607,
+    0.011673,
+    -0.357977,
+    -0.40856,
+    -0.171206
+   ],
+   "mean_delta": -0.133074,
+   "dz": -0.483,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 4.0,
+    "p_exact_two_sided": 0.4375
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: sp_bin_0.1_0.5ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.222667,
+    0.008,
+    -0.250667,
+    -0.353333,
+    -0.161333
+   ],
+   "mean_delta": -0.106933,
+   "dz": -0.471,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 4.0,
+    "p_exact_two_sided": 0.4375
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_PC_C5 resolution contrast (DOCUMENTED cohort mismatch: matched vs full-clu) :: sp_bin_0.5_1ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.157522,
+    -0.00177,
+    -0.286726,
+    -0.235398,
+    -0.269027
+   ],
+   "mean_delta": -0.12708,
+   "dz": -0.648,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 2.0,
+    "p_exact_two_sided": 0.1875
+   },
+   "n_pairs_improved": 1,
+   "n_pairs_worse": 4
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: iou30_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.056122,
+    -0.087261,
+    -0.036432,
+    -0.033976,
+    -0.011333
+   ],
+   "mean_delta": -0.045025,
+   "dz": -1.582,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: f1_30_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.097087,
+    -0.153406,
+    -0.068496,
+    -0.054533,
+    -0.021847
+   ],
+   "mean_delta": -0.079074,
+   "dz": -1.594,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: bf1_1px_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.048576,
+    -0.108135,
+    0.015638,
+    -0.055529,
+    -0.029008
+   ],
+   "mean_delta": -0.045122,
+   "dz": -1.006,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 1.0,
+    "p_exact_two_sided": 0.125
+   },
+   "n_pairs_improved": 1,
+   "n_pairs_worse": 4
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: sp_bin_0_0.1ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.116732,
+    -0.116732,
+    -0.48249,
+    -0.167315,
+    -0.233463
+   ],
+   "mean_delta": -0.176654,
+   "dz": -0.818,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 2.0,
+    "p_exact_two_sided": 0.1875
+   },
+   "n_pairs_improved": 1,
+   "n_pairs_worse": 4
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: sp_bin_0.1_0.5ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.004,
+    -0.314667,
+    -0.465333,
+    -0.330667,
+    -0.233333
+   ],
+   "mean_delta": -0.2696,
+   "dz": -1.584,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: sp_bin_0.5_1ha_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.100885,
+    -0.4,
+    -0.522124,
+    -0.322124,
+    -0.189381
+   ],
+   "mean_delta": -0.306903,
+   "dz": -1.838,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: objdetrecall_30m",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.012262,
+    -0.313351,
+    -0.485014,
+    -0.250681,
+    -0.222071
+   ],
+   "mean_delta": -0.256676,
+   "dz": -1.505,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: iou10_native_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.054324,
+    -0.085982,
+    -0.035599,
+    -0.03382,
+    -0.01077
+   ],
+   "mean_delta": -0.044099,
+   "dz": -1.572,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5
+  },
+  {
+   "n_seeds": 5,
+   "comparison": "R2_vs_R3 supervision contrast at native grid (A1 vs A4) :: sp_bin_0_0.1ha_native",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.158859,
+    -0.026066,
+    -0.538922,
+    -0.121522,
+    -0.344487
+   ],
+   "mean_delta": -0.174428,
+   "dz": -0.639,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 3.0,
+    "p_exact_two_sided": 0.3125
+   },
+   "n_pairs_improved": 1,
+   "n_pairs_worse": 4
   },
   {
    "n_seeds": 5,

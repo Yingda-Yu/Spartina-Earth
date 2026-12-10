@@ -369,7 +369,21 @@ def native_load_fusion(cell_id: str, s2_pid: str, s1_pid: str,
 
 
 _ORIG_LOAD_ANY = B.load_any_sample          # 30 m dispatcher (unpatched)
+_ORIG_LOAD_FUSION = P4.load_fusion_any      # 30 m fusion loader (unpatched;
+                                            # takes s2_pid/s1_pid separately)
 _ORIG_GRID_OF_ANY = B.grid_of_any           # 30 m grids (unpatched)
+
+
+def _load30_sample(it: dict) -> "ds.Sample":
+    """30 m UNPATCHED sample for a holdout item. Fusion items carry the
+    joined 's2+s1' product_id, which B.load_any_sample cannot resolve
+    (pilot_index has no joined ids) — route those through P4.load_fusion_any
+    (the exact loader the Phase VII 30 m fusion baselines used)."""
+    if "+" in it["product_id"]:
+        return _ORIG_LOAD_FUSION(it["cell_id"], *it["product_id"].split("+", 1),
+                                 it["source_key"], it["region"])
+    return _ORIG_LOAD_ANY(it["cell_id"], it["product_id"],
+                          it["source_key"], it["region"])
 
 
 def install_native_loaders() -> None:
@@ -505,9 +519,7 @@ def _ensure_30m_geometry(domain: str, hold_items: list[dict]) -> dict:
         doc = json.load(open(cache))
         if doc.get("products_sha") == sha:
             return doc
-    samples = [_ORIG_LOAD_ANY(it["cell_id"], it["product_id"],
-                              it["source_key"], it["region"])
-               for it in hold_items]
+    samples = [_load30_sample(it) for it in hold_items]
     return P7.patch_geometry_for(samples, cache)
 
 
@@ -528,9 +540,7 @@ def score_holdout_30m(run_dir: Path, domain: str, hold_items: list[dict],
     # hold_items arrive ALREADY domain-resolved (s2leg items for 4ch arms,
     # fusion items for R4) — exactly what was exported by holdout_eval
     items = hold_items
-    samples30 = [_ORIG_LOAD_ANY(it["cell_id"], it["product_id"],
-                                it["source_key"], it["region"])
-                 for it in items]
+    samples30 = [_load30_sample(it) for it in items]
     geom30 = _ensure_30m_geometry(domain, items)
 
     rows_f: list = []
@@ -1334,6 +1344,30 @@ def stage_report() -> None:
             "A VALID small-patch answer requires native 10 m ground truth "
             "(DATA_BOUND).")
 
+    attempt1_note = ""
+    if any(EXP.glob("R4_*.attempt1_crashed_in_scoring.log")):
+        attempt1_note = (
+            "- R4 integrity note: attempt 1 (5 seeds) trained to completion "
+            "but crashed in the 30 m-comparable scoring step (the 30 m "
+            "fallback loader could not resolve joined fusion pair ids); the "
+            "loader bug was fixed (fusion items routed through the unpatched "
+            "P4.load_fusion_any) and the 5 seeds were retrained end-to-end "
+            "through the identical code path; attempt-1 train logs are "
+            "retained as R4_native6ch_a4_s*.attempt1_crashed_in_scoring.log.")
+
+    gpu_note = (
+        "All 15 native-arm runs obtained GPU slots under the shared "
+        "PROGRESS.json flock protocol (<=3 concurrent across phase8 agents, "
+        "GPUs 1-3 only, GPU 0 prohibited, <4096 MiB free per launch, ONE run "
+        "per GPU; foreign jobs never touched)."
+        if n_missing == [] else
+        "physical GPUs were heavily used by foreign jobs during the window; "
+        "runs listed NOT RUN/ATTEMPT_INCOMPLETE above are COMPUTE/GPU-BOUND, "
+        "not data-bound; the runner is fully resumable (`--stage run`) and "
+        "each pending seed needs only a free slot on GPUs 1-3 under the "
+        "standing policy (coordination: work/experiments_phase3/phase8_runs/"
+        "PROGRESS.json + native_res_scheduler.log).")
+
     report = f"""# Phase VIII P1 — Native-Resolution Representation Research
 (30 m analysis grid vs native 10 m observation grid for small-patch Spartina
 alterniflora recognition)
@@ -1423,13 +1457,17 @@ a limit on any SAR-spatial contribution at native grid.
   against the UNCHANGED 30 m reference labels/eval masks (per_cell_metrics,
   pooled counts, PC.small_patch_metrics on the 30 m geometry, boundary F1 at
   1 px = 30 m). Deltas vs R1/V7A/PC_C5 are computed in this protocol.
+  PHYSICAL TOLERANCE: bf1_1px_30m uses a +/-30 m boundary band; bf1_2px_30m
+  uses +/-60 m. These are agreement-with-30m-reference metrics, not
+  validated 10 m boundary accuracy.
 - SECONDARY (native 10 m): v7_deep_train's holdout on the nearest-lifted
   labels; small-patch geometry recomputed at native px (0.01 ha/px;
-  component structure preserved 1:1 by the lift); boundary F1 at 1 px = 10 m.
-  Weak-vs-valid distinction: the native-protocol scores use lifted labels
-  and are therefore WEAK EVALUATION (same 30 m effective reference, finer
-  pixel mesh); they are reported for completeness, never as an independent
-  accuracy claim.
+  component structure preserved 1:1 by the lift); boundary F1 at 1 px = 10 m
+  (+/-10 m band; 2 px = +/-20 m). Weak-vs-valid distinction: the
+  native-protocol scores use lifted labels and are therefore WEAK EVALUATION
+  (same 30 m effective reference, finer pixel mesh); they are reported for
+  completeness, never as an independent accuracy claim. Boundary F1 values
+  at +/-10 m and +/-30 m tolerance are NOT directly comparable.
 - Area-estimation uncertainty: per-unit predicted-positive area vs reference
   area (signed_area_bias_ha) with cluster (cell) bootstrap 95% CI
   (n_boot 2000, seed 2026).
@@ -1439,7 +1477,7 @@ a limit on any SAR-spatial contribution at native grid.
 
 ## 8. Results — 30 m-comparable protocol (primary; mean over seeds)
 
-{table(nat, [a for a in NATIVE_ARMS] + ["R1_V7B_30m_6ch_a4", "V7A_30m_4ch_a4", "PC_C5_30m_4ch_a1"], K30, "30 m")}
+{table(nat + reuse, [a for a in NATIVE_ARMS] + ["R1_V7B_30m_6ch_a4", "V7A_30m_4ch_a4", "PC_C5_30m_4ch_a1"], K30, "30 m")}
 
 (30 m rows for reused arms come from their own metrics.json; native arms are
 scored with the identical protocol. Boundary F1 px size: 30 m for all rows in
@@ -1450,7 +1488,7 @@ this table.)
 {table(nat, [a for a in NATIVE_ARMS], KN, "native")}
 
 Per-seed 30 m IoU (frozen thr):
-{chr(10).join(f"- {r['arm']}: {seed_str(nat, r['arm'], 'iou30_frozen')}" for r in nat if r.get('arm') in NATIVE_ARMS and any(rr.get('arm') == r['arm'] and rr.get('iou30_frozen') is not None for rr in nat)) or "— (no completed runs)"}
+{chr(10).join(f"- {arm}: {seed_str(nat, arm, 'iou30_frozen')}" for arm in NATIVE_ARMS if any(r.get("arm") == arm and r.get("iou30_frozen") is not None for r in nat)) or "— (no completed runs)"}
 
 ## 10. Paired seed-level statistics (exact two-sided Wilcoxon)
 
@@ -1477,7 +1515,10 @@ Per-seed 30 m IoU (frozen thr):
 - Data availability: native 10 m optical (and SAR posting) EXISTS locally for
   every leg => this phase is NOT DATA_BOUND for R2/R3
   {"nor R4" if reg.get('allowed') else "; R4 was allowed by the <=2 px measured-registration gate"}.
-- {f"{n_done} of 15 native-arm runs completed ({', '.join(n_missing) if n_missing else 'all'})" if True else ""}
+- {f"{n_done} of 15 native-arm runs completed"
+   + (f"; missing/incomplete: {', '.join(n_missing)}" if n_missing
+      else " (all 15)")}
+{attempt1_note}
 - Measured contrasts (paired seeds, exact Wilcoxon):
 {chr(10).join(verdict_lines) if verdict_lines else "— (insufficient completed runs)"}
 - Interpretation discipline: only the matched contrasts above carry causal
@@ -1498,13 +1539,7 @@ Per-seed 30 m IoU (frozen thr):
 - Sentinel-1 at TRUE ~20 m-native (unresampled) GRD products are not staged
   locally (only 10 m postings); a native-SAR-resolution arm beyond posting
   would require new data acquisition.
-- GPU-CONTENTION note: physical GPUs are 0/2/3 held by heavy foreign jobs
-  (14-18 GiB) and GPU 1 was taken by a foreign training workload after the
-  R3 arm completed; remaining arm-seeds wait in the resumable scheduler
-  (work/experiments_phase3/phase8_runs/native_res_scheduler.log). Runs listed
-  NOT RUN above are COMPUTE/GPU-BOUND, not data-bound; the runner is fully
-  resumable (`--stage run`) and each pending seed needs only a free slot on
-  GPUs 1-3 under the standing policy.
+- GPU-CONTENTION note: {gpu_note}
 """
     REPORT_MD.write_text(report)
     print("wrote", REPORT_MD, flush=True)
