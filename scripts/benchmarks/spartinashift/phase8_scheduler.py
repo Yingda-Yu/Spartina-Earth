@@ -139,6 +139,8 @@ def main() -> int:
                                         "daemon", "reconcile", "build-plan"])
     ap.add_argument("job_id", nargs="?")
     ap.add_argument("--include-complete", action="store_true")
+    ap.add_argument("--retry-failed", action="store_true",
+                    help="requeue FAILED/FAILED_EVAL jobs (never SUCCEEDED)")
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--max-hours", type=float, default=12.0)
     ap.add_argument("--json", action="store_true")
@@ -147,7 +149,7 @@ def main() -> int:
     sch = make_scheduler()
     if args.command == "enqueue":
         jobs = build_jobs(args.include_complete)
-        added = sch.enqueue(jobs)
+        added = sch.enqueue(jobs, replace=args.retry_failed)
         print(json.dumps({"candidates": len(jobs), "added_or_reset": len(added),
                           "added": added[:20]}, indent=1))
     elif args.command == "build-plan":

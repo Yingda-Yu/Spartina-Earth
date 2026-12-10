@@ -322,6 +322,19 @@ class Scheduler:
                 if jid in st["jobs"] and st["jobs"][jid]["state"] in (
                         "SUCCEEDED", "EVAL_COMPLETE"):
                     continue
+                if jid in st["jobs"] and replace:
+                    old = st["jobs"][jid]
+                    if old.get("state") not in ("FAILED", "FAILED_EVAL"):
+                        continue
+                    prior_state = old.get("state")
+                    old.update({"state": "PENDING", "attempt": 0,
+                                "recovery_count": 0, "pid": None, "gpu": None,
+                                "claim_instance": None, "last_error": None,
+                                "heartbeat_utc": None, "ended_utc": None})
+                    self._append_ledger("MANUAL_RETRY", jid,
+                                        prior_state=prior_state)
+                    added.append(jid)
+                    continue
                 now = utcnow()
                 job = {
                     "job_id": jid,
@@ -336,7 +349,12 @@ class Scheduler:
                     "run_dir": (str(spec["run_dir"])
                                 if spec.get("run_dir") else None),
                     "depends_on": list(spec.get("depends_on") or []),
-                    "max_attempts": int(spec.get("max_attempts", 2)),
+                    "max_attempts": int(spec.get("max_attempts", 3)),
+                    # infrastructure interruption (dead scheduler/agent) is
+                    # counted separately from genuine child failures so a
+                    # daemon restart cannot exhaust a job's retry budget.
+                    "recovery_count": 0,
+                    "max_recoveries": int(spec.get("max_recoveries", 5)),
                     "timeout_sec": spec.get("timeout_sec"),
                     "requires_gpu": bool(spec.get("requires_gpu", True)),
                     "state": "PENDING",
@@ -449,9 +467,10 @@ class Scheduler:
                     except OSError as exc:  # pragma: no cover
                         self._append_ledger("PRESERVE_FAILED", jid, error=str(exc))
                 job["attempt"] = int(job.get("attempt", 0)) + 1
-                if job["attempt"] >= int(job["max_attempts"]):
+                job["recovery_count"] = int(job.get("recovery_count", 0)) + 1
+                if job["recovery_count"] >= int(job.get("max_recoveries", 5)):
                     job["state"] = "FAILED"
-                    job["last_error"] = f"{reason}; attempts exhausted; artifact={astate}"
+                    job["last_error"] = f"{reason}; recovery budget exhausted; artifact={astate}"
                     self._append_ledger("JOB_FAILED", jid, reason=job["last_error"])
                 else:
                     job["state"] = "PENDING"
