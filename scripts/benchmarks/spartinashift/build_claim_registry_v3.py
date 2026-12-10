@@ -260,6 +260,26 @@ add("PH8-TMP-03",
     "Do not treat export timestamps or directory mtimes as acquisition "
     "dates; dense/multi-year sequences remain unavailable.")
 
+add("PH8-TMP-04",
+    "A deterministic modality-quality policy is justified (serve fusion "
+    "when SAR is valid; optical-only fallback or abstain when missing); a "
+    "learned confidence router is NOT validated because confidence-based "
+    "selection does not yield monotone item-IoU risk-coverage and ECE is "
+    "background-dominated",
+    "Modality-aware deployment analysis: paired saved predictions, selective "
+    "risk and calibration, plus T3 missing-SAR evidence",
+    "MODALITY_AWARE_INFERENCE_DECISION.md; MODALITY_ROUTING_RESULTS.csv; "
+    "MODALITY_ROUTING_BY_REGION.csv; MODALITY_ROUTING_SUMMARY.json",
+    "B full 0.1830 vs A optical 0.0488; B missing-SAR 0.0017; ECE A "
+    "0.005-0.103/B 0.019-0.061 but background-dominated; top-50% confidence "
+    "selection mean item IoU non-monotone in most seeds; partial spatial SAR "
+    "coverage NOT_RUN (one-seed no-retrain request filed)",
+    "POLICY_SUPPORTED_AS_FAILSAFE_ROUTING_NOT_LEARNED_ROUTER",
+    "Exploratory holdout only; abstention triggers are operational QA "
+    "conditions, not calibrated probabilities. Optical fallback is weak.",
+    "Do not claim a validated router, calibrated abstention, or equivalent "
+    "optical fallback; no per-pixel partial-coverage mixing yet.")
+
 add("PH8-SCL-01",
     "The V7 scaling matrix is complete and numerically verified: 71 new "
     "runs + 15 reused Phase VII k=100 = 86/86 evaluation-complete, with no "
@@ -445,7 +465,8 @@ add("PH8-COHORT-02",
     "protected union 351; historical union 368 (48 outside original); 191 "
     "positive-free cells excluded by transitive component; min distance to "
     "original protected 10.46 km; intercluster >=38.53 km; artifact sha256 "
-    "04acad77...",
+    "04acad77...; all 3 are members of the unconsumed v1 proposal, so a "
+    "zero-overlap-with-v1 requirement yields 0 eligible cells",
     "BLOCKED_SIZE_TARGET_OWNER_ACCEPTANCE_REQUIRED",
     "Conservative cluster-level exclusion is intentional: same ecological "
     "cluster as any used cell cannot serve as an independent cluster. "
@@ -472,6 +493,22 @@ add("PH8-ATLAS-01",
     "native, geographic and missing-modality outcomes before closure.",
     "No management-causality or species-truth reading of predictions; "
     "generic marsh is not Spartina alterniflora.")
+
+add("PH8-R4-01",
+    "The five R4 attempt-1 checkpoints/predictions were NOT recoverable in "
+    "the accessible search scope (LOSS_CONFIRMED_WITH_LIMITS; removal "
+    "mechanism/time UNKNOWN); all five attempt-2 runs are complete and "
+    "separately hashed, so no attempt-1 number is reused",
+    "P0 artifact forensic audit",
+    "R4_FAILURE_AND_RECOVERY_AUDIT.md; R4_ARTIFACT_AUDIT.json",
+    "5/5 attempt-2 status OK, 40 epochs, 36 tifs, ckpt sha256 recorded; "
+    "attempt-1 surviving evidence = 5 scoring-crash logs; two config-only "
+    "s42 remnants preserved; runner contains no deletion path",
+    "ARTIFACT_LOSS_DISCLOSED",
+    "No claim of zero loss. Scientific results rely only on attempt 2; "
+    "duplicate compute was necessary because originals disappeared.",
+    "Do not merge attempt identities or describe attempt 1 as preserved; "
+    "do not delete further failed-run artifacts.")
 
 add("PH8-SCHED-01",
     "A unified persistent scheduler now provides single-instance locking, "
