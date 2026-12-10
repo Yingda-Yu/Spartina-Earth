@@ -1,0 +1,3 @@
+purged own stale PROGRESS entries: ['TMP_TM1_s42', 'TMP_TM1_s17']
+phase8-TM matrix: 30 runs | pending 28 | shared PROGRESS: {}
+no usable GPU (allowed ('1', '2', '3'), free>=4096 MiB) — sleeping 720s
