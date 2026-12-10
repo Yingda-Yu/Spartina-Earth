@@ -377,13 +377,15 @@ at report time. GPU 0 was never used by the scheduler; GPUs 1–3 only,
 ≥4096 MiB free at launch, ≤3 concurrent GPU runs; foreign jobs were never
 signalled.
 
-**R4 artifact loss:** attempt-1 checkpoints/predictions for all five seeds
-were not recoverable in the accessible scope (LOSS_CONFIRMED_WITH_LIMITS;
-removal mechanism/time UNKNOWN). Five scoring-crash logs survive. Attempt 2
-is complete for all seeds with SHA-256 and 36 tifs/run; no attempt-1 metric
-was reused. Future large matrices must pass the end-to-end smoke gate
-(training → ckpt → prediction → fusion-id resolution → evaluation → report)
-and preserve failed dirs before retry.
+**R4 artifact loss:** code order proves attempt-1 saved its checkpoint and
+exported predictions before the scoring crash, but none of those artifacts
+survive in the repository work tree (work-tree loss confirmed; global
+deletion-vs-movement/outside-search verdict UNKNOWN_BOUNDED). Five
+scoring-crash logs survive. Attempt 2 is complete for all seeds with
+SHA-256 and 36 tifs/run; no attempt-1 metric was reused. Future large
+matrices must pass the end-to-end smoke gate (training → ckpt → prediction →
+fusion-id resolution → evaluation → report) and preserve failed dirs before
+retry.
 
 ---
 
