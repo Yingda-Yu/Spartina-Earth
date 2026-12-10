@@ -419,6 +419,56 @@ add("PH8-NAT-04",
     "Never report native 10 m IoU/boundary as independently validated "
     "species accuracy or area.")
 
+add("PH8-GEO-01",
+    "Controlled development-data geographic folds reproduce the "
+    "confirmatory failure magnitude: fold-mean transfer IoU 0.0680 across "
+    "completed folds vs confirmed pooled 0.0819, with large regional "
+    "heterogeneity (LOPO Shandong 0.2708 vs Hebei 0.0011)",
+    "93-run LOPO/LOEO/N2S/S2N/few-shot geographic study, cluster-disjoint "
+    "folds, frozen P2-val thresholds",
+    "V7_GEOGRAPHIC_GENERALIZATION_REPORT.md; "
+    "V7_GEOGRAPHIC_GENERALIZATION_RESULTS.csv; GEO_STATS.json",
+    "93/93 evaluation-complete; LOPO fold means B 0.0896/E 0.0494; LOEO B "
+    "0.0858/E 0.0553; N2S B 0.0573/E 0.0238; S2N B 0.0534/E 0.0889; "
+    "confirmatory comparison 0.0819",
+    "SUPPORTED_DESCRIPTIVE_TRANSFER_EVIDENCE",
+    "Dev-derived transfer eval with SILVER labels; few independent "
+    "regions/folds and unequal training support; not species accuracy and "
+    "not a causal mechanism attribution.",
+    "Do not claim national deployment readiness or that a specific "
+    "phenology/label/sensor cause was proven.")
+
+add("PH8-GEO-02",
+    "V7-B is modestly better than U-Net under geographic transfer on "
+    "paired fold×seed comparisons (+0.0323 mean IoU, 21/30), but the "
+    "advantage is inconsistent (S2N -0.0355, 0/2; LOEO +0.0305, 5/8) and "
+    "does not establish general superiority",
+    "Paired V7-B vs V7-E within identical folds/seeds",
+    "V7_GEOGRAPHIC_GENERALIZATION_REPORT.md sections 4-5 and 8",
+    "LOPO +0.0405 (14/18); LOEO +0.0305 (5/8); N2S +0.0335 (2/2); S2N "
+    "-0.0355 (0/2); overall +0.0323 (21/30)",
+    "DIRECTIONAL_NOT_UNIFORM",
+    "Two seeds per fold; no fold-level significance claim; fold support "
+    "differs and the exploratory threshold protocol varies by val cell.",
+    "Do not equate 21/30 wins with a confirmatory architecture advantage "
+    "or use the transfer threshold sweep for selection.")
+
+add("PH8-GEO-03",
+    "Few-shot regional adaptation and threshold recalibration do not "
+    "reliably rescue transfer in the tested settings: N2S gains nothing "
+    "and only S2N-V7B improves at k=5; the median best-threshold gain "
+    "across 69 folds is 0.0041",
+    "k=1/3/5 adaptation from N2S/S2N seed-42 bases + exploratory 0.30-0.70 "
+    "threshold diagnostic",
+    "V7_GEOGRAPHIC_GENERALIZATION_REPORT.md sections 6-8",
+    "N2S B k5 0.0188 vs k0 0.0224; S2N B k5 0.0893 vs k0 0.0473; S2N E "
+    "k5 0.0759 vs k0 0.1118; threshold median gain 0.0041 max 0.0634",
+    "EXPLORATORY_MIXED",
+    "Few-shot eval sets shrink as k grows and differ from k=0; threshold "
+    "sweep uses the transfer eval itself and is diagnostic only.",
+    "No deployment threshold, no few-shot efficacy claim across regions, "
+    "and no tuning on the consumed confirmation cohort.")
+
 add("PH8-GOLD-01",
     "GOLD remains 0: 15 prepared annotation packages are preserved and "
     "human-review-ready, but no genuine expert reviewer, double review, "
