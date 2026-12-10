@@ -1,0 +1,83 @@
+{
+ "product": "R4_ARTIFACT_AUDIT",
+ "generated_utc": "2026-12-10T14:53:34.808804+00:00",
+ "attempt1": {
+  "identity": "R4_native6ch_a4_s*.attempt1_crashed_in_scoring.log only",
+  "ckpt_recovered": false,
+  "predictions_recovered": false,
+  "verdict": "LOSS_CONFIRMED_WITHIN_ACCESSIBLE_SCOPE",
+  "note": "No attempt-1 ckpt/prediction dirs, *.incomplete-* copies or scheduler-quarantine entries found; runner contains no rmtree/unlink. Removal mechanism/time UNKNOWN; do not claim zero artifact loss."
+ },
+ "attempt2": [
+  {
+   "run_id": "R4_native6ch_a4_s42",
+   "ckpt_exists": true,
+   "ckpt_sha256": "0fbe9fbce516dcdaea84084bbbfacdd7560dd2afd81168104bae9181c547f834",
+   "ckpt_bytes": 9948598,
+   "status": "OK",
+   "generated_utc": "2026-12-10T14:33:56.575398+00:00",
+   "epochs_run": 40,
+   "thr": 0.45,
+   "iou30": 0.1595323814869064,
+   "wall_sec": 1085.1,
+   "n_predictions": 36,
+   "config_generated_utc": "2026-12-10T14:16:01.241231+00:00"
+  },
+  {
+   "run_id": "R4_native6ch_a4_s17",
+   "ckpt_exists": true,
+   "ckpt_sha256": "4a2fb2044ebadec4a49ca3c0b134c68f0c5bd39c78f0fc15f2c09702f40b8de1",
+   "ckpt_bytes": 9948598,
+   "status": "OK",
+   "generated_utc": "2026-12-10T09:02:20.255967+00:00",
+   "epochs_run": 40,
+   "thr": 0.3,
+   "iou30": 0.0377093715704442,
+   "wall_sec": 857.9,
+   "n_predictions": 36,
+   "config_generated_utc": "2026-12-10T08:48:11.509587+00:00"
+  },
+  {
+   "run_id": "R4_native6ch_a4_s2026",
+   "ckpt_exists": true,
+   "ckpt_sha256": "958e2eb3cfbeac147f757b2096cf2170559880ea171cf616144b0c0b23afedb2",
+   "ckpt_bytes": 9948598,
+   "status": "OK",
+   "generated_utc": "2026-12-10T09:30:16.993141+00:00",
+   "epochs_run": 40,
+   "thr": 0.3,
+   "iou30": 0.09286137811813634,
+   "wall_sec": 1020.9,
+   "n_predictions": 36,
+   "config_generated_utc": "2026-12-10T09:13:25.297698+00:00"
+  },
+  {
+   "run_id": "R4_native6ch_a4_s7",
+   "ckpt_exists": true,
+   "ckpt_sha256": "18e6a58da808493ff6b07fe56e5ed93fdd804c3cfb7f280e2f4d10f7ea239f6f",
+   "ckpt_bytes": 9948598,
+   "status": "OK",
+   "generated_utc": "2026-12-10T10:45:18.198512+00:00",
+   "epochs_run": 40,
+   "thr": 0.65,
+   "iou30": 0.10276911076443057,
+   "wall_sec": 896.8,
+   "n_predictions": 36,
+   "config_generated_utc": "2026-12-10T10:30:30.625360+00:00"
+  },
+  {
+   "run_id": "R4_native6ch_a4_s123",
+   "ckpt_exists": true,
+   "ckpt_sha256": "c02deb89537d31ad755a79c4a27e09be057cdc6fdcb57803615db69836545da8",
+   "ckpt_bytes": 9948598,
+   "status": "OK",
+   "generated_utc": "2026-12-10T10:58:24.516420+00:00",
+   "epochs_run": 40,
+   "thr": 0.35,
+   "iou30": 0.13051482010812154,
+   "wall_sec": 773.1,
+   "n_predictions": 36,
+   "config_generated_utc": "2026-12-10T10:45:40.365323+00:00"
+  }
+ ]
+}
