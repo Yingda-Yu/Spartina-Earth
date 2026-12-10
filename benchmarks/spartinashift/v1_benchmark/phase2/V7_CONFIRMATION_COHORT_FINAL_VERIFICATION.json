@@ -1,0 +1,1215 @@
+{
+  "schema": "spartina.v7_confirmation_cohort.final_verification.v1",
+  "generated_utc": "2026-12-10T14:10:53Z",
+  "verification_date": "2026-12-10",
+  "repository": "/data/yingda/Spartina-Earth",
+  "branch": "reboot/spartina-earth-m2-7-repair",
+  "head_at_session_start": "4a1d7c3721a82eff33fd2b8987ad6140b4edf144",
+  "head_when_report_generated": "ebbf903c1bcc962b69a66b7c659438944abf118c",
+  "head_before_verification": "4a1d7c3721a82eff33fd2b8987ad6140b4edf144",
+  "shared_tree_note": "Another agent advanced HEAD from 4a1d7c3 to ebbf903 during this read-only investigation; no unrelated work was modified or staged by this verification.",
+  "gold_reference_commit": "7809f0d06b21902180181446eb473aca1b90ef32",
+  "verification_mode": {
+    "metadata_only_for_cohort": true,
+    "cohort_label_rasters_opened": false,
+    "label_arrays_read": false,
+    "raw_label_rasters_opened": false,
+    "inference_performed": false,
+    "gpu_used": false,
+    "reserve_label_content_accessed": false,
+    "consumed_26_labels_accessed": false,
+    "note": "Historical label-support manifest paths/lineage and published run metadata were inspected. No raw label raster or pixel array for the proposed cohort was opened, and no inference was run. During historical CSV tracing, terminal output included derived aggregate label pixel counts/areas from support-matrix rows; those values were not used for membership, geometry, distance or any model-performance conclusion. Thus the audit is metadata/registry-based but should not be represented as a strict zero-exposure guarantee for every derived label statistic.",
+    "intended_metadata_only": true,
+    "strict_metadata_only_compliance": false,
+    "derived_label_aggregate_statistics_displayed": true
+  },
+  "overall_verdict": "FAIL",
+  "acceptance": "BLOCKING_ACCEPTANCE_FAILURE",
+  "cohort_status_before": "PROPOSED_FROZEN",
+  "cohort_status_after": "PROPOSED_FROZEN",
+  "promotion_to_FROZEN_CONFIRMATORY_or_CONSUMED": false,
+  "frozen_artifact_modified": false,
+  "gold_verified_count": 0,
+  "gold_prepared_annotation_packages": 15,
+  "blocking_cell_ids": {
+    "confirmed_historical_train_or_test_use": [
+      "CNA10K-R00391-C00132",
+      "CNA10K-R00413-C00121"
+    ],
+    "historical_label_support_lineage": [
+      "CNA10K-R00331-C00150",
+      "CNA10K-R00391-C00132",
+      "CNA10K-R00413-C00121"
+    ],
+    "resolved_v1_fallback_role_not_formal_reserve": [
+      "CNA10K-R00331-C00149"
+    ],
+    "historical_landed_eo_requires_correction_of_broad_wording": [
+      "CNA10K-R00331-C00150",
+      "CNA10K-R00391-C00132",
+      "CNA10K-R00413-C00121",
+      "CNA10K-R00331-C00149"
+    ]
+  },
+  "geometry_summary": {
+    "n_units": 25,
+    "n_clusters": 16,
+    "minimum_cohort_to_any_protected_polygon_km": 9.769628,
+    "minimum_intercluster_polygon_distance_km": 10.172755,
+    "protected_buffer_threshold_km": 2.0,
+    "per_protected_set": {
+      "dev_queue_227": {
+        "n": 227,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 9.769628,
+        "nearest_cohort_cell": "CNA10K-R00271-C00139",
+        "nearest_protected_cell": "CNA10K-R00269-C00138"
+      },
+      "consumed_stage_d_eval_26": {
+        "n": 26,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 10.259076,
+        "nearest_cohort_cell": "CNA10K-R00331-C00149",
+        "nearest_protected_cell": "CNA10K-R00332-C00147"
+      },
+      "exploratory_holdout_16": {
+        "n": 16,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 10.054842,
+        "nearest_cohort_cell": "CNA10K-R00323-C00162",
+        "nearest_protected_cell": "CNA10K-R00324-C00160"
+      },
+      "p2_val_1": {
+        "n": 1,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 74.362477,
+        "nearest_cohort_cell": "CNA10K-R00337-C00160",
+        "nearest_protected_cell": "CNA10K-R00344-C00157"
+      },
+      "sealed_reserve_24_metadata_only": {
+        "n": 24,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 11.02588,
+        "nearest_cohort_cell": "CNA10K-R00410-C00151",
+        "nearest_protected_cell": "CNA10K-R00409-C00153"
+      },
+      "gold_candidate_pool_30": {
+        "n": 30,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 10.219366,
+        "nearest_cohort_cell": "CNA10K-R00331-C00150",
+        "nearest_protected_cell": "CNA10K-R00330-C00152"
+      },
+      "gold_promoted_15": {
+        "n": 15,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 10.219366,
+        "nearest_cohort_cell": "CNA10K-R00331-C00150",
+        "nearest_protected_cell": "CNA10K-R00330-C00152"
+      },
+      "p1_dev_training_24": {
+        "n": 24,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 9.881213,
+        "nearest_cohort_cell": "CNA10K-R00296-C00149",
+        "nearest_protected_cell": "CNA10K-R00295-C00151"
+      },
+      "p2_dev_validation_2": {
+        "n": 2,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 74.362477,
+        "nearest_cohort_cell": "CNA10K-R00337-C00160",
+        "nearest_protected_cell": "CNA10K-R00344-C00157"
+      },
+      "p3_previously_evaluated_3": {
+        "n": 3,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 42.428683,
+        "nearest_cohort_cell": "CNA10K-R00337-C00160",
+        "nearest_protected_cell": "CNA10K-R00341-C00157"
+      },
+      "a1_removed_reserve_geography_2": {
+        "n": 2,
+        "id_overlap": 0,
+        "min_polygon_distance_km": 63.525486,
+        "nearest_cohort_cell": "CNA10K-R00217-C00054",
+        "nearest_protected_cell": "CNA10K-R00223-C00050"
+      }
+    }
+  },
+  "gold_summary": {
+    "verified": 0,
+    "packages": 15,
+    "progress_status_counts": {
+      "CANDIDATE_PENDING_EXPERT_REVIEW": 12,
+      "PACKAGE_COMPLETE": 3
+    },
+    "reviewer_fields": "UNKNOWN/EMPTY",
+    "new_repository_expert_evidence_since_7809f0d": false,
+    "changed_gold_files_vs_7809f0d": [],
+    "progress_csv_sha256": "6879823bb0486d6f30e19386df2451b6e472e4fd257eb7363523857951d9530d",
+    "package_paths": [
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-2_ShandouBay.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-3_Dongtou.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-8_Chenghai.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-9_YueqingBay.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-10_Xiangshui.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-14_ZhelinBay.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-15_Jiaojiang.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-16_Guanhe.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-20_QidongZhangxi.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-23_MeizhouBay.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-24_CixiHangzhouBay.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-25_Lanshan.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-26_YaluEstuary.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-29_XinghuaBay.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-30_Haining.json"
+    ]
+  },
+  "historical_model_use_evidence": {
+    "completed_result_count": 24,
+    "train_cell": "CNA10K-R00391-C00132",
+    "test_cell": "CNA10K-R00413-C00121",
+    "result_files": [
+      "benchmarks/spartinashift/silver_v0_1/results/C2/deeplabv3plus_s2_seed17.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/deeplabv3plus_s2_seed2026.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/deeplabv3plus_s2_seed42.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/rf_pixel_s2_seed17.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/rf_pixel_s2_seed2026.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/rf_pixel_s2_seed42.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/segformer_b0_s2_seed17.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/segformer_b0_s2_seed2026.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/segformer_b0_s2_seed42.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/unet_s2_seed17.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/unet_s2_seed2026.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C2/unet_s2_seed42.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/deeplabv3plus_s2_s1_seed17.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/deeplabv3plus_s2_s1_seed2026.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/deeplabv3plus_s2_s1_seed42.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/rf_pixel_s2_s1_seed17.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/rf_pixel_s2_s1_seed2026.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/rf_pixel_s2_s1_seed42.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/segformer_b0_s2_s1_seed17.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/segformer_b0_s2_s1_seed2026.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/segformer_b0_s2_s1_seed42.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/unet_s2_s1_seed17.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/unet_s2_s1_seed2026.json",
+      "benchmarks/spartinashift/silver_v0_1/results/C5/unet_s2_s1_seed42.json"
+    ]
+  },
+  "assertion_summary": {
+    "total": 27,
+    "PASS": 22,
+    "FAIL": 3,
+    "BLOCKED": 2,
+    "existing_verifier_checks": 58
+  },
+  "assertions": [
+    {
+      "id": "SAFE_VERIFIER_REVIEW",
+      "status": "PASS",
+      "title": "Verifier reviewed before execution",
+      "detail": "No raster-open, label-array, inference, model or GPU code path is present; it reads pinned CSV/JSON/TXT metadata and V2 WKT geometries only.",
+      "evidence": [
+        "scripts/benchmarks/spartinashift/verify_phase8_confirmation_cohort.py"
+      ]
+    },
+    {
+      "id": "VERIFIER_58_REPRODUCED",
+      "status": "PASS",
+      "title": "Existing verifier reproduced",
+      "detail": "Command exited 0 with 58/58 checks PASS and 0 FAIL: A=14, B=16, C=14, D=2, E=5, F=5, G=2. Reported minimum cohort-to-protected separation 9.770 km.",
+      "evidence": "PYTHONPATH=src /data/yingda/software/miniconda3/envs/spartina-earth/bin/python3.11 scripts/benchmarks/spartinashift/verify_phase8_confirmation_cohort.py"
+    },
+    {
+      "id": "ARTIFACT_FREEZE_INTEGRITY",
+      "status": "PASS",
+      "title": "Artifact hash and freeze status unchanged",
+      "detail": "sha256=2c2e22b8af331c4447e82d5f86ab69cb6a7a9e93059ea0886a5d56000fc38c5d; status=PROPOSED_FROZEN (final freeze at protocol commit; labels never read; no inference permitted); expected pinned hash=2c2e22b8af331c4447e82d5f86ab69cb6a7a9e93059ea0886a5d56000fc38c5d.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_PROPOSED.json",
+        "scripts/benchmarks/spartinashift/verify_phase8_confirmation_cohort.py"
+      ]
+    },
+    {
+      "id": "COHORT_COUNT_AND_MEMBERS",
+      "status": "PASS",
+      "title": "25 unique units / 16 clusters",
+      "detail": "n_units=25, n_clusters=16; seed=20261209; byte-equal re-derivation passed.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_PROPOSED.json"
+      ]
+    },
+    {
+      "id": "PROTECTED_SET_ID_DISJOINTNESS",
+      "status": "PASS",
+      "title": "Zero ID overlap with 10 protected collections",
+      "detail": "dev227, consumed stage_d_eval26, holdout16, val1, Reserve24 metadata IDs, GOLD pool30/promoted15, P1/P2/P3 and A1 removed2 all have zero overlap.",
+      "evidence": {
+        "dev_queue_227": {
+          "n": 227,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 9.769628,
+          "nearest_cohort_cell": "CNA10K-R00271-C00139",
+          "nearest_protected_cell": "CNA10K-R00269-C00138"
+        },
+        "consumed_stage_d_eval_26": {
+          "n": 26,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 10.259076,
+          "nearest_cohort_cell": "CNA10K-R00331-C00149",
+          "nearest_protected_cell": "CNA10K-R00332-C00147"
+        },
+        "exploratory_holdout_16": {
+          "n": 16,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 10.054842,
+          "nearest_cohort_cell": "CNA10K-R00323-C00162",
+          "nearest_protected_cell": "CNA10K-R00324-C00160"
+        },
+        "p2_val_1": {
+          "n": 1,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 74.362477,
+          "nearest_cohort_cell": "CNA10K-R00337-C00160",
+          "nearest_protected_cell": "CNA10K-R00344-C00157"
+        },
+        "sealed_reserve_24_metadata_only": {
+          "n": 24,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 11.02588,
+          "nearest_cohort_cell": "CNA10K-R00410-C00151",
+          "nearest_protected_cell": "CNA10K-R00409-C00153"
+        },
+        "gold_candidate_pool_30": {
+          "n": 30,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 10.219366,
+          "nearest_cohort_cell": "CNA10K-R00331-C00150",
+          "nearest_protected_cell": "CNA10K-R00330-C00152"
+        },
+        "gold_promoted_15": {
+          "n": 15,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 10.219366,
+          "nearest_cohort_cell": "CNA10K-R00331-C00150",
+          "nearest_protected_cell": "CNA10K-R00330-C00152"
+        },
+        "p1_dev_training_24": {
+          "n": 24,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 9.881213,
+          "nearest_cohort_cell": "CNA10K-R00296-C00149",
+          "nearest_protected_cell": "CNA10K-R00295-C00151"
+        },
+        "p2_dev_validation_2": {
+          "n": 2,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 74.362477,
+          "nearest_cohort_cell": "CNA10K-R00337-C00160",
+          "nearest_protected_cell": "CNA10K-R00344-C00157"
+        },
+        "p3_previously_evaluated_3": {
+          "n": 3,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 42.428683,
+          "nearest_cohort_cell": "CNA10K-R00337-C00160",
+          "nearest_protected_cell": "CNA10K-R00341-C00157"
+        },
+        "a1_removed_reserve_geography_2": {
+          "n": 2,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 63.525486,
+          "nearest_cohort_cell": "CNA10K-R00217-C00054",
+          "nearest_protected_cell": "CNA10K-R00223-C00050"
+        }
+      }
+    },
+    {
+      "id": "CONSUMED_26_UNTouched",
+      "status": "PASS",
+      "title": "Consumed 26-unit cohort not read beyond ledger/results",
+      "detail": "No cohort ID intersects the 26 consumed units or appears in the allowed published consumption results/label-access audit. Their labels were not opened in this verification.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_COHORT_CONSUMPTION_LEDGER.json",
+        "work/experiments_phase3/phase6_confirmatory_eval/RESULTS.json",
+        "work/experiments_phase3/phase6_confirmatory_eval/LABEL_ACCESS_AUDIT.json"
+      ]
+    },
+    {
+      "id": "PHASE7_PHASE8_ACTUAL_DEV_SCOPE",
+      "status": "PASS",
+      "title": "Phase VII/VIII training and evaluation records stay on dev/holdout surfaces",
+      "detail": "All 208 configs (25 Phase VII, 71 scaling, 67 geographic, 15 native, 15 SAR, 15 temporal) reference the same 227-unit queue checksum e6e336f6…; no cohort ID occurs in the scanned Phase VII/VIII configs/logs/results. Geographic transfer evaluation is explicitly dev-queue-only.",
+      "evidence": [
+        "work/experiments_phase3/phase7_runs",
+        "work/experiments_phase3/phase8_runs",
+        "scripts/benchmarks/spartinashift/run_phase8_geographic_generalization.py"
+      ]
+    },
+    {
+      "id": "RESERVE_METADATA_ONLY",
+      "status": "PASS",
+      "title": "Sealed Reserve handled as cell IDs only",
+      "detail": "The 24 IDs were used for membership and V2 polygon distance only; no Reserve label raster or label content was accessed.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/BENCHMARK_V1_RESERVE_CELLS.txt"
+      ]
+    },
+    {
+      "id": "GOLD_SPATIAL_DISJOINTNESS",
+      "status": "PASS",
+      "title": "No overlap with GOLD candidates or promoted sites",
+      "detail": "Zero ID overlap and >10 km polygon separation from both the 30-candidate pool and 15 promoted sites.",
+      "evidence": [
+        "datasets/spartinaset/SPARTINASET_POOL_MANIFEST_V2.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_ANNOTATION_PROGRESS.csv"
+      ]
+    },
+    {
+      "id": "PROTECTED_GEOMETRY_MIN_DISTANCE",
+      "status": "PASS",
+      "title": "Every unit >2 km from every protected polygon",
+      "detail": "Independent EPSG:3857 polygon recomputation: global minimum 9.769628 km for CNA10K-R00271-C00139 versus CNA10K-R00269-C00138; no <=2 km buffer conflict.",
+      "evidence": {
+        "dev_queue_227": {
+          "n": 227,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 9.769628,
+          "nearest_cohort_cell": "CNA10K-R00271-C00139",
+          "nearest_protected_cell": "CNA10K-R00269-C00138"
+        },
+        "consumed_stage_d_eval_26": {
+          "n": 26,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 10.259076,
+          "nearest_cohort_cell": "CNA10K-R00331-C00149",
+          "nearest_protected_cell": "CNA10K-R00332-C00147"
+        },
+        "exploratory_holdout_16": {
+          "n": 16,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 10.054842,
+          "nearest_cohort_cell": "CNA10K-R00323-C00162",
+          "nearest_protected_cell": "CNA10K-R00324-C00160"
+        },
+        "p2_val_1": {
+          "n": 1,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 74.362477,
+          "nearest_cohort_cell": "CNA10K-R00337-C00160",
+          "nearest_protected_cell": "CNA10K-R00344-C00157"
+        },
+        "sealed_reserve_24_metadata_only": {
+          "n": 24,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 11.02588,
+          "nearest_cohort_cell": "CNA10K-R00410-C00151",
+          "nearest_protected_cell": "CNA10K-R00409-C00153"
+        },
+        "gold_candidate_pool_30": {
+          "n": 30,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 10.219366,
+          "nearest_cohort_cell": "CNA10K-R00331-C00150",
+          "nearest_protected_cell": "CNA10K-R00330-C00152"
+        },
+        "gold_promoted_15": {
+          "n": 15,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 10.219366,
+          "nearest_cohort_cell": "CNA10K-R00331-C00150",
+          "nearest_protected_cell": "CNA10K-R00330-C00152"
+        },
+        "p1_dev_training_24": {
+          "n": 24,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 9.881213,
+          "nearest_cohort_cell": "CNA10K-R00296-C00149",
+          "nearest_protected_cell": "CNA10K-R00295-C00151"
+        },
+        "p2_dev_validation_2": {
+          "n": 2,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 74.362477,
+          "nearest_cohort_cell": "CNA10K-R00337-C00160",
+          "nearest_protected_cell": "CNA10K-R00344-C00157"
+        },
+        "p3_previously_evaluated_3": {
+          "n": 3,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 42.428683,
+          "nearest_cohort_cell": "CNA10K-R00337-C00160",
+          "nearest_protected_cell": "CNA10K-R00341-C00157"
+        },
+        "a1_removed_reserve_geography_2": {
+          "n": 2,
+          "id_overlap": 0,
+          "min_polygon_distance_km": 63.525486,
+          "nearest_cohort_cell": "CNA10K-R00217-C00054",
+          "nearest_protected_cell": "CNA10K-R00223-C00050"
+        }
+      }
+    },
+    {
+      "id": "CLUSTER_STRUCTURE",
+      "status": "PASS",
+      "title": "Capped, non-overlapping cluster membership",
+      "detail": "16 clusters, at most 2 chosen units per cluster, no chosen unit assigned to multiple clusters; tertiles 8/9/8 and cuts 0.0315/0.2937 reproduce.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_PROPOSED.json"
+      ]
+    },
+    {
+      "id": "INTERCLUSTER_MIN_DISTANCE",
+      "status": "PASS",
+      "title": "Minimum selected-cluster polygon separation >2 km",
+      "detail": "Minimum pairwise distance between the 16 selected cluster footprints = 10.172755 km, clusters CNA10K-R00334-C00163 and CNA10K-R00337-C00160; next smallest = 32.242791 km.",
+      "evidence": {
+        "min_km": 10.172755,
+        "cluster_a": "CNA10K-R00334-C00163",
+        "cluster_b": "CNA10K-R00337-C00160"
+      }
+    },
+    {
+      "id": "GEOGRAPHIC_SPREAD",
+      "status": "PASS",
+      "title": "Recorded geographic composition reproduced",
+      "detail": "Zhejiang15/Shandong4/Fujian3/Guangdong3; EAST_CHINA_SEA18/BOHAI_YELLOW_SEA4/SOUTH_CHINA_SEA3/YELLOW_SEA0. Lon 110.167499–122.448369, lat 20.880609–37.864104; maximum pairwise centroid great-circle distance 2158.164795 km. This is descriptive; protocol coverage caveats remain.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_PROPOSED.json"
+      ]
+    },
+    {
+      "id": "P6_PRETRAIN_GUARD",
+      "status": "PASS",
+      "title": "P6 membership identified; future exclusion remains mandatory",
+      "detail": "25/25 are P6_UNLABELED_PRETRAIN_POOL members. No actual V7 self-supervised pretraining run consuming them was found. Before any future pretraining, all 25 and conservatively all 44 eligible cluster cells must be removed and the removal verified.",
+      "evidence": [
+        "datasets/spartinaset/SPARTINASET_POOL_MANIFEST_V2.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/V7_INDEPENDENT_CONFIRMATION_COHORT_PROTOCOL.md"
+      ]
+    },
+    {
+      "id": "LEGACY_SILVER_V01_MODEL_USE",
+      "status": "FAIL",
+      "title": "BLOCKING: two units have historical train/test use",
+      "detail": "CNA10K-R00391-C00132 appears as train and CNA10K-R00413-C00121 as test in 24 COMPLETED C2/C5 result records. This contradicts the never-trained/evaluated/inferred acceptance condition and protocol F2, even though the use predates Phase VII and is not in the 227-unit Phase VII/VIII queue.",
+      "evidence": [
+        "benchmarks/spartinashift/silver_v0_1/splits_v0_1.json",
+        "benchmarks/spartinashift/silver_v0_1/SPARTINASHIFT_SILVER_V0_1_PROTOCOL.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/deeplabv3plus_s2_seed17.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/deeplabv3plus_s2_seed2026.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/deeplabv3plus_s2_seed42.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/rf_pixel_s2_seed17.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/rf_pixel_s2_seed2026.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/rf_pixel_s2_seed42.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/segformer_b0_s2_seed17.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/segformer_b0_s2_seed2026.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/segformer_b0_s2_seed42.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/unet_s2_seed17.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/unet_s2_seed2026.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C2/unet_s2_seed42.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/deeplabv3plus_s2_s1_seed17.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/deeplabv3plus_s2_s1_seed2026.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/deeplabv3plus_s2_s1_seed42.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/rf_pixel_s2_s1_seed17.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/rf_pixel_s2_s1_seed2026.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/rf_pixel_s2_s1_seed42.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/segformer_b0_s2_s1_seed17.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/segformer_b0_s2_s1_seed2026.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/segformer_b0_s2_s1_seed42.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/unet_s2_s1_seed17.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/unet_s2_s1_seed2026.json",
+        "benchmarks/spartinashift/silver_v0_1/results/C5/unet_s2_s1_seed42.json"
+      ],
+      "cell_ids": [
+        "CNA10K-R00391-C00132",
+        "CNA10K-R00413-C00121"
+      ]
+    },
+    {
+      "id": "PILOT19_LABEL_DERIVATION_AND_ACCESS",
+      "status": "FAIL",
+      "title": "BLOCKING: three units have historical label-support lineage",
+      "detail": "CNA10K-R00331-C00150, CNA10K-R00391-C00132 and CNA10K-R00413-C00121 have rows and output fraction-TIF lineage in the pilot19 label-support manifest generated by the label adapter. This defeats the broad claim that these exact cells had never had labels read/derived. No label raster or pixel array was opened by this final verification.",
+      "evidence": [
+        "datasets/manifests/national_pilot19_label_supports_v1.csv",
+        "datasets/manifests/national_pilot19_label_supports_v1.json",
+        "scripts/data/national/build_pilot_label_supports_v1.py"
+      ],
+      "cell_ids": [
+        "CNA10K-R00331-C00150",
+        "CNA10K-R00391-C00132",
+        "CNA10K-R00413-C00121"
+      ]
+    },
+    {
+      "id": "V1_RESERVE_FALLBACK_ROLE_EXPLAINED",
+      "status": "PASS",
+      "title": "V1 reserve_sealed string is a non-panel fallback, not formal Reserve membership",
+      "detail": "CNA10K-R00331-C00149 was one of the additional v0.2.1 repair cells outside the V1 53-cell panel. build_roles() derives the 29 dev cells by subtracting the formal 24 Reserve members from that panel; freeze_v1_dataset.py uses role_of.get(cell_id, 'reserve_sealed') for every unassigned product, including extra repair cells, and consequently skips label reads for that fallback. It is absent from formal Reserve membership and V1 train/validation/test lists; no model-use evidence for it was found in the scanned records. The misleading generic role label remains a documentation caveat, not proof of Reserve membership or model evaluation.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/BENCHMARK_V1_SUPPORT_MATRIX.csv",
+        "benchmarks/spartinashift/v1_benchmark/BENCHMARK_V1_SPLIT_MANIFEST.json",
+        "benchmarks/spartinashift/v1_benchmark/BENCHMARK_V1_RESERVE_CELLS.txt",
+        "benchmarks/spartinashift/v1_benchmark/freeze_v1_dataset.py"
+      ],
+      "cell_ids": [
+        "CNA10K-R00331-C00149"
+      ]
+    },
+    {
+      "id": "HISTORICAL_LANDED_EO_STATEMENT",
+      "status": "FAIL",
+      "title": "Broad no-landed-EO wording is incomplete",
+      "detail": "At least four cohort cells have historical landed/readable EO records: CNA10K-R00331-C00150, CNA10K-R00391-C00132, CNA10K-R00413-C00121 (pilot19), and CNA10K-R00331-C00149 (v0.2.1 repair/V1 EO readability). This does not prove Phase VII/VIII inference, and it remains true that this protocol itself ordered no new acquisition; but the unqualified statement that no eligible cell has landed EO is not supported.",
+      "evidence": [
+        "datasets/manifests/national_pilot19_pixel_export_v2.csv",
+        "work/national/pilot19/qa/pilot_qa_v2_full.json",
+        "benchmarks/spartinashift/v1_benchmark/BENCHMARK_V1_SUPPORT_MATRIX.csv",
+        "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_PROPOSED.json"
+      ],
+      "cell_ids": [
+        "CNA10K-R00331-C00150",
+        "CNA10K-R00391-C00132",
+        "CNA10K-R00413-C00121",
+        "CNA10K-R00331-C00149"
+      ]
+    },
+    {
+      "id": "OTHER_LEGACY_PANEL_REFERENCES",
+      "status": "PASS",
+      "title": "Other legacy references resolved as non-model-use in available records",
+      "detail": "CNA10K-R00301-C00153 and CNA10K-R00323-C00162 occur in v0.2 panel flag-only/feature records; no train/val/test or completed inference result for them was found. Fourteen cells occur in the old acquisition shortlist, which is planning metadata rather than proof of landing or model use.",
+      "evidence": [
+        "benchmarks/spartinashift/v0_2/SPARTINASHIFT_V0_2_CELL_PANEL.json",
+        "datasets/spartinaset/SPARTINASET_ACQUISITION_MANIFEST.json"
+      ]
+    },
+    {
+      "id": "PHASE78_STATIC_LABEL_PATH_AUDIT",
+      "status": "PASS",
+      "title": "No Phase VII/VIII cohort-targeted label-open path found",
+      "detail": "Static inspection of Phase VII/VIII training/scaling/geo/native/SAR/temporal scripts shows dev-queue/holdout label dispatch, stage_d_eval and Reserve guards, and an explicit metadata-only proposed-cohort ID guard in the geographic runner. This does not erase the older pilot19/v0.1 lineage above.",
+      "evidence": [
+        "scripts/benchmarks/spartinashift/run_phase7_v7_prototype.py",
+        "scripts/benchmarks/spartinashift/run_phase8_v7_scaling.py",
+        "scripts/benchmarks/spartinashift/run_phase8_geographic_generalization.py",
+        "scripts/benchmarks/spartinashift/run_phase8_native_resolution.py",
+        "scripts/benchmarks/spartinashift/run_phase8_temporal_modality.py",
+        "scripts/benchmarks/spartinashift/run_phase8_sar_information_ablation.py"
+      ]
+    },
+    {
+      "id": "GOLD_VERIFIED_COUNT",
+      "status": "PASS",
+      "title": "GOLD remains 0",
+      "detail": "All 15 promotion-queue rows have gold_verified=FALSE; all 15 package JSON statuses are CANDIDATE_NOT_GOLD; no USABLE_FOR_VALIDATION review row exists. GOLD_INDEPENDENCE_AUDIT and GOLD_AUDIT_SUMMARY concern geometry/spatial conflicts, not expert labels.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_ANNOTATION_PROGRESS.csv",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_REVIEW_STATUS.csv",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_AUDIT_SUMMARY.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_INDEPENDENCE_AUDIT.json"
+      ]
+    },
+    {
+      "id": "GOLD_15_PACKAGES",
+      "status": "PASS",
+      "title": "All 15 prepared annotation packages exist",
+      "detail": "CSV package-status counts: {'CANDIDATE_PENDING_EXPERT_REVIEW': 12, 'PACKAGE_COMPLETE': 3}; all 15 referenced JSON files exist and parse. The three PACKAGE_COMPLETE rows denote documentation checklist completeness, not GOLD verification.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-2_ShandouBay.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-3_Dongtou.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-8_Chenghai.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-9_YueqingBay.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-10_Xiangshui.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-14_ZhelinBay.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-15_Jiaojiang.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-16_Guanhe.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-20_QidongZhangxi.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-23_MeizhouBay.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-24_CixiHangzhouBay.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-25_Lanshan.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-26_YaluEstuary.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-29_XinghuaBay.json",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-30_Haining.json"
+      ]
+    },
+    {
+      "id": "GOLD_REVIEWERS_UNKNOWN",
+      "status": "PASS",
+      "title": "No reviewer identity, agreement or approval fabricated",
+      "detail": "All package reviewer_fields annotator_a/annotator_b/adjudicator are UNKNOWN (no human reviewer engaged), annotation_date and agreement UNKNOWN; all progress-CSV reviewer/agreement fields are empty.",
+      "evidence": [
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-2_ShandouBay.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-3_Dongtou.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-8_Chenghai.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-9_YueqingBay.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-10_Xiangshui.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-14_ZhelinBay.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-15_Jiaojiang.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-16_Guanhe.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-20_QidongZhangxi.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-23_MeizhouBay.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-24_CixiHangzhouBay.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-25_Lanshan.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-26_YaluEstuary.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-29_XinghuaBay.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        },
+        {
+          "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VI_ANNOTATION_PACKAGES/GOLD_PKG_N2-30_Haining.json",
+          "exists": true,
+          "status": "CANDIDATE_NOT_GOLD",
+          "reviewer_fields": {
+            "annotator_a": "UNKNOWN (no human reviewer engaged)",
+            "annotator_b": "UNKNOWN (no human reviewer engaged)",
+            "adjudicator": "UNKNOWN (no human reviewer engaged)",
+            "annotation_date": "UNKNOWN",
+            "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+            "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GOLD_NO_NEW_EXPERT_EVIDENCE_SINCE_7809F0D",
+      "status": "PASS",
+      "title": "No new repository GOLD review/evidence found",
+      "detail": "`git diff 7809f0d -- \"*GOLD*\"` is empty, no untracked GOLD files are present, and no GOLD_PHASE_VII_ANNOTATION_PACKAGES or GOLD_PHASE_VIII* additions exist after 7809f0d. Latest GOLD Phase VIII document mtime predates the 7809f0d commit. This proves absence in repository evidence, not absence of off-repository expert activity.",
+      "evidence": [
+        "GOLD_PHASE_VIII_PROGRESS.md",
+        "GOLD_REVIEW_STATUS.csv",
+        "GOLD_EVIDENCE_REGISTRY.csv",
+        "GOLD_ANNOTATION_PROGRESS.csv"
+      ]
+    },
+    {
+      "id": "GOLD_TRACKED_FILES_LEFT_UNCHANGED",
+      "status": "PASS",
+      "title": "No GOLD history or CSV correction was needed",
+      "detail": "GOLD_ANNOTATION_PROGRESS.csv sha256=6879823bb0486d6f30e19386df2451b6e472e4fd257eb7363523857951d9530d; count remains 15 and verified count 0. GOLD_PHASE_VIII_PROGRESS.md and the CSV were deliberately not modified.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_ANNOTATION_PROGRESS.csv",
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VIII_PROGRESS.md"
+      ]
+    },
+    {
+      "id": "VERIFICATION_HANDLING_DEVIATION",
+      "status": "BLOCKED",
+      "title": "Strict no-label-information handling was not perfectly maintained during historical tracing",
+      "detail": "While resolving legacy lineage, terminal excerpts from silver_v0_1/support_matrix_v0_1.csv and pilot19 label-support manifests included derived aggregate pixel counts/areas. No raw label raster or array was opened and no such value influenced membership, geometry, distances, historical-use classification or any model metric. Nevertheless these are label-derived aggregates for proposed-cohort cells, so the delegated metadata-only/no-label-read constraint was not followed perfectly. This process deviation is disclosed rather than misreported as zero exposure; the blocking historical-use verdict rests independently on split memberships, COMPLETED run records and label-support file lineage.",
+      "evidence": [
+        "benchmarks/spartinashift/silver_v0_1/support_matrix_v0_1.csv",
+        "datasets/manifests/national_pilot19_label_supports_v1.csv"
+      ]
+    },
+    {
+      "id": "REVIEWER_READINESS_UNRELATED_GATE",
+      "status": "BLOCKED",
+      "title": "Human-review readiness remains open independently of geometry",
+      "detail": "Imagery/species-rule/licensing/dual annotation/named reviewers remain unresolved; this alone prevents promotion even if geometry had passed.",
+      "evidence": [
+        "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_VIII_PROGRESS.md"
+      ]
+    }
+  ],
+  "limits": [
+    "The negative historical-use conclusion for the other cells is bounded by tracked files plus scanned work metadata/logs and static code inspection; unlogged manual access, external copies or non-text artifacts cannot be mathematically excluded.",
+    "The 58-check verifier is not a complete historical legacy-usage audit: its protected universe omits silver v0.1 train/test cells and pilot19 label lineage.",
+    "No frozen membership, hash, protocol history or protected label was altered. Remediation requires governance action outside this read-only verification task; silent substitution is prohibited."
+  ],
+  "existing_verifier_run": {
+    "command": "PYTHONPATH=src /data/yingda/software/miniconda3/envs/spartina-earth/bin/python3.11 scripts/benchmarks/spartinashift/verify_phase8_confirmation_cohort.py",
+    "exit_code": 0,
+    "pass": 58,
+    "fail": 0,
+    "minimum_separation_reported_km": 9.77,
+    "checks": [
+      {
+        "status": "PASS",
+        "check": "A1 artifact sha256 pinned",
+        "detail": "expected 2c2e22b8af331c44..., got 2c2e22b8af331c44..."
+      },
+      {
+        "status": "PASS",
+        "check": "A2 artifact status PROPOSED_FROZEN",
+        "detail": "PROPOSED_FROZEN (final freeze at protocol commit; labels nev"
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum SPARTINASET_CANDIDATE_REGISTRY.csv",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum SPARTINASET_REGISTRY_V2.csv",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum SPARTINASET_POOL_MANIFEST_V2.json",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum TRAINING_QUEUE_V3.json",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum holdout_freeze.json",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum SPARTINASET_REGISTRY_V3.json",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum BENCHMARK_V1_RESERVE_CELLS.txt",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum GOLD_NEW_CANDIDATE_REGISTRY.csv",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A3 input checksum GOLD_ANNOTATION_PROGRESS.csv",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A4 queue document_checksum matches artifact record",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A5 registry document_checksum matches artifact record",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "A6 holdout freeze_sha256 matches artifact record",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size dev_queue_227",
+        "detail": "n=227"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size stage_d_eval_26",
+        "detail": "n=26"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size holdout_16",
+        "detail": "n=16"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size holdout_val_1",
+        "detail": "n=1"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size p4_sealed_reserve_24",
+        "detail": "n=24"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size p5_gold_candidates_30",
+        "detail": "n=30"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size p1_dev_training_24",
+        "detail": "n=24"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size p2_dev_validation_2",
+        "detail": "n=2"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size p3_previously_evaluated_3",
+        "detail": "n=3"
+      },
+      {
+        "status": "PASS",
+        "check": "B1 protected set size a1_removed_reserve_geography_2",
+        "detail": "n=2"
+      },
+      {
+        "status": "PASS",
+        "check": "B2 15 promoted GOLD slots",
+        "detail": "N2-10,N2-14,N2-15,N2-16,N2-2,N2-20,N2-23,N2-24,N2-25,N2-26,N2-29,N2-3,N2-30,N2-8,N2-9"
+      },
+      {
+        "status": "PASS",
+        "check": "B3 promoted GOLD cells are P5 members",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "B4 artifact gold_promoted_15_cells consistent",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "B5 stage_d_eval registry role n=26",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "B6 registry roles closed set",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "B7 protected union size",
+        "detail": "n=351"
+      },
+      {
+        "status": "PASS",
+        "check": "C0 cohort size recorded",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x dev_queue_227 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x stage_d_eval_26 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x holdout_16 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x holdout_val_1 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x p4_sealed_reserve_24 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x p5_gold_candidates_30 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x p1_dev_training_24 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x p2_dev_validation_2 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x p3_previously_evaluated_3 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C1 cohort x a1_removed_reserve_geography_2 disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C2 cohort x 15 promoted GOLD cells disjoint",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C3 cohort cells present in V1 scouting registry",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "C4 cohort cells have V2 geometry",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "D1 every cohort cell > 2 km from every protected cell",
+        "detail": "min separation 9.770 km"
+      },
+      {
+        "status": "PASS",
+        "check": "D2 recorded per-unit distances match recomputation",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "E1 universe ledger reproduction",
+        "detail": "free_pos=196 dropped=152 kept=44"
+      },
+      {
+        "status": "PASS",
+        "check": "E2 eligible cluster count reproduction",
+        "detail": "n_clusters=16"
+      },
+      {
+        "status": "PASS",
+        "check": "E3 re-derived membership byte-equal to artifact",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "E4 re-derived clusters byte-equal to artifact",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "E5 tertile cuts reproduction",
+        "detail": "cuts=[0.0315, 0.2937]"
+      },
+      {
+        "status": "PASS",
+        "check": "F1 <= 2 units per ecological-site cluster",
+        "detail": "{'CNA10K-R00391-C00132': 1, 'CNA10K-R00410-C00151': 1, 'CNA10K-R00413-C00121': 2, 'CNA10K-R00271-C00139': 1, 'CNA10K-R00296-C00149': 2, 'CNA10K-R00299-C00152': 2, 'CNA10K-R00311-C00159': 2, 'CNA10K-R00323-C00162': 1, 'CNA10K-R00327-C00163': 2, 'CNA10K-R00331-C00149': 2, 'CNA10K-R00334-C00163': 2, 'CNA10K-R00335-C00150': 2, 'CNA10K-R00337-C00160': 2, 'CNA10K-R00217-C00054': 1, 'CNA10K-R00220-C00058': 1, 'CNA10K-R00236-C00089': 1}"
+      },
+      {
+        "status": "PASS",
+        "check": "F2 16 independent clusters",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "F3 segment distribution matches artifact",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "F4 province distribution matches artifact",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "F5 tertile distribution matches artifact",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "G1 P6 overlap matches artifact note expectation (25/25)",
+        "detail": ""
+      },
+      {
+        "status": "PASS",
+        "check": "G2 no cohort unit has recorded landed sensor availability (acquisition required)",
+        "detail": "all 25 = UNKNOWN_UNTIL_ACQUISITION_PLANNING"
+      }
+    ]
+  },
+  "cohort_unit_ids": [
+    "CNA10K-R00391-C00132",
+    "CNA10K-R00410-C00151",
+    "CNA10K-R00413-C00121",
+    "CNA10K-R00414-C00121",
+    "CNA10K-R00271-C00139",
+    "CNA10K-R00296-C00149",
+    "CNA10K-R00297-C00149",
+    "CNA10K-R00300-C00152",
+    "CNA10K-R00301-C00153",
+    "CNA10K-R00312-C00160",
+    "CNA10K-R00314-C00160",
+    "CNA10K-R00323-C00162",
+    "CNA10K-R00328-C00161",
+    "CNA10K-R00329-C00163",
+    "CNA10K-R00331-C00149",
+    "CNA10K-R00331-C00150",
+    "CNA10K-R00335-C00163",
+    "CNA10K-R00336-C00163",
+    "CNA10K-R00335-C00150",
+    "CNA10K-R00336-C00151",
+    "CNA10K-R00337-C00160",
+    "CNA10K-R00337-C00161",
+    "CNA10K-R00217-C00054",
+    "CNA10K-R00220-C00058",
+    "CNA10K-R00236-C00089"
+  ]
+}
