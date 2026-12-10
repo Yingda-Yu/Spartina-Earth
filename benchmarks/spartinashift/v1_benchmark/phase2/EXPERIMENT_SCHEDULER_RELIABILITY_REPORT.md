@@ -102,6 +102,41 @@ append-only ledger contains both the erroneous transition and the manual
 retry.  No scientific metric was affected: R4_s42 had produced no checkpoint
 or predictions in that attempt.
 
+## 4.1 Production hardening incidents (same day, disclosed)
+
+The first production pass exposed three additional defects that unit tests
+had not covered; all were fixed and regression-tested (11/11 still PASS):
+
+1. **Self-claim recovery race (could duplicate a just-finished job).**
+   `_recover_locked` ran BEFORE the reaping loop and considered the current
+   instance's own newly-exited children as lost claims.  Because a fast job
+   could exit between spawn and the next poll, it could be requeued and
+   launched a second time in the same pass.  Fixed by excluding
+   `claim_instance == self.instance_id` from crash recovery; own children are
+   reaped only after their exit record exists.  Regression coverage: fairness
+   test now asserts exactly 8 log lines for 8 fast jobs.
+2. **Start tick unavailable at spawn.**  Immediately after `Popen`,
+   `/proc/<pid>/stat` could not yet be read, so `pid_start_ticks` was persisted
+   as `None`.  A later restart then could not verify identity and treated a
+   live child as dead, contributing to one duplicate Zhejiang launch
+   (two training processes for `GEO_LOPO-Zhejiang_V7B_s17` across daemon
+   restarts; both completed and produced consistent-order metrics, but this
+   is exactly the duplicate-execution condition the scheduler must prevent).
+   Fixed by retrying identity capture for up to 200 ms and marking unresolved
+   claims `UNVERIFIED`; legacy/unverified claims without an exit record are
+   now BLOCKED from automatic relaunch for manual reconciliation.  The
+   append-only ledger preserves both launches and the manual actions.
+3. **Dependency deadlock.**  Few-shot jobs depended on
+   `geo:GEO_N2S/S2N_V7B/E_s42`, which exist in the authoritative matrix but
+   were filtered out of the queue because their artifacts were already
+   complete; a missing dependency id is never "succeeded", so all 24 FS jobs
+   stayed PENDING.  The adapter now materialises the four base-job records
+   and reconciles them from existing metrics without relaunching.
+
+Also confirmed: `mark_artifact_terminal` must not downgrade an actively
+running job (it now returns `ACTIVE` and skips).  No foreign workload was
+signalled at any point; GPU 0 was never used by the scheduler.
+
 ## 5. Geo few-shot pipeline bug found during reconciliation
 
 All 24 few-shot runs had failed in ~15 s with `empty training pool`.  Root

@@ -1,5 +1,82 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
+## PHASE VIII FINAL CONSOLIDATION — IN PROGRESS (last reconciled 2026-12-10T14:40Z; NOT closed)
+
+PR #22 OPEN — never merged. Branch `reboot/spartina-earth-m2-7-repair`.
+Head moves as workstream commits land; use `git log -1` for the live SHA.
+
+### Actual artifact accounting (re-derived from run dirs, not stale PROGRESS numbers)
+
+- **V7 scaling: COMPLETE.** Authoritative matrix 71 new runs + 15 REUSED
+  Phase VII k=100 = **86/86 evaluation-complete**; 0 missing/failed/quarantined;
+  all 86 IoUs rebuilt from per-product TP/FP/FN (Δ=0) and 23 prediction
+  GeoTIFF sets independently recomputed (Δ=0). Final report committed by the
+  scaling workstream; four claims (mean superiority / reduced variance /
+  data efficiency / geographic generalization) are NOT SUPPORTED by this
+  design. Headline: V7-B base-5 means k50 0.0948, k100 0.1830, k150 0.1094,
+  k200 0.1043; k100 all-10 mean 0.1564. No scaling law.
+- **Native resolution: training/eval artifacts 15/15 after R4_s42 completed**
+  (R2×5 A1, R3×5 A4, R4×5 6ch fusion). Final report regeneration pending;
+  do NOT quote mid-generation tables. R3-vs-V7A resolution-only contrast
+  (4ch/A4, matched): +0.0357 mean 30 m-comparable IoU, 5/5, exact p=0.0625;
+  smallest-patch object recall NOT improved (p=0.625) and 30 m reference
+  labels cannot validate 10 m boundaries.
+- **Geographic generalization: 70/93 matrix runs evaluation-complete at
+  14:40Z**, remaining 23 few-shot/LOPO jobs owned by the unified queue.
+  The 24 few-shot "empty training pool" failures were a real guard bug
+  (adaptation pool vs scratch pool), fixed; one k=1 smoke completed
+  end-to-end. N2S/S2N base checkpoints verified present and materialized as
+  dependency jobs. No geographic final verdict yet.
+- **Temporal/missing-modality: COMPLETE (35 runs).** V7-B missing-SAR
+  collapse 0.1830→0.0017; dropout/availability flags do not solve it; no
+  component justified for permanent V7. **T4 is no longer simply
+  DATA_BOUND**: provenance recovery found actual `system:time_start` /
+  scene-time fields in 414/414 manifests although the registry schema lacked
+  them (2055/2055 products recovered; S1−S2 offset median 2.30 d, max 6.70 d
+  dev). Irregular-interval prototypes are now feasible with 1–3 same-year
+  observations; dense/multi-year remains DATA_BOUND.
+- **SAR ablation: COMPLETE.** Spatially aligned SAR contribution directional
+  vs permuted (+0.1344, 5/5, p=0.0625) and zeroed (+0.0607, 4/1).
+- **Confirmatory evaluation: EXECuted; integrity addendum DISCLOSED.**
+  IoU 0.0819 CI [0.0097,0.1347] preserved; cohort CONSUMED_CONFIRMATORY.
+  Addendum: attempt 2 computed per-item AND pooled metrics before the
+  bootstrap KeyError; raw terminal transcripts missing, so operator exposure
+  is UNKNOWN_BOUNDED (DISCLOSURE_REQUIRED); F7 literally triggered (code
+  changed after label access before results were written); F5 whole-cohort
+  grid-equality assertion not implemented. Final numbers/checksums/CI
+  reproduce exactly; the "single clean execution" wording is withdrawn.
+- **GOLD = 0**; 15 packages preserved, reviewer fields UNKNOWN. Successor
+  cohort v1 (25 units/16 clusters) **BLOCKED**: R00391-C00132 historically
+  trained on, R00413-C00121 historically tested, plus lineage cells; it stays
+  PROPOSED_FROZEN and is preserved, not silently replaced. A versioned v2
+  built from previously unused clusters is in progress (metadata-only).
+- **Atlas VIII**: committed bf77a0e; final accepted-results update pending.
+
+### Scheduler reliability (P0)
+
+Unified lease scheduler implemented (`src/spartina/orchestration/`,
+adapter `scripts/benchmarks/spartinashift/phase8_scheduler.py`), **11/11
+recovery tests PASS**, detached `setsid` daemon, persistent queue +
+append-only ledger at `work/experiments_phase3/phase8_queue/`. GPU 0 never
+used; physical GPUs 1–3 only, ≥4096 MiB free at launch, ≤3 GPU runs, foreign
+jobs untouched. Production incidents (shell-death of first daemon, a
+self-claim recovery race, unavailable start ticks causing one duplicate ZJ
+launch, dependency deadlock) are disclosed and fixed in
+`EXPERIMENT_SCHEDULER_RELIABILITY_REPORT.md` §4.1. Live queue:
+`python scripts/benchmarks/spartinashift/phase8_scheduler.py status`.
+
+### Still open before Phase VIII can close
+
+1. Geo remaining few-shot runs + final report/mechanism analysis.
+2. Native final consolidated report after R4 incorporation + R4 artifact
+   forensic audit (attempt-1 loss statement).
+3. Modality-aware deployment decision (CPU analysis in progress).
+4. Cohort v2 verification; Atlas accepted-results update.
+5. P3: claim registry V3, V8 architecture decision, final scientific report,
+   Phase IX roadmap, final acceptance audit. No Phase IX execution starts.
+
+---
+
 ## PHASE VI — COMPLETE (2026-12-08: ALL WORKSTREAMS DONE AND PUSHED; PR #22 OPEN, NEVER MERGE)
 
 Branch `reboot/spartina-earth-m2-7-repair`, PR #22 OPEN (not merged, per Owner instruction).
