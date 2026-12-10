@@ -1,9 +1,8 @@
 # SPARTINAFM V8 ARCHITECTURE DECISION — Phase VIII
 
-**Status: DRAFT until the geographic-generalization and R4 forensic sections
-are finalized** (marked `[GEO-FINAL]` / `[R4-FINAL]`). No large-scale
-foundation-model pretraining is approved or initiated. PR #22 stays OPEN and
-unmerged. Decision date target: 2026-12-10.
+**Status: FINAL (2026-12-10).** No large-scale foundation-model pretraining
+is approved or initiated. PR #22 stays OPEN and unmerged. This decision is a
+research-direction decision, not a deployment authorization.
 
 ## 1. Decision in one paragraph
 
@@ -36,7 +35,7 @@ claim remains unvalidated until GOLD-grade 10 m labels are acquired.
 | Does native 10 m optical help? | R3 vs V7A +0.0357 IoU, 5/5, p=0.0625; <0.1 ha recall +0.0031 p=1.0 | Native optical is worth a bounded V8 prototype, but small-patch benefit is unproven |
 | Does native 10 m fusion help? | R4 vs V7B −0.0784, 0/5, p=0.0625 | Do not assume "native everything"; keep 30 m fusion expert and investigate reprojection/registration interaction |
 | Are 10 m labels valid? | nearest-lifted 30 m references only; GOLD=0; no 10 m A4 | V8 training can use weak supervision; V8 **evaluation** of boundaries/objects cannot be certified without new labels |
-| How bad is geographic transfer? | confirmed 26-unit IoU 0.0819, geography-dominated (Jiangsu 0.166; South China Sea ~0.0003); [GEO-FINAL] for LOPO/LOEO/few-shot | Geographic domain robustness, not parameter count, is the primary V8 risk; see §5 |
+| How bad is geographic transfer? | confirmed 26-unit IoU 0.0819 CI [0.0097,0.1347]; controlled folds mean 0.0680; LOPO B 0.0896 vs E 0.0494; B−E paired +0.0323 (21/30) but S2N −0.0355; threshold sweep median gain 0.0041 | Geographic domain robustness, not parameter count, is the primary V8 risk; V7-B has a modest, inconsistent transfer edge over U-Net, not a solution |
 | Can temporal dates be recovered? | yes: 2055/2055 products; S1−S2 median 2.30 d; 1–3 same-year observations feasible | A date-aware observation encoder is a permissible small V8 research branch; dense/multi-year temporal FM is not justified |
 
 ## 3. Recommended V8 architecture (decision, not implementation approval for a big matrix)
@@ -97,14 +96,18 @@ claim remains unvalidated until GOLD-grade 10 m labels are acquired.
 
 The confirmatory result establishes a large geographic gap, and the support
 stratification (Q4 performs, Q1–Q3 near zero) is consistent with positive-
-support scarcity and small-patch collapse. Candidate mechanisms — domain
-shift in phenology/tide, sensor/observation conditions, label-source
-differences, resolution, calibration — remain **hypotheses**. Correlation
-between region and any of these variables is confounded; the geographic
-report's controlled fold and covariate analyses can narrow but not prove
-causation. `[GEO-FINAL]`: insert LOPO/LOEO/N2S/S2N/few-shot effect sizes,
-per-region support and uncertainty, and the confirmed southern-failure
-covariate table here before closure.
+support scarcity and small-patch collapse. The 93-run controlled study
+reproduced the magnitude (fold mean 0.0680), showed the worst performance in
+some southern/small-support folds but also near-zero Hebei and strong
+Shandong, and found little rescue from threshold sweeps (median +0.0041) or
+few-shot adaptation (mixed; only S2N-V7B improved at k=5). Candidate
+mechanisms — domain shift in phenology/tide, sensor/observation conditions,
+label-source differences, positive support, resolution, calibration — remain
+**hypotheses**. Correlation between region and any of these variables is
+confounded; no causal mechanism claim is licensed. The next defensible step
+is a preregistered covariate/stratified analysis using recovered acquisition
+dates and per-fold support/QA metadata, followed by adaptation on independent
+units.
 
 ## 6. Confirmation-cohort constraint on V8
 
@@ -132,7 +135,28 @@ lineage rules silently.
 
 ## 8. R4 artifact provenance
 
-`[R4-FINAL]`: state whether attempt-1 checkpoints/predictions were recovered
-or lost, with hashes and attempt identities. Attempt-2 results used in this
-decision are the five metrics-complete runs (R4_s42 IoU30 0.1595; s17 0.0377;
-s2026 0.0929; s7 0.1028; s123 0.1305), not any attempt-1 number.
+All five R4 attempt-1 checkpoints/predictions were not recoverable in the
+accessible scope (LOSS_CONFIRMED_WITH_LIMITS; removal mechanism unknown);
+only scoring-crash logs survive. The five attempt-2 runs are complete and
+hash-recorded (`R4_FAILURE_AND_RECOVERY_AUDIT.md`,
+`R4_ARTIFACT_AUDIT.json`). Attempt-2 IoU30 values used here: s42 0.15953,
+s17 0.03771, s2026 0.09286, s7 0.10277, s123 0.13051. No attempt-1 number
+was merged into these results. Future matrices must pass the end-to-end
+smoke gate (training → ckpt → prediction → fusion-id resolution → eval →
+report) and eval-only recovery before launch.
+
+## 9. Direct answer: is a dual-expert architecture scientifically justified?
+
+**As a bounded, falsifiable research hypothesis: YES — but not yet as an
+accepted production architecture.** The justification is the observed
+complementarity of failure modes (native optical improved matched 4ch/A4
+IoU; 30 m fusion remains much stronger overall; missing-SAR destroys the
+fusion checkpoint while an optical model remains non-degenerate), not a
+demonstrated synergy. Current evidence does **not** show that combining
+experts beats the best single model: no matched gated-combination experiment
+has run, and confidence-based routing was not validated. Therefore V8's
+first milestone is a predeclared comparison of (i) 30 m fusion, (ii) native
+optical, and (iii) the deterministic quality-gated selection, with an
+abstention option. If the gated combination fails to beat the better single
+expert on held-out geography, the dual-expert direction should be dropped
+rather than elaborated.

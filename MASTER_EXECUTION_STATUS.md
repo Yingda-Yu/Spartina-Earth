@@ -1,6 +1,56 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE VIII FINAL CONSOLIDATION — IN PROGRESS (last reconciled 2026-12-10T14:40Z; NOT closed)
+## PHASE VIII — SCIENTIFIC WORKSTREAMS COMPLETE; FINAL ACCEPTANCE AUDIT IN PROGRESS (2026-12-10T15:15Z)
+
+PR #22 OPEN — never merged. Branch `reboot/spartina-earth-m2-7-repair`.
+Head moves as final synthesis/audit commits land; use `git log -1`.
+
+**Final deliverables:** `PHASE_VIII_FINAL_SCIENTIFIC_REPORT.md`,
+`SCIENTIFIC_CLAIM_REGISTRY_V3.csv` (67 rows),
+`SPARTINAFM_V8_ARCHITECTURE_DECISION.md` (FINAL),
+`PHASE_IX_RESEARCH_ROADMAP.md`, plus the per-workstream reports in
+`benchmarks/spartinashift/v1_benchmark/phase2/`.
+
+### Terminal scientific counts (supersede the interim section below)
+
+- **Scaling 86/86** evaluation-complete (71 new + 15 reused verified),
+  independent IoU/prediction recomputation Δ=0; no scaling/mean/variance
+  advantage established.
+- **Native 15/15** (R2/R3/R4 × 5 seeds) + reused controls; report final.
+  R3-vs-V7A +0.0357 IoU (5/5, p=0.0625) but smallest-patch recall null;
+  R4-vs-V7B −0.0784 (0/5); 10 m evaluation remains weak against 30 m labels.
+- **Geographic 93/93** evaluation-complete; transfer fold mean 0.0680,
+  B−E +0.0323 paired (21/30) but inconsistent; few-shot mixed; threshold
+  median gain 0.0041. Report final with scope/mechanism limits.
+- **Temporal/missing-modality 35 runs** complete; no component justified
+  for permanent V7; V7-B missing-SAR collapse 0.1830→0.0017; deterministic
+  QA routing/optical/abstain policy decided; learned router not validated.
+- **Temporal provenance recovered:** 2055/2055 products, actual sensing
+  times; versioned extension, frozen registries untouched.
+- **Confirmatory:** 0.0819 CI [0.0097,0.1347] preserved; addendum discloses
+  UNKNOWN_BOUNDED exposure, F7 literal trigger and F5 grid-assertion gap.
+  Cohort CONSUMED_CONFIRMATORY — never reused.
+- **GOLD=0**, 15 packages. Cohort v1 BLOCKED (historical train/test/lineage);
+  v2 only 3 units and all within v1; zero if v1-overlap prohibited. No
+  25-unit independent successor exists in the current universe.
+- **Scheduler:** 31/31 queued recovery jobs SUCCEEDED; 11/11 recovery tests
+  PASS; production incidents disclosed. **R4 attempt-1 artifacts lost
+  (accessible scope), attempt-2 5/5 hashed and accepted.**
+
+### Before Phase VIII can be declared CLOSED
+
+1. Final acceptance audit: verify all cited files exist, registry references
+   resolve, no PENDING placeholders, git tree clean of unintended changes,
+   commits pushed, PR #22 still OPEN/unmerged, no protected-set violations.
+2. Atlas accepted-results overlay (annotation/report update only; no new
+   inference) — if not completed before the audit, it is listed as a
+   documented residual P2 item rather than silently dropped.
+3. Owner decisions in the final report §15 (new geography/GOLD labels;
+   smaller cohort acceptance; bounded V8/partial-SAR prototype approval).
+
+---
+
+## PHASE VIII FINAL CONSOLIDATION — INTERIM (last reconciled 2026-12-10T14:40Z; superseded by terminal section above)
 
 PR #22 OPEN — never merged. Branch `reboot/spartina-earth-m2-7-repair`.
 Head moves as workstream commits land; use `git log -1` for the live SHA.
