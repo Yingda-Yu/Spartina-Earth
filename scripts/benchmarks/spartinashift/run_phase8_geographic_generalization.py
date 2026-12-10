@@ -710,8 +710,16 @@ def run_one(run_id: str, max_epochs: int, ft_epochs: int, ft_patience: int,
 
     train_items = items_for_units(train_units)
     eval_items = items_for_units(eval_units)
-    if not train_items:
-        raise RuntimeError(f"{run_id}: empty training pool")
+    # BUGFIX (Phase VIII final consolidation): for few-shot adaptation the
+    # scratch `train_units` pool is intentionally empty; the actual training
+    # pool is `adaptation_items` (k held-out-group units). The previous check
+    # rejected every FS run before loading, producing 24 spurious "empty
+    # training pool" failures. Check the pool that will actually be trained on.
+    effective_train_items = (adaptation_items
+                              if spec["kind"] == "fine_tune" else train_items)
+    if not effective_train_items:
+        raise RuntimeError(f"{run_id}: empty training pool "
+                           f"(kind={spec['kind']})")
     if not eval_items:
         raise RuntimeError(f"{run_id}: empty transfer-eval pool")
     prot = assert_protected_disjoint(train_items, eval_items, val_fusion,
