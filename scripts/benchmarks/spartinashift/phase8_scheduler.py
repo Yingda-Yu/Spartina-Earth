@@ -98,13 +98,29 @@ def build_jobs(include_complete: bool = False) -> list[dict]:
         })
 
     # ---- geographic generalization
-    for s in geo.build_matrix():
+    # Few-shot runs depend on N2S/S2N seed-42 base checkpoints which are in
+    # the authoritative matrix; ensure they are enqueued even if a previous
+    # build filtered them out as complete.
+    geo_specs = list(geo.build_matrix())
+    for direction in ("N2S", "S2N"):
+        for arm in ("B", "E"):
+            base_rid = f"GEO_{direction}_V7{arm}_s42"
+            if not any(s["run_id"] == base_rid for s in geo_specs):
+                geo_specs.append({"run_id": base_rid, "kind": "train",
+                                  "fold": direction, "arm": arm, "seed": 42})
+    for s in geo_specs:
         rid = s["run_id"]
         rd = geo.EXP / rid
         astate = artifact_state(rd)
-        if not include_complete and astate in ("EVAL_COMPLETE",
-                                               "METRICS_OK_NO_PREDS"):
-            continue
+        is_fs = s["kind"] == "fine_tune"
+        # Materialize dependency base jobs even if complete on disk, so the
+        # dependency reference resolves; enqueue() keeps them as PENDING and
+        # reconcile below marks them terminal without relaunching.
+        if not include_complete and not is_fs and astate in (
+                "EVAL_COMPLETE", "METRICS_OK_NO_PREDS"):
+            if rid not in ("GEO_N2S_V7B_s42", "GEO_N2S_V7E_s42",
+                           "GEO_S2N_V7B_s42", "GEO_S2N_V7E_s42"):
+                continue
         # few-shot depends on its seed-42 base fold run
         deps = []
         if s["kind"] == "fine_tune":
