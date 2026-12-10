@@ -1,0 +1,12 @@
+TMP_TM5B_s42: arm=TM5B in_ch_samples=21 in_ch_model=21 units=100 matched=98 excluded_no_s1=2 pairs=245 train_items=98 usable=98 skipped_empty=0
+eval_items=16 :: frozen 16-cell holdout, PER-CELL slot-stacked items (3 tertile slots x 6ch + 3 availability flags): 16 cells (cells without pairs: []); union availability domain (>=1 valid seasonal observation)
+ep0: loss=0.8342 best_val_iou=0.0000
+ep5: loss=0.4691 best_val_iou=0.0272
+ep10: loss=0.4617 best_val_iou=0.0177
+ep15: loss=0.3798 best_val_iou=0.0212
+ep20: loss=0.3698 best_val_iou=0.0096
+ep25: loss=0.3576 best_val_iou=0.0178
+ep30: loss=0.3381 best_val_iou=0.0201
+ep35: loss=0.3382 best_val_iou=0.0288
+ep39: loss=0.3359 best_val_iou=0.0139
+DONE TMP_TM5B_s42 thr: 0.3 holdout_iou: 0.0007448311288044176 holdout_f1: 0.0014885535365978851 wall=162.1s

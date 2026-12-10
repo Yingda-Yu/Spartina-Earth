@@ -1,0 +1,11 @@
+MS_A4pwsoft_k100_s42_20261208: units=100 items=249 usable=249 skipped_empty=0
+ep0: loss=0.9259 best_val_iou=0.0604
+ep5: loss=0.7124 best_val_iou=0.0532
+ep10: loss=0.6639 best_val_iou=0.0160
+ep15: loss=0.6123 best_val_iou=0.0021
+ep20: loss=0.5540 best_val_iou=0.0260
+ep25: loss=0.4553 best_val_iou=0.0378
+ep30: loss=0.4199 best_val_iou=0.0330
+ep35: loss=0.4099 best_val_iou=0.0520
+ep39: loss=0.3973 best_val_iou=0.0639
+DONE MS_A4pwsoft_k100_s42_20261208 val_iou: 0.06393172064755753 thr: 0.3 holdout_iou: 0.11616914824525533 holdout_f1: 0.2081568880987016 wall=160.9s

@@ -1,0 +1,131 @@
+{
+  "site_id": "GOLD-PKG-N2-2",
+  "status": "CANDIDATE_NOT_GOLD",
+  "status_note": "Candidate package stub prepared programmatically (Phase VII) from candidate-source metadata: imagery provenance, geometry, observation-date plan, documentary evidence, labeling instructions. NOT a GOLD label; awaiting expert review. Promotion requires imagery landing, dual annotation, named reviewers, adjudication and license verification (GOLD_PHASE_VI_ACQUISITION_REPORT.md sections 2.1/4; GOLD_ANNOTATION_WORKFLOW.md section 2). GOLD count remains 0.",
+  "generated_utc": "2026-12-09",
+  "generated_by": "Phase VII annotation-execution agent (repo-internal records only; nothing fabricated)",
+  "site": {
+    "slot": "N2-2",
+    "cell_id": "CNA10K-R00250-C00120",
+    "center_lon": 116.752989,
+    "center_lat": 23.367341,
+    "nearest_locality": "Shantou Bay north shore (Longhu District, Xinjin-Waisha estuary area), Shantou, Guangdong",
+    "nearest_locality_cn": "\u5e7f\u4e1c\u7701\u6c55\u5934\u5e02\u9f99\u6e56\u533a\u6cbf\u6d77\uff08\u6c55\u5934\u6e7e\u5317\u5cb8\uff09",
+    "candidate_type": "HABITAT_PRIOR_SITE",
+    "admin_class": "MAINLAND_CHINA",
+    "isolation": {
+      "dist_to_nearest_panel_footprint_m": 148628,
+      "rule_km": 4.9,
+      "verdict": "INDEPENDENT_GEOMETRY_CONFIRMED",
+      "recomputed_min_distance_km": 9.867,
+      "audit_min_dist_to_panel_km": 156.325,
+      "audit_min_dist_to_reserve_center_km": 342.918,
+      "source": "GOLD_INDEPENDENCE_AUDIT.md/.json (Phase III, recomputed)"
+    }
+  },
+  "eo_products": {
+    "planned_sensor": "sentinel2",
+    "planned_year": 2020,
+    "window": "autumn DOY 260-320 (frozen protocol)",
+    "grid": "CNA10K cell 30 m analysis grid, 10 m aggregated DOWN, never upsampled",
+    "landed_status": "NOT_LANDED (requires Owner approval; no new authorization class per GOLD_ACQUISITION_FEASIBILITY.md section 1)"
+  },
+  "label_raster_spec": {
+    "format": "GOLD_ANNOTATIONS/<slot>.geojson polygon labels -> 30 m rasterized support at freeze",
+    "classes": ["SPARTINA", "NON_SPARTINA", "UNCERTAIN", "NON_EVALUABLE"],
+    "mmu_px": 16,
+    "boundary_rule": "1-px buffer marked LOW_CONFIDENCE, not excluded",
+    "crs": "cell UTM zone (EPSG:32650 for this longitude, confirm at export)",
+    "annotated": false
+  },
+  "evidence": {
+    "evidence_class": "GOV_BULLETIN",
+    "evidence_count": 3,
+    "claim_direction": "PRESENCE",
+    "spartina_claim": "Shantou mangrove plan records Spartina (互花米草) harming mangrove ecosystems; adjacent Chenghai runs dedicated 2024 control project",
+    "strongest_source_url": "https://www.shantou.gov.cn/attachment/0/147/147049/2412112.pdf",
+    "strongest_source_year": 2024,
+    "search_date": "2026-11-30",
+    "registry_row": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_EVIDENCE_REGISTRY.csv slot N2-2",
+    "evidence_pack": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_SITE_EVIDENCE_PACKS/N2-2.md"
+  },
+  "provenance_chain": [
+    "SPARTINASET_REGISTRY_V3.json (cell grid geometry, isolation metadata)",
+    "GOLD_NEW_CANDIDATE_REGISTRY.csv (slot registration, NEW_CANDIDATE_PENDING_EVIDENCE)",
+    "GOLD_INDEPENDENCE_AUDIT.md (isolation recomputation)",
+    "GOLD_SITE_EVIDENCE_PACKS/N2-2.md (documentary evidence pack)",
+    "GOLD_REVIEW_STATUS.csv (append-only stages; SITE_REGISTERED/EVIDENCE_SEARCHED/EVIDENCE_FINAL rows exist; no annotation rows)",
+    "GOLD_PHASE_VII_ANNOTATION_PROGRESS.csv (Phase VII package-stub creation, CANDIDATE_PENDING_EXPERT_REVIEW)"
+  ],
+  "reviewer_fields": {
+    "annotator_a": "UNKNOWN (no human reviewer engaged)",
+    "annotator_b": "UNKNOWN (no human reviewer engaged)",
+    "adjudicator": "UNKNOWN (no human reviewer engaged)",
+    "annotation_date": "UNKNOWN",
+    "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+    "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+  },
+  "license_block": {
+    "documentary_source": "Shantou municipal government planning document PDF (public bulletin); government open-data redistribution terms UNKNOWN - verify per document before any redistribution",
+    "imagery_planned": "Copernicus Sentinel-2 (free/open; acknowledgement required; KNOWN-POLICY per DATA_LICENSE.md)",
+    "annotation_output": "original work of the project; label release terms decided at freeze",
+    "permission_level": "internal-only until per-source verification completes"
+  },
+  "open_questions": [
+    "Does the mangrove-plan Spartina claim (incl. Niutianyang zone) resolve to within ~20 km of the cell center at the Xinjin-Waisha estuary? (reviewer must verify)",
+    "2020-window standing Spartina cover after the documented Guangdong-wide control campaigns: PRESENCE at what residual cover? Reviewer decides on imagery, not on the historical claim.",
+    "Government bulletin redistribution/derivation terms: UNKNOWN (DATA_LICENSE.md rule 3 applies until verified)."
+  ],
+  "phase_vii_annotation_evidence_checklist": {
+    "checklist_version": "PHASE_VII_8_ELEMENT_V1 (2026-12-09)",
+    "element_1_original_imagery_reference": {
+      "imagery_source": "Copernicus Sentinel-2 L1C/L2A (free/open; planned)",
+      "planned_year": 2020,
+      "planned_window": "autumn DOY 260-320 (frozen protocol)",
+      "scene_ids": "MISSING (imagery NOT_LANDED; requires Owner approval)",
+      "acquisition_dates": "MISSING (verified from landed scene metadata only)"
+    },
+    "element_2_species_identification_evidence": {
+      "type": "Documentary GOV_BULLETIN, S. alterniflora-specific: municipal mangrove protection plan names 互花米草 (2024); adjacent district 2024 control project; provincial 8-city control context",
+      "species_scope": "Spartina alterniflora-specific (互花米草); generic saltmarsh habitat is NEVER a species label (S5 rule, GLOBAL_SPECIES_EVIDENCE_REGISTRY)",
+      "documentary_chain": "evidence block + GOLD_SITE_EVIDENCE_PACKS/N2-2.md",
+      "on_image_decision_rule": "MISSING (written S. alterniflora on-image decision rule to be pinned per campaign before annotation)"
+    },
+    "element_3_observation_date": "MISSING (to be verified from landed scene metadata; no undated evidence enters GoldSet)",
+    "element_4_spatial_geometry_and_accuracy": {
+      "geometry_format": "CNA10K grid cell_id + WGS84 center point; cell footprint = 10 km x 10 km CNA10K grid cell",
+      "center_lon": 116.752989,
+      "center_lat": 23.367341,
+      "crs_site_coords": "EPSG:4326",
+      "crs_label_export": "EPSG:32650 (UTM 50N; confirm at export)",
+      "polygon_note": "authoritative cell polygon not stored per-cell in repo for candidate cells; export from national grid definition at annotation time; label polygons to GOLD_ANNOTATIONS/N2-2.geojson",
+      "accuracy": "30 m analysis grid; MMU 16 px (~144 m2); 1-px boundary buffer LOW_CONFIDENCE; isolation rule >=4.9 km (recomputed min 9.867 km; this cell >=20.3 km to Reserve, 156.325 km to panel)"
+    },
+    "element_5_labeling_instructions": {
+      "template": "Per GOLD_ANNOTATION_WORKFLOW.md (Phase III) sections 3-4, pending campaign pinning. Classes SPARTINA / NON_SPARTINA / UNCERTAIN / NON_EVALUABLE; polygon labels, MMU 16 px (~144 m2) at 30 m analysis grid; 1-px boundary buffer marked LOW_CONFIDENCE, never excluded; UNCERTAIN/NON_EVALUABLE kept first-class (never silently 0). Annotators see ONLY dated imagery + documentary evidence pack (never model predictions, GEODATA/CMSA/CM-SSM labels, dev-split labels, Reserve data, or performance numbers). Annotator B labels independently without seeing annotator A's output. Output GOLD_ANNOTATIONS/N2-2.geojson + sha256 per file + appended GOLD_REVIEW_STATUS.csv rows.",
+      "status": "TEMPLATE_PREPARED (awaiting campaign pinning + imagery)"
+    },
+    "element_6_double_review_fields": {
+      "annotator_a": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "annotator_b": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "annotation_date_a": "",
+      "annotation_date_b": "",
+      "engagement_status": "no human reviewers engaged; identities must never be fabricated"
+    },
+    "element_7_adjudication_fields": {
+      "adjudicator": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "adjudication_date": "",
+      "adjudication_decision": "",
+      "engagement_status": "third-expert adjudicator slot reserved; identities must never be fabricated"
+    },
+    "element_8_reviewer_agreement_computation": {
+      "metric": "polygon IoU per class (annotator A vs B) + point-level class confusion; reported as a dataset statistic, never a threshold for hiding disagreement",
+      "annotator_a_output_path": "",
+      "annotator_b_output_path": "",
+      "agreement_iou_spartina": "",
+      "agreement_point_confusion": "",
+      "disagreement_route": "residual disagreements -> third-expert adjudication (dated, named adjudicator)",
+      "status": "PENDING_ANNOTATION"
+    }
+  }
+}

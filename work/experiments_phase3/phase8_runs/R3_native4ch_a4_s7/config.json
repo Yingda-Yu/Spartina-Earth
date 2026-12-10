@@ -1,0 +1,77 @@
+{
+ "run_id": "R3_native4ch_a4_s7",
+ "stage": "phase8_native_resolution",
+ "arm": "R3_native4ch_a4",
+ "arm_description": "C5 native-10m 4ch optical (S2 legs of the matched pairs) + A4 soft supervision \u2014 A4 soft maps are 30 M CONSTRUCTS (P5.p5_supervision_maps builds on the cell's 30 m analysis grid from the 9 modern 30 m supports) nearest-LIFTED to the 10 m training grid; no native 10 m A4 supervision exists",
+ "architecture": "C5_LightHybridNet",
+ "input_channels": 4,
+ "supervision": "A4_soft_pw",
+ "supervision_definition": "A4: C2_soft semantics (soft target = mean positive fraction over the 9 modern sources, geodata-1990 excluded; CM-SSM never used) with pw recomputed POOL-EXACT on the actual matched training pool so the weighted-BCE fixed point is p* = 0.5 (p5_multisource formula + infeasibility hard error; no clamp, no fallback). Loss c2_bce_soft (w = t*pw + (1-t)).",
+ "resolution": {
+  "training_grid": "product-native 10 m Sentinel-2 grid (direct reads; NO aggregation; per-cell single grid verified across all S2-bearing cells)",
+  "labels": "30 m reference (CMSA_2020_30m) NEAREST-lifted to the 10 m training grid \u2014 WEAK supervision at 10 m, NOT native ground truth (owner directive)",
+  "a4_soft_maps": "30 M CONSTRUCTS (P5.p5_supervision_maps builds on the cell's 30 m analysis grid) nearest-lifted to the 10 m training grid; no native 10 m A4 supervision exists",
+  "s1_note": null,
+  "registration_audit": null,
+  "validity_rule": "native = raw 0/1 valid band (no >=5/9 rule, which is a 30 m aggregation concept); 30 m scoring re-applies >=5/9 on the downsampled prediction aggregation"
+ },
+ "k": 100,
+ "mode": "clu",
+ "mode_meaning": "cluster_stratified_random (main matrix)",
+ "seed": 7,
+ "task_convention": "ID_S2_CMSA2020 (FHS convention)",
+ "target_source": "CMSA_2020",
+ "inputs": {
+  "training_queue": {
+   "path": "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json",
+   "sha256": "e6e336f65baecde33d37f539d0fe1ea8ba7aa9c7d0c99a2d97f5bac2a559744b",
+   "n_units": 227
+  },
+  "holdout_freeze": {
+   "path": "work/experiments_phase3/scaling_v2/holdout_freeze.json",
+   "sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d",
+   "n_cells": 16
+  },
+  "confirmatory_ledger": {
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_COHORT_CONSUMPTION_LEDGER.json",
+   "status": "CONSUMED_CONFIRMATORY",
+   "n_protected_units": 26,
+   "ledger_sha256": "c749d957b5e510ee2c20183bef362c01711c23f29843ae770a66a465c91cd49b",
+   "checked_utc": "2026-12-09T12:50:17.168399+00:00"
+  },
+  "stage_d_eval_units": "EXCLUDED (ledger-gated, asserted disjoint)",
+  "reserve_cells": "EXCLUDED (sealed; asserted disjoint)",
+  "proposed_frozen_25u_cohort": "NEVER touched by this script"
+ },
+ "selection": {
+  "function": "cluster_stratified_sample(units, k, seed) restricted to units with same-tertile 2020 S1+S2 QA-passed pairs \u2014 identical matched cohort as Phase VII V7 arms for this seed",
+  "n_units_selected": 100,
+  "n_units_matched_s1s2": 95,
+  "n_units_excluded_no_s1_pair": 5,
+  "n_observation_pairs": 234
+ },
+ "train_cohort": {
+  "n_items": 234,
+  "n_units": 95,
+  "item_kind": "native S2 legs of the SAME pairs (4ch)"
+ },
+ "validation_cohort": "3 native S2 legs of the fusion val pairs",
+ "eval_cohort": "frozen 16-cell holdout, NATIVE 10 m S2 legs of the SAME fusion pairs: 36 items",
+ "eval_flag": "exploratory (SILVER CMSA_2020 labels; frozen P2-val threshold protocol inherited; NOT the stage_d_eval confirmation cohort; Reserve sealed)",
+ "dataset_checksum": "f099fec10412158f32ad9970241541150eb35f4dee1d2b872b5424875dc45fc9",
+ "recipe": {
+  "max_epochs": 40,
+  "patience": 8,
+  "optimizer": "AdamW lr=1e-3 weight_decay=1e-4",
+  "loss": "c2_bce_soft with pool-exact pw_rec (A4)",
+  "threshold_sweep_val": "0.30-0.70 step 0.05 on the arm's NATIVE val items (NOT the eval cohort)",
+  "normalization": "train-pool-only band statistics on the NATIVE 10 m pool",
+  "balanced_sampling": "pos/neg observation pairs"
+ },
+ "code_reuse": "P7.v7_deep_train + cohort/safety logic, P5.p5_supervision_maps (30 m, lifted here), P4/PBF pair logic, PC.small_patch_metrics, B machinery \u2014 imported, NOT forked; new here: native data layer + nearest lifts + native geometry (0.01 ha/px) + 30 m downsampled scoring",
+ "git_commit": "c3e6953220ded64909907e576fb3e7bf119f6f34",
+ "git_sha": "c3e6953",
+ "generated_utc": "2026-12-09T12:50:23.612619+00:00",
+ "python": "3.11.16",
+ "r4_gate": null
+}

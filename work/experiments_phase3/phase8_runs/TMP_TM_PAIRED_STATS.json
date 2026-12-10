@@ -1,0 +1,726 @@
+{
+ "generated_utc": "2026-12-10T10:49:14.018689+00:00",
+ "endpoint": "pooled holdout IoU @frozen threshold (primary; per-seed paired; T5A/T5B on the cell-level union availability domain)",
+ "sign_test": "exact two-sided binomial sign test on non-zero paired deltas",
+ "wilcoxon_note": "exact two-sided Wilcoxon signed-rank (PBF.paired_block); attainable minimum p: 0.0625 at n=5",
+ "per_arm": {
+  "T0": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.178591,
+    "17": 0.160135,
+    "2026": 0.162094,
+    "7": 0.200581,
+    "123": 0.213845
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.183049,
+   "sd_iou": 0.023663
+  },
+  "TM1": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.046791,
+    "17": 0.175395,
+    "2026": 0.043768,
+    "7": 0.326893,
+    "123": 0.128595
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.144288,
+   "sd_iou": 0.116371
+  },
+  "TM2": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.223429,
+    "17": 0.09519,
+    "2026": 0.131017,
+    "7": 0.08702,
+    "123": 0.044428
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.116217,
+   "sd_iou": 0.067383
+  },
+  "TM5B": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.000745,
+    "17": 0.056129,
+    "2026": 0.071596,
+    "7": 0.015162,
+    "123": 0.003187
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.029364,
+   "sd_iou": 0.032427
+  },
+  "TM3_T0": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.0,
+    "17": 0.001377,
+    "2026": 0.005851,
+    "7": 0.0,
+    "123": 0.001465
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.001739,
+   "sd_iou": 0.002406
+  },
+  "TM3_T1": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.028266,
+    "17": 0.001135,
+    "2026": 0.010009,
+    "7": 0.043693,
+    "123": 0.006251
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.017871,
+   "sd_iou": 0.01769
+  },
+  "TM3_T2": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.00346,
+    "17": 0.041179,
+    "2026": 0.076497,
+    "7": 0.0,
+    "123": 0.02601
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.029429,
+   "sd_iou": 0.031247
+  },
+  "TM5A": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.069227,
+    "17": 0.114995,
+    "2026": 0.202031,
+    "7": 0.071291,
+    "123": 0.298791
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.151267,
+   "sd_iou": 0.098467
+  },
+  "T5A_LATE": {
+   "per_seed_iou_thr_frozen": {
+    "42": 0.139422,
+    "17": 0.092005,
+    "2026": 0.13396,
+    "7": 0.148514,
+    "123": 0.121956
+   },
+   "n_seeds": 5,
+   "mean_iou": 0.127171,
+   "sd_iou": 0.021883
+  }
+ },
+ "paired_comparisons": [
+  {
+   "comparison": "T1 vs T0 [stochastic SAR modality dropout p=0.3 in training; full-6ch inference] @thr_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.1318,
+    -0.015259,
+    0.118327,
+    -0.126312,
+    0.08525
+   ],
+   "mean_delta": 0.038761,
+   "dz": 0.356,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 10.0,
+    "p_exact_two_sided": 0.625
+   },
+   "n_pairs_improved": 3,
+   "n_pairs_worse": 2,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a": "T0",
+   "b": "TM1",
+   "a_mean": 0.183049,
+   "b_mean": 0.144288,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 3,
+    "n_neg": 2,
+    "p_exact_two_sided": 1.0
+   }
+  },
+  {
+   "comparison": "T2full vs T0 [availability-flag 7ch training; with-SAR inference] @thr_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.044838,
+    0.064945,
+    0.031078,
+    0.113561,
+    0.169417
+   ],
+   "mean_delta": 0.066833,
+   "dz": 0.822,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 13.0,
+    "p_exact_two_sided": 0.1875
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 1,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a": "T0",
+   "b": "TM2",
+   "a_mean": 0.183049,
+   "b_mean": 0.116217,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 4,
+    "n_neg": 1,
+    "p_exact_two_sided": 0.375
+   }
+  },
+  {
+   "comparison": "T3@T0 vs T0 [missing-SAR inference on the full-input baseline \u2014 test-time robustness] @thr_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.178591,
+    0.158758,
+    0.156243,
+    0.200581,
+    0.21238
+   ],
+   "mean_delta": 0.181311,
+   "dz": 7.28,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a": "T0",
+   "b": "TM3_T0",
+   "a_mean": 0.183049,
+   "b_mean": 0.001739,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 5,
+    "n_neg": 0,
+    "p_exact_two_sided": 0.0625
+   }
+  },
+  {
+   "comparison": "T3@T1 vs T3@T0 [does modality-dropout training improve missing-SAR inference?] @thr_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.028266,
+    -0.000242,
+    0.004158,
+    0.043693,
+    0.004785
+   ],
+   "mean_delta": 0.016132,
+   "dz": 0.848,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 14.0,
+    "p_exact_two_sided": 0.125
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 1,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a": "TM3_T1",
+   "b": "TM3_T0",
+   "a_mean": 0.017871,
+   "b_mean": 0.001739,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 4,
+    "n_neg": 1,
+    "p_exact_two_sided": 0.375
+   }
+  },
+  {
+   "comparison": "T3@T2 vs T3@T0 [does availability-flag training improve missing-SAR inference?] @thr_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.00346,
+    0.039802,
+    0.070646,
+    0.0,
+    0.024545
+   ],
+   "mean_delta": 0.02769,
+   "dz": 0.956,
+   "wilcoxon": {
+    "n": 4,
+    "w_pos": 10.0,
+    "p_exact_two_sided": 0.125
+   },
+   "n_pairs_improved": 4,
+   "n_pairs_worse": 0,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a": "TM3_T2",
+   "b": "TM3_T0",
+   "a_mean": 0.029429,
+   "b_mean": 0.001739,
+   "sign_test": {
+    "n_nonzero": 4,
+    "n_pos": 4,
+    "n_neg": 0,
+    "p_exact_two_sided": 0.125
+   }
+  },
+  {
+   "comparison": "T2full vs T3@T2 [with vs without SAR, flag-trained model] @thr_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.219969,
+    0.054011,
+    0.05452,
+    0.08702,
+    0.018418
+   ],
+   "mean_delta": 0.086788,
+   "dz": 1.108,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a": "TM2",
+   "b": "TM3_T2",
+   "a_mean": 0.116217,
+   "b_mean": 0.029429,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 5,
+    "n_neg": 0,
+    "p_exact_two_sided": 0.0625
+   }
+  },
+  {
+   "comparison": "T5B vs T5A [trained slot-stack vs inference late fusion \u2014 cell-level union-domain endpoint] @thr_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.068482,
+    -0.058866,
+    -0.130435,
+    -0.056128,
+    -0.295604
+   ],
+   "mean_delta": -0.121903,
+   "dz": -1.198,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a": "TM5B",
+   "b": "TM5A",
+   "a_mean": 0.029364,
+   "b_mean": 0.151267,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 0,
+    "n_neg": 5,
+    "p_exact_two_sided": 0.0625
+   }
+  },
+  {
+   "comparison": "T5A vs T5A_LATE [seasonal late fusion vs fixed single-season (LATE-precedence) rule \u2014 same union-domain endpoint] @thr_frozen",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.070195,
+    0.02299,
+    0.068071,
+    -0.077223,
+    0.176835
+   ],
+   "mean_delta": 0.024096,
+   "dz": 0.229,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 8.0,
+    "p_exact_two_sided": 1.0
+   },
+   "n_pairs_improved": 3,
+   "n_pairs_worse": 2,
+   "thr": "thr_frozen",
+   "n_seeds": 5,
+   "a": "TM5A",
+   "b": "T5A_LATE",
+   "a_mean": 0.151267,
+   "b_mean": 0.127171,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 3,
+    "n_neg": 2,
+    "p_exact_two_sided": 1.0
+   }
+  },
+  {
+   "comparison": "T1 vs T0 [stochastic SAR modality dropout p=0.3 in training; full-6ch inference] @thr05",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.214894,
+    -0.096632,
+    0.138347,
+    -0.101835,
+    0.104448
+   ],
+   "mean_delta": 0.051844,
+   "dz": 0.361,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 12.0,
+    "p_exact_two_sided": 0.3125
+   },
+   "n_pairs_improved": 3,
+   "n_pairs_worse": 2,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a": "T0",
+   "b": "TM1",
+   "a_mean": 0.18921,
+   "b_mean": 0.137365,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 3,
+    "n_neg": 2,
+    "p_exact_two_sided": 1.0
+   }
+  },
+  {
+   "comparison": "T2full vs T0 [availability-flag 7ch training; with-SAR inference] @thr05",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.076599,
+    0.111767,
+    0.096698,
+    0.0983,
+    0.121875
+   ],
+   "mean_delta": 0.101048,
+   "dz": 5.901,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a": "T0",
+   "b": "TM2",
+   "a_mean": 0.18921,
+   "b_mean": 0.088162,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 5,
+    "n_neg": 0,
+    "p_exact_two_sided": 0.0625
+   }
+  },
+  {
+   "comparison": "T3@T0 vs T0 [missing-SAR inference on the full-input baseline \u2014 test-time robustness] @thr05",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.222235,
+    0.124122,
+    0.175578,
+    0.244147,
+    0.144596
+   ],
+   "mean_delta": 0.182135,
+   "dz": 3.594,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a": "T0",
+   "b": "TM3_T0",
+   "a_mean": 0.18921,
+   "b_mean": 0.007075,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 5,
+    "n_neg": 0,
+    "p_exact_two_sided": 0.0625
+   }
+  },
+  {
+   "comparison": "T3@T1 vs T3@T0 [does modality-dropout training improve missing-SAR inference?] @thr05",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.006857,
+    0.121601,
+    -0.002606,
+    0.078482,
+    -0.000292
+   ],
+   "mean_delta": 0.038066,
+   "dz": 0.649,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 9.0,
+    "p_exact_two_sided": 0.8125
+   },
+   "n_pairs_improved": 2,
+   "n_pairs_worse": 3,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a": "TM3_T1",
+   "b": "TM3_T0",
+   "a_mean": 0.04514,
+   "b_mean": 0.007075,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 2,
+    "n_neg": 3,
+    "p_exact_two_sided": 1.0
+   }
+  },
+  {
+   "comparison": "T3@T2 vs T3@T0 [does availability-flag training improve missing-SAR inference?] @thr05",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.026582,
+    -0.000312,
+    -0.003157,
+    0.0,
+    0.006221
+   ],
+   "mean_delta": -0.004766,
+   "dz": -0.376,
+   "wilcoxon": {
+    "n": 4,
+    "w_pos": 3.0,
+    "p_exact_two_sided": 0.625
+   },
+   "n_pairs_improved": 1,
+   "n_pairs_worse": 3,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a": "TM3_T2",
+   "b": "TM3_T0",
+   "a_mean": 0.002308,
+   "b_mean": 0.007075,
+   "sign_test": {
+    "n_nonzero": 4,
+    "n_pos": 1,
+    "n_neg": 3,
+    "p_exact_two_sided": 0.625
+   }
+  },
+  {
+   "comparison": "T2full vs T3@T2 [with vs without SAR, flag-trained model] @thr05",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.172217,
+    0.012666,
+    0.082038,
+    0.145847,
+    0.0165
+   ],
+   "mean_delta": 0.085854,
+   "dz": 1.178,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 15.0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 5,
+   "n_pairs_worse": 0,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a": "TM2",
+   "b": "TM3_T2",
+   "a_mean": 0.088162,
+   "b_mean": 0.002308,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 5,
+    "n_neg": 0,
+    "p_exact_two_sided": 0.0625
+   }
+  },
+  {
+   "comparison": "T5B vs T5A [trained slot-stack vs inference late fusion \u2014 cell-level union-domain endpoint] @thr05",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    -0.179432,
+    -0.026684,
+    -0.075682,
+    -0.117552,
+    -0.032915
+   ],
+   "mean_delta": -0.086453,
+   "dz": -1.36,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 0,
+    "p_exact_two_sided": 0.0625
+   },
+   "n_pairs_improved": 0,
+   "n_pairs_worse": 5,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a": "TM5B",
+   "b": "TM5A",
+   "a_mean": 0.01301,
+   "b_mean": 0.099463,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 0,
+    "n_neg": 5,
+    "p_exact_two_sided": 0.0625
+   }
+  },
+  {
+   "comparison": "T5A vs T5A_LATE [seasonal late fusion vs fixed single-season (LATE-precedence) rule \u2014 same union-domain endpoint] @thr05",
+   "seeds": [
+    42,
+    17,
+    2026,
+    7,
+    123
+   ],
+   "per_seed_delta": [
+    0.015835,
+    -0.025841,
+    -0.019656,
+    -0.035267,
+    -0.106297
+   ],
+   "mean_delta": -0.034245,
+   "dz": -0.767,
+   "wilcoxon": {
+    "n": 5,
+    "w_pos": 1.0,
+    "p_exact_two_sided": 0.125
+   },
+   "n_pairs_improved": 1,
+   "n_pairs_worse": 4,
+   "thr": "thr05",
+   "n_seeds": 5,
+   "a": "TM5A",
+   "b": "T5A_LATE",
+   "a_mean": 0.099463,
+   "b_mean": 0.133708,
+   "sign_test": {
+    "n_nonzero": 5,
+    "n_pos": 1,
+    "n_neg": 4,
+    "p_exact_two_sided": 0.375
+   }
+  }
+ ]
+}

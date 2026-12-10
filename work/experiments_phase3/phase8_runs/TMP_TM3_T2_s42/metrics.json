@@ -1,0 +1,514 @@
+{
+ "run_id": "TMP_TM3_T2_s42",
+ "status": "OK",
+ "stage": "phase8_temporal_modality",
+ "arm": "TM3_T2",
+ "arm_description": "T2 missing-SAR inference (completes T2's two-condition eval): T2 checkpoint, SAR zeroed post-norm AND flag=0 at test time, no retraining, source-frozen threshold reused",
+ "architecture": "C5_LightHybridNet",
+ "input_channels_model": 7,
+ "input_domain": "fusion-missingSAR",
+ "source_run_id": "TMP_TM2_s42",
+ "source_run_git_sha": "edeec2e",
+ "source_val_thr_frozen": 0.45,
+ "seed": 42,
+ "k": 100,
+ "mode": "clu",
+ "n_train_items": 245,
+ "n_eval_items": 36,
+ "n_eval_cells": 16,
+ "eval_flag": "exploratory; missing-SAR inference only; source frozen threshold reused (no refitting)",
+ "confirmatory_ledger_gate": {
+  "status": "CONSUMED_CONFIRMATORY",
+  "n_protected_units": 26,
+  "ledger_sha256": "c749d957b5e510ee2c20183bef362c01711c23f29843ae770a66a465c91cd49b",
+  "checked_utc": "2026-12-10T10:35:00.477221+00:00"
+ },
+ "freeze_sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d",
+ "holdout": {
+  "thr_frozen": {
+   "threshold": 0.45,
+   "n_cells": 16,
+   "n_products": 36,
+   "pooled": {
+    "iou": 0.0034599938214396045,
+    "f1": 0.006896127085770581,
+    "precision": 0.00626418230048899,
+    "recall": 0.007669882016865914,
+    "tp": 392,
+    "fp": 62186,
+    "fn": 50717,
+    "mean_per_cell_iou": 0.0036426168047510496
+   }
+  },
+  "thr05": {
+   "threshold": 0.5,
+   "n_cells": 16,
+   "n_products": 36,
+   "pooled": {
+    "iou": 0.002637893053080582,
+    "f1": 0.00526190576150692,
+    "precision": 0.009239237271476313,
+    "recall": 0.003678412804007122,
+    "tp": 188,
+    "fp": 20160,
+    "fn": 50921,
+    "mean_per_cell_iou": 0.002972340575924304
+   }
+  },
+  "per_cell": [
+   {
+    "cell_id": "CNA10K-R00223-C00047",
+    "product_id": "P83_R00223-C00047_S2_2020_E+P83_R00223-C00047_S1_2020_E",
+    "tp": 0,
+    "fp": 424,
+    "fn": 62,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00223-C00047",
+    "product_id": "P83_R00223-C00047_S2_2020_L+P83_R00223-C00047_S1_2020_L",
+    "tp": 0,
+    "fp": 40,
+    "fn": 185,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00223-C00047",
+    "product_id": "P83_R00223-C00047_S2_2020_M+P83_R00223-C00047_S1_2020_M",
+    "tp": 0,
+    "fp": 82,
+    "fn": 98,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00228-C00077",
+    "product_id": "P83_R00228-C00077_S2_2020_L+P83_R00228-C00077_S1_2020_L",
+    "tp": 0,
+    "fp": 1499,
+    "fn": 73,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00228-C00077",
+    "product_id": "P83_R00228-C00077_S2_2020_M+P83_R00228-C00077_S1_2020_M",
+    "tp": 0,
+    "fp": 153,
+    "fn": 73,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00230-C00081",
+    "product_id": "P83_R00230-C00081_S2_2020_L+P83_R00230-C00081_S1_2020_L",
+    "tp": 0,
+    "fp": 1582,
+    "fn": 122,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00230-C00081",
+    "product_id": "P83_R00230-C00081_S2_2020_M+P83_R00230-C00081_S1_2020_M",
+    "tp": 0,
+    "fp": 1379,
+    "fn": 125,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00232-C00086",
+    "product_id": "P83_R00232-C00086_S2_2020_L+P83_R00232-C00086_S1_2020_L",
+    "tp": 15,
+    "fp": 4898,
+    "fn": 15,
+    "iou": 0.003043831168831169,
+    "f1": 0.00606918875177018,
+    "precision": 0.003053124363932424,
+    "recall": 0.5
+   },
+   {
+    "cell_id": "CNA10K-R00232-C00086",
+    "product_id": "P83_R00232-C00086_S2_2020_M+P83_R00232-C00086_S1_2020_M",
+    "tp": 0,
+    "fp": 1249,
+    "fn": 2,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00232-C00087",
+    "product_id": "P83_R00232-C00087_S2_2020_L+P83_R00232-C00087_S1_2020_L",
+    "tp": 0,
+    "fp": 3104,
+    "fn": 281,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00232-C00087",
+    "product_id": "P83_R00232-C00087_S2_2020_M+P83_R00232-C00087_S1_2020_M",
+    "tp": 0,
+    "fp": 381,
+    "fn": 285,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00252-C00121",
+    "product_id": "P83_R00252-C00121_S2_2020_E+P83_R00252-C00121_S1_2020_E",
+    "tp": 7,
+    "fp": 308,
+    "fn": 131,
+    "iou": 0.01569506726457399,
+    "f1": 0.03090507726269316,
+    "precision": 0.022222222222222223,
+    "recall": 0.050724637681159424
+   },
+   {
+    "cell_id": "CNA10K-R00287-C00145",
+    "product_id": "P83_R00287-C00145_S2_2020_E+P83_R00287-C00145_S1_2020_E",
+    "tp": 1,
+    "fp": 866,
+    "fn": 288,
+    "iou": 0.0008658008658008658,
+    "f1": 0.0017301038062283738,
+    "precision": 0.0011534025374855825,
+    "recall": 0.0034602076124567475
+   },
+   {
+    "cell_id": "CNA10K-R00287-C00145",
+    "product_id": "P83_R00287-C00145_S2_2020_L+P83_R00287-C00145_S1_2020_L",
+    "tp": 0,
+    "fp": 2137,
+    "fn": 149,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00287-C00145",
+    "product_id": "P83_R00287-C00145_S2_2020_M+P83_R00287-C00145_S1_2020_M",
+    "tp": 67,
+    "fp": 5013,
+    "fn": 3684,
+    "iou": 0.007644910999543587,
+    "f1": 0.015173819499490432,
+    "precision": 0.013188976377952756,
+    "recall": 0.017861903492402027
+   },
+   {
+    "cell_id": "CNA10K-R00310-C00157",
+    "product_id": "P83_R00310-C00157_S2_2020_L+P83_R00310-C00157_S1_2020_L",
+    "tp": 2,
+    "fp": 2450,
+    "fn": 351,
+    "iou": 0.0007135212272565109,
+    "f1": 0.00142602495543672,
+    "precision": 0.0008156606851549756,
+    "recall": 0.0056657223796034
+   },
+   {
+    "cell_id": "CNA10K-R00310-C00157",
+    "product_id": "P83_R00310-C00157_S2_2020_M+P83_R00310-C00157_S1_2020_M",
+    "tp": 0,
+    "fp": 2543,
+    "fn": 615,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00320-C00161",
+    "product_id": "V02_R00320-C00161_S2_2020_L+V02_R00320-C00161_S1_2020_L",
+    "tp": 0,
+    "fp": 0,
+    "fn": 434,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": null,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00324-C00160",
+    "product_id": "P83_R00324-C00160_S2_2020_L+P83_R00324-C00160_S1_2020_L",
+    "tp": 37,
+    "fp": 480,
+    "fn": 135,
+    "iou": 0.05674846625766871,
+    "f1": 0.10740203193033382,
+    "precision": 0.07156673114119923,
+    "recall": 0.21511627906976744
+   },
+   {
+    "cell_id": "CNA10K-R00338-C00154",
+    "product_id": "P83_R00338-C00154_S2_2020_E+P83_R00338-C00154_S1_2020_E",
+    "tp": 1,
+    "fp": 7940,
+    "fn": 3,
+    "iou": 0.00012588116817724068,
+    "f1": 0.0002517306482064191,
+    "precision": 0.0001259287243420224,
+    "recall": 0.25
+   },
+   {
+    "cell_id": "CNA10K-R00338-C00154",
+    "product_id": "P83_R00338-C00154_S2_2020_L+P83_R00338-C00154_S1_2020_L",
+    "tp": 0,
+    "fp": 189,
+    "fn": 115,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00338-C00154",
+    "product_id": "P83_R00338-C00154_S2_2020_M+P83_R00338-C00154_S1_2020_M",
+    "tp": 0,
+    "fp": 133,
+    "fn": 116,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00343-C00158",
+    "product_id": "P83_R00343-C00158_S2_2020_L+P83_R00343-C00158_S1_2020_L",
+    "tp": 4,
+    "fp": 3105,
+    "fn": 5066,
+    "iou": 0.0004892966360856269,
+    "f1": 0.0009781146839466927,
+    "precision": 0.001286587327114828,
+    "recall": 0.0007889546351084812
+   },
+   {
+    "cell_id": "CNA10K-R00343-C00158",
+    "product_id": "P83_R00343-C00158_S2_2020_M+P83_R00343-C00158_S1_2020_M",
+    "tp": 0,
+    "fp": 1173,
+    "fn": 14678,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00369-C00141",
+    "product_id": "P83_R00369-C00141_S2_2020_E+P83_R00369-C00141_S1_2020_E",
+    "tp": 0,
+    "fp": 821,
+    "fn": 7140,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00369-C00141",
+    "product_id": "P83_R00369-C00141_S2_2020_L+P83_R00369-C00141_S1_2020_L",
+    "tp": 0,
+    "fp": 2059,
+    "fn": 5677,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00369-C00141",
+    "product_id": "P83_R00369-C00141_S2_2020_M+P83_R00369-C00141_S1_2020_M",
+    "tp": 2,
+    "fp": 1482,
+    "fn": 5455,
+    "iou": 0.0002882259691598213,
+    "f1": 0.0005762858377755367,
+    "precision": 0.0013477088948787063,
+    "recall": 0.0003665017408832692
+   },
+   {
+    "cell_id": "CNA10K-R00374-C00138",
+    "product_id": "V02_R00374-C00138_S2_2020_E+V02_R00374-C00138_S1_2020_E",
+    "tp": 0,
+    "fp": 345,
+    "fn": 36,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00374-C00138",
+    "product_id": "V02_R00374-C00138_S2_2020_L+V02_R00374-C00138_S1_2020_L",
+    "tp": 0,
+    "fp": 0,
+    "fn": 36,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": null,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00374-C00138",
+    "product_id": "V02_R00374-C00138_S2_2020_M+V02_R00374-C00138_S1_2020_M",
+    "tp": 0,
+    "fp": 2,
+    "fn": 36,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00377-C00131",
+    "product_id": "V02_R00377-C00131_S2_2020_E+V02_R00377-C00131_S1_2020_E",
+    "tp": 0,
+    "fp": 1506,
+    "fn": 925,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00377-C00131",
+    "product_id": "V02_R00377-C00131_S2_2020_L+V02_R00377-C00131_S1_2020_L",
+    "tp": 0,
+    "fp": 270,
+    "fn": 916,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00377-C00131",
+    "product_id": "V02_R00377-C00131_S2_2020_M+V02_R00377-C00131_S1_2020_M",
+    "tp": 0,
+    "fp": 678,
+    "fn": 926,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00421-C00107",
+    "product_id": "P83_R00421-C00107_S2_2020_E+P83_R00421-C00107_S1_2020_E",
+    "tp": 0,
+    "fp": 6140,
+    "fn": 908,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   },
+   {
+    "cell_id": "CNA10K-R00421-C00107",
+    "product_id": "P83_R00421-C00107_S2_2020_L+P83_R00421-C00107_S1_2020_L",
+    "tp": 256,
+    "fp": 4708,
+    "fn": 660,
+    "iou": 0.04551920341394026,
+    "f1": 0.08707482993197278,
+    "precision": 0.0515713134568896,
+    "recall": 0.2794759825327511
+   },
+   {
+    "cell_id": "CNA10K-R00421-C00107",
+    "product_id": "P83_R00421-C00107_S2_2020_M+P83_R00421-C00107_S1_2020_M",
+    "tp": 0,
+    "fp": 3047,
+    "fn": 916,
+    "iou": 0.0,
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+   }
+  ]
+ },
+ "small_patch": {
+  "bins": {
+   "0-0.1": {
+    "recall": 0.019455252918287938,
+    "iou": 0.016778523489932886,
+    "obj_det_recall": 0.019455252918287938,
+    "n_components": 257,
+    "n_px": 257
+   },
+   "0.1-0.5": {
+    "recall": 0.012,
+    "iou": 0.011292346298619825,
+    "obj_det_recall": 0.019762845849802372,
+    "n_components": 253,
+    "n_px": 750
+   },
+   "0.5-1": {
+    "recall": 0.04424778761061947,
+    "iou": 0.04111842105263158,
+    "obj_det_recall": 0.02666666666666667,
+    "n_components": 75,
+    "n_px": 565
+   },
+   "1-5": {
+    "recall": 0.013303769401330377,
+    "iou": 0.013117621337997376,
+    "obj_det_recall": 0.010869565217391304,
+    "n_components": 92,
+    "n_px": 2255
+   },
+   ">5": {
+    "recall": 0.006831352311661943,
+    "iou": 0.0068173663437387875,
+    "obj_det_recall": 0.0,
+    "n_components": 57,
+    "n_px": 47282
+   }
+  },
+  "min_detectable_area_ha": 0.0,
+  "obj_det_frac_threshold": 0.5,
+  "obj_det_recall_overall": 0.017711171662125342
+ },
+ "calibration": {
+  "n_px": 4084366,
+  "base_rate": 0.012513,
+  "mean_prob_on_pos": 0.12765,
+  "mean_prob_on_neg": 0.148873,
+  "brier": 0.04476,
+  "ece_10bin": 0.136094
+ },
+ "thr05_ppf": 0.004982,
+ "infer_sec_holdout_total": 0.82,
+ "vram_peak_alloc_gb_run": 0.262,
+ "gpu_phys": "3",
+ "wall_sec": 107.2,
+ "git_sha": "edeec2e",
+ "generated_utc": "2026-12-10T10:36:47.656029+00:00"
+}

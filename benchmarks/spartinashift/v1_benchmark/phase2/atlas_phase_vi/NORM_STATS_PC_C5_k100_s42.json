@@ -1,0 +1,39 @@
+{
+ "stats": {
+  "B2": {
+   "mean": 0.07233680521886947,
+   "std": 0.0368019950885334,
+   "n": 30937148
+  },
+  "B3": {
+   "mean": 0.09782812182630062,
+   "std": 0.04004444292044496,
+   "n": 31169532
+  },
+  "B4": {
+   "mean": 0.09402644011275954,
+   "std": 0.05384327355518826,
+   "n": 31142165
+  },
+  "B8": {
+   "mean": 0.15145516841680956,
+   "std": 0.1191236832198801,
+   "n": 30972067
+  }
+ },
+ "provenance": {
+  "run_id": "PC_C5_k100_s42",
+  "selection": {
+   "mode": "clu",
+   "k": 100,
+   "seed": 42
+  },
+  "dataset_checksum_recomputed": "d7c1473dd5412a86b2b7f24ff8ae5124f62eb3cd41f5f13a3927abfe3ad432e6",
+  "dataset_checksum_in_config": "d7c1473dd5412a86b2b7f24ff8ae5124f62eb3cd41f5f13a3927abfe3ad432e6",
+  "dataset_checksum_match": true,
+  "n_items": 249,
+  "recipe": "compute_band_statistics over usable train items (run_phase5_b_scaling.deep_train convention)",
+  "n_usable_samples": 249,
+  "generated_utc": "2026-12-08T20:30:57.532394+00:00"
+ }
+}

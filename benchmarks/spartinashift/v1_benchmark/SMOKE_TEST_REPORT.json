@@ -1,0 +1,99 @@
+{
+ "generated_by": "run_smoke.py",
+ "checks_all_pass": true,
+ "note": "smoke metrics are never formal results",
+ "models": [
+  {
+   "model": "rf_smoke",
+   "checks": {
+    "1_real_data_loaded": true,
+    "2_input_label_aligned": true,
+    "7_metrics_computed": true,
+    "8_geotiff_exported": true
+   },
+   "train_px": 115602,
+   "n_features": 7,
+   "smoke_iou_on_train_cell": 0.8947368421052632
+  },
+  {
+   "model": "unet",
+   "variant": null,
+   "params": {
+    "total": 14331345,
+    "trainable": 14331345
+   },
+   "checks": {
+    "1_real_data_loaded": true,
+    "2_input_label_aligned": true,
+    "3_loss_finite": true,
+    "4_gradients_finite": true,
+    "5_tiny_overfit_direction": true,
+    "6_checkpoint_roundtrip": true,
+    "7_metrics_computed": true,
+    "8_geotiff_exported": true
+   },
+   "final_loss": 0.4870811402797699,
+   "smoke_iou_on_train_cell": 0.0
+  },
+  {
+   "model": "deeplabv3plus",
+   "variant": null,
+   "params": {
+    "total": 26680721,
+    "trainable": 26680721
+   },
+   "checks": {
+    "1_real_data_loaded": true,
+    "2_input_label_aligned": true,
+    "3_loss_finite": true,
+    "4_gradients_finite": true,
+    "5_tiny_overfit_direction": true,
+    "6_checkpoint_roundtrip": true,
+    "7_metrics_computed": true,
+    "8_geotiff_exported": true
+   },
+   "final_loss": 0.37388017773628235,
+   "smoke_iou_on_train_cell": 0.0
+  },
+  {
+   "model": "segformer",
+   "variant": "B0",
+   "params": {
+    "total": 3715969,
+    "trainable": 3715969
+   },
+   "checks": {
+    "1_real_data_loaded": true,
+    "2_input_label_aligned": true,
+    "3_loss_finite": true,
+    "4_gradients_finite": true,
+    "5_tiny_overfit_direction": true,
+    "6_checkpoint_roundtrip": true,
+    "7_metrics_computed": true,
+    "8_geotiff_exported": true
+   },
+   "final_loss": 0.1451224386692047,
+   "smoke_iou_on_train_cell": 0.0
+  },
+  {
+   "model": "segformer",
+   "variant": "B2",
+   "params": {
+    "total": 24725505,
+    "trainable": 24725505
+   },
+   "checks": {
+    "1_real_data_loaded": true,
+    "2_input_label_aligned": true,
+    "3_loss_finite": true,
+    "4_gradients_finite": true,
+    "5_tiny_overfit_direction": true,
+    "6_checkpoint_roundtrip": true,
+    "7_metrics_computed": true,
+    "8_geotiff_exported": true
+   },
+   "final_loss": 0.19341415166854858,
+   "smoke_iou_on_train_cell": null
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "agent": "phase8_temporal_modality",
+ "created_utc": "2026-12-10T09:31:51.642244+00:00",
+ "host": "GuanchaoTong",
+ "runs": {
+  "TMP_TM1_s42": {
+   "status": "running",
+   "gpu": "2",
+   "pid": 56836,
+   "started_utc": "2026-12-10T09:31:51.642208+00:00",
+   "gpu_free_mib_at_launch": 7366,
+   "updated_utc": "2026-12-10T09:31:51.642253+00:00"
+  },
+  "TMP_TM1_s17": {
+   "status": "running",
+   "gpu": "3",
+   "pid": 57286,
+   "started_utc": "2026-12-10T09:32:06.921157+00:00",
+   "gpu_free_mib_at_launch": 13822,
+   "updated_utc": "2026-12-10T09:32:06.921262+00:00"
+  },
+  "TMP_TM1_s2026": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 131536,
+   "started_utc": "2026-12-10T09:56:49.569426+00:00",
+   "gpu_free_mib_at_launch": 8320,
+   "updated_utc": "2026-12-10T10:00:35.917508+00:00",
+   "ended_utc": "2026-12-10T10:00:35.917426+00:00",
+   "wall_sec": 226.3,
+   "exit_code": 0
+  },
+  "TMP_TM1_s7": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 140172,
+   "started_utc": "2026-12-10T10:00:36.205805+00:00",
+   "gpu_free_mib_at_launch": 8320,
+   "updated_utc": "2026-12-10T10:04:22.527160+00:00",
+   "ended_utc": "2026-12-10T10:04:22.527057+00:00",
+   "wall_sec": 226.3,
+   "exit_code": 0
+  },
+  "TMP_TM1_s123": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 158423,
+   "started_utc": "2026-12-10T10:04:22.801678+00:00",
+   "gpu_free_mib_at_launch": 8320,
+   "updated_utc": "2026-12-10T10:07:54.050168+00:00",
+   "ended_utc": "2026-12-10T10:07:54.050085+00:00",
+   "wall_sec": 211.2,
+   "exit_code": 0
+  },
+  "TMP_TM2_s42": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 196784,
+   "started_utc": "2026-12-10T10:07:54.342503+00:00",
+   "gpu_free_mib_at_launch": 8320,
+   "updated_utc": "2026-12-10T10:11:39.936203+00:00",
+   "ended_utc": "2026-12-10T10:11:39.936115+00:00",
+   "wall_sec": 225.6,
+   "exit_code": 0
+  },
+  "TMP_TM2_s17": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 209913,
+   "started_utc": "2026-12-10T10:09:09.929843+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:12:55.135864+00:00",
+   "ended_utc": "2026-12-10T10:12:55.135773+00:00",
+   "wall_sec": 225.2,
+   "exit_code": 0
+  },
+  "TMP_TM2_s2026": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 231313,
+   "started_utc": "2026-12-10T10:11:40.132102+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:15:25.344985+00:00",
+   "ended_utc": "2026-12-10T10:15:25.344896+00:00",
+   "wall_sec": 225.2,
+   "exit_code": 0
+  },
+  "TMP_TM2_s7": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 241144,
+   "started_utc": "2026-12-10T10:12:55.338670+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:16:40.545840+00:00",
+   "ended_utc": "2026-12-10T10:16:40.545751+00:00",
+   "wall_sec": 225.2,
+   "exit_code": 0
+  },
+  "TMP_TM2_s123": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 260176,
+   "started_utc": "2026-12-10T10:15:25.542195+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:18:55.747475+00:00",
+   "ended_utc": "2026-12-10T10:18:55.747384+00:00",
+   "wall_sec": 210.2,
+   "exit_code": 0
+  },
+  "TMP_TM5B_s42": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 269643,
+   "started_utc": "2026-12-10T10:16:40.741988+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:19:25.947341+00:00",
+   "ended_utc": "2026-12-10T10:19:25.947219+00:00",
+   "wall_sec": 165.2,
+   "exit_code": 0
+  },
+  "TMP_TM5B_s17": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 287283,
+   "started_utc": "2026-12-10T10:18:55.945137+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:21:56.144525+00:00",
+   "ended_utc": "2026-12-10T10:21:56.144422+00:00",
+   "wall_sec": 180.2,
+   "exit_code": 0
+  },
+  "TMP_TM5B_s2026": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 291065,
+   "started_utc": "2026-12-10T10:19:26.137829+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:22:26.369714+00:00",
+   "ended_utc": "2026-12-10T10:22:26.369619+00:00",
+   "wall_sec": 180.2,
+   "exit_code": 0
+  },
+  "TMP_TM5B_s7": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 311341,
+   "started_utc": "2026-12-10T10:21:56.367513+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:24:56.572945+00:00",
+   "ended_utc": "2026-12-10T10:24:56.572840+00:00",
+   "wall_sec": 180.2,
+   "exit_code": 0
+  },
+  "TMP_TM5B_s123": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 314486,
+   "started_utc": "2026-12-10T10:22:26.566748+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:25:11.766815+00:00",
+   "ended_utc": "2026-12-10T10:25:11.766635+00:00",
+   "wall_sec": 165.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T0_s42": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 332497,
+   "started_utc": "2026-12-10T10:24:56.764608+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:26:56.961049+00:00",
+   "ended_utc": "2026-12-10T10:26:56.960945+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T0_s17": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 333894,
+   "started_utc": "2026-12-10T10:25:11.956316+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:27:12.158154+00:00",
+   "ended_utc": "2026-12-10T10:27:12.158053+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T0_s2026": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 346470,
+   "started_utc": "2026-12-10T10:26:57.156510+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:28:57.365614+00:00",
+   "ended_utc": "2026-12-10T10:28:57.365509+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T0_s7": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 348042,
+   "started_utc": "2026-12-10T10:27:12.361294+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:29:12.560459+00:00",
+   "ended_utc": "2026-12-10T10:29:12.560312+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T0_s123": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 360798,
+   "started_utc": "2026-12-10T10:28:57.558639+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:30:57.763407+00:00",
+   "ended_utc": "2026-12-10T10:30:57.763270+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T1_s42": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 362404,
+   "started_utc": "2026-12-10T10:29:12.758902+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:31:12.959637+00:00",
+   "ended_utc": "2026-12-10T10:31:12.959513+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T1_s17": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 375314,
+   "started_utc": "2026-12-10T10:30:57.957770+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:32:58.165833+00:00",
+   "ended_utc": "2026-12-10T10:32:58.165625+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T1_s2026": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 377348,
+   "started_utc": "2026-12-10T10:31:13.160782+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:33:13.360123+00:00",
+   "ended_utc": "2026-12-10T10:33:13.360007+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T1_s7": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 390207,
+   "started_utc": "2026-12-10T10:32:58.358287+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:34:58.564579+00:00",
+   "ended_utc": "2026-12-10T10:34:58.564456+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T1_s123": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 391753,
+   "started_utc": "2026-12-10T10:33:13.559833+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:35:13.756203+00:00",
+   "ended_utc": "2026-12-10T10:35:13.756079+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T2_s42": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 404512,
+   "started_utc": "2026-12-10T10:34:58.754255+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:36:58.960304+00:00",
+   "ended_utc": "2026-12-10T10:36:58.960177+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T2_s17": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 406490,
+   "started_utc": "2026-12-10T10:35:13.955216+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:37:14.153696+00:00",
+   "ended_utc": "2026-12-10T10:37:14.153566+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T2_s2026": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 422319,
+   "started_utc": "2026-12-10T10:36:59.151807+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:38:59.364379+00:00",
+   "ended_utc": "2026-12-10T10:38:59.364247+00:00",
+   "wall_sec": 120.2,
+   "exit_code": 0
+  },
+  "TMP_TM3_T2_s7": {
+   "status": "completed",
+   "gpu": "1",
+   "pid": 424854,
+   "started_utc": "2026-12-10T10:37:14.359810+00:00",
+   "gpu_free_mib_at_launch": 24107,
+   "updated_utc": "2026-12-10T10:39:14.621308+00:00",
+   "ended_utc": "2026-12-10T10:39:14.621186+00:00",
+   "wall_sec": 120.3,
+   "exit_code": 0
+  },
+  "TMP_TM3_T2_s123": {
+   "status": "completed",
+   "gpu": "3",
+   "pid": 439753,
+   "started_utc": "2026-12-10T10:38:59.619535+00:00",
+   "gpu_free_mib_at_launch": 9850,
+   "updated_utc": "2026-12-10T10:40:59.623893+00:00",
+   "ended_utc": "2026-12-10T10:40:59.623766+00:00",
+   "wall_sec": 120.0,
+   "exit_code": 0
+  }
+ }
+}

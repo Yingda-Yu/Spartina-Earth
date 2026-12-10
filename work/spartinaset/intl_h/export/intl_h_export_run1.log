@@ -1,0 +1,107 @@
+[intl_h] scope: 51 products / 77 GEE tasks across 10 cells {'sentinel2': 26, 'sentinel1': 25}; est 0.65 GB
+[intl_h] caps OK: products 1298/2000, units 198/300, est cumulative bytes 16.48/100 GB
+/data/yingda/software/miniconda3/envs/spartina-earth/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.16) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+[intl_h] Drive free 4.37 GB; need >= 1.85 GB (est + margin)
+[pilot19] IH_Z11N-R00360-C00048_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z11N-R00360-C00048_S1_2024_M submitted 1 task(s)
+[pilot19] IH_Z11N-R00360-C00048_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z11N-R00360-C00048_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z11N-R00362-C00047_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z11N-R00362-C00047_S1_2024_M submitted 1 task(s)
+[pilot19] IH_Z11N-R00362-C00047_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z11N-R00362-C00047_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z17N-R00362-C00060_S1_2024_E submitted 1 task(s)
+[pilot19] IH_Z17N-R00362-C00060_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z17N-R00362-C00060_S2_2024_E submitted 2 task(s)
+[pilot19] IH_Z17N-R00362-C00060_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z11N-R00360-C00048_S1_2024_L LANDED: 2 file(s), 8.4 MB
+[pilot19] IH_Z17N-R00362-C00060_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z11N-R00360-C00048_S1_2024_M LANDED: 2 file(s), 8.6 MB
+[pilot19] IH_Z18N-R00419-C00046_S1_2024_E submitted 1 task(s)
+[pilot19] IH_Z11N-R00360-C00048_S2_2024_L LANDED: 2 file(s), 8.4 MB
+[pilot19] IH_Z18N-R00419-C00046_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z11N-R00360-C00048_S2_2024_M LANDED: 2 file(s), 7.7 MB
+[pilot19] IH_Z11N-R00362-C00047_S1_2024_L LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z18N-R00419-C00046_S1_2024_M submitted 1 task(s)
+[pilot19] IH_Z18N-R00419-C00046_S2_2024_E submitted 2 task(s)
+[pilot19] IH_Z11N-R00362-C00047_S1_2024_M LANDED: 2 file(s), 8.6 MB
+[pilot19] IH_Z18N-R00419-C00046_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z11N-R00362-C00047_S2_2024_L LANDED: 2 file(s), 9.6 MB
+[pilot19] IH_Z18N-R00419-C00046_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z11N-R00362-C00047_S2_2024_M LANDED: 2 file(s), 9.0 MB
+[pilot19] IH_Z17N-R00362-C00060_S1_2024_E LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z31N-R00566-C00048_S1_2024_E submitted 1 task(s)
+[pilot19] IH_Z31N-R00566-C00048_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z17N-R00362-C00060_S1_2024_L LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z17N-R00362-C00060_S2_2024_E LANDED: 2 file(s), 11.8 MB
+[pilot19] IH_Z31N-R00566-C00048_S1_2024_M submitted 1 task(s)
+[pilot19] IH_Z31N-R00566-C00048_S2_2024_E submitted 2 task(s)
+[pilot19] IH_Z17N-R00362-C00060_S2_2024_L LANDED: 2 file(s), 11.2 MB
+[pilot19] IH_Z17N-R00362-C00060_S2_2024_M LANDED: 2 file(s), 11.0 MB
+[pilot19] IH_Z31N-R00566-C00048_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z31N-R00566-C00048_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z18N-R00419-C00046_S1_2024_E LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z18N-R00419-C00046_S1_2024_L LANDED: 2 file(s), 8.7 MB
+[pilot19] IH_Z18N-R00419-C00046_S1_2024_M LANDED: 2 file(s), 8.7 MB
+[pilot19] IH_Z31N-R00569-C00052_S1_2024_E submitted 1 task(s)
+[pilot19] IH_Z31N-R00569-C00052_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z31N-R00569-C00052_S1_2024_M submitted 1 task(s)
+[pilot19] IH_Z18N-R00419-C00046_S2_2024_E LANDED: 2 file(s), 12.4 MB
+[pilot19] IH_Z31N-R00569-C00052_S2_2024_E submitted 2 task(s)
+[pilot19] IH_Z18N-R00419-C00046_S2_2024_L LANDED: 2 file(s), 11.5 MB
+[pilot19] IH_Z31N-R00566-C00048_S1_2024_E LANDED: 2 file(s), 8.9 MB
+[pilot19] IH_Z31N-R00569-C00052_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z31N-R00569-C00052_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z18N-R00419-C00046_S2_2024_M LANDED: 2 file(s), 11.1 MB
+[pilot19] IH_Z31N-R00566-C00048_S1_2024_L LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z31N-R00566-C00048_S1_2024_M LANDED: 2 file(s), 8.9 MB
+[pilot19] IH_Z31N-R00576-C00038_S1_2024_E submitted 1 task(s)
+[pilot19] IH_Z31N-R00576-C00038_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z31N-R00576-C00038_S1_2024_M submitted 1 task(s)
+[pilot19] IH_Z31N-R00566-C00048_S2_2024_E LANDED: 2 file(s), 12.9 MB
+[pilot19] IH_Z31N-R00576-C00038_S2_2024_E submitted 2 task(s)
+[pilot19] IH_Z31N-R00566-C00048_S2_2024_L LANDED: 2 file(s), 12.6 MB
+[pilot19] IH_Z31N-R00576-C00038_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z31N-R00569-C00052_S1_2024_E LANDED: 2 file(s), 8.7 MB
+[pilot19] IH_Z31N-R00576-C00038_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z31N-R00566-C00048_S2_2024_M LANDED: 2 file(s), 12.8 MB
+[pilot19] IH_Z31N-R00569-C00052_S1_2024_L LANDED: 2 file(s), 8.6 MB
+[pilot19] IH_Z31N-R00588-C00062_S1_2024_E submitted 1 task(s)
+[pilot19] IH_Z31N-R00588-C00062_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z31N-R00569-C00052_S1_2024_M LANDED: 2 file(s), 8.4 MB
+[pilot19] IH_Z31N-R00588-C00062_S1_2024_M submitted 1 task(s)
+[pilot19] IH_Z31N-R00569-C00052_S2_2024_E LANDED: 2 file(s), 9.5 MB
+[pilot19] IH_Z31N-R00588-C00062_S2_2024_E submitted 2 task(s)
+[pilot19] IH_Z31N-R00569-C00052_S2_2024_L LANDED: 2 file(s), 9.9 MB
+[pilot19] IH_Z31N-R00588-C00062_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z31N-R00569-C00052_S2_2024_M LANDED: 2 file(s), 9.8 MB
+[pilot19] IH_Z31N-R00588-C00062_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z31N-R00576-C00038_S1_2024_E LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z31N-R00576-C00038_S1_2024_L LANDED: 2 file(s), 8.9 MB
+[pilot19] IH_Z31N-R00576-C00038_S1_2024_M LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z55S-R00542-C00050_S1_2024_E submitted 1 task(s)
+[pilot19] IH_Z55S-R00542-C00050_S1_2024_L submitted 1 task(s)
+[pilot19] IH_Z55S-R00542-C00050_S1_2024_M submitted 1 task(s)
+[pilot19] IH_Z31N-R00576-C00038_S2_2024_E LANDED: 2 file(s), 13.4 MB
+[pilot19] IH_Z55S-R00542-C00050_S2_2024_E submitted 2 task(s)
+[pilot19] IH_Z31N-R00576-C00038_S2_2024_L LANDED: 2 file(s), 13.3 MB
+[pilot19] IH_Z55S-R00542-C00050_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z31N-R00576-C00038_S2_2024_M LANDED: 2 file(s), 13.4 MB
+[pilot19] IH_Z31N-R00588-C00062_S1_2024_E LANDED: 2 file(s), 8.7 MB
+[pilot19] IH_Z55S-R00542-C00050_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z55S-R00572-C00039_S1_2021_M submitted 1 task(s)
+[pilot19] IH_Z31N-R00588-C00062_S1_2024_L LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z31N-R00588-C00062_S1_2024_M LANDED: 2 file(s), 8.7 MB
+[pilot19] IH_Z31N-R00588-C00062_S2_2024_E LANDED: 2 file(s), 11.8 MB
+[pilot19] IH_Z55S-R00572-C00039_S2_2021_M submitted 2 task(s)
+[pilot19] IH_Z31N-R00588-C00062_S2_2024_M LANDED: 2 file(s), 13.0 MB
+[pilot19] IH_Z31N-R00588-C00062_S2_2024_L LANDED: 2 file(s), 13.1 MB
+[pilot19] IH_Z55S-R00542-C00050_S1_2024_E LANDED: 2 file(s), 8.8 MB
+[pilot19] IH_Z55S-R00542-C00050_S1_2024_L LANDED: 2 file(s), 8.7 MB
+[pilot19] IH_Z55S-R00542-C00050_S1_2024_M LANDED: 2 file(s), 8.7 MB
+[pilot19] IH_Z55S-R00542-C00050_S2_2024_E LANDED: 2 file(s), 12.5 MB
+[pilot19] IH_Z55S-R00572-C00039_S1_2021_M LANDED: 2 file(s), 8.7 MB
+[intl_h] landed=48 open_failures=3 bytes=480057409
+EXPORT_FAILURES_PRESENT: systematic failure review required (quota failures: rerun with --purge-verified, then resume)
+exit=2

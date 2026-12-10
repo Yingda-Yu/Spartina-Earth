@@ -1,0 +1,233 @@
+{
+  "schema": "spartina.v7_confirmation_cohort.v2_verification",
+  "generated_utc": "2026-12-10T15:00:25Z",
+  "verification_date": "2026-12-10",
+  "overall_verdict": "INSUFFICIENT_ELIGIBLE_UNIVERSE",
+  "acceptance": "BLOCKED_SIZE_TARGET_OWNER_ACCEPTANCE_REQUIRED",
+  "cohort_status": "PROPOSED_FROZEN_V2",
+  "artifact_path": "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_V2_PROPOSED.json",
+  "artifact_sha256": "347606135ae692077d987f36c10c6f90f9e75e700a75eaeb710756b85747c2b6",
+  "v1_artifact_sha256": "2c2e22b8af331c4447e82d5f86ab69cb6a7a9e93059ea0886a5d56000fc38c5d",
+  "n_units": 3,
+  "n_clusters": 3,
+  "eligible_cells": 3,
+  "maximum_units_under_cap": 3,
+  "exclusion_counts": {
+    "original_protected_union": 351,
+    "historical_union": 368,
+    "historical_outside_original_protected": 48,
+    "positive_free_excluded_by_transitive_component": 191,
+    "component_clean_dropped_by_2km_distance": 2,
+    "historical_by_category": {
+      "LEGACY_SILVER_SPLIT": 14,
+      "LEGACY_SILVER_PROTOCOL": 14,
+      "LEGACY_SILVER_RESULTS": 14,
+      "LEGACY_V1_FORMAL_ROLES": 0,
+      "V1_OBSERVATION_REGISTRY_LINEAGE": 9,
+      "V1_EO_READABILITY_LINEAGE": 9,
+      "PILOT19_LABEL_SUPPORT_LINEAGE": 16,
+      "V02_PANEL_OR_SUPPORT_LINEAGE": 38,
+      "V021_REPAIR_LINEAGE": 10,
+      "V1_BLOCKED_CONFIRMED_MODEL_USE": 2,
+      "V1_BLOCKED_LABEL_LINEAGE": 3,
+      "V1_RESOLVED_FALLBACK_ROLE": 1,
+      "PHASE3_RUN_OR_RESULT_ARTIFACTS": 0,
+      "CONSUMED_STAGE_D_RESULT_MANIFEST": 0,
+      "PHASE2_RESULT_OR_COHORT_TABLES": 9,
+      "OTHER_BENCHMARK_RESULTS": 14,
+      "OTHER_BENCHMARK_LINEAGE": 34
+    }
+  },
+  "geometry_summary": {
+    "minimum_selected_to_original_protected": {
+      "km": 10.457631,
+      "cohort_cell": "CNA10K-R00220-C00058",
+      "other_cell": "CNA10K-R00218-C00057"
+    },
+    "minimum_selected_to_historical_nonbase": {
+      "km": 33.085497,
+      "cohort_cell": "CNA10K-R00217-C00054",
+      "other_cell": "CNA10K-R00215-C00058"
+    },
+    "minimum_intercluster_selected_polygon_distance": {
+      "km": 38.52823,
+      "cluster_a": "CNA10K-R00217-C00054",
+      "cluster_b": "CNA10K-R00220-C00058"
+    },
+    "max_pairwise_centroid_great_circle_km": 395.178711,
+    "max_pair_cells": [
+      "CNA10K-R00217-C00054",
+      "CNA10K-R00236-C00089"
+    ],
+    "actual_distance_floor_assumed_9p7km": false
+  },
+  "assertion_summary": {
+    "total": 25,
+    "PASS": 22,
+    "FAIL": 2,
+    "BLOCKED": 1
+  },
+  "assertions": [
+    {
+      "id": "V1_ARTIFACT_PRESERVED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "v1 sha256=2c2e22b8af331c4447e82d5f86ab69cb6a7a9e93059ea0886a5d56000fc38c5d"
+    },
+    {
+      "id": "V1_PROTOCOL_PRESERVED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "v1 protocol sha256=7fd02537e322e4105be72f916bf9b7b65032b578670f64f3c52d81d277682e35"
+    },
+    {
+      "id": "V1_BLOCKED_RECORDED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "v1 final verdict FAIL / BLOCKING_ACCEPTANCE_FAILURE recorded in v2 provenance"
+    },
+    {
+      "id": "V2_STATUS",
+      "status": "PASS",
+      "ok": true,
+      "detail": "PROPOSED_FROZEN_V2"
+    },
+    {
+      "id": "UNIVERSE_REPRODUCED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "n=2933"
+    },
+    {
+      "id": "PROTECTED_UNION",
+      "status": "PASS",
+      "ok": true,
+      "detail": "n=351"
+    },
+    {
+      "id": "GOLD15",
+      "status": "PASS",
+      "ok": true,
+      "detail": "promoted=15; selected overlap=[]"
+    },
+    {
+      "id": "GOLD30",
+      "status": "PASS",
+      "ok": true,
+      "detail": "candidates=30; selected overlap=[]"
+    },
+    {
+      "id": "HISTORICAL_NONBASE_COLLECTED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "historical union=368; outside original protected=48"
+    },
+    {
+      "id": "NO_DIRECT_OR_LINEAGE_SELECTED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "id": "COMPONENT_EXCLUSION",
+      "status": "PASS",
+      "ok": true,
+      "detail": "excluded positive-free cells=191"
+    },
+    {
+      "id": "SELECTED_ID_DISJOINT_BASE",
+      "status": "PASS",
+      "ok": true,
+      "detail": "overlap=[]"
+    },
+    {
+      "id": "SELECTED_GT2KM_FROM_BASE",
+      "status": "PASS",
+      "ok": true,
+      "detail": "minimum_km=10.457631; failures=[]"
+    },
+    {
+      "id": "SELECTED_GT2KM_FROM_HISTORICAL_NONBASE",
+      "status": "PASS",
+      "ok": true,
+      "detail": "minimum_km=33.085497; failures=[]"
+    },
+    {
+      "id": "MAX_TWO_PER_CLUSTER",
+      "status": "PASS",
+      "ok": true,
+      "detail": {
+        "CNA10K-R00217-C00054": 1,
+        "CNA10K-R00220-C00058": 1,
+        "CNA10K-R00236-C00089": 1
+      }
+    },
+    {
+      "id": "ALL_ELIGIBLE_CLUSTERS_ENTER",
+      "status": "PASS",
+      "ok": true,
+      "detail": "clusters=3"
+    },
+    {
+      "id": "MAXIMUM_DEFENSIBLE_UNITS",
+      "status": "PASS",
+      "ok": true,
+      "detail": "selected=3; cap-maximum=3; eligible_cells=3"
+    },
+    {
+      "id": "CLUSTER_DISJOINT",
+      "status": "PASS",
+      "ok": true,
+      "detail": "n_clusters=3; min_intercluster_km=38.52823"
+    },
+    {
+      "id": "GEOGRAPHIC_COMPOSITION_RECORDED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "provinces={'Guangdong': 3}; segments={'SOUTH_CHINA_SEA': 3}; max_centroid_pair_km=395.178711; no spread threshold relaxed"
+    },
+    {
+      "id": "INPUT_CHECKSUMS_PRESENT",
+      "status": "PASS",
+      "ok": true,
+      "detail": "n=18"
+    },
+    {
+      "id": "PHASE3_SCAN_ERRORS_DISCLOSED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "parsed/scanned JSON files=1463; errors/skips=0"
+    },
+    {
+      "id": "TARGET_25_UNITS",
+      "status": "FAIL",
+      "ok": false,
+      "detail": "actual=3; required=25"
+    },
+    {
+      "id": "TARGET_15_CLUSTERS",
+      "status": "FAIL",
+      "ok": false,
+      "detail": "actual=3; required=15"
+    },
+    {
+      "id": "NO_V1_PROPOSAL_SILENT_REUSE",
+      "status": "BLOCKED",
+      "ok": true,
+      "detail": "v1-proposal overlap disclosed=3; IDs=['CNA10K-R00217-C00054', 'CNA10K-R00220-C00058', 'CNA10K-R00236-C00089']"
+    },
+    {
+      "id": "OWNER_ACCEPTANCE_STILL_REQUIRED",
+      "status": "PASS",
+      "ok": true,
+      "detail": "No promotion, acquisition approval, model selection or consumption granted"
+    }
+  ],
+  "limits": [
+    "This is a maximum under the stated conservative graph and current repository evidence, not proof of unlogged manual access.",
+    "The 25-unit/15-cluster target was not relaxed; no distance threshold was reduced and no protected/historical cell was substituted.",
+    "All selected cells must still have EO/product availability and acquisition readiness established without reading labels.",
+    "P6 membership requires removal from any future self-supervised pretraining pool; P6 membership itself is not proof of pretraining use.",
+    "Owner acceptance is required before any future gated acquisition, label derivation, model selection or one-shot evaluation."
+  ]
+}

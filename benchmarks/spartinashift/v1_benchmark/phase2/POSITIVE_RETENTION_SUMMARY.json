@@ -1,0 +1,9 @@
+{
+ "n_observations": 61,
+ "obs_with_zero_positives": 40,
+ "pos_frac_mean": 0.002331714590163934,
+ "pos_frac_max": 0.0189346,
+ "label_pos_cells_L0_zero": 40,
+ "total_L4_positives_into_loss": 17379,
+ "total_L0_positives": 22729
+}

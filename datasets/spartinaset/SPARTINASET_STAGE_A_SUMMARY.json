@@ -1,0 +1,17 @@
+{
+ "generated_utc": "2026-11-30T09:04:26.338449+00:00",
+ "universe_cells": 2933,
+ "cells_with_reference_positive": 463,
+ "independent_positive_units": 375,
+ "complexes": 375,
+ "target": {
+  "candidates": 500,
+  "positive_supported_min": 200
+ },
+ "reference_products": {
+  "GEODATA-SPARTINA-2015": "local national 30 m raster (EPSG:32650)",
+  "CM-SSM-2020": "local verified national vectors (EPSG:32650, 593.71 km2)",
+  "CMSA": "local CMSA zip contains a Taizhou demo subset only \u2014 national CMSA requires purpose-registered download (recorded, NOT used here)"
+ },
+ "coverage_limits": "single-UTM-zone products cover lon \u2248108.1-120.9\u00b0E; far-Liaoning cells outside this footprint recorded as geodata2015_covered=false"
+}

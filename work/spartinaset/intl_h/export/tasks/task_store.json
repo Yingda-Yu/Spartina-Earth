@@ -1,0 +1,4674 @@
+{
+  "tasks": {
+    "task-022d212619cb554c": {
+      "attempts": 0,
+      "backend_task_id": "HKET2IJCD4ZM5HRXRDAZRJK3",
+      "created_utc": "2026-12-07T11:36:17.112514+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643377426,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S2_2024_M_valid_20241025_ihr1",
+        "start_timestamp_ms": 1796643633177,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643681509
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:36:17.582911+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.869741+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.430017+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.799955+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.769148+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.361895+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:01.003910+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:42.027414+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:10.942656+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:28.054129+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:40:52.080409+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:41:08.985093+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:41:25.402663+00:00"
+        }
+      ],
+      "task_id": "task-022d212619cb554c",
+      "updated_utc": "2026-12-07T11:41:25.415879+00:00"
+    },
+    "task-0b783461c79b5a24": {
+      "attempts": 0,
+      "backend_task_id": "BXLISRVCVNCWH5OD6IOCWGIB",
+      "created_utc": "2026-12-07T11:17:03.497277+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00360-C00048_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642223840,
+        "description": "spartinaset_intlh_IH_Z11N-R00360-C00048_S2_2024_M_valid_20241021_ihr1",
+        "start_timestamp_ms": 1796642293654,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642316913
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:03.974783+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.719627+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.023718+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:18:29.719157+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:19:03.422748+00:00"
+        }
+      ],
+      "task_id": "task-0b783461c79b5a24",
+      "updated_utc": "2026-12-07T11:19:03.428375+00:00"
+    },
+    "task-0c1d13524c4151e1": {
+      "attempts": 0,
+      "backend_task_id": "VBBT3WX2Y7H3JNIQDTVKIG5O",
+      "created_utc": "2026-12-07T11:32:46.184699+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643166484,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S2_2024_M_sr_20241011_ihr1",
+        "start_timestamp_ms": 1796643399598,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643443676
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:32:46.635703+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.522042+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.352491+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.106206+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.627752+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.377030+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.683269+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.757169+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:37:16.315516+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:37:36.636772+00:00"
+        }
+      ],
+      "task_id": "task-0c1d13524c4151e1",
+      "updated_utc": "2026-12-07T11:37:36.665199+00:00"
+    },
+    "task-190255143eb05552": {
+      "attempts": 0,
+      "backend_task_id": "XPAPTGZLXTLJLIAGWGTNUXBJ",
+      "created_utc": "2026-12-07T11:17:13.679126+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z17N-R00362-C00060_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642234189,
+        "description": "spartinaset_intlh_IH_Z17N-R00362-C00060_S1_2024_L_vvvh_20241115_ihr1",
+        "start_timestamp_ms": 1796642426879,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642483395
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:14.320946+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.736960+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.038638+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.739887+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.459102+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.445232+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.740245+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:20:55.676066+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:21:37.589068+00:00"
+        }
+      ],
+      "task_id": "task-190255143eb05552",
+      "updated_utc": "2026-12-07T11:21:37.594204+00:00"
+    },
+    "task-1a47f661e6555bbd": {
+      "attempts": 0,
+      "backend_task_id": "SMYXJ25LZOGMCSISQLBQW4E7",
+      "created_utc": "2026-12-07T11:17:17.000649+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z17N-R00362-C00060_S2_2024_E:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642237302,
+        "description": "spartinaset_intlh_IH_Z17N-R00362-C00060_S2_2024_E_sr_20240929_ihr1",
+        "start_timestamp_ms": 1796642426868,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642455992
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:17.431891+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.739582+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.040104+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.741691+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.461076+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.447058+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.742267+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:20:55.682108+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:21:37.598753+00:00"
+        }
+      ],
+      "task_id": "task-1a47f661e6555bbd",
+      "updated_utc": "2026-12-07T11:21:37.605021+00:00"
+    },
+    "task-1c6354e43bbc5e12": {
+      "attempts": 0,
+      "backend_task_id": "36FWYE4BYT2NB7NBAYRDQ635",
+      "created_utc": "2026-12-07T11:35:11.199636+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643311507,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S2_2024_L_sr_20241107_ihr1",
+        "start_timestamp_ms": 1796643559943,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643583023
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:35:11.651588+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.590998+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.780926+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.834432+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.395746+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.767662+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.727146+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.331250+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:00.972453+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:39:41.994081+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:40:10.900187+00:00"
+        }
+      ],
+      "task_id": "task-1c6354e43bbc5e12",
+      "updated_utc": "2026-12-07T11:40:10.909683+00:00"
+    },
+    "task-1f7fa03053135bea": {
+      "attempts": 0,
+      "backend_task_id": "64256JAX55VAIAOXU7FJIT4W",
+      "created_utc": "2026-12-07T11:17:12.911645+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z17N-R00362-C00060_S1_2024_E:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642233236,
+        "description": "spartinaset_intlh_IH_Z17N-R00362-C00060_S1_2024_E_vvvh_20240928_ihr1",
+        "start_timestamp_ms": 1796642400930,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642422425
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:13.364344+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.735794+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.037159+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.738174+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.452744+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.443404+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:20:19.738117+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:20:55.663820+00:00"
+        }
+      ],
+      "task_id": "task-1f7fa03053135bea",
+      "updated_utc": "2026-12-07T11:20:55.669969+00:00"
+    },
+    "task-20646ba557e950bb": {
+      "attempts": 0,
+      "backend_task_id": "YNEMRNRLKWRRK7CBK3HDY4ES",
+      "created_utc": "2026-12-07T11:34:12.274150+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S2_2024_E:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643252594,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S2_2024_E_valid_20240930_ihr1",
+        "start_timestamp_ms": 1796643535867,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643558207
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:34:12.773784+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.162883+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.716378+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.568530+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.754926+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.822630+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.383837+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.756055+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.715721+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.320272+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:39:00.961811+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:39:41.970093+00:00"
+        }
+      ],
+      "task_id": "task-20646ba557e950bb",
+      "updated_utc": "2026-12-07T11:39:41.985524+00:00"
+    },
+    "task-24697df277c55eb9": {
+      "attempts": 0,
+      "backend_task_id": "DB4SJHEGPDJTAJFEMEP3JINE",
+      "created_utc": "2026-12-07T11:19:39.936309+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S2_2024_E:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642380241,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S2_2024_E_sr_20240928_ihr1",
+        "start_timestamp_ms": 1796642607278,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642667993
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:19:40.378519+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.464839+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.763450+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.717895+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.645818+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:06.993375+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:23:58.325324+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:24:46.321748+00:00"
+        }
+      ],
+      "task_id": "task-24697df277c55eb9",
+      "updated_utc": "2026-12-07T11:24:46.327464+00:00"
+    },
+    "task-2508b44526e1558f": {
+      "attempts": 0,
+      "backend_task_id": "655HY25W3CCU6RGNX5A4WAMQ",
+      "created_utc": "2026-12-07T11:27:37.425607+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642857715,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S1_2024_L_vvvh_20241028_ihr1",
+        "start_timestamp_ms": 1796643112262,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643139069
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:27:37.849411+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.934004+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.687266+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.434635+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.658856+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.218293+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.220411+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.381235+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.342065+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:32:17.415975+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:32:53.340007+00:00"
+        }
+      ],
+      "task_id": "task-2508b44526e1558f",
+      "updated_utc": "2026-12-07T11:32:53.350285+00:00"
+    },
+    "task-25f1c802f95954f4": {
+      "attempts": 0,
+      "backend_task_id": "GZKUSYLIJY5TDPC6PP5J6XXC",
+      "created_utc": "2026-12-07T11:19:37.020002+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S1_2024_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642377325,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S1_2024_M_vvvh_20241019_ihr1",
+        "start_timestamp_ms": 1796642596854,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642620653
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:19:37.461434+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.462960+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.761400+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.714857+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.642540+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:06.989720+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:23:58.318438+00:00"
+        }
+      ],
+      "task_id": "task-25f1c802f95954f4",
+      "updated_utc": "2026-12-07T11:23:58.322068+00:00"
+    },
+    "task-2ad756512e1c51e7": {
+      "attempts": 0,
+      "backend_task_id": "G74JTOXLAGPKWYJMVCWP3LZW",
+      "created_utc": "2026-12-07T11:36:16.643403+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643376959,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S2_2024_M_sr_20241025_ihr1",
+        "start_timestamp_ms": 1796643585813,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643666194
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:36:17.101599+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.858575+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.418596+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.790022+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.749693+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.351610+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:00.993048+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:42.016196+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:40:10.931295+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:40:28.042232+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:40:52.060204+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:41:08.949205+00:00"
+        }
+      ],
+      "task_id": "task-2ad756512e1c51e7",
+      "updated_utc": "2026-12-07T11:41:08.973477+00:00"
+    },
+    "task-2b888fb27e0e59c2": {
+      "attempts": 0,
+      "backend_task_id": "EC37EJKCYUYOFFZXSRMVLYZN",
+      "created_utc": "2026-12-07T11:29:11.014306+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642951398,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S2_2024_L_valid_20241027_ihr1",
+        "start_timestamp_ms": 1796643209835,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643263608
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:29:11.538032+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.706232+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.246356+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.256018+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.425189+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.380250+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.454581+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.418380+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:33:42.194781+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:34:19.027255+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:34:40.508224+00:00"
+        }
+      ],
+      "task_id": "task-2b888fb27e0e59c2",
+      "updated_utc": "2026-12-07T11:34:40.519525+00:00"
+    },
+    "task-2d5e54f077ed58cb": {
+      "attempts": 0,
+      "backend_task_id": "45ES2KXJGHSL7TCYA3YQXBD3",
+      "created_utc": "2026-12-07T11:36:17.945294+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00572-C00039_S1_2021_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643378277,
+        "description": "spartinaset_intlh_IH_Z55S-R00572-C00039_S1_2021_M_vvvh_20211012_ihr1",
+        "start_timestamp_ms": 1796643671479,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643695671
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:36:18.432299+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.879068+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.441573+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.812032+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.777953+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.372474+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:01.014869+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:42.038514+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:10.953954+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:28.066474+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:52.091889+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:41:08.996668+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:41:25.427150+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:41:49.903823+00:00"
+        }
+      ],
+      "task_id": "task-2d5e54f077ed58cb",
+      "updated_utc": "2026-12-07T11:41:49.920750+00:00"
+    },
+    "task-2ec369e23bbb51e0": {
+      "attempts": 0,
+      "backend_task_id": "5NSCF3SFFVEMYWGSJXY6MYZK",
+      "created_utc": "2026-12-07T11:27:36.493809+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S1_2024_E:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642856839,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S1_2024_E_vvvh_20240919_ihr1",
+        "start_timestamp_ms": 1796643100292,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643150727
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:27:36.986662+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.929657+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.682777+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.429540+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.652052+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.212754+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.213070+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.371074+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.334314+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:32:17.406771+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:32:53.314016+00:00"
+        }
+      ],
+      "task_id": "task-2ec369e23bbb51e0",
+      "updated_utc": "2026-12-07T11:32:53.325975+00:00"
+    },
+    "task-371ac75c1a0159fe": {
+      "attempts": 0,
+      "backend_task_id": "C5O77V2S45PO5PRKIS35KO4I",
+      "created_utc": "2026-12-07T11:30:57.288776+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S1_2024_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643057654,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S1_2024_M_vvvh_20241011_ihr1",
+        "start_timestamp_ms": 1796643323107,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643347337
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:30:57.794302+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.460129+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.418326+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.493752+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.476247+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.266524+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.067529+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.579025+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.312210+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:35:39.639051+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:36:24.629232+00:00"
+        }
+      ],
+      "task_id": "task-371ac75c1a0159fe",
+      "updated_utc": "2026-12-07T11:36:24.640002+00:00"
+    },
+    "task-3a4f0e0667125c49": {
+      "attempts": 0,
+      "backend_task_id": "7NXHAKRPISZEP444SBNSEHZ4",
+      "created_utc": "2026-12-07T11:17:11.655187+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00362-C00047_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642231957,
+        "description": "spartinaset_intlh_IH_Z11N-R00362-C00047_S2_2024_M_sr_20241021_ihr1",
+        "start_timestamp_ms": 1796642369375,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642397889
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:12.092414+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.730380+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.034089+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.734783+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.442861+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:19:47.439724+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:20:19.730180+00:00"
+        }
+      ],
+      "task_id": "task-3a4f0e0667125c49",
+      "updated_utc": "2026-12-07T11:20:19.732817+00:00"
+    },
+    "task-4c338cf469bb5af8": {
+      "attempts": 0,
+      "backend_task_id": "TAXOJHVHM7NMV3YPR5AMUVPG",
+      "created_utc": "2026-12-07T11:26:43.316906+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642803645,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S2_2024_L_sr_20241026_ihr1",
+        "start_timestamp_ms": 1796643027908,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643082673
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:26:43.785875+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.027105+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.912012+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.663032+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.396942+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.618043+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.186083+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:30:34.184016+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:31:04.337423+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:31:41.267462+00:00"
+        }
+      ],
+      "task_id": "task-4c338cf469bb5af8",
+      "updated_utc": "2026-12-07T11:31:41.278889+00:00"
+    },
+    "task-4e80cbf50ad750ff": {
+      "attempts": 0,
+      "backend_task_id": "K27KL43ZE5H3M32LUHMSAR7Y",
+      "created_utc": "2026-12-07T11:17:04.336865+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00362-C00047_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642224652,
+        "description": "spartinaset_intlh_IH_Z11N-R00362-C00047_S1_2024_L_vvvh_20241029_ihr1",
+        "start_timestamp_ms": 1796642313712,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642335511
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:04.791040+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.722801+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.024822+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.724371+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:19:03.430293+00:00"
+        }
+      ],
+      "task_id": "task-4e80cbf50ad750ff",
+      "updated_utc": "2026-12-07T11:19:03.434709+00:00"
+    },
+    "task-4f6a9020578052ea": {
+      "attempts": 0,
+      "backend_task_id": "CWEKBHCGAAS3KUUCWOABTMX2",
+      "created_utc": "2026-12-07T11:23:51.738235+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642632026,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S2_2024_M_valid_20241024_ihr1",
+        "start_timestamp_ms": 1796642907899,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642970517
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:23:52.161800+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.393375+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.392679+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.658366+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:53.998286+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.885637+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.633082+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:28:41.361835+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:29:17.556578+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:29:50.115221+00:00"
+        }
+      ],
+      "task_id": "task-4f6a9020578052ea",
+      "updated_utc": "2026-12-07T11:29:50.138504+00:00"
+    },
+    "task-519b4cae841b529c": {
+      "attempts": 0,
+      "backend_task_id": "LTZYL6NHNJUWJR4CESOAS3PF",
+      "created_utc": "2026-12-07T11:24:37.837350+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S1_2024_E:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642678163,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S1_2024_E_vvvh_20240919_ihr1",
+        "start_timestamp_ms": 1796642913426,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642936834
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:24:38.314923+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.396260+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.662954+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.003569+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.890047+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.638433+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:28:41.366691+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:29:17.563022+00:00"
+        }
+      ],
+      "task_id": "task-519b4cae841b529c",
+      "updated_utc": "2026-12-07T11:29:17.568365+00:00"
+    },
+    "task-55e9ae9feb835c09": {
+      "attempts": 0,
+      "backend_task_id": "V2MF37SR4VBHNKNIJEEQHSGF",
+      "created_utc": "2026-12-07T11:20:12.593717+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642412897,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S2_2024_L_sr_20241031_ihr1",
+        "start_timestamp_ms": 1796642647725,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642680352
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:20:13.027584+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.767685+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.722895+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.652469+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:06.999917+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.331772+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:24:46.341888+00:00"
+        }
+      ],
+      "task_id": "task-55e9ae9feb835c09",
+      "updated_utc": "2026-12-07T11:24:46.346083+00:00"
+    },
+    "task-57b90488a35b56d1": {
+      "attempts": 0,
+      "backend_task_id": "OITHNV5PYJ44FHWN7G5KKK6I",
+      "created_utc": "2026-12-07T11:33:35.490611+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S1_2024_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643215798,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S1_2024_M_vvvh_20241022_ihr1",
+        "start_timestamp_ms": 1796643511284,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643532929
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:33:35.953200+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.386359+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.136137+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.687876+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.427662+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.721223+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.801075+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.361302+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.737211+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.692290+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.298872+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:39:00.928004+00:00"
+        }
+      ],
+      "task_id": "task-57b90488a35b56d1",
+      "updated_utc": "2026-12-07T11:39:00.938846+00:00"
+    },
+    "task-5d596eac60695d40": {
+      "attempts": 0,
+      "backend_task_id": "2KPMWYRRMLOPNC22ZII6UCOM",
+      "created_utc": "2026-12-07T11:22:59.181238+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S2_2024_E:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642579485,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S2_2024_E_valid_20240919_ihr1",
+        "start_timestamp_ms": 1796642806682,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642826828
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:22:59.621847+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:07.030183+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.370394+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.377633+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.639546+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:26:53.980883+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:27:44.842033+00:00"
+        }
+      ],
+      "task_id": "task-5d596eac60695d40",
+      "updated_utc": "2026-12-07T11:27:44.850135+00:00"
+    },
+    "task-5f0247d7e4d657c2": {
+      "attempts": 0,
+      "backend_task_id": "3EVIZ46SQT7W42ENE53H37VF",
+      "created_utc": "2026-12-07T11:22:55.534498+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S1_2024_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642575995,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S1_2024_M_vvvh_20241023_ihr1",
+        "start_timestamp_ms": 1796642781362,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642804376
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:22:56.128467+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:07.022610+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.358747+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.370169+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.632080+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:26:53.966994+00:00"
+        }
+      ],
+      "task_id": "task-5f0247d7e4d657c2",
+      "updated_utc": "2026-12-07T11:26:53.970964+00:00"
+    },
+    "task-682d7dfef2675147": {
+      "attempts": 0,
+      "backend_task_id": "DJA5RL7EZVWQD4ZDPR64CKA3",
+      "created_utc": "2026-12-07T11:25:59.726431+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S2_2024_E:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642760012,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S2_2024_E_sr_20240919_ihr1",
+        "start_timestamp_ms": 1796642973263,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643020402
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:26:00.148124+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.675506+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.017613+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.903384+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.652603+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.384542+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.590248+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:29:50.172703+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:30:34.163803+00:00"
+        }
+      ],
+      "task_id": "task-682d7dfef2675147",
+      "updated_utc": "2026-12-07T11:30:34.170848+00:00"
+    },
+    "task-6d6fcca654f6517e": {
+      "attempts": 0,
+      "backend_task_id": "6SWY6CN7SAII6HSUBNRGX2U2",
+      "created_utc": "2026-12-07T11:29:42.999126+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642983303,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S2_2024_M_sr_20241024_ihr1",
+        "start_timestamp_ms": 1796643266661,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643288304
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:29:43.442123+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.253424+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.262436+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.430906+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.387867+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.462508+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.426914+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.205747+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.034303+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:34:40.533223+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:35:18.253910+00:00"
+        }
+      ],
+      "task_id": "task-6d6fcca654f6517e",
+      "updated_utc": "2026-12-07T11:35:18.262659+00:00"
+    },
+    "task-7147571e9bc758b9": {
+      "attempts": 0,
+      "backend_task_id": "I3466WS5OPDOG54FCHNKEMTW",
+      "created_utc": "2026-12-07T11:19:40.380655+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S2_2024_E:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642380675,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S2_2024_E_valid_20240928_ihr1",
+        "start_timestamp_ms": 1796642625559,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642645583
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:19:40.806764+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.466716+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.765579+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.720611+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.649176+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:06.996210+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:23:58.328550+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:24:46.332200+00:00"
+        }
+      ],
+      "task_id": "task-7147571e9bc758b9",
+      "updated_utc": "2026-12-07T11:24:46.337056+00:00"
+    },
+    "task-73651fd2de6c53d8": {
+      "attempts": 0,
+      "backend_task_id": "EMDJZSHZY533TOT4WS45ZNXY",
+      "created_utc": "2026-12-07T11:20:13.034742+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642413383,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S2_2024_L_valid_20241031_ihr1",
+        "start_timestamp_ms": 1796642671883,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642722419
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:20:13.518252+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.770368+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.725248+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.655241+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:07.003684+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.335374+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:24:46.350208+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:26:06.595170+00:00"
+        }
+      ],
+      "task_id": "task-73651fd2de6c53d8",
+      "updated_utc": "2026-12-07T11:26:06.599536+00:00"
+    },
+    "task-79023dbd6b385f03": {
+      "attempts": 0,
+      "backend_task_id": "IF3ROT27W57VXQPEGBCWF7UA",
+      "created_utc": "2026-12-07T11:16:59.193683+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00360-C00048_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642219592,
+        "description": "spartinaset_intlh_IH_Z11N-R00360-C00048_S2_2024_L_sr_20241110_ihr1",
+        "start_timestamp_ms": 1796642244449,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642268347
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:16:59.726151+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.715761+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:18:00.019375+00:00"
+        }
+      ],
+      "task_id": "task-79023dbd6b385f03",
+      "updated_utc": "2026-12-07T11:18:00.020457+00:00"
+    },
+    "task-797f2ee7ad745f79": {
+      "attempts": 0,
+      "backend_task_id": "C3EXZZIJGHPKCQZ64DRR7G4B",
+      "created_utc": "2026-12-07T11:20:48.531933+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642448815,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S2_2024_M_sr_20241021_ihr1",
+        "start_timestamp_ms": 1796642683879,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642725870
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:20:48.972196+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.727621+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.657824+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:07.007357+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.339217+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.354690+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:26:06.604468+00:00"
+        }
+      ],
+      "task_id": "task-797f2ee7ad745f79",
+      "updated_utc": "2026-12-07T11:26:06.608650+00:00"
+    },
+    "task-7bb85ab3ce075afd": {
+      "attempts": 0,
+      "backend_task_id": "DQX4AZURZEMHPTUIBJ2NWOOS",
+      "created_utc": "2026-12-07T11:31:33.852380+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S2_2024_E:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643094188,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S2_2024_E_sr_20240921_ihr1",
+        "start_timestamp_ms": 1796643341033,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643364486
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:31:34.327795+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.424305+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.501587+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.485165+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.282673+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.076125+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.589916+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.328679+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.646914+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:36:24.650789+00:00"
+        }
+      ],
+      "task_id": "task-7bb85ab3ce075afd",
+      "updated_utc": "2026-12-07T11:36:24.684865+00:00"
+    },
+    "task-8175f2a2469f57e7": {
+      "attempts": 0,
+      "backend_task_id": "MCSGMNHBTTPP6IYUJBMWSEGY",
+      "created_utc": "2026-12-07T11:16:54.733083+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00360-C00048_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642215268,
+        "description": "spartinaset_intlh_IH_Z11N-R00360-C00048_S1_2024_L_vvvh_20241110_ihr1",
+        "start_timestamp_ms": 1796642216404,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642241635
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:16:55.401540+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:17:27.711984+00:00"
+        }
+      ],
+      "task_id": "task-8175f2a2469f57e7",
+      "updated_utc": "2026-12-07T11:17:27.713263+00:00"
+    },
+    "task-81f03a87dfdc5a7c": {
+      "attempts": 0,
+      "backend_task_id": "64PPG6QP5E5BQ3WH3QIH55RK",
+      "created_utc": "2026-12-07T11:37:10.235442+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00572-C00039_S2_2021_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643430565,
+        "description": "spartinaset_intlh_IH_Z55S-R00572-C00039_S2_2021_M_valid_20211014_ihr1",
+        "start_timestamp_ms": 1796643699184,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643717655
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:37:10.717994+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.465117+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.834946+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.799048+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.394051+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:01.036897+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:42.060542+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:10.974999+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:28.090053+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:52.113630+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:41:09.018350+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:41:25.453615+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:41:49.944623+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:42:13.190132+00:00"
+        }
+      ],
+      "task_id": "task-81f03a87dfdc5a7c",
+      "updated_utc": "2026-12-07T11:42:13.200696+00:00"
+    },
+    "task-836c943973735587": {
+      "attempts": 0,
+      "backend_task_id": "6BJ5OBDZWISTP7QVBAFBRDOI",
+      "created_utc": "2026-12-07T11:24:39.576727+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S1_2024_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642679896,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S1_2024_M_vvvh_20241023_ihr1",
+        "start_timestamp_ms": 1796642965898,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643024384
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:24:40.026487+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.404324+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.670600+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.013640+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.898983+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.648082+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.378421+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.581300+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:29:50.165963+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:30:34.143266+00:00"
+        }
+      ],
+      "task_id": "task-836c943973735587",
+      "updated_utc": "2026-12-07T11:30:34.156529+00:00"
+    },
+    "task-899f9a57524a57e4": {
+      "attempts": 0,
+      "backend_task_id": "GRFU6Q4MP2LBO72A4H2UTAIC",
+      "created_utc": "2026-12-07T11:33:33.552341+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S1_2024_E:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643213885,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S1_2024_E_vvvh_20240928_ihr1",
+        "start_timestamp_ms": 1796643468617,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643507591
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:33:34.037198+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.369682+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.121176+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.644077+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.400783+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.701010+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.780728+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.337637+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.711144+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:37:56.673430+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:38:29.277169+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:39:00.879811+00:00"
+        }
+      ],
+      "task_id": "task-899f9a57524a57e4",
+      "updated_utc": "2026-12-07T11:39:00.891611+00:00"
+    },
+    "task-8b27d71b4b515cd5": {
+      "attempts": 0,
+      "backend_task_id": "FWCACVAJ3PPBYPYX45QAAUIY",
+      "created_utc": "2026-12-07T11:23:47.679628+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642628004,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S2_2024_L_sr_20241031_ihr1",
+        "start_timestamp_ms": 1796642830492,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642853991
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:23:48.141466+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.375202+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.381127+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.643793+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:53.984836+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:27:44.857971+00:00"
+        }
+      ],
+      "task_id": "task-8b27d71b4b515cd5",
+      "updated_utc": "2026-12-07T11:27:44.864852+00:00"
+    },
+    "task-8ddadf8581515052": {
+      "attempts": 0,
+      "backend_task_id": "SNQTUYEZQLN6U4CV6X2RXU7U",
+      "created_utc": "2026-12-07T11:32:10.236633+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643130563,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S2_2024_L_sr_20241105_ihr1",
+        "start_timestamp_ms": 1796643369502,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643395892
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:32:10.721839+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.518004+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.503390+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.321142+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.091563+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.611196+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.354249+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.664629+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:36:24.733268+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:37:16.234175+00:00"
+        }
+      ],
+      "task_id": "task-8ddadf8581515052",
+      "updated_utc": "2026-12-07T11:37:16.274746+00:00"
+    },
+    "task-8df3c77cc07c52ee": {
+      "attempts": 0,
+      "backend_task_id": "3B5M7AJ5AWOKGPE6K3V5KFUG",
+      "created_utc": "2026-12-07T11:26:43.790827+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642804120,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S2_2024_L_valid_20241026_ihr1",
+        "start_timestamp_ms": 1796643046711,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643074877
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:26:44.252667+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.031570+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.916427+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.667582+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.402994+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.623846+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.192553+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.192071+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:31:04.351034+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:31:41.290263+00:00"
+        }
+      ],
+      "task_id": "task-8df3c77cc07c52ee",
+      "updated_utc": "2026-12-07T11:31:41.310130+00:00"
+    },
+    "task-8e61ab17e4a153f1": {
+      "attempts": 0,
+      "backend_task_id": "AXU343KPU6SMKUQJYJQQMOBZ",
+      "created_utc": "2026-12-07T11:33:34.460601+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643214922,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S1_2024_L_vvvh_20241103_ihr1",
+        "start_timestamp_ms": 1796643490068,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643512498
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:33:35.078780+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.377740+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.128044+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.671430+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.414739+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.711110+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.791549+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.348657+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.723054+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.682157+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:38:29.288061+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:39:00.906216+00:00"
+        }
+      ],
+      "task_id": "task-8e61ab17e4a153f1",
+      "updated_utc": "2026-12-07T11:39:00.917171+00:00"
+    },
+    "task-9906b9f1449d5fb6": {
+      "attempts": 0,
+      "backend_task_id": "RU4VU2BLTTA2BU3IXVVDPL34",
+      "created_utc": "2026-12-07T11:17:52.813058+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z17N-R00362-C00060_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642273117,
+        "description": "spartinaset_intlh_IH_Z17N-R00362-C00060_S2_2024_M_sr_20241024_ihr1",
+        "start_timestamp_ms": 1796642514751,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642551064
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:53.248215+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.046121+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.748700+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.477715+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.455239+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.751107+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.703124+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.629151+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:23:06.969153+00:00"
+        }
+      ],
+      "task_id": "task-9906b9f1449d5fb6",
+      "updated_utc": "2026-12-07T11:23:06.972840+00:00"
+    },
+    "task-9c25909c54d45d7d": {
+      "attempts": 0,
+      "backend_task_id": "YIBL5Z4RIB6M5JGNXAGSQBMG",
+      "created_utc": "2026-12-07T11:17:20.992126+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z17N-R00362-C00060_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642241342,
+        "description": "spartinaset_intlh_IH_Z17N-R00362-C00060_S2_2024_L_valid_20241113_ihr1",
+        "start_timestamp_ms": 1796642487136,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642541096
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:21.481913+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.746078+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.044689+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.746947+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.472831+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.452856+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.748517+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.700060+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:21:37.625209+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:23:06.961736+00:00"
+        }
+      ],
+      "task_id": "task-9c25909c54d45d7d",
+      "updated_utc": "2026-12-07T11:23:06.965465+00:00"
+    },
+    "task-9d3e29f2c45a55ad": {
+      "attempts": 0,
+      "backend_task_id": "PIMDRVKVNPUPEBZEU2JU6BBX",
+      "created_utc": "2026-12-07T11:17:17.433726+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z17N-R00362-C00060_S2_2024_E:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642237758,
+        "description": "spartinaset_intlh_IH_Z17N-R00362-C00060_S2_2024_E_valid_20240929_ihr1",
+        "start_timestamp_ms": 1796642458052,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642479404
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:17.899411+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.740737+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.041648+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.743457+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.468094+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.448874+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.744399+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.688152+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:21:37.611235+00:00"
+        }
+      ],
+      "task_id": "task-9d3e29f2c45a55ad",
+      "updated_utc": "2026-12-07T11:21:37.615574+00:00"
+    },
+    "task-9d6d6ec8d62a593c": {
+      "attempts": 0,
+      "backend_task_id": "UUHOEGGEM667QFVMZ6UOQHVI",
+      "created_utc": "2026-12-07T11:34:11.796001+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S2_2024_E:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643252120,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S2_2024_E_sr_20240930_ihr1",
+        "start_timestamp_ms": 1796643514145,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643562885
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:34:12.264104+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.149451+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.698620+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.555834+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.731304+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.812018+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.372530+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.746146+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.704255+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.309672+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:39:00.949228+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:39:41.948301+00:00"
+        }
+      ],
+      "task_id": "task-9d6d6ec8d62a593c",
+      "updated_utc": "2026-12-07T11:39:41.959307+00:00"
+    },
+    "task-a03d552b6f1054d0": {
+      "attempts": 0,
+      "backend_task_id": "ERN57DKRNXWFJTDNAYSVW4MW",
+      "created_utc": "2026-12-07T11:23:51.266849+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642631594,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S2_2024_M_sr_20241024_ihr1",
+        "start_timestamp_ms": 1796642857296,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642911472
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:23:51.734743+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.386937+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.389230+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.653537+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:53.993910+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:27:44.879289+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:28:20.628379+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:28:41.349465+00:00"
+        }
+      ],
+      "task_id": "task-a03d552b6f1054d0",
+      "updated_utc": "2026-12-07T11:28:41.355641+00:00"
+    },
+    "task-a1853ec742545ad6": {
+      "attempts": 0,
+      "backend_task_id": "NPORY3MJRMMJMFU4ORAXGJ7M",
+      "created_utc": "2026-12-07T11:26:47.378133+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642807709,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S2_2024_M_valid_20241024_ihr1",
+        "start_timestamp_ms": 1796643085344,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643108890
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:26:47.856456+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.040500+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.925242+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.678233+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.415407+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.642908+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.206015+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.205981+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.363835+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:31:41.327102+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:32:17.369042+00:00"
+        }
+      ],
+      "task_id": "task-a1853ec742545ad6",
+      "updated_utc": "2026-12-07T11:32:17.389728+00:00"
+    },
+    "task-a2d9d5d2467b5763": {
+      "attempts": 0,
+      "backend_task_id": "KHOT4QI4TTQXROYDEADAZDLH",
+      "created_utc": "2026-12-07T11:20:48.974841+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642449254,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S2_2024_M_valid_20241021_ihr1",
+        "start_timestamp_ms": 1796642727633,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642779933
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:20:49.381228+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.729973+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.661296+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:07.011166+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.343411+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.358409+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:26:06.613282+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:26:53.945596+00:00"
+        }
+      ],
+      "task_id": "task-a2d9d5d2467b5763",
+      "updated_utc": "2026-12-07T11:26:53.951582+00:00"
+    },
+    "task-a5e8be5893635f08": {
+      "attempts": 0,
+      "backend_task_id": "NKLUICD4DFCEFIWZRXTVQ2YR",
+      "created_utc": "2026-12-07T11:17:05.145627+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00362-C00047_S1_2024_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642225448,
+        "description": "spartinaset_intlh_IH_Z11N-R00362-C00047_S1_2024_M_vvvh_20241024_ihr1",
+        "start_timestamp_ms": 1796642321322,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642367978
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:05.572511+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.723947+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.025915+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.726079+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:19:03.436757+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:19:47.429271+00:00"
+        }
+      ],
+      "task_id": "task-a5e8be5893635f08",
+      "updated_utc": "2026-12-07T11:19:47.432086+00:00"
+    },
+    "task-a7bda82e96745047": {
+      "attempts": 0,
+      "backend_task_id": "5MYXCLZSYGWBMTE5TIP5EXLK",
+      "created_utc": "2026-12-07T11:37:09.741275+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00572-C00039_S2_2021_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643430077,
+        "description": "spartinaset_intlh_IH_Z55S-R00572-C00039_S2_2021_M_sr_20211014_ihr1",
+        "start_timestamp_ms": 1796643684281,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643710252
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:37:10.224464+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.453576+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.823579+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.788299+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.383212+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:01.025872+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:42.049566+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:10.965182+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:28.078576+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:40:52.102206+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:41:09.007367+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:41:25.436069+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:41:49.932840+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:42:13.161183+00:00"
+        }
+      ],
+      "task_id": "task-a7bda82e96745047",
+      "updated_utc": "2026-12-07T11:42:13.178126+00:00"
+    },
+    "task-a98a46ef08685fd5": {
+      "attempts": 0,
+      "backend_task_id": "QVABRO4VRWBLAZE5UWRHUUPN",
+      "created_utc": "2026-12-07T11:17:08.165615+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00362-C00047_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642228512,
+        "description": "spartinaset_intlh_IH_Z11N-R00362-C00047_S2_2024_L_sr_20241031_ihr1",
+        "start_timestamp_ms": 1796642344120,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642365979
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:08.650133+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.725071+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.027244+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.731366+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.439222+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:19:47.434180+00:00"
+        }
+      ],
+      "task_id": "task-a98a46ef08685fd5",
+      "updated_utc": "2026-12-07T11:19:47.435994+00:00"
+    },
+    "task-ab4a57b1fa935c4a": {
+      "attempts": 0,
+      "backend_task_id": "WUJVPOBWHHVFPLNVLWNA4KLN",
+      "created_utc": "2026-12-07T11:23:48.145741+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642628518,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S2_2024_L_valid_20241031_ihr1",
+        "start_timestamp_ms": 1796642857303,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642905297
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:23:48.652461+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.381118+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.384665+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.648652+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:53.989140+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:27:44.871384+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:28:20.622616+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:28:41.336165+00:00"
+        }
+      ],
+      "task_id": "task-ab4a57b1fa935c4a",
+      "updated_utc": "2026-12-07T11:28:41.343119+00:00"
+    },
+    "task-ac25d599e1c35dbf": {
+      "attempts": 0,
+      "backend_task_id": "ZY32MIDGZ2VMKWM7DT6RDF64",
+      "created_utc": "2026-12-07T11:32:46.644446+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643166960,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S2_2024_M_valid_20241011_ihr1",
+        "start_timestamp_ms": 1796643446151,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643465564
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:32:47.108595+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.532421+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.361435+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.114166+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.637037+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.390548+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.691360+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.769386+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.327397+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:37:36.686662+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:37:56.645071+00:00"
+        }
+      ],
+      "task_id": "task-ac25d599e1c35dbf",
+      "updated_utc": "2026-12-07T11:37:56.662457+00:00"
+    },
+    "task-ac3a0065035550a8": {
+      "attempts": 0,
+      "backend_task_id": "RWODXWXOHCC7J2A33E4EJ224",
+      "created_utc": "2026-12-07T11:22:58.725845+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S2_2024_E:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642579048,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S2_2024_E_sr_20240919_ihr1",
+        "start_timestamp_ms": 1796642791608,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642853713
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:22:59.177214+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:07.026311+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.365194+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.374235+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.635817+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:26:53.975977+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:27:44.827472+00:00"
+        }
+      ],
+      "task_id": "task-ac3a0065035550a8",
+      "updated_utc": "2026-12-07T11:27:44.835487+00:00"
+    },
+    "task-acb7d140eb075e6a": {
+      "attempts": 0,
+      "backend_task_id": "7UV77SKBA5UAPSTA4OLDY7WS",
+      "created_utc": "2026-12-07T11:30:26.707158+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S1_2024_E:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643026995,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S1_2024_E_vvvh_20240921_ihr1",
+        "start_timestamp_ms": 1796643291948,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643313342
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:30:27.139023+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.274588+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.445364+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.403116+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.478309+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.454928+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.231025+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.050666+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.557486+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:35:18.278707+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:35:39.607885+00:00"
+        }
+      ],
+      "task_id": "task-acb7d140eb075e6a",
+      "updated_utc": "2026-12-07T11:35:39.618230+00:00"
+    },
+    "task-acc417debb88552e": {
+      "attempts": 0,
+      "backend_task_id": "BYEB5RYEBLNCQQA5JSATTNLH",
+      "created_utc": "2026-12-07T11:28:13.859512+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S2_2024_E:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642894140,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S2_2024_E_sr_20240919_ihr1",
+        "start_timestamp_ms": 1796643154702,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643205095
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:28:14.274429+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.698207+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.445436+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.677678+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.228904+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.235273+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.395544+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.357416+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.430366+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:32:53.384728+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:33:42.109973+00:00"
+        }
+      ],
+      "task_id": "task-acc417debb88552e",
+      "updated_utc": "2026-12-07T11:33:42.128545+00:00"
+    },
+    "task-ae6d1b549d7a5f10": {
+      "attempts": 0,
+      "backend_task_id": "6VZXLK6P2BH4EQESBLEFIJSK",
+      "created_utc": "2026-12-07T11:17:12.093579+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00362-C00047_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642232385,
+        "description": "spartinaset_intlh_IH_Z11N-R00362-C00047_S2_2024_M_valid_20241021_ihr1",
+        "start_timestamp_ms": 1796642400924,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642425475
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:12.521701+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.734597+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.035674+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.736475+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.450748+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.441545+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:20:19.735354+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:20:55.651002+00:00"
+        }
+      ],
+      "task_id": "task-ae6d1b549d7a5f10",
+      "updated_utc": "2026-12-07T11:20:55.657449+00:00"
+    },
+    "task-b311d5dea3bc5dbf": {
+      "attempts": 0,
+      "backend_task_id": "KDQKQTDHJZZMM3ZAMF3UNHCU",
+      "created_utc": "2026-12-07T11:21:30.073910+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S1_2024_E:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642490356,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S1_2024_E_vvvh_20240919_ihr1",
+        "start_timestamp_ms": 1796642729279,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642755846
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:21:30.492283+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.664858+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:07.015007+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.346929+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.361812+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:26:06.617807+00:00"
+        }
+      ],
+      "task_id": "task-b311d5dea3bc5dbf",
+      "updated_utc": "2026-12-07T11:26:06.622553+00:00"
+    },
+    "task-b8c8b07529855acc": {
+      "attempts": 0,
+      "backend_task_id": "HRYM3QWNB5QJSCSCEKDL22GM",
+      "created_utc": "2026-12-07T11:26:00.152112+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S2_2024_E:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642760474,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S2_2024_E_valid_20240919_ihr1",
+        "start_timestamp_ms": 1796643023686,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643042533
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:26:00.612748+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.680435+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.021811+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.907741+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.658107+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.390774+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.598730+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.179364+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:30:34.177857+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:31:04.305255+00:00"
+        }
+      ],
+      "task_id": "task-b8c8b07529855acc",
+      "updated_utc": "2026-12-07T11:31:04.325363+00:00"
+    },
+    "task-b8daa63cebf45d78": {
+      "attempts": 0,
+      "backend_task_id": "RR2XR5W63RP266E6MPWZI2ID",
+      "created_utc": "2026-12-07T11:21:30.863424+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00566-C00048_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642491157,
+        "description": "spartinaset_intlh_IH_Z31N-R00566-C00048_S1_2024_L_vvvh_20241101_ihr1",
+        "start_timestamp_ms": 1796642762734,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642788804
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:21:31.292980+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.667747+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:07.018938+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:23:58.352830+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.365691+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.627318+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:26:53.958124+00:00"
+        }
+      ],
+      "task_id": "task-b8daa63cebf45d78",
+      "updated_utc": "2026-12-07T11:26:53.963045+00:00"
+    },
+    "task-ba5ba72a8bea5bb4": {
+      "attempts": 0,
+      "backend_task_id": "CRKMXZ57AKHU2FR6NB5J3X5B",
+      "created_utc": "2026-12-07T11:29:43.449412+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642983753,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S2_2024_M_valid_20241024_ihr1",
+        "start_timestamp_ms": 1796643273724,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643320899
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:29:43.897527+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.259997+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.267911+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.438091+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.395500+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.470496+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.439072+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.218841+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.043035+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:34:40.543971+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:35:18.270931+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:35:39.588849+00:00"
+        }
+      ],
+      "task_id": "task-ba5ba72a8bea5bb4",
+      "updated_utc": "2026-12-07T11:35:39.597678+00:00"
+    },
+    "task-c549ce523afe53fc": {
+      "attempts": 0,
+      "backend_task_id": "OROYKK2VAMNGBFMFJXC6LXEP",
+      "created_utc": "2026-12-07T11:27:38.262003+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S1_2024_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642858558,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S1_2024_M_vvvh_20241025_ihr1",
+        "start_timestamp_ms": 1796643142413,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643165922
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:27:38.698856+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.938373+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.693111+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.440249+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.668003+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.223622+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.227537+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.388272+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.349768+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.422797+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:32:53.363574+00:00"
+        }
+      ],
+      "task_id": "task-c549ce523afe53fc",
+      "updated_utc": "2026-12-07T11:32:53.376138+00:00"
+    },
+    "task-c7bb60f5971d52b5": {
+      "attempts": 0,
+      "backend_task_id": "KGEXEQURK5F43IMLRJK7BRUH",
+      "created_utc": "2026-12-07T11:26:46.922852+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642807231,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S2_2024_M_sr_20241024_ihr1",
+        "start_timestamp_ms": 1796643076324,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643096999
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:26:47.372531+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.035662+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.920832+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.672924+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.409157+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.632144+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.199266+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.198940+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.356801+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:31:41.319699+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:32:17.324032+00:00"
+        }
+      ],
+      "task_id": "task-c7bb60f5971d52b5",
+      "updated_utc": "2026-12-07T11:32:17.345002+00:00"
+    },
+    "task-c8a0c44b8e7e5b78": {
+      "attempts": 0,
+      "backend_task_id": "OAQA7KLJLCNWDI2QWNZASFAY",
+      "created_utc": "2026-12-07T11:29:10.566137+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642950871,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S2_2024_L_sr_20241027_ihr1",
+        "start_timestamp_ms": 1796643206522,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643269059
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:29:11.007659+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.701122+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.240677+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.249380+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.419455+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.372618+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.446591+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.405792+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:33:42.181712+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:34:19.016676+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:34:40.482900+00:00"
+        }
+      ],
+      "task_id": "task-c8a0c44b8e7e5b78",
+      "updated_utc": "2026-12-07T11:34:40.495181+00:00"
+    },
+    "task-cb61e8144a7854b5": {
+      "attempts": 0,
+      "backend_task_id": "XSDRJIIXKGWAT2AVMJWYRRSW",
+      "created_utc": "2026-12-07T11:31:34.334055+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S2_2024_E:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643094636,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S2_2024_E_valid_20240921_ihr1",
+        "start_timestamp_ms": 1796643351298,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643374695
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:31:34.770864+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.430221+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.509351+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.494486+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.313250+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.083376+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.601155+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.346286+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.655953+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:36:24.709752+00:00"
+        }
+      ],
+      "task_id": "task-cb61e8144a7854b5",
+      "updated_utc": "2026-12-07T11:36:24.721708+00:00"
+    },
+    "task-cc4dc756067b59ab": {
+      "attempts": 0,
+      "backend_task_id": "ZZNNJYDUV72SLH7XANQIRZDE",
+      "created_utc": "2026-12-07T11:16:55.770245+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00360-C00048_S1_2024_M:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642216193,
+        "description": "spartinaset_intlh_IH_Z11N-R00360-C00048_S1_2024_M_vvvh_20241024_ihr1",
+        "start_timestamp_ms": 1796642239409,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642262717
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:16:56.327565+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:17:27.714448+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:18:00.016715+00:00"
+        }
+      ],
+      "task_id": "task-cc4dc756067b59ab",
+      "updated_utc": "2026-12-07T11:18:00.018236+00:00"
+    },
+    "task-cfc1c9bb580d5199": {
+      "attempts": 0,
+      "backend_task_id": "DY6QVVI64STCMY6X46CLQGAL",
+      "created_utc": "2026-12-07T11:17:53.253052+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z17N-R00362-C00060_S2_2024_M:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642273557,
+        "description": "spartinaset_intlh_IH_Z17N-R00362-C00060_S2_2024_M_valid_20241024_ihr1",
+        "start_timestamp_ms": 1796642544605,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642565331
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:53.696904+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.047612+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.750466+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.483302+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.457348+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.753770+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.705941+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.632465+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:23:06.976576+00:00"
+        }
+      ],
+      "task_id": "task-cfc1c9bb580d5199",
+      "updated_utc": "2026-12-07T11:23:06.979830+00:00"
+    },
+    "task-d4f736bc62b75fed": {
+      "attempts": 0,
+      "backend_task_id": "7XQAHXNOJRLT7YLAHC77GG4I",
+      "created_utc": "2026-12-07T11:17:08.654912+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00362-C00047_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642229017,
+        "description": "spartinaset_intlh_IH_Z11N-R00362-C00047_S2_2024_L_valid_20241031_ihr1",
+        "start_timestamp_ms": 1796642369363,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642397421
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:09.151008+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.729217+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.032439+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.733094+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.441274+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:19:47.437797+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:20:19.725049+00:00"
+        }
+      ],
+      "task_id": "task-d4f736bc62b75fed",
+      "updated_utc": "2026-12-07T11:20:19.727422+00:00"
+    },
+    "task-dc3ac650cbc25d44": {
+      "attempts": 0,
+      "backend_task_id": "RLYMSKMHXDVSVTTS32ZW3SCI",
+      "created_utc": "2026-12-07T11:24:38.826055+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00569-C00052_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642679110,
+        "description": "spartinaset_intlh_IH_Z31N-R00569-C00052_S1_2024_L_vvvh_20241025_ihr1",
+        "start_timestamp_ms": 1796642938962,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642963495
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:24:39.239860+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:24:46.400350+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:06.666690+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:26:54.008899+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:27:44.894500+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.643592+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.372247+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:29:17.573325+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:29:50.146820+00:00"
+        }
+      ],
+      "task_id": "task-dc3ac650cbc25d44",
+      "updated_utc": "2026-12-07T11:29:50.156462+00:00"
+    },
+    "task-e3f68b83e2285dcc": {
+      "attempts": 0,
+      "backend_task_id": "7OBCV6UJEBESZYWF6LO4KFYY",
+      "created_utc": "2026-12-07T11:35:11.659710+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z55S-R00542-C00050_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643311956,
+        "description": "spartinaset_intlh_IH_Z55S-R00542-C00050_S2_2024_L_valid_20241107_ihr1",
+        "start_timestamp_ms": 1796643567396,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643625816
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:35:12.099424+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.600466+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.798739+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:36:24.846425+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:16.407065+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:36.778788+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:37:56.738481+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:38:29.340953+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:39:00.982037+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:39:42.004985+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:40:10.921158+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:40:28.016982+00:00"
+        }
+      ],
+      "task_id": "task-e3f68b83e2285dcc",
+      "updated_utc": "2026-12-07T11:40:28.029800+00:00"
+    },
+    "task-e9cc0a33bd4b5935": {
+      "attempts": 0,
+      "backend_task_id": "IQJD3QZCZDA7HGMA2ZJ4DJ4H",
+      "created_utc": "2026-12-07T11:16:59.726975+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00360-C00048_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642220165,
+        "description": "spartinaset_intlh_IH_Z11N-R00360-C00048_S2_2024_L_valid_20241110_ihr1",
+        "start_timestamp_ms": 1796642265579,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642287995
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:00.299222+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.717412+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:18:00.021544+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:18:29.706413+00:00"
+        }
+      ],
+      "task_id": "task-e9cc0a33bd4b5935",
+      "updated_utc": "2026-12-07T11:18:29.712458+00:00"
+    },
+    "task-ee93100e3a585a30": {
+      "attempts": 0,
+      "backend_task_id": "4ZTQMNJZTRMH3DYQO7HF5ZQQ",
+      "created_utc": "2026-12-07T11:28:14.279681+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00576-C00038_S2_2024_E:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642894744,
+        "description": "spartinaset_intlh_IH_Z31N-R00576-C00038_S2_2024_E_valid_20240919_ihr1",
+        "start_timestamp_ms": 1796643171269,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643201386
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:28:14.882967+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:20.702779+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:28:41.451655+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:17.692831+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:29:50.235397+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.242412+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.402779+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.365009+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.438582+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.397023+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:33:42.153462+00:00"
+        }
+      ],
+      "task_id": "task-ee93100e3a585a30",
+      "updated_utc": "2026-12-07T11:33:42.168958+00:00"
+    },
+    "task-ef54f563e1e85318": {
+      "attempts": 0,
+      "backend_task_id": "WVEIHWQJAMQXBUJ2I5DYRGTA",
+      "created_utc": "2026-12-07T11:32:10.731458+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S2_2024_L:valid:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643131076,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S2_2024_L_valid_20241105_ihr1",
+        "start_timestamp_ms": 1796643377005,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643484464
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:32:11.246743+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.526200+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.513029+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.329826+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.098378+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.619580+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.363538+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:39.674074+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:36:24.744926+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:37:16.298670+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:37:36.624671+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:37:56.620797+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:38:29.256340+00:00"
+        }
+      ],
+      "task_id": "task-ef54f563e1e85318",
+      "updated_utc": "2026-12-07T11:38:29.266852+00:00"
+    },
+    "task-f8a3b6d3447c524d": {
+      "attempts": 0,
+      "backend_task_id": "GHRSRJSZPDGAL74E352ODAPN",
+      "created_utc": "2026-12-07T11:30:27.518072+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z31N-R00588-C00062_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796643027838,
+        "description": "spartinaset_intlh_IH_Z31N-R00588-C00062_S1_2024_L_vvvh_20241104_ihr1",
+        "start_timestamp_ms": 1796643318654,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796643339430
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:30:27.976850+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:30:34.281759+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:04.452747+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:31:41.410746+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:17.486349+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:32:53.465885+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:33:42.243524+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:19.058697+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:34:40.567611+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:35:18.302567+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:35:39.628746+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:36:24.606207+00:00"
+        }
+      ],
+      "task_id": "task-f8a3b6d3447c524d",
+      "updated_utc": "2026-12-07T11:36:24.618036+00:00"
+    },
+    "task-faeffa5d9625506a": {
+      "attempts": 0,
+      "backend_task_id": "IK2EDRBOIS76DFUV7PXWQB54",
+      "created_utc": "2026-12-07T11:18:23.144750+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S1_2024_E:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642303446,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S1_2024_E_vvvh_20240925_ihr1",
+        "start_timestamp_ms": 1796642554348,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642603209
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:18:23.578420+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.752238+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.488487+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.459213+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.756416+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.708840+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.635744+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:23:06.982804+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:23:58.304457+00:00"
+        }
+      ],
+      "task_id": "task-faeffa5d9625506a",
+      "updated_utc": "2026-12-07T11:23:58.308446+00:00"
+    },
+    "task-fb6bd4e6b7835014": {
+      "attempts": 0,
+      "backend_task_id": "66Z7YX2LN3NP3VYRL3GTNTIH",
+      "created_utc": "2026-12-07T11:17:20.586426+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z17N-R00362-C00060_S2_2024_L:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642240863,
+        "description": "spartinaset_intlh_IH_Z17N-R00362-C00060_S2_2024_L_sr_20241113_ihr1",
+        "start_timestamp_ms": 1796642482848,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642511421
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:20.990242+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.741939+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:00.043191+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:18:29.745206+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.470792+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.450694+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.746469+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.694288+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:21:37.620627+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:23:06.950688+00:00"
+        }
+      ],
+      "task_id": "task-fb6bd4e6b7835014",
+      "updated_utc": "2026-12-07T11:23:06.958079+00:00"
+    },
+    "task-fc8a63d850a85200": {
+      "attempts": 0,
+      "backend_task_id": "7W2TJA6A4CJHOFOTZGIE7RIX",
+      "created_utc": "2026-12-07T11:18:56.758612+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z18N-R00419-C00046_S1_2024_L:vvvh:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642337055,
+        "description": "spartinaset_intlh_IH_Z18N-R00419-C00046_S1_2024_L_vvvh_20241031_ihr1",
+        "start_timestamp_ms": 1796642569282,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642592813
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:18:57.196428+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:03.491963+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:19:47.461089+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:19.759091+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:20:55.711839+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:21:37.639231+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:23:06.985926+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:23:58.311635+00:00"
+        }
+      ],
+      "task_id": "task-fc8a63d850a85200",
+      "updated_utc": "2026-12-07T11:23:58.314691+00:00"
+    },
+    "task-fe842a73cd39576e": {
+      "attempts": 0,
+      "backend_task_id": "TAORH4ZPJKZGXO6B552GUQQI",
+      "created_utc": "2026-12-07T11:17:03.020148+00:00",
+      "enqueue_spec": {},
+      "errors": [],
+      "max_attempts": 3,
+      "request_id": "ih:IH_Z11N-R00360-C00048_S2_2024_M:sr:ihr1",
+      "result": {
+        "attempt": 1,
+        "creation_timestamp_ms": 1796642223359,
+        "description": "spartinaset_intlh_IH_Z11N-R00360-C00048_S2_2024_M_sr_20241021_ihr1",
+        "start_timestamp_ms": 1796642272648,
+        "state": "COMPLETED",
+        "task_type": "EXPORT_IMAGE",
+        "update_timestamp_ms": 1796642308611
+      },
+      "state": "COMPLETED",
+      "state_history": [
+        {
+          "detail": "observed after task.start()",
+          "state": "READY",
+          "utc": "2026-12-07T11:17:03.494276+00:00"
+        },
+        {
+          "state": "READY",
+          "utc": "2026-12-07T11:17:27.718524+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:18:00.022628+00:00"
+        },
+        {
+          "state": "RUNNING",
+          "utc": "2026-12-07T11:18:29.717408+00:00"
+        },
+        {
+          "state": "COMPLETED",
+          "utc": "2026-12-07T11:19:03.416591+00:00"
+        }
+      ],
+      "task_id": "task-fe842a73cd39576e",
+      "updated_utc": "2026-12-07T11:19:03.418841+00:00"
+    }
+  },
+  "updated_utc": "2026-12-07T11:42:13.200741+00:00",
+  "version": 1
+}

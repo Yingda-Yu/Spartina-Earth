@@ -1,0 +1,6 @@
+{
+ "sha256": "f49de5a66264d176370f3e8a1864a49dec99862fc32e631d00a99961acba7e8d",
+ "n_rows": 3319,
+ "crs": "EPSG:4326",
+ "geometry_note": "center-derived 10km bbox approximation; exact cell geometry for the 53-cell panel in BENCHMARK_V1_CELL_GEOMETRY.geojson"
+}

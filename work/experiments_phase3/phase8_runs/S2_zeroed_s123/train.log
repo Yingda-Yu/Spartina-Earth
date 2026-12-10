@@ -1,0 +1,12 @@
+S2_zeroed_s123: arm=S2_zeroed domain=fusion in_ch=6 transform=zero_sar units=100 matched=98 excluded_no_s1=2 pairs=239 usable=239 skipped_empty=0
+eval_items=36 :: frozen 16-cell holdout same-tertile S2+S1 fusion pairs: 36 items on 16 cells (cells without pairs: [])
+ep0: loss=1.2247 best_val_iou=0.0038
+ep5: loss=1.0203 best_val_iou=0.0043
+ep10: loss=0.8333 best_val_iou=0.0014
+ep15: loss=0.7793 best_val_iou=0.0003
+ep20: loss=0.7432 best_val_iou=0.0016
+ep25: loss=0.7287 best_val_iou=0.0020
+ep30: loss=0.6543 best_val_iou=0.0002
+ep35: loss=0.6409 best_val_iou=0.0038
+ep39: loss=0.6403 best_val_iou=0.0068
+DONE S2_zeroed_s123 thr: 0.3 holdout_iou: 0.02695721769499418 holdout_f1: 0.05249920294732367 wall=185.8s

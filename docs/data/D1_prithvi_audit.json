@@ -1,0 +1,28 @@
+{
+  "audit": "D1_Prithvi_readiness_audit",
+  "generated_utc": "2026-12-04",
+  "checkpoint": {
+    "repo": "ibm-nasa-geospatial/Prithvi-EO-2.0-300M",
+    "sha256": "faab2c8b776f0723f93431747603a7ec586a54fc45473613b4322c29752486e7",
+    "bytes": 1326658396,
+    "load_exact": true,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "params": 330419712,
+    "license": "Apache-2.0"
+  },
+  "schema_fit": {
+    "pretrained_bands": ["B02","B03","B04","B05","B06","B07"],
+    "matches_frozen_landsat_6band_schema": true,
+    "s2_path": "PARTIAL (4/6 bands landed)",
+    "sar": "NONE (optical-only)"
+  },
+  "executed_evidence": {
+    "run": "FM02C_prithvi_ID_L8_GEODATA2015",
+    "n_obs": 44,
+    "linear_probe_val_poscell_iou_0.5": 0.0,
+    "seghead_best_val_poscell_iou": 0.00104
+  },
+  "verdict": "TECHNICALLY_COMPATIBLE_DATA_BOUND",
+  "note": "Official checkpoint verified and schema-compatible via the Landsat path; frozen-encoder transfer at pilot scale is ~0, consistent with the Phase III finding that data support (not model recipe) is the binding constraint. Any Prithvi-based pretraining remains gated on Owner-approved Stage D scale."
+}

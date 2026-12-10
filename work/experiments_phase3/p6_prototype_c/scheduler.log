@@ -1,0 +1,51 @@
+launched PC_C1_k100_s42 pid=762912 gpu_phys=1 (b_running=1, mine=0, gpu_used=2331MiB)
+at capacity (b_running=1, mine=1, gpus_free=[]) — sleeping 600.0s
+at capacity (b_running=1, mine=1, gpus_free=[]) — sleeping 600.0s
+received signal 15 — stopping after current children
+launched PC_C2_k100_s42 pid=798176 gpu_phys=1 (b_running=1, mine=0, gpu_used=3169MiB)
+at capacity (b_running=1, mine=1, gpus_free=[]) — sleeping 600.0s
+received signal 15 — stopping after current children
+launched PC_C2_k100_s42 pid=802903 gpu_phys=1 (b_running=1, mine=0, gpu_used=2331MiB)
+at capacity (b_running=1, mine=1, gpus_free=[]) — sleeping 600.0s
+received signal 15 — stopping after current children
+launched PC_C2_k100_s42 pid=808673 gpu_phys=1 (b_running=1, mine=0, gpu_used=2331MiB)
+at capacity (b_running=1, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C2_k100_s42 rc=0 wall=615.2s
+launched PC_C3_k100_s42 pid=825492 gpu_phys=1 (b_running=1, mine=0, gpu_used=2331MiB)
+at capacity (b_running=1, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C3_k100_s42 rc=0 wall=615.2s
+launched PC_C4_k100_s42 pid=843357 gpu_phys=1 (b_running=1, mine=0, gpu_used=3165MiB)
+at capacity (b_running=1, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C4_k100_s42 rc=0 wall=615.2s
+launched PC_C5_k100_s42 pid=859885 gpu_phys=1 (b_running=1, mine=0, gpu_used=2331MiB)
+completed PC_C5_k100_s42 rc=0 wall=165.0s
+all runnable runs finished
+runner loop ended: {'pending': 0, 'running': 1, 'completed': 4, 'failed': 0, 'blocked_stage2': 20}
+all runnable runs finished
+runner loop ended: {'pending': 0, 'running': 1, 'completed': 4, 'failed': 0, 'blocked_stage2': 20}
+STAGE-2 SELECTION (pre-registered rule): top-2=['C4', 'C5']
+launched PC_C4_k100_s17 pid=900142 gpu_phys=1 (b_running=0, mine=0, gpu_used=2331MiB)
+at capacity (b_running=0, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C4_k100_s17 rc=0 wall=615.2s
+launched PC_C4_k100_s2026 pid=927167 gpu_phys=1 (b_running=0, mine=0, gpu_used=2331MiB)
+at capacity (b_running=0, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C4_k100_s2026 rc=0 wall=615.2s
+launched PC_C4_k100_s7 pid=945431 gpu_phys=1 (b_running=0, mine=0, gpu_used=2331MiB)
+at capacity (b_running=0, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C4_k100_s7 rc=0 wall=615.2s
+launched PC_C4_k100_s123 pid=966638 gpu_phys=1 (b_running=0, mine=0, gpu_used=2331MiB)
+at capacity (b_running=0, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C4_k100_s123 rc=0 wall=615.2s
+launched PC_C5_k100_s17 pid=986850 gpu_phys=1 (b_running=0, mine=0, gpu_used=2331MiB)
+at capacity (b_running=0, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C5_k100_s17 rc=0 wall=615.2s
+launched PC_C5_k100_s2026 pid=1003708 gpu_phys=1 (b_running=0, mine=0, gpu_used=2331MiB)
+at capacity (b_running=0, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C5_k100_s2026 rc=0 wall=615.2s
+launched PC_C5_k100_s7 pid=1025801 gpu_phys=1 (b_running=0, mine=0, gpu_used=2331MiB)
+at capacity (b_running=0, mine=1, gpus_free=[]) — sleeping 600.0s
+completed PC_C5_k100_s7 rc=0 wall=615.2s
+launched PC_C5_k100_s123 pid=1042922 gpu_phys=1 (b_running=0, mine=0, gpu_used=2331MiB)
+completed PC_C5_k100_s123 rc=0 wall=150.0s
+all runnable runs finished
+runner loop ended: {'pending': 0, 'running': 0, 'completed': 13, 'failed': 0, 'blocked_stage2': 12}

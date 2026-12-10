@@ -1,0 +1,388 @@
+{
+ "stage": "phase6_prototype_c_high_res_representation",
+ "created_utc": "2026-12-08T17:21:47.585611+00:00",
+ "host": "GuanchaoTong",
+ "gpu_policy": {
+  "forbidden": [
+   "0"
+  ],
+  "allowed": [
+   "1",
+   "2",
+   "3"
+  ],
+  "max_used_gb": 4.0,
+  "one_run_per_gpu": true,
+  "phase6_max_concurrent": 2,
+  "cross_agent_gate": "p6_prototype_b PROGRESS counts.running + this file counts.running <= 2"
+ },
+ "sequencing_preregistered": {
+  "stage1": "all configs x seed 42 (screening)",
+  "stage2": "2 best by stage-1 pooled holdout IoU x seeds {17,2026,7,123}",
+  "baselines": "reused from Phase V P2-B k100 clu (not retrained)"
+ },
+ "runs": {
+  "PC_C1_k100_s42": {
+   "status": "completed",
+   "run_id": "PC_C1_k100_s42",
+   "config": "C1",
+   "k": 100,
+   "seed": 42,
+   "stage": 1,
+   "started_utc": "2026-12-08T17:21:47.960657+00:00",
+   "pid": 762912,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 1
+  },
+  "PC_C2_k100_s42": {
+   "status": "completed",
+   "run_id": "PC_C2_k100_s42",
+   "config": "C2",
+   "k": 100,
+   "seed": 42,
+   "stage": 1,
+   "started_utc": "2026-12-08T17:48:37.648059+00:00",
+   "pid": 808673,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 1,
+   "ended_utc": "2026-12-08T17:58:52.833469+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C3_k100_s42": {
+   "status": "completed",
+   "run_id": "PC_C3_k100_s42",
+   "config": "C3",
+   "k": 100,
+   "seed": 42,
+   "stage": 1,
+   "started_utc": "2026-12-08T17:58:53.206119+00:00",
+   "pid": 825492,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 1,
+   "ended_utc": "2026-12-08T18:09:08.396843+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C4_k100_s42": {
+   "status": "completed",
+   "run_id": "PC_C4_k100_s42",
+   "config": "C4",
+   "k": 100,
+   "seed": 42,
+   "stage": 1,
+   "started_utc": "2026-12-08T18:09:08.765463+00:00",
+   "pid": 843357,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 3165,
+   "b_running_at_launch": 1,
+   "ended_utc": "2026-12-08T18:19:23.950518+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C5_k100_s42": {
+   "status": "completed",
+   "run_id": "PC_C5_k100_s42",
+   "config": "C5",
+   "k": 100,
+   "seed": 42,
+   "stage": 1,
+   "started_utc": "2026-12-08T18:19:24.379910+00:00",
+   "pid": 859885,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 1,
+   "ended_utc": "2026-12-08T18:22:09.382957+00:00",
+   "wall_sec": 165.0,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C1_k100_s17": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C1_k100_s17",
+   "config": "C1",
+   "k": 100,
+   "seed": 17,
+   "stage": 2
+  },
+  "PC_C1_k100_s2026": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C1_k100_s2026",
+   "config": "C1",
+   "k": 100,
+   "seed": 2026,
+   "stage": 2
+  },
+  "PC_C1_k100_s7": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C1_k100_s7",
+   "config": "C1",
+   "k": 100,
+   "seed": 7,
+   "stage": 2
+  },
+  "PC_C1_k100_s123": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C1_k100_s123",
+   "config": "C1",
+   "k": 100,
+   "seed": 123,
+   "stage": 2
+  },
+  "PC_C2_k100_s17": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C2_k100_s17",
+   "config": "C2",
+   "k": 100,
+   "seed": 17,
+   "stage": 2
+  },
+  "PC_C2_k100_s2026": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C2_k100_s2026",
+   "config": "C2",
+   "k": 100,
+   "seed": 2026,
+   "stage": 2
+  },
+  "PC_C2_k100_s7": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C2_k100_s7",
+   "config": "C2",
+   "k": 100,
+   "seed": 7,
+   "stage": 2
+  },
+  "PC_C2_k100_s123": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C2_k100_s123",
+   "config": "C2",
+   "k": 100,
+   "seed": 123,
+   "stage": 2
+  },
+  "PC_C3_k100_s17": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C3_k100_s17",
+   "config": "C3",
+   "k": 100,
+   "seed": 17,
+   "stage": 2
+  },
+  "PC_C3_k100_s2026": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C3_k100_s2026",
+   "config": "C3",
+   "k": 100,
+   "seed": 2026,
+   "stage": 2
+  },
+  "PC_C3_k100_s7": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C3_k100_s7",
+   "config": "C3",
+   "k": 100,
+   "seed": 7,
+   "stage": 2
+  },
+  "PC_C3_k100_s123": {
+   "status": "blocked_stage2",
+   "run_id": "PC_C3_k100_s123",
+   "config": "C3",
+   "k": 100,
+   "seed": 123,
+   "stage": 2
+  },
+  "PC_C4_k100_s17": {
+   "status": "completed",
+   "run_id": "PC_C4_k100_s17",
+   "config": "C4",
+   "k": 100,
+   "seed": 17,
+   "stage": 2,
+   "started_utc": "2026-12-08T18:39:14.477468+00:00",
+   "pid": 900142,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 0,
+   "ended_utc": "2026-12-08T18:49:29.693082+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C4_k100_s2026": {
+   "status": "completed",
+   "run_id": "PC_C4_k100_s2026",
+   "config": "C4",
+   "k": 100,
+   "seed": 2026,
+   "stage": 2,
+   "started_utc": "2026-12-08T18:49:30.121658+00:00",
+   "pid": 927167,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 0,
+   "ended_utc": "2026-12-08T18:59:45.318817+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C4_k100_s7": {
+   "status": "completed",
+   "run_id": "PC_C4_k100_s7",
+   "config": "C4",
+   "k": 100,
+   "seed": 7,
+   "stage": 2,
+   "started_utc": "2026-12-08T18:59:45.695091+00:00",
+   "pid": 945431,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 0,
+   "ended_utc": "2026-12-08T19:10:00.883256+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C4_k100_s123": {
+   "status": "completed",
+   "run_id": "PC_C4_k100_s123",
+   "config": "C4",
+   "k": 100,
+   "seed": 123,
+   "stage": 2,
+   "started_utc": "2026-12-08T19:10:01.252987+00:00",
+   "pid": 966638,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 0,
+   "ended_utc": "2026-12-08T19:20:16.440155+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C5_k100_s17": {
+   "status": "completed",
+   "run_id": "PC_C5_k100_s17",
+   "config": "C5",
+   "k": 100,
+   "seed": 17,
+   "stage": 2,
+   "started_utc": "2026-12-08T19:20:16.811495+00:00",
+   "pid": 986850,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 0,
+   "ended_utc": "2026-12-08T19:30:32.003587+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C5_k100_s2026": {
+   "status": "completed",
+   "run_id": "PC_C5_k100_s2026",
+   "config": "C5",
+   "k": 100,
+   "seed": 2026,
+   "stage": 2,
+   "started_utc": "2026-12-08T19:30:32.376295+00:00",
+   "pid": 1003708,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 0,
+   "ended_utc": "2026-12-08T19:40:47.563720+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C5_k100_s7": {
+   "status": "completed",
+   "run_id": "PC_C5_k100_s7",
+   "config": "C5",
+   "k": 100,
+   "seed": 7,
+   "stage": 2,
+   "started_utc": "2026-12-08T19:40:47.937289+00:00",
+   "pid": 1025801,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 0,
+   "ended_utc": "2026-12-08T19:51:03.124805+00:00",
+   "wall_sec": 615.2,
+   "exit_code": 0,
+   "error": null
+  },
+  "PC_C5_k100_s123": {
+   "status": "completed",
+   "run_id": "PC_C5_k100_s123",
+   "config": "C5",
+   "k": 100,
+   "seed": 123,
+   "stage": 2,
+   "started_utc": "2026-12-08T19:51:03.487116+00:00",
+   "pid": 1042922,
+   "gpu_phys": "1",
+   "nvidia_smi_used_mib_at_launch": 2331,
+   "b_running_at_launch": 0,
+   "ended_utc": "2026-12-08T19:53:33.490071+00:00",
+   "wall_sec": 150.0,
+   "exit_code": 0,
+   "error": null
+  }
+ },
+ "stage2_selection": {
+  "rule": "top-2 by stage-1 pooled holdout IoU (thr_frozen); failed stage-1 configs ineligible",
+  "scores": [
+   {
+    "config": "C1",
+    "holdout_iou": 0.0003579866828953963,
+    "val_iou": 0.0,
+    "eligible": true
+   },
+   {
+    "config": "C2",
+    "holdout_iou": 0.009892414131607725,
+    "val_iou": 0.09293146580526516,
+    "eligible": true
+   },
+   {
+    "config": "C3",
+    "holdout_iou": 0.0023521207500783055,
+    "val_iou": 0.04452947168847671,
+    "eligible": true
+   },
+   {
+    "config": "C4",
+    "holdout_iou": 0.06510237577824847,
+    "val_iou": 0.07707596656721304,
+    "eligible": true
+   },
+   {
+    "config": "C5",
+    "holdout_iou": 0.03477847432556174,
+    "val_iou": 0.0522289815893491,
+    "eligible": true
+   }
+  ],
+  "selected": [
+   "C4",
+   "C5"
+  ],
+  "selected_utc": "2026-12-08T18:39:14.107799+00:00"
+ },
+ "quarantined": [],
+ "counts": {
+  "pending": 0,
+  "running": 0,
+  "completed": 13,
+  "failed": 0,
+  "blocked_stage2": 12
+ },
+ "updated_utc": "2026-12-08T19:53:33.490808+00:00"
+}

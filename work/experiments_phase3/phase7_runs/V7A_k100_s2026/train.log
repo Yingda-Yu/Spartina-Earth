@@ -1,0 +1,12 @@
+V7A_k100_s2026: arm=A arch=C5 in_ch=4 sup=A4_soft_pw units=100 matched=96 excluded_no_s1=4 pairs=235 usable=235 skipped_empty=0
+eval_items=36 :: frozen 16-cell holdout, S2 legs of the SAME fusion pairs: 36 items (verified identical product set to the frozen P2-B holdout items)
+ep0: loss=1.6158 best_val_iou=0.0330
+ep5: loss=1.4508 best_val_iou=0.0069
+ep10: loss=1.3467 best_val_iou=0.0241
+ep15: loss=1.1335 best_val_iou=0.0305
+ep20: loss=1.0134 best_val_iou=0.0269
+ep25: loss=0.9776 best_val_iou=0.0360
+ep30: loss=0.9526 best_val_iou=0.0337
+ep35: loss=0.9102 best_val_iou=0.0061
+ep39: loss=0.8958 best_val_iou=0.0113
+DONE V7A_k100_s2026 thr: 0.4 holdout_iou: 0.02983141181042619 holdout_f1: 0.05793455408003737 wall=177.6s

@@ -1,0 +1,11 @@
+PA_A4_k100_s7: units=100 items=235 usable=235 skipped_empty=0
+ep0: loss=1.1934 best_val_iou=0.0141
+ep5: loss=0.9165 best_val_iou=0.0529
+ep10: loss=0.7458 best_val_iou=0.0389
+ep15: loss=0.6698 best_val_iou=0.0689
+ep20: loss=0.6126 best_val_iou=0.0531
+ep25: loss=0.5628 best_val_iou=0.0269
+ep30: loss=0.5493 best_val_iou=0.0179
+ep35: loss=0.5304 best_val_iou=0.0234
+ep39: loss=0.5311 best_val_iou=0.0915
+DONE PA_A4_k100_s7 val_iou: 0.09149094386997471 thr: 0.3 holdout_iou: 0.08219077555313659 pw_rec: 379.6966289675121 wall=171.3s

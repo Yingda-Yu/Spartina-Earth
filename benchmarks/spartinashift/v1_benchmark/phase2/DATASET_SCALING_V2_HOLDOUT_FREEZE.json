@@ -1,0 +1,458 @@
+{
+ "design": "DATASET_SCALING_ANALYSIS.md \u00a74 (pre-registered fixed-holdout)",
+ "generated_utc": "2026-12-02T22:42:08.183694+00:00",
+ "git_sha": "fd0f677",
+ "freeze_seed": 2026,
+ "holdout_fraction": 0.2,
+ "ks": [
+  5,
+  10,
+  20,
+  50,
+  100,
+  200
+ ],
+ "seeds": [
+  42,
+  17,
+  2026
+ ],
+ "threshold": 0.5,
+ "task": "ID_S2_CMSA2020",
+ "source_key": "CMSA_2020",
+ "recipe": "unet/bce_w/balanced; train-pool-only stats; early stop on P2 positive val cells",
+ "universe": [
+  {
+   "cell_id": "CNA10K-R00218-C00056",
+   "leg": "pilot",
+   "n_pos": 930
+  },
+  {
+   "cell_id": "CNA10K-R00223-C00045",
+   "leg": "pilot",
+   "n_pos": 1799
+  },
+  {
+   "cell_id": "CNA10K-R00223-C00046",
+   "leg": "pilot",
+   "n_pos": 1824
+  },
+  {
+   "cell_id": "CNA10K-R00223-C00047",
+   "leg": "pilot",
+   "n_pos": 345
+  },
+  {
+   "cell_id": "CNA10K-R00224-C00041",
+   "leg": "pilot",
+   "n_pos": 734
+  },
+  {
+   "cell_id": "CNA10K-R00224-C00042",
+   "leg": "pilot",
+   "n_pos": 2648
+  },
+  {
+   "cell_id": "CNA10K-R00224-C00043",
+   "leg": "pilot",
+   "n_pos": 1818
+  },
+  {
+   "cell_id": "CNA10K-R00224-C00047",
+   "leg": "pilot",
+   "n_pos": 2154
+  },
+  {
+   "cell_id": "CNA10K-R00224-C00048",
+   "leg": "pilot",
+   "n_pos": 8062
+  },
+  {
+   "cell_id": "CNA10K-R00224-C00050",
+   "leg": "pilot",
+   "n_pos": 6
+  },
+  {
+   "cell_id": "CNA10K-R00225-C00047",
+   "leg": "pilot",
+   "n_pos": 1930
+  },
+  {
+   "cell_id": "CNA10K-R00225-C00048",
+   "leg": "pilot",
+   "n_pos": 2428
+  },
+  {
+   "cell_id": "CNA10K-R00228-C00077",
+   "leg": "pilot",
+   "n_pos": 146
+  },
+  {
+   "cell_id": "CNA10K-R00228-C00078",
+   "leg": "pilot",
+   "n_pos": 423
+  },
+  {
+   "cell_id": "CNA10K-R00229-C00077",
+   "leg": "pilot",
+   "n_pos": 263
+  },
+  {
+   "cell_id": "CNA10K-R00230-C00081",
+   "leg": "pilot",
+   "n_pos": 247
+  },
+  {
+   "cell_id": "CNA10K-R00232-C00086",
+   "leg": "pilot",
+   "n_pos": 32
+  },
+  {
+   "cell_id": "CNA10K-R00232-C00087",
+   "leg": "pilot",
+   "n_pos": 566
+  },
+  {
+   "cell_id": "CNA10K-R00251-C00121",
+   "leg": "pilot",
+   "n_pos": 135
+  },
+  {
+   "cell_id": "CNA10K-R00252-C00121",
+   "leg": "pilot",
+   "n_pos": 138
+  },
+  {
+   "cell_id": "CNA10K-R00262-C00130",
+   "leg": "panel",
+   "n_pos": 72
+  },
+  {
+   "cell_id": "CNA10K-R00263-C00131",
+   "leg": "pilot",
+   "n_pos": 1144
+  },
+  {
+   "cell_id": "CNA10K-R00268-C00137",
+   "leg": "panel",
+   "n_pos": 1798
+  },
+  {
+   "cell_id": "CNA10K-R00269-C00138",
+   "leg": "pilot",
+   "n_pos": 704
+  },
+  {
+   "cell_id": "CNA10K-R00285-C00145",
+   "leg": "pilot",
+   "n_pos": 1644
+  },
+  {
+   "cell_id": "CNA10K-R00287-C00145",
+   "leg": "pilot",
+   "n_pos": 4189
+  },
+  {
+   "cell_id": "CNA10K-R00289-C00144",
+   "leg": "pilot",
+   "n_pos": 2396
+  },
+  {
+   "cell_id": "CNA10K-R00290-C00144",
+   "leg": "pilot",
+   "n_pos": 4394
+  },
+  {
+   "cell_id": "CNA10K-R00291-C00148",
+   "leg": "pilot",
+   "n_pos": 3695
+  },
+  {
+   "cell_id": "CNA10K-R00292-C00145",
+   "leg": "panel",
+   "n_pos": 5037
+  },
+  {
+   "cell_id": "CNA10K-R00292-C00146",
+   "leg": "pilot",
+   "n_pos": 2050
+  },
+  {
+   "cell_id": "CNA10K-R00292-C00148",
+   "leg": "pilot",
+   "n_pos": 8998
+  },
+  {
+   "cell_id": "CNA10K-R00310-C00156",
+   "leg": "pilot",
+   "n_pos": 2804
+  },
+  {
+   "cell_id": "CNA10K-R00310-C00157",
+   "leg": "pilot",
+   "n_pos": 968
+  },
+  {
+   "cell_id": "CNA10K-R00320-C00158",
+   "leg": "pilot",
+   "n_pos": 2421
+  },
+  {
+   "cell_id": "CNA10K-R00320-C00161",
+   "leg": "panel",
+   "n_pos": 905
+  },
+  {
+   "cell_id": "CNA10K-R00321-C00158",
+   "leg": "pilot",
+   "n_pos": 894
+  },
+  {
+   "cell_id": "CNA10K-R00321-C00159",
+   "leg": "pilot",
+   "n_pos": 836
+  },
+  {
+   "cell_id": "CNA10K-R00324-C00160",
+   "leg": "pilot",
+   "n_pos": 172
+  },
+  {
+   "cell_id": "CNA10K-R00325-C00160",
+   "leg": "pilot",
+   "n_pos": 922
+  },
+  {
+   "cell_id": "CNA10K-R00329-C00159",
+   "leg": "panel",
+   "n_pos": 94
+  },
+  {
+   "cell_id": "CNA10K-R00333-C00153",
+   "leg": "pilot",
+   "n_pos": 26975
+  },
+  {
+   "cell_id": "CNA10K-R00333-C00154",
+   "leg": "pilot",
+   "n_pos": 3283
+  },
+  {
+   "cell_id": "CNA10K-R00338-C00154",
+   "leg": "pilot",
+   "n_pos": 235
+  },
+  {
+   "cell_id": "CNA10K-R00339-C00155",
+   "leg": "pilot",
+   "n_pos": 533
+  },
+  {
+   "cell_id": "CNA10K-R00341-C00158",
+   "leg": "pilot",
+   "n_pos": 6754
+  },
+  {
+   "cell_id": "CNA10K-R00342-C00158",
+   "leg": "pilot",
+   "n_pos": 19790
+  },
+  {
+   "cell_id": "CNA10K-R00343-C00158",
+   "leg": "pilot",
+   "n_pos": 19748
+  },
+  {
+   "cell_id": "CNA10K-R00344-C00158",
+   "leg": "pilot",
+   "n_pos": 101141
+  },
+  {
+   "cell_id": "CNA10K-R00348-C00155",
+   "leg": "pilot",
+   "n_pos": 82120
+  },
+  {
+   "cell_id": "CNA10K-R00348-C00156",
+   "leg": "pilot",
+   "n_pos": 41261
+  },
+  {
+   "cell_id": "CNA10K-R00356-C00151",
+   "leg": "pilot",
+   "n_pos": 9343
+  },
+  {
+   "cell_id": "CNA10K-R00357-C00147",
+   "leg": "pilot",
+   "n_pos": 8233
+  },
+  {
+   "cell_id": "CNA10K-R00358-C00147",
+   "leg": "pilot",
+   "n_pos": 38079
+  },
+  {
+   "cell_id": "CNA10K-R00361-C00146",
+   "leg": "pilot",
+   "n_pos": 19502
+  },
+  {
+   "cell_id": "CNA10K-R00362-C00145",
+   "leg": "pilot",
+   "n_pos": 31139
+  },
+  {
+   "cell_id": "CNA10K-R00366-C00143",
+   "leg": "pilot",
+   "n_pos": 19754
+  },
+  {
+   "cell_id": "CNA10K-R00367-C00142",
+   "leg": "pilot",
+   "n_pos": 54237
+  },
+  {
+   "cell_id": "CNA10K-R00368-C00142",
+   "leg": "pilot",
+   "n_pos": 68244
+  },
+  {
+   "cell_id": "CNA10K-R00369-C00141",
+   "leg": "pilot",
+   "n_pos": 18274
+  },
+  {
+   "cell_id": "CNA10K-R00374-C00138",
+   "leg": "panel",
+   "n_pos": 108
+  },
+  {
+   "cell_id": "CNA10K-R00377-C00131",
+   "leg": "panel",
+   "n_pos": 2778
+  },
+  {
+   "cell_id": "CNA10K-R00383-C00127",
+   "leg": "pilot",
+   "n_pos": 11547
+  },
+  {
+   "cell_id": "CNA10K-R00396-C00133",
+   "leg": "pilot",
+   "n_pos": 6941
+  },
+  {
+   "cell_id": "CNA10K-R00398-C00134",
+   "leg": "panel",
+   "n_pos": 4005
+  },
+  {
+   "cell_id": "CNA10K-R00402-C00138",
+   "leg": "pilot",
+   "n_pos": 9808
+  },
+  {
+   "cell_id": "CNA10K-R00402-C00139",
+   "leg": "pilot",
+   "n_pos": 4173
+  },
+  {
+   "cell_id": "CNA10K-R00405-C00126",
+   "leg": "pilot",
+   "n_pos": 698
+  },
+  {
+   "cell_id": "CNA10K-R00405-C00143",
+   "leg": "pilot",
+   "n_pos": 4686
+  },
+  {
+   "cell_id": "CNA10K-R00405-C00144",
+   "leg": "pilot",
+   "n_pos": 563
+  },
+  {
+   "cell_id": "CNA10K-R00406-C00143",
+   "leg": "panel",
+   "n_pos": 7932
+  },
+  {
+   "cell_id": "CNA10K-R00408-C00120",
+   "leg": "pilot",
+   "n_pos": 5073
+  },
+  {
+   "cell_id": "CNA10K-R00408-C00121",
+   "leg": "pilot",
+   "n_pos": 2982
+  },
+  {
+   "cell_id": "CNA10K-R00418-C00109",
+   "leg": "pilot",
+   "n_pos": 63
+  },
+  {
+   "cell_id": "CNA10K-R00419-C00108",
+   "leg": "pilot",
+   "n_pos": 48
+  },
+  {
+   "cell_id": "CNA10K-R00421-C00107",
+   "leg": "pilot",
+   "n_pos": 2740
+  },
+  {
+   "cell_id": "CNA10K-R00422-C00107",
+   "leg": "pilot",
+   "n_pos": 897
+  },
+  {
+   "cell_id": "CNA10K-R00423-C00107",
+   "leg": "pilot",
+   "n_pos": 1020
+  },
+  {
+   "cell_id": "CNA10K-R00426-C00108",
+   "leg": "pilot",
+   "n_pos": 779
+  },
+  {
+   "cell_id": "CNA10K-R00427-C00108",
+   "leg": "pilot",
+   "n_pos": 30
+  },
+  {
+   "cell_id": "CNA10K-R00427-C00109",
+   "leg": "pilot",
+   "n_pos": 30
+  },
+  {
+   "cell_id": "CNA10K-R00427-C00111",
+   "leg": "pilot",
+   "n_pos": 789
+  }
+ ],
+ "holdout_cells": [
+  "CNA10K-R00223-C00047",
+  "CNA10K-R00228-C00077",
+  "CNA10K-R00230-C00081",
+  "CNA10K-R00232-C00086",
+  "CNA10K-R00232-C00087",
+  "CNA10K-R00252-C00121",
+  "CNA10K-R00287-C00145",
+  "CNA10K-R00310-C00157",
+  "CNA10K-R00320-C00161",
+  "CNA10K-R00324-C00160",
+  "CNA10K-R00338-C00154",
+  "CNA10K-R00343-C00158",
+  "CNA10K-R00369-C00141",
+  "CNA10K-R00374-C00138",
+  "CNA10K-R00377-C00131",
+  "CNA10K-R00421-C00107"
+ ],
+ "val_cells": [
+  "CNA10K-R00344-C00157"
+ ],
+ "freeze_sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d"
+}

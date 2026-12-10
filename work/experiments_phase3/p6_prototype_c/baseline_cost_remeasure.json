@@ -1,0 +1,67 @@
+{
+ "generated_utc": "2026-12-08T19:58:00.451780+00:00",
+ "device": "cuda:0",
+ "note": "re-measured from saved Phase V ckpt.pt (Phase V runs did not record VRAM); s/tile over the 36 holdout items",
+ "models": {
+  "B_unet_k100_clu_s42_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0121,
+   "vram_peak_alloc_gb": 0.12,
+   "vram_peak_reserved_gb": 0.166
+  },
+  "B_unet_k100_clu_s17_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0052,
+   "vram_peak_alloc_gb": 0.119,
+   "vram_peak_reserved_gb": 0.166
+  },
+  "B_unet_k100_clu_s2026_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0052,
+   "vram_peak_alloc_gb": 0.119,
+   "vram_peak_reserved_gb": 0.166
+  },
+  "B_unet_k100_clu_s7_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0052,
+   "vram_peak_alloc_gb": 0.119,
+   "vram_peak_reserved_gb": 0.166
+  },
+  "B_unet_k100_clu_s123_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0057,
+   "vram_peak_alloc_gb": 0.119,
+   "vram_peak_reserved_gb": 0.166
+  },
+  "B_segformer_k100_clu_s42_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0371,
+   "vram_peak_alloc_gb": 0.141,
+   "vram_peak_reserved_gb": 0.287
+  },
+  "B_segformer_k100_clu_s17_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0106,
+   "vram_peak_alloc_gb": 0.14,
+   "vram_peak_reserved_gb": 0.287
+  },
+  "B_segformer_k100_clu_s2026_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0109,
+   "vram_peak_alloc_gb": 0.14,
+   "vram_peak_reserved_gb": 0.287
+  },
+  "B_segformer_k100_clu_s7_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0107,
+   "vram_peak_alloc_gb": 0.14,
+   "vram_peak_reserved_gb": 0.287
+  },
+  "B_segformer_k100_clu_s123_20261207": {
+   "n_tiles": 36,
+   "s_per_tile": 0.0109,
+   "vram_peak_alloc_gb": 0.14,
+   "vram_peak_reserved_gb": 0.287
+  }
+ }
+}

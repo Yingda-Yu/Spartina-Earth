@@ -1,0 +1,242 @@
+{
+  "product": "SPARTINASET_G2_EXPORT_INDEX",
+  "generated_utc": "2026-12-07T10:31:18.650101+00:00",
+  "plan_checksums": {
+    "g2_plan_json_sha256": "9185c079ef032a881983f7459600b1c35ec75e44648dfddf5fe62e157aa5c54f",
+    "g2_plan_document_checksum": "8c51b9233c1bf2ab4e048306810ff3aa727e0c28ef3684e0ba8533e907d992b6",
+    "g2_s2_plan": "34f4c45bf82b4bb32741b594f1927908207ca9ae433dccc823c1af67615cbd8e",
+    "g2_s2_plan_csv": "f0ebc20cd8233e90c738348cd05489133e90cb59336a8eee63bb30f0726a71d3",
+    "g2_s1_pairing_ledger": "d376347d471077b35e9a3f4de41d564af428b6e2ce3127bd2256f1e1d5c1f829",
+    "g2_s1_pairing_csv": "ffbdffa5b7484d44d1e6a30307513cc2ed712970ac3076c12b6fc5659e448ed1"
+  },
+  "gdrive_folder": "SpartinaSetG2",
+  "n_scope": 20,
+  "n_landed": 20,
+  "n_failures_open": 0,
+  "landed_bytes": 314962055,
+  "phase_v_cumulative_products": 1247,
+  "phase_v_cumulative_bytes": 16994975151,
+  "phase_v_cumulative_cap_bytes": 107374182400,
+  "products": [
+    {
+      "product_id": "G2_R00342-C00158_S1_2024_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2024,
+      "management_event": "M4",
+      "tertile": "LATE",
+      "n_bytes": 11959132,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2024_L.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2024_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2024,
+      "management_event": "M4",
+      "tertile": "MID",
+      "n_bytes": 11924230,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2024_M.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_E",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "management_event": "M4",
+      "tertile": "EARLY",
+      "n_bytes": 11961210,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2025_E.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "management_event": "M4",
+      "tertile": "LATE",
+      "n_bytes": 11946013,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2025_L.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "management_event": "M4",
+      "tertile": "MID",
+      "n_bytes": 11991767,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S1_2025_M.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2024_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M4",
+      "tertile": "LATE",
+      "n_bytes": 16299426,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2024_L.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2024_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M4",
+      "tertile": "MID",
+      "n_bytes": 17928707,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2024_M.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_E",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M4",
+      "tertile": "EARLY",
+      "n_bytes": 16162877,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2025_E.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M4",
+      "tertile": "LATE",
+      "n_bytes": 17478817,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2025_L.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M4",
+      "tertile": "MID",
+      "n_bytes": 15349203,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00342-C00158_S2_2025_M.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2024_L",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M3",
+      "tertile": "LATE",
+      "n_bytes": 18386867,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2024_L.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2024_M",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M3",
+      "tertile": "MID",
+      "n_bytes": 17350453,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2024_M.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_E",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "tertile": "EARLY",
+      "n_bytes": 17026169,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2025_E.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_L",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "tertile": "LATE",
+      "n_bytes": 17383976,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2025_L.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_M",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "tertile": "MID",
+      "n_bytes": 17706565,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00155_S2_2025_M.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2024_L",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M3",
+      "tertile": "LATE",
+      "n_bytes": 16852791,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2024_L.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2024_M",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "management_event": "M3",
+      "tertile": "MID",
+      "n_bytes": 16307969,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2024_M.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_E",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "tertile": "EARLY",
+      "n_bytes": 15950473,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2025_E.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_L",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "tertile": "LATE",
+      "n_bytes": 16610124,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2025_L.json",
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_M",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "management_event": "M3",
+      "tertile": "MID",
+      "n_bytes": 18385286,
+      "manifest": "work/spartinaset/g2/export/manifests/G2_R00348-C00156_S2_2025_M.json",
+      "qa_gate_pass": true
+    }
+  ]
+}

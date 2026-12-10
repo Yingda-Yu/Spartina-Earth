@@ -1,0 +1,12 @@
+TMP_TM1_s17: arm=TM1 in_ch_samples=6 in_ch_model=6 units=100 matched=95 excluded_no_s1=5 pairs=237 train_items=237 usable=237 skipped_empty=0
+eval_items=36 :: frozen 16-cell holdout same-tertile S2+S1 fusion pairs: 36 items on 16 cells (cells without pairs: [])
+ep0: loss=0.7933 best_val_iou=0.0531
+ep5: loss=0.4967 best_val_iou=0.0594
+ep10: loss=0.5321 best_val_iou=0.0535
+ep15: loss=0.4990 best_val_iou=0.0171
+ep20: loss=0.4030 best_val_iou=0.0124
+ep25: loss=0.4251 best_val_iou=0.0423
+ep30: loss=0.3837 best_val_iou=0.0419
+ep35: loss=0.3605 best_val_iou=0.0202
+ep39: loss=0.3691 best_val_iou=0.0087
+DONE TMP_TM1_s17 thr: 0.6 holdout_iou: 0.1753946465339739 holdout_f1: 0.2984438410557356 wall=259.2s

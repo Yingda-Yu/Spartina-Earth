@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Spartina Earth — Phase IV Atlas Dashboard</title>
+<style>
+body{font-family:Georgia,serif;background:#0e1a20;color:#dce8ee;margin:0;padding:2rem}
+h1{font-size:1.5rem;letter-spacing:.06em;margin:0 0 .2rem} h2{font-size:1.05rem;color:#7fc4c9;border-bottom:1px solid #24404a;padding-bottom:.3rem;margin-top:2rem}
+.sub{color:#6f8f9c;font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:1rem}
+.card{background:#132630;border:1px solid #24404a;border-radius:8px;padding:1rem}
+.card .v{font-size:1.5rem;color:#9fd86b} .card .k{font-size:.72rem;color:#6f8f9c;text-transform:uppercase;letter-spacing:.08em}
+.row{display:flex;align-items:center;gap:.6rem;margin:.25rem 0;font-size:.82rem}
+.lbl{width:9.5rem;color:#9fb9c4} .bar{flex:1;background:#0a141a;border-radius:4px;height:.75rem} .bar i{display:block;height:100%;background:#3fa7ad;border-radius:4px}
+b{color:#cfe3ec}
+table{border-collapse:collapse;font-size:.85rem;margin-top:.6rem} td,th{border:1px solid #24404a;padding:.35rem .7rem}
+th{color:#7fc4c9;text-align:left} .tag{display:inline-block;padding:.1rem .5rem;border-radius:3px;font-size:.7rem;letter-spacing:.05em}
+.ok{background:#1d3a24;color:#9fd86b} .hold{background:#3a2f1d;color:#e8c469} .prop{background:#20303a;color:#7fb9e8}
+footer{margin-top:3rem;color:#54707c;font-size:.75rem}
+</style></head><body>
+<h1>SPARTINA EARTH — PHASE IV ATLAS DASHBOARD</h1>
+<div class="sub">Generated 2026-12-04 · branch reboot/spartina-earth-m2-7-repair · all figures re-verified in P0 audit (commit 417296c)</div>
+
+<h2>Pilot-83 export status</h2>
+<div class="grid">
+<div class="card"><div class="v">414/414</div><div class="k">products landed · QA PASS</div></div>
+<div class="card"><div class="v">5.46 GB</div><div class="k">of 100 GB ceiling</div></div>
+<div class="card"><div class="v">80</div><div class="k">units with products (of 83)</div></div>
+<div class="card"><div class="v">621</div><div class="k">GEE tasks COMPLETED</div></div>
+<div class="card"><div class="v">828</div><div class="k">files · sha verified</div></div>
+</div>
+<div class="grid"><div class="card" style="grid-column:1/-1"><div class='row'><span class='lbl'>Guangxi</span><div class='bar'><i style='width:467%'></i></div><b>56</b></div><div class='row'><span class='lbl'>Jiangsu</span><div class='bar'><i style='width:450%'></i></div><b>54</b></div><div class='row'><span class='lbl'>Shandong</span><div class='bar'><i style='width:450%'></i></div><b>54</b></div><div class='row'><span class='lbl'>Shanghai</span><div class='bar'><i style='width:433%'></i></div><b>52</b></div><div class='row'><span class='lbl'>Tianjin</span><div class='bar'><i style='width:400%'></i></div><b>48</b></div><div class='row'><span class='lbl'>Fujian</span><div class='bar'><i style='width:383%'></i></div><b>46</b></div><div class='row'><span class='lbl'>Guangdong</span><div class='bar'><i style='width:317%'></i></div><b>38</b></div><div class='row'><span class='lbl'>Hebei</span><div class='bar'><i style='width:300%'></i></div><b>36</b></div><div class='row'><span class='lbl'>Zhejiang</span><div class='bar'><i style='width:250%'></i></div><b>30</b></div></div></div>
+
+<h2>Label-source totals over 83 cells (C1 disagreement matrix)</h2>
+<div class="card" style="max-width:640px"><div class='row'><span class='lbl'>cmssm-2020</span><div class='bar'><i style='width:195%'></i></div><b>742.02 km²</b></div><div class='row'><span class='lbl'>cmsa-2021</span><div class='bar'><i style='width:98%'></i></div><b>372.21 km²</b></div><div class='row'><span class='lbl'>cmsa-2020</span><div class='bar'><i style='width:95%'></i></div><b>361.59 km²</b></div><div class='row'><span class='lbl'>cmsa-2019</span><div class='bar'><i style='width:91%'></i></div><b>345.33 km²</b></div><div class='row'><span class='lbl'>geodata-2015</span><div class='bar'><i style='width:91%'></i></div><b>345.29 km²</b></div><div class='row'><span class='lbl'>cmsa-2018</span><div class='bar'><i style='width:89%'></i></div><b>336.95 km²</b></div><div class='row'><span class='lbl'>cmsa-2017</span><div class='bar'><i style='width:87%'></i></div><b>331.39 km²</b></div><div class='row'><span class='lbl'>geodata-2020</span><div class='bar'><i style='width:78%'></i></div><b>295.37 km²</b></div><div class='row'><span class='lbl'>geodata-2000</span><div class='bar'><i style='width:32%'></i></div><b>120.43 km²</b></div><div class='row'><span class='lbl'>geodata-1990</span><div class='bar'><i style='width:4%'></i></div><b>13.33 km²</b></div></div>
+<p class="sub">Consensus core: <b>68/83 cells positive in ≥8/10 sources</b> (19 unanimous). geodata-1990 is a temporal outlier (era stratum). Full matrix: PILOT83_LABEL_DISAGREEMENT_V1.json</p>
+
+<h2>Fixed-holdout scaling (pre-registered, freeze 0a064242)</h2>
+<table><tr><th>k units</th><th>5</th><th>10</th><th>20</th><th>50</th></tr>
+<tr><th>mean holdout IoU</th><td>0.053</td><td>0.123</td><td>0.085</td><td>0.117</td></tr></table>
+<p class="sub">No in-range scaling signal; seed spread dominates; k≥100 DATA_BOUND_NOT_RUN. Holdout reused for selection → exploratory evidence only.</p>
+
+<h2>V2 baseline matrix (12 runs) + B3 extension</h2>
+<div class="grid">
+<div class="card"><div class="v">0.167</div><div class="k">dualhead mean (steadiest)</div></div>
+<div class="card"><div class="v">0.155</div><div class="k">tversky mean (best single 0.277)</div></div>
+<div class="card"><div class="v">0.120</div><div class="k">bce_w mean</div></div>
+<div class="card"><div class="v">0.143</div><div class="k">dualhead+tversky</div></div>
+</div>
+
+<h2>Management events — G1 VERIFIED from primary sources</h2>
+<table>
+<tr><th>event</th><th>document</th><th>approval</th><th>area</th><th>baseline</th></tr>
+<tr><td>Chongming N-coast</td><td>沪绿容〔2024〕149号</td><td>2024-04-11</td><td>4,408 ha</td><td class="tag ok">2020 landed (R00348-C00155/56/57)</td></tr>
+<tr><td>Jiuduansha NNR</td><td>沪绿容〔2024〕117号</td><td>2024-03-19</td><td>7,161 ha</td><td class="tag ok">2020 landed (R00341/342-C00158)</td></tr>
+</table>
+
+<h2>SpartinaSet V3 expansion — proposal</h2>
+<div class="grid">
+<div class="card"><div class="v">185</div><div class="k">units shortlisted (cap 40/province)</div></div>
+<div class="card"><div class="v">957</div><div class="k">est. products</div></div>
+<div class="card"><div class="v">12.63 GB</div><div class="k">est. volume</div></div>
+<div class="card"><div class="v">276</div><div class="k">positive-bearing unassigned cells</div></div>
+</div>
+<p class="sub">Status: <span class="tag prop">PREPARED_NOT_SUBMITTED</span> — Owner approval required at A3 gate before any GEE task. Scouting prior: CM-SSM 2020 (external reference only, never a training label).</p>
+
+<h2>Guardrails in force</h2>
+<p class="sub">GPU 0 disabled · ≤3 authorized GPUs · PR #22 OPEN not merged · 24-cell Reserve never read · QA thresholds unchanged · no national export / no large-scale pretraining without Owner approval · frozen artifacts byte-identical (v1 registry sha f49de5a6… / b7b5d0a2… / 40f99f6a… / bc40972e…)</p>
+<footer>Spartina Earth research execution · Phase IV · self-contained dashboard, no external assets</footer>
+</body></html>

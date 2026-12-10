@@ -1,0 +1,580 @@
+{
+  "product": "SPARTINASET_INTL_H_CANDIDATE_CELLS",
+  "workstream": "Phase V H international OOD acquisition",
+  "generated_utc": "2026-12-07T11:16:08.830248+00:00",
+  "git_commit": "565e5dd2487ee9b7f48829b3089da3ce7d371587",
+  "upstream": {
+    "h3_design": {
+      "path": "docs/data/H3_INTERNATIONAL_OOD_EVAL_DESIGN.json",
+      "sha256": "c05f3e701517e41d73fd5da7c320205ba06140b82d1082ec615459f6323da5d9"
+    },
+    "h5_registry": {
+      "path": "docs/data/GLOBAL_SPECIES_EVIDENCE_REGISTRY.csv",
+      "sha256": "7d7178943a3b1a8c10b410aa4296107ca8390064eb75a93fc49b1720071596f1"
+    },
+    "h5_support_matrix": {
+      "path": "docs/data/INTERNATIONAL_BENCHMARK_SUPPORT_MATRIX.csv",
+      "sha256": "effff9d79f65d0aaa0a9a5e424dd04e3073787db3933a4d3bc646494e0d0257e"
+    },
+    "h5_species_label_verification": {
+      "path": "docs/data/H_INTERNATIONAL_SPECIES_LABEL_VERIFICATION.json",
+      "sha256": "73c67713bfed848292a4647d0d86949d1dde8e5d01980d08205e9f96d4f63c7f"
+    }
+  },
+  "s3_parse": {
+    "registry_rows_total": 179,
+    "registry_rows_s3_point_ok": 135,
+    "counter": {
+      "rows:gbif": 90,
+      "region_unmapped": 2115,
+      "points_loaded": 22433,
+      "rows:inaturalist": 42,
+      "species_unmapped": 1921,
+      "inat_non_research": 2738,
+      "rows:atlas": 3,
+      "no_coordinates": 43
+    },
+    "region_zone_filter": {
+      "US_ATLANTIC_GULF:zone_10_excluded": 69
+    }
+  },
+  "selection_rules": {
+    "grid": "per-region UTM 10 km cells, lattice anchored at projected (0,0); ID IH10K-Z{zone}{N|S}-R{row}-C{col}",
+    "binning": "every S3 point (GBIF + iNat research-grade + ALA) binned by its UTM 10 km cell; zone from lon, hemisphere from lat sign",
+    "rank": "per region: S3 point count desc, cell_id asc",
+    "exclusion": "8-neighbour exclusion (no two selected cells touch, same zone lattice)",
+    "region_caps": {
+      "US_ATLANTIC_GULF": 4,
+      "UK_NW_EUROPE": 4,
+      "US_PACIFIC": 2,
+      "AUSTRALIA": 2
+    },
+    "us_split": "stateProvince in {CA, OR, WA} -> US_PACIFIC; other US points -> US_ATLANTIC_GULF; points without stateProvince use the -114 deg rule",
+    "inat_filter": "quality_grade == research (per H5 I2 caveat)",
+    "nz_deferral": "NEW_ZEALAND deferred: H5 marks I2 EXECUTABLE_NOW but H3 assigns no NZ region (out of eval scope); recorded, not silently dropped"
+  },
+  "cells": [
+    {
+      "cell_id": "IH10K-Z18N-R00451-C00059",
+      "region": "US_ATLANTIC_GULF",
+      "utm_zone": 18,
+      "hemisphere": "N",
+      "epsg": 32618,
+      "bounds_wgs84": [
+        -73.93411540910382,
+        40.73602194799702,
+        -73.81410573855862,
+        40.82493416795863
+      ],
+      "center_wgs84": [
+        -73.87415057061828,
+        40.780494356959174
+      ],
+      "s3_points": 92,
+      "s3_species_counts": {
+        "Spartina alterniflora": 92
+      },
+      "s3_source_counts": {
+        "gbif": 92
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        2014,
+        2026
+      ],
+      "native_or_invasive": "native",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-054"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_US.json.gz:e97ee393b2d5e8f34102b45c8a010ffbda1e53490692e2854d21c91caa48c5db"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z18N-R00449-C00059",
+      "region": "US_ATLANTIC_GULF",
+      "utm_zone": 18,
+      "hemisphere": "N",
+      "epsg": 32618,
+      "bounds_wgs84": [
+        -73.9369778239636,
+        40.55587723498286,
+        -73.81730037734322,
+        40.64479964952879
+      ],
+      "center_wgs84": [
+        -73.87717873756776,
+        40.60035464043762
+      ],
+      "s3_points": 56,
+      "s3_species_counts": {
+        "Spartina alterniflora": 56
+      },
+      "s3_source_counts": {
+        "gbif": 56
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        1908,
+        2026
+      ],
+      "native_or_invasive": "native",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-054"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_US.json.gz:e97ee393b2d5e8f34102b45c8a010ffbda1e53490692e2854d21c91caa48c5db"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z17N-R00362-C00060",
+      "region": "US_ATLANTIC_GULF",
+      "utm_zone": 17,
+      "hemisphere": "N",
+      "epsg": 32617,
+      "bounds_wgs84": [
+        -79.9329819652706,
+        32.713233741532235,
+        -79.82511480252356,
+        32.802468806967134
+      ],
+      "center_wgs84": [
+        -79.87907527147618,
+        32.75786362321185
+      ],
+      "s3_points": 42,
+      "s3_species_counts": {
+        "Spartina alterniflora": 42
+      },
+      "s3_source_counts": {
+        "gbif": 42
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        2016,
+        2026
+      ],
+      "native_or_invasive": "native",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-054"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_US.json.gz:e97ee393b2d5e8f34102b45c8a010ffbda1e53490692e2854d21c91caa48c5db"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z18N-R00419-C00046",
+      "region": "US_ATLANTIC_GULF",
+      "utm_zone": 18,
+      "hemisphere": "N",
+      "epsg": 32618,
+      "bounds_wgs84": [
+        -75.45470941665621,
+        37.85658112570665,
+        -75.34145039148562,
+        37.94709412636716
+      ],
+      "center_wgs84": [
+        -75.39811458137589,
+        37.901851228487715
+      ],
+      "s3_points": 35,
+      "s3_species_counts": {
+        "Spartina alterniflora": 35
+      },
+      "s3_source_counts": {
+        "gbif": 35
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        1978,
+        2026
+      ],
+      "native_or_invasive": "native",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-054"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_US.json.gz:e97ee393b2d5e8f34102b45c8a010ffbda1e53490692e2854d21c91caa48c5db"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z31N-R00566-C00048",
+      "region": "UK_NW_EUROPE",
+      "utm_zone": 31,
+      "hemisphere": "N",
+      "epsg": 32631,
+      "bounds_wgs84": [
+        2.714416114169663,
+        51.091150198013295,
+        2.856929712534626,
+        51.18133439292502
+      ],
+      "center_wgs84": [
+        2.785603507740231,
+        51.136264093491015
+      ],
+      "s3_points": 1899,
+      "s3_species_counts": {
+        "Spartina x townsendii (sterile hybrid)": 1577,
+        "Spartina anglica": 321,
+        "Spartina maritima": 1
+      },
+      "s3_source_counts": {
+        "gbif": 1899
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        1945,
+        2026
+      ],
+      "native_or_invasive": "introduced",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-020",
+        "GE-056",
+        "GE-074"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_BE.json.gz:9b5d5124fe785a71588b846c48e32055f7cedff5ca636039f00dc889a9cd248c",
+        "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_BE.json.gz:b4ce02728c45d00ccac673757a6f9fa1485977f5f68782b4d791fbef90f72753",
+        "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_BE.json.gz:2dc236727869b63e28fe59735d03a05cd9403e16f13b67b3b49f3d22e56ac754"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z31N-R00569-C00052",
+      "region": "UK_NW_EUROPE",
+      "utm_zone": 31,
+      "hemisphere": "N",
+      "epsg": 32631,
+      "bounds_wgs84": [
+        3.2872582760920412,
+        51.36091134621463,
+        3.431729634502168,
+        51.45038737256485
+      ],
+      "center_wgs84": [
+        3.3594234714744204,
+        51.40567192837219
+      ],
+      "s3_points": 1339,
+      "s3_species_counts": {
+        "Spartina x townsendii (sterile hybrid)": 1001,
+        "Spartina anglica": 335,
+        "Spartina maritima": 3
+      },
+      "s3_source_counts": {
+        "gbif": 1339
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        1951,
+        2026
+      ],
+      "native_or_invasive": "introduced",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-020",
+        "GE-056",
+        "GE-067",
+        "GE-085"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_BE.json.gz:9b5d5124fe785a71588b846c48e32055f7cedff5ca636039f00dc889a9cd248c",
+        "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_BE.json.gz:b4ce02728c45d00ccac673757a6f9fa1485977f5f68782b4d791fbef90f72753",
+        "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_NL.json.gz:fba4387cd9beb133cff0dc81271756ac1a1d9ad5189518730afb9a034e2951b4",
+        "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_NL.json.gz:eb8ef17a2c401b96f0b9c2427b0293b5bc9523685830e48324b0257ecf9ed5e7"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z31N-R00576-C00038",
+      "region": "UK_NW_EUROPE",
+      "utm_zone": 31,
+      "hemisphere": "N",
+      "epsg": 32631,
+      "bounds_wgs84": [
+        1.252819525343794,
+        51.97770462964883,
+        1.3951392328616048,
+        52.069648233587934
+      ],
+      "center_wgs84": [
+        1.323906447289978,
+        52.02369746609015
+      ],
+      "s3_points": 349,
+      "s3_species_counts": {
+        "Spartina anglica": 192,
+        "Spartina maritima": 157
+      },
+      "s3_source_counts": {
+        "gbif": 349
+      },
+      "s3_establishment_means": {
+        "native": 71
+      },
+      "s3_observation_years_min_max": [
+        1973,
+        2023
+      ],
+      "native_or_invasive": "introduced",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-062",
+        "GE-080"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_GB.json.gz:341b87beaa88c0392ddb9c4cf652cf50bf7fee2a190064849542b140932ab413",
+        "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_GB.json.gz:7bb64ecaafd2d2019d587124a3616dff417bca2a02e8e1d73a9e8dd821594d66"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z31N-R00588-C00062",
+      "region": "UK_NW_EUROPE",
+      "utm_zone": 31,
+      "hemisphere": "N",
+      "epsg": 32631,
+      "bounds_wgs84": [
+        4.790497700545114,
+        53.05601030092307,
+        4.943662447216675,
+        53.14351324152461
+      ],
+      "center_wgs84": [
+        4.867002406461313,
+        53.09978725627282
+      ],
+      "s3_points": 339,
+      "s3_species_counts": {
+        "Spartina anglica": 339
+      },
+      "s3_source_counts": {
+        "gbif": 339
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        2022,
+        2026
+      ],
+      "native_or_invasive": "introduced",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-067"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_NL.json.gz:fba4387cd9beb133cff0dc81271756ac1a1d9ad5189518730afb9a034e2951b4"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z11N-R00362-C00047",
+      "region": "US_PACIFIC",
+      "utm_zone": 11,
+      "hemisphere": "N",
+      "epsg": 32611,
+      "bounds_wgs84": [
+        -117.32012722550596,
+        32.7173649194646,
+        -117.21363426586768,
+        32.80779851726154
+      ],
+      "center_wgs84": [
+        -117.26690765899191,
+        32.76259305555653
+      ],
+      "s3_points": 86,
+      "s3_species_counts": {
+        "Spartina foliosa": 86
+      },
+      "s3_source_counts": {
+        "gbif": 86
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        1937,
+        2026
+      ],
+      "native_or_invasive": "mixed (S. foliosa native; S. alterniflora x foliosa hybrid invasive)",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-018"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Spartina_foliosa_Trin__US.json.gz:c6c1b4a6ab3dc3e3f745420b16d3abee3ae3110b6babb8f23125164b4fe2bb09"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z11N-R00360-C00048",
+      "region": "US_PACIFIC",
+      "utm_zone": 11,
+      "hemisphere": "N",
+      "epsg": 32611,
+      "bounds_wgs84": [
+        -117.21299119002873,
+        32.5371748698186,
+        -117.10660253489219,
+        32.62751979412856
+      ],
+      "center_wgs84": [
+        -117.15982353749156,
+        32.58235866951007
+      ],
+      "s3_points": 78,
+      "s3_species_counts": {
+        "Spartina foliosa": 78
+      },
+      "s3_source_counts": {
+        "gbif": 78
+      },
+      "s3_establishment_means": {},
+      "s3_observation_years_min_max": [
+        1938,
+        2026
+      ],
+      "native_or_invasive": "mixed (S. foliosa native; S. alterniflora x foliosa hybrid invasive)",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-018"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Spartina_foliosa_Trin__US.json.gz:c6c1b4a6ab3dc3e3f745420b16d3abee3ae3110b6babb8f23125164b4fe2bb09"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z55S-R00542-C00050",
+      "region": "AUSTRALIA",
+      "utm_zone": 55,
+      "hemisphere": "S",
+      "epsg": 32755,
+      "bounds_wgs84": [
+        146.99999999999997,
+        -41.3715142300151,
+        147.11941315828946,
+        -41.28137503117586
+      ],
+      "center_wgs84": [
+        147.05974772180514,
+        -41.32646026554809
+      ],
+      "s3_points": 40,
+      "s3_species_counts": {
+        "Spartina anglica": 40
+      },
+      "s3_source_counts": {
+        "gbif": 40
+      },
+      "s3_establishment_means": {
+        "introduced": 1
+      },
+      "s3_observation_years_min_max": [
+        1961,
+        2000
+      ],
+      "native_or_invasive": "introduced",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-055"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_AU.json.gz:270ba75ca383dc36b86ea313237835bf15d801e077fe3097d56c4e6d1e741538"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    },
+    {
+      "cell_id": "IH10K-Z55S-R00572-C00039",
+      "region": "AUSTRALIA",
+      "utm_zone": 55,
+      "hemisphere": "S",
+      "epsg": 32755,
+      "bounds_wgs84": [
+        145.73569157518367,
+        -38.66175028134899,
+        145.85204336581168,
+        -38.57283474176693
+      ],
+      "center_wgs84": [
+        145.7939033707385,
+        -38.61730772521546
+      ],
+      "s3_points": 19,
+      "s3_species_counts": {
+        "Spartina x townsendii (sterile hybrid)": 5,
+        "Spartina anglica": 14
+      },
+      "s3_source_counts": {
+        "gbif": 19
+      },
+      "s3_establishment_means": {
+        "introduced": 12
+      },
+      "s3_observation_years_min_max": [
+        1987,
+        2015
+      ],
+      "native_or_invasive": "introduced",
+      "evidence_grade": "S3",
+      "evidence_registry_ids": [
+        "GE-019",
+        "GE-055"
+      ],
+      "evidence_paths_sha256": [
+        "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_AU.json.gz:d0158a9155574efd232f5ecaf00eec78fb80543b71fc421c4c756e7c20488d91",
+        "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_AU.json.gz:270ba75ca383dc36b86ea313237835bf15d801e077fe3097d56c4e6d1e741538"
+      ],
+      "species_truth_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS; never pixel or segmentation labels; generic marsh is never species truth (H3 HARD-3); I1 stays DATA_BOUND"
+    }
+  ],
+  "per_region_counts": {
+    "US_ATLANTIC_GULF": 4,
+    "UK_NW_EUROPE": 4,
+    "US_PACIFIC": 2,
+    "AUSTRALIA": 2
+  },
+  "rejects": [
+    {
+      "cell_id": "IH10K-Z17N-R00356-C00052",
+      "region": "US_ATLANTIC_GULF",
+      "reason": "REGION_CAP_REACHED",
+      "s3_points": 32
+    },
+    {
+      "cell_id": "IH10K-Z31N-R00568-C00052",
+      "region": "UK_NW_EUROPE",
+      "reason": "EIGHT_NEIGHBOUR_EXCLUSION",
+      "s3_points": 443
+    },
+    {
+      "cell_id": "IH10K-Z31N-R00568-C00051",
+      "region": "UK_NW_EUROPE",
+      "reason": "REGION_CAP_REACHED",
+      "s3_points": 329
+    },
+    {
+      "cell_id": "IH10K-Z11N-R00372-C00040",
+      "region": "US_PACIFIC",
+      "reason": "REGION_CAP_REACHED",
+      "s3_points": 53
+    },
+    {
+      "cell_id": "IH10K-Z55S-R00543-C00049",
+      "region": "AUSTRALIA",
+      "reason": "REGION_CAP_REACHED",
+      "s3_points": 16
+    }
+  ],
+  "status": "CANDIDATES_FROZEN_FOR_GATE_EVALUATION",
+  "document_checksum": "978173c11014d1849701398c74b473a1e4621cd820322a13486aaf8c8bb6480d"
+}
