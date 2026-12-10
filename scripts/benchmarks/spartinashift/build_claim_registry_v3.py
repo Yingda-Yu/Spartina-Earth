@@ -551,9 +551,10 @@ add("PH8-R4-01",
     "separately hashed, so no attempt-1 number is reused",
     "P0 artifact forensic audit",
     "R4_FAILURE_AND_RECOVERY_AUDIT.md; R4_ARTIFACT_AUDIT.json",
-    "5/5 attempt-2 status OK, 40 epochs, 36 tifs, ckpt sha256 recorded; "
-    "attempt-1 surviving evidence = 5 scoring-crash logs; two config-only "
-    "s42 remnants preserved; runner contains no deletion path",
+    "5/5 attempt-2 status OK, 40 epochs, 36 tifs, ckpt + per-prediction "
+    "sha256 recorded; attempt-1 surviving evidence = 5 scoring-crash logs; "
+    "two config-only s42 remnants preserved; runner contains no deletion "
+    "path; LOSS_CONFIRMED in accessible store, global LOSS_UNKNOWN_BOUNDED",
     "ARTIFACT_LOSS_DISCLOSED",
     "No claim of zero loss. Scientific results rely only on attempt 2; "
     "duplicate compute was necessary because originals disappeared.",
