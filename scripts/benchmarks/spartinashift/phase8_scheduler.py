@@ -116,6 +116,8 @@ def build_jobs(include_complete: bool = False) -> list[dict]:
                          "fine_tune": 50}.get(s["kind"], 40),
             "command": base_command("geographic_generalization", "run-one",
                                     rid),
+            "eval_command": base_command("geographic_generalization",
+                                         "eval-only", rid),
             "run_dir": rd, "max_attempts": 2,
             "depends_on": deps,
         })

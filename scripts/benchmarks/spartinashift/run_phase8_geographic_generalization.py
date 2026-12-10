@@ -913,6 +913,150 @@ def run_one(run_id: str, max_epochs: int, ft_epochs: int, ft_patience: int,
           f"wall={out['wall_sec']}s", flush=True)
 
 
+# ---------------- evaluation-only recovery -----------------------------------
+def run_eval_only(run_id: str) -> None:
+    """Re-run transfer + holdout evaluation from a SAVED checkpoint.
+
+    Used after scheduler/agent interruption or a scoring crash.  NEVER
+    retrains and NEVER moves the run directory.  The frozen threshold is
+    recovered from (in order): an existing partial metrics.json, the config's
+    recorded threshold if present, or a completed sibling seed of the SAME
+    fold/arm/kind (documented as inherited, never re-selected on eval data).
+    """
+    import torch
+
+    t0 = time.time()
+    spec = parse_run_id(run_id)
+    arm, seed = spec["arm"], spec["seed"]
+    arch = ARM_ARCH[arm]
+    run_dir = EXP / run_id
+    ckpt_path = run_dir / "ckpt.pt"
+    stats_path = run_dir / "normalization_stats.json"
+    if not ckpt_path.exists() or not stats_path.exists():
+        raise RuntimeError(f"{run_id}: eval-only requires ckpt.pt + "
+                           "normalization_stats.json (training not complete)")
+    config = json.load(open(run_dir / "config.json")) \
+        if (run_dir / "config.json").exists() else {}
+    cvd = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+    assert cvd.split(",")[0] in ALLOWED_GPUS or cvd == "-1", \
+        f"GPU {cvd!r} outside allowed set {ALLOWED_GPUS}"
+    check_confirmatory_ledger()
+    P7.install_fusion_loader()
+
+    # threshold provenance (no sweep on transfer eval)
+    thr = None
+    prior_metrics = {}
+    mp = run_dir / "metrics.json"
+    if mp.exists():
+        try:
+            prior_metrics = json.load(open(mp))
+            thr = prior_metrics.get("thr_frozen")
+        except Exception:
+            prior_metrics = {}
+    thr_source = "existing_metrics"
+    if thr is None:
+        thr = config.get("thr_frozen")
+        thr_source = "config"
+    if thr is None:
+        # sibling seed same fold/arm/kind, prefer seed 42
+        for sib_seed in (42, 17, 2026, 7, 123):
+            if sib_seed == seed:
+                continue
+            sib_id = run_id.rsplit("_s", 1)[0] + f"_s{sib_seed}"
+            smp = EXP / sib_id / "metrics.json"
+            if smp.exists():
+                try:
+                    sj = json.load(open(smp))
+                    if sj.get("status") == "OK" and sj.get("thr_frozen") is not None:
+                        thr = float(sj["thr_frozen"])
+                        thr_source = f"inherited_from_sibling:{sib_id}"
+                        break
+                except Exception:
+                    continue
+    if thr is None:
+        raise RuntimeError(
+            f"{run_id}: no frozen threshold recoverable; refusing to sweep "
+            "the transfer eval set. Inspect training history or rerun training.")
+    thr = float(thr)
+
+    # Rebuild fold evaluation domain exactly as run_one does.
+    split = fold_split(spec["fold"])
+    eval_units = split["eval_units"]
+    if spec["kind"] == "fine_tune":
+        # adaptation units were removed from evaluation during training;
+        # reconstruct the same deterministic k-unit pick and exclude them.
+        ids = sorted(u["cell_id"] for u in eval_units)
+        rng = np.random.default_rng(seed)
+        pick = set(ids[i] for i in rng.permutation(len(ids))[:spec["fs_k"]])
+        eval_units = [u for u in eval_units if u["cell_id"] not in pick]
+    eval_items = items_for_units(eval_units)
+    if not eval_items:
+        raise RuntimeError(f"{run_id}: empty transfer-eval pool")
+    val_s2_items, _ = B.load_eval_items()
+    val_fusion, _ = P4.to_fusion_val_items(val_s2_items)
+    fus_items, _ = P4.holdout_fusion_items()
+
+    stats = json.load(open(stats_path))
+    n_ch = int(config.get("input_channels", 6))
+    if arch in ("C4", "C5"):
+        model = PC.build_model(arch, n_ch, seed)
+    elif arch == "unet_resnet18":
+        model = B.make_model("unet", n_ch, seed)
+    else:
+        raise ValueError(arch)
+    state = torch.load(ckpt_path, map_location="cpu", weights_only=True)
+    model.load_state_dict(state["state_dict"])
+    model = model.to(B.DEVICE)
+
+    # pad geometry: same rule as training (max over train/eval/val/holdout).
+    # Train items are not reloaded here; config records the training pool, so
+    # use the eval/val/holdout maxima, rounded up — predictions only need to
+    # cover each eval sample, and make_predictor pads per sample anyway.
+    pad_hw_h = pad_hw_w = 0
+    for it in eval_items + val_fusion + fus_items:
+        g = B.grid_of_any(it["cell_id"], it["product_id"])
+        pad_hw_h = max(pad_hw_h, g["height"])
+        pad_hw_w = max(pad_hw_w, g["width"])
+    pad_hw = (((pad_hw_h + 31) // 32) * 32,
+              ((pad_hw_w + 31) // 32) * 32)
+    predict_fn = make_predictor(model, stats, pad_hw, B.DEVICE)
+
+    transfer = fold_eval(predict_fn, eval_items, thr, run_dir, "transfer")
+    hold_samples = [B.load_any_sample(it["cell_id"], it["product_id"],
+                                      it["source_key"], it["region"])
+                    for it in fus_items]
+    holdout_sanity = B.holdout_eval(predict_fn, hold_samples, thr, run_dir,
+                                    grid_fn=B.grid_of_any)
+    tf_fr = ((transfer.get("thresholds") or {}).get("thr_frozen") or {})
+    hz = ((holdout_sanity or {}).get("thr_frozen") or {}).get("pooled") or {}
+    out = dict(prior_metrics) if prior_metrics.get("run_id") else {}
+    out.update({
+        "run_id": run_id, "status": "OK",
+        "stage": "phase8_geographic_generalization",
+        "evaluation_recovered": True,
+        "eval_recovery": {"at_utc": utcnow(), "thr_source": thr_source,
+                          "trained_at_least_one_epoch": True,
+                          "ckpt_sha256": __import__("hashlib").sha256(
+                              ckpt_path.read_bytes()).hexdigest()},
+        "run_kind": spec["kind"], "fold": spec["fold"],
+        "fold_kind": split["fold"]["kind"], "arm": arm,
+        "architecture": ARCH_LABEL[arch], "input_channels": n_ch,
+        "seed": seed, "fs_k": spec.get("fs_k"),
+        "n_eval_units": len(eval_units), "n_eval_items": len(eval_items),
+        "thr_frozen": thr, "transfer": transfer,
+        "holdout_sanity": holdout_sanity,
+        "transfer_iou_frozen": (tf_fr.get("pooled") or {}).get("iou"),
+        "transfer_f1_frozen": (tf_fr.get("pooled") or {}).get("f1"),
+        "holdout_iou": hz.get("iou"), "holdout_f1": hz.get("f1"),
+        "wall_sec_eval_recovery": round(time.time() - t0, 1),
+        "gpu_phys": cvd.split(",")[0], "git_sha": B.git_sha(),
+        "generated_utc": utcnow()})
+    json.dump(out, open(mp, "w"), indent=1)
+    print("EVAL_ONLY_DONE", run_id, "thr", thr, f"({thr_source})",
+          "transfer_iou", out["transfer_iou_frozen"],
+          "holdout_iou", out["holdout_iou"], flush=True)
+
+
 # ---------------- shared cross-agent progress (flock + atomic rename) ---------
 @contextmanager
 def _shared_locked():
@@ -1862,8 +2006,8 @@ def stage_report() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True,
-                    choices=("plan", "run", "run-one", "status", "collect",
-                             "analyze", "report"))
+                    choices=("plan", "run", "run-one", "eval-only", "status",
+                             "collect", "analyze", "report"))
     ap.add_argument("--run-id")
     ap.add_argument("--max-epochs", type=int, default=MAX_EPOCHS)
     ap.add_argument("--ft-epochs", type=int, default=FT_MAX_EPOCHS)
@@ -1883,6 +2027,9 @@ def main() -> None:
         assert args.run_id
         run_one(args.run_id, args.max_epochs, args.ft_epochs,
                 args.ft_patience, args.ft_lr)
+    elif args.stage == "eval-only":
+        assert args.run_id, "--run-id required"
+        run_eval_only(args.run_id)
     elif args.stage == "status":
         stage_status()
     elif args.stage == "collect":

@@ -397,9 +397,21 @@ class Scheduler:
         for jid, job in st["jobs"].items():
             if job["state"] not in ("RUNNING", "EVAL_RUNNING"):
                 continue
+            if job.get("claim_instance") == self.instance_id:
+                # Own live/recent children are reaped by poll_once AFTER this
+                # recovery pass.  Recovering them here would race the exit
+                # record and can requeue+relaunch a job that just succeeded.
+                continue
             pid = job.get("pid")
+            # A persisted exit record is definitive proof that the WHOLE
+            # process tree wrapper finished; never recover such a claim as
+            # "live" even if a descendant pid happens to remain.
+            exit_rec = self._read_exit_record(job)
             ident = process_identity(pid) if pid else None
             alive_same = _pid_matches(ident, pid, job.get("pid_start_ticks"))
+            if exit_rec is not None:
+                ident = None
+                alive_same = False
             hb = job.get("heartbeat_utc")
             stale = True
             if hb:
@@ -423,6 +435,20 @@ class Scheduler:
                 actions.append(f"{jid}:HEARTBEAT_STALE_LIVE")
                 continue
             if reason is None:
+                continue
+            exit_record_exists = bool(job.get("exit_record")) and \
+                Path(job["exit_record"]).exists()
+            if job.get("pid_start_ticks") is None and not exit_record_exists \
+                    and job.get("claim_instance") != self.instance_id:
+                # No start tick and no exit record: we cannot distinguish a
+                # live child from a dead one (this includes legacy claims
+                # written before identity verification).  NEVER relaunch and
+                # risk a duplicate; require operator reconciliation.
+                job["identity_state"] = "UNVERIFIED"
+                job["last_error"] = "IDENTITY_UNVERIFIED_MANUAL_RECONCILE"
+                self._append_ledger("RECOVERY_BLOCKED_IDENTITY_UNVERIFIED", jid,
+                                    pid=pid)
+                actions.append(f"{jid}:IDENTITY_UNVERIFIED_BLOCKED")
                 continue
             run_dir = Path(job["run_dir"]) if job.get("run_dir") else None
             astate = artifact_state(run_dir) if run_dir else "MISSING"
@@ -519,7 +545,8 @@ class Scheduler:
                     return True
         return False
 
-    def _choose_ready_locked(self, st: dict, gpu_available: bool = True) -> dict | None:
+    def _choose_ready_locked(self, st: dict, gpu_available: bool = True,
+                             served_this_pass: set[str] | None = None) -> dict | None:
         """Fair round-robin across workstreams.
 
         Each workstream's best candidate is its lowest (priority, seq).
@@ -545,6 +572,10 @@ class Scheduler:
         for ws in ready:
             ready[ws].sort(key=lambda j: (j["priority"], j["seq"]))
         names = sorted(ready)
+        if served_this_pass:
+            unserved = [n for n in names if n not in served_this_pass]
+            if unserved:
+                names = unserved
         last = st.get("last_served_ws")
         candidates = names if last not in names else \
             names[(names.index(last) + 1) % len(names):] + \
@@ -569,7 +600,13 @@ class Scheduler:
 
     def _mark_running_locked(self, st: dict, job: dict, gpu: int | None,
                              proc: subprocess.Popen, eval_mode: bool = False) -> None:
-        ident = process_identity(proc.pid) or {}
+        ident = None
+        for _ in range(20):
+            ident = process_identity(proc.pid)
+            if ident and ident.get("start_ticks") is not None:
+                break
+            time.sleep(0.01)
+        ident = ident or {}
         job["state"] = "EVAL_RUNNING" if eval_mode else "RUNNING"
         job["last_attempt_mode"] = "eval" if eval_mode else "train"
         if eval_mode:
@@ -578,6 +615,12 @@ class Scheduler:
         job["gpu"] = str(gpu) if gpu is not None else None
         job["pid"] = proc.pid
         job["pid_start_ticks"] = ident.get("start_ticks")
+        if job["pid_start_ticks"] is None:
+            # Never guess identity: a missing start tick means the claim
+            # cannot be safely recovered by pid later.  Record explicitly.
+            job["identity_state"] = "UNVERIFIED"
+        else:
+            job["identity_state"] = "VERIFIED"
         job["claim_instance"] = self.instance_id
         job["started_utc"] = job["started_utc"] or utcnow()
         job["heartbeat_utc"] = utcnow()
@@ -758,9 +801,11 @@ class Scheduler:
                       if j["state"] in ("RUNNING", "EVAL_RUNNING")
                       and j.get("pid") is not None]
             n_gpu_active = sum(1 for j in active if j.get("gpu") is not None)
+            served_this_pass: set[str] = set()
             while len(active) < self.cfg.max_concurrent + 2:
                 gpu = self._claim_gpu_locked(st) if n_gpu_active < self.cfg.max_concurrent else None
-                job = self._choose_ready_locked(st, gpu_available=gpu is not None)
+                job = self._choose_ready_locked(st, gpu_available=gpu is not None,
+                                                served_this_pass=served_this_pass)
                 if job is None:
                     break
                 needs_gpu = job.get("requires_gpu", True)
@@ -793,6 +838,7 @@ class Scheduler:
                     continue
                 self._mark_running_locked(st, job, gpu, proc,
                                           eval_mode=eval_mode)
+                served_this_pass.add(job["workstream"])
                 # key by the recorded job pid (same Popen pid)
                 self._children[job["pid"]] = proc
                 if not needs_gpu:
@@ -841,10 +887,21 @@ class Scheduler:
         return actions
 
     def mark_artifact_terminal(self, job_id: str) -> str:
-        """Reconcile one job from its run_dir (used after manual evaluation)."""
+        """Reconcile one job from its run_dir (used after manual evaluation).
+
+        Active claims are never downgraded: a training run that has not yet
+        written its checkpoint still owns its directory.
+        """
         with self._lock():
             st = self._read_state_locked()
             job = st["jobs"][job_id]
+            if job["state"] in ("RUNNING", "EVAL_RUNNING") and job.get("pid"):
+                ident = process_identity(job["pid"])
+                if ident is not None and _pid_matches(
+                        ident, job["pid"], job.get("pid_start_ticks")):
+                    self._append_ledger("RECONCILE_SKIPPED_ACTIVE", job_id,
+                                        pid=job["pid"])
+                    return "ACTIVE"
             astate = artifact_state(Path(job["run_dir"]))
             if astate == "EVAL_COMPLETE":
                 job["state"] = "SUCCEEDED"
