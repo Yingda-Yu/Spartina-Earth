@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "product": "CONFIRMATORY_ATTEMPT_TIMELINE",
+  "audit_date": "2026-12-10",
+  "audit_mode": "READ_ONLY_EXISTING_EVIDENCE",
+  "prohibitions_honored": {
+    "confirmatory_evaluation_executed_or_rerun": false,
+    "confirmation_label_raster_opened_by_audit": false,
+    "new_inference_on_26_units": false
+  },
+  "exposure_verdict": "UNKNOWN_BOUNDED",
+  "disclosure_required": true,
+  "numeric_result_verdict": "CONSISTENT_WITH_PUBLISHED_RESULTS",
+  "protocol_cleanliness_verdict": "EXECUTED_WITH_DISCLOSED_DEVIATIONS",
+  "timezone_note": "Primary times are Asia/Shanghai (+08:00), matching filesystem and Git local time. UTC is explicitly marked. mtime/birth-time is not wall-clock process start.",
+  "script_versions": [
+    {
+      "version": "A0",
+      "used_by_attempts": [1, 2],
+      "origin": "16a10de == c323bcf blob",
+      "bytes": 29730,
+      "sha256": "4c76398fef4d971c073e2bbec2188739c2226835ec20c9f97a904681ee7a82ff"
+    },
+    {
+      "version": "A1",
+      "used_by_attempt": 2,
+      "origin": "editor snapshot fc85739affdd69f119a8f18b75546eeb82c13b7e",
+      "snapshot_time_local": "2026-12-09T16:30:59+08:00",
+      "bytes": 30054,
+      "sha256": "1761413d2260dc6add4338a9a3fa611e6f7da954addad2cadf5d286353abbdf5",
+      "change": "stats['band_stats'] normalization fix"
+    },
+    {
+      "version": "A3",
+      "used_by_attempt": 3,
+      "origin": "editor snapshot 52c99992310b00ad634f928c370cc139987f371c; committed fc218a4; current work tree",
+      "snapshot_time_local": "2026-12-09T16:38:26+08:00",
+      "bytes": 30456,
+      "sha256": "953e26f0e2771de8dc9701573468478124116bebdbfb2559aa908636fcddf824",
+      "change": "cluster_bootstrap suffix parameter and suffix=f'_{tag}' call"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt": 1,
+      "start_local": "UNKNOWN",
+      "end_local": "UNKNOWN; before 2026-12-09T16:30:59.201+08:00",
+      "checkpoint": {
+        "run_id": "B_unet_k200_clu_s7_20261207",
+        "sha256_expected": "50c18825e4a1773cce1aaaf5990a670ea3d267d8060d73531c2b244c47786fda",
+        "status": "VERIFIED_BY_CONTROL_FLOW",
+        "basis": "verify_checkpoint() precedes evaluation and the process reached first-item normalization"
+      },
+      "labels_accessed": {
+        "status": "YES_AT_LEAST_FIRST_ITEM",
+        "inferred_confirmation_opens": 2,
+        "inferred_cells": 1,
+        "persisted_audit": false,
+        "basis": "load_staged_sample reads the CM-SSM support header then the CMSA label before normalization"
+      },
+      "predictions": {
+        "generated": false,
+        "persisted": false,
+        "basis": "crash before first forward pass"
+      },
+      "metrics": {
+        "per_item_computed": false,
+        "pooled_computed": false,
+        "aggregate_or_item_values_printed_by_program": false,
+        "persisted": false,
+        "operator_visibility": "UNKNOWN; raw terminal output not preserved"
+      },
+      "termination": {
+        "type": "KeyError",
+        "key": "B2",
+        "location": "benchmarks/spartinashift/v1_benchmark/dataset.py:343 via run_gated_evaluation original line 460",
+        "raw_traceback_recovered": false
+      },
+      "change_before_next_attempt": "Pass stats['band_stats'] rather than the wrapper stats to apply_normalization.",
+      "semantic_class": "PLUMBING_FROZEN_PREPROCESSING_RESTORED",
+      "results_persisted": false
+    },
+    {
+      "attempt": 2,
+      "start_local": "UNKNOWN; after 2026-12-09T16:30:59+08:00",
+      "end_local": "UNKNOWN; before 2026-12-09T16:38:13.872+08:00",
+      "checkpoint": {
+        "run_id": "B_unet_k200_clu_s7_20261207",
+        "sha256_expected": "50c18825e4a1773cce1aaaf5990a670ea3d267d8060d73531c2b244c47786fda",
+        "status": "VERIFIED_BY_CONTROL_FLOW",
+        "basis": "reached item loop and cluster bootstrap after verify_checkpoint()"
+      },
+      "labels_accessed": {
+        "status": "YES_ALL_62_ITEM_LOADS",
+        "inferred_confirmation_opens": 124,
+        "inferred_cells": 25,
+        "persisted_audit": false,
+        "basis": "Same load path as successful attempt; 62 CMSA label reads + 62 CM-SSM support-header opens"
+      },
+      "predictions": {
+        "generated": "62 probability arrays, memory only",
+        "persisted": false,
+        "basis": "No prediction-write statement exists; no prediction artifacts found"
+      },
+      "metrics": {
+        "per_item_computed": true,
+        "n_item_rows": 62,
+        "thresholds": ["frozen_0.40", "thr05_0.50"],
+        "pooled_computed": true,
+        "pooled_thresholds_computed_before_crash": ["frozen", "thr05"],
+        "bootstrap_ci_computed": false,
+        "subgroup_aggregation_reached": false,
+        "per_unit_aggregation_reached": false,
+        "aggregate_or_item_values_printed_by_program": false,
+        "only_progress_print": "evaluated <product_id> (flush=True), no metric values",
+        "final_summary_print_reached": false,
+        "persisted": false,
+        "operator_visibility": "UNKNOWN; raw stdout/stderr and traceback not preserved; in-memory inspection cannot be excluded",
+        "critical_correction": "The crash occurred AFTER pooled aggregation, not before any aggregation."
+      },
+      "termination": {
+        "type": "KeyError",
+        "key": "tp",
+        "location": "cluster_bootstrap original line 386 (c[k] += r[k]), first frozen-tag call at original line 501",
+        "raw_traceback_recovered": false,
+        "reason": "per-item rows contain tp_frozen/fp_frozen/fn_frozen and tp_thr05/fp_thr05/fn_thr05, not plain tp/fp/fn"
+      },
+      "change_before_next_attempt": "Add suffix='' parameter, index r[k+suffix], and pass suffix=f'_{tag}' for frozen/thr05 bootstrap calls.",
+      "semantic_class": "PLUMBING_THRESHOLD_KEY_LOOKUP_FIXED",
+      "results_persisted": false
+    },
+    {
+      "attempt": 3,
+      "start_local": "UNKNOWN; after final code existed at 2026-12-09T16:38:26.690+08:00",
+      "end_local": "UNKNOWN; result artifacts born 2026-12-09T16:41:13.945-16:41:13.954+08:00 and process exit later",
+      "artifact_birth_utc": {
+        "RESULTS_DIR": "2026-12-09T08:41:13.945Z",
+        "RESULTS.json": "2026-12-09T08:41:13.945Z",
+        "RESULTS.csv": "2026-12-09T08:41:13.946Z",
+        "LABEL_ACCESS_AUDIT.json": "2026-12-09T08:41:13.947Z"
+      },
+      "ledger_consumed_at_utc": "2026-12-09T10:11:32Z",
+      "ledger_timestamp_interpretation": "Ledger/report finalization time, NOT attempt-3 execution start/end",
+      "checkpoint": {
+        "run_id": "B_unet_k200_clu_s7_20261207",
+        "sha256": "50c18825e4a1773cce1aaaf5990a670ea3d267d8060d73531c2b244c47786fda",
+        "status": "VERIFIED_AND_RECORDED"
+      },
+      "labels_accessed": {
+        "status": "YES_LOGGED",
+        "total_raster_opens": 2073,
+        "confirmation_label_opens": 124,
+        "confirmation_cells": 25,
+        "cmsa_opens": 62,
+        "cm_ssm_opens": 62,
+        "outside_gate_violations": 0,
+        "scope_note": "Audit file belongs to successful attempt 3 only; gated=true denotes process mode, not a per-call stack trace."
+      },
+      "predictions": {
+        "generated": "62 probability arrays, memory only",
+        "persisted": false,
+        "persisted_artifact": "Per-item scalar metrics in RESULTS.csv only"
+      },
+      "metrics": {
+        "per_item_computed": true,
+        "n_item_rows": 62,
+        "pooled_computed": true,
+        "bootstrap_ci_computed": true,
+        "subgroup_and_per_unit_computed": true,
+        "printed": "Final JSON summary printed after all writes; raw stdout not preserved",
+        "persisted": true
+      },
+      "termination": {
+        "status": "COMPLETED",
+        "verdict": "CONFIRMATION_EXECUTED",
+        "exit_code": "UNKNOWN_DIRECTLY_RECORDED"
+      },
+      "change_before_next_attempt": "NONE for evaluation code; this was the final attempt.",
+      "semantic_class": "N/A_COMPLETED",
+      "results_persisted": true
+    }
+  ],
+  "final_verification": {
+    "preregistration_sha256": "4e2b25f49c492f291a33034d5d25694423de60479f74455c6a1848dc77d540b4",
+    "checkpoint_sha256": "50c18825e4a1773cce1aaaf5990a670ea3d267d8060d73531c2b244c47786fda",
+    "metrics_sha256": "6537461d9c6e01be55074a5e3833e7763bec5b26677c35e05130fbdb4b3786fc",
+    "config_sha256": "eeaffac0cb394bface510a8f5f14150bd250b30e24fc3ce28767f9c99007f84e",
+    "thresholds": [0.4, 0.5],
+    "pad_hw": [416, 416],
+    "n_units_registered": 26,
+    "n_units_usable": 25,
+    "n_units_missing": 1,
+    "missing_unit": "CNA10K-R00227-C00072",
+    "missing_status": "MISSING_NO_2020_EO",
+    "exclusions": [],
+    "n_items_expected": 62,
+    "n_items_evaluated": 62,
+    "n_clusters": 23,
+    "cluster_explanation": "Missing singleton unit removes one of 24 pre-declared clusters; two 2-unit clusters remain intact",
+    "bootstrap_B": 10000,
+    "bootstrap_seed": 20261208,
+    "pooled_iou_0.40": 0.08189559798826689,
+    "iou_ci95_0.40": [0.009702951948641294, 0.13470129366556244],
+    "pooled_f1_0.40": 0.1513927926882184,
+    "tp_fp_fn_0.40": [27389, 264750, 42299],
+    "threshold_0.50": {"iou": 0.0, "tp": 0, "fp": 5, "fn": 69688},
+    "results_json_sha256": "3c43ec56334c0c07a647a4e77856e51a17bc159afda10cedcbe5942bb83af146",
+    "ledger_sha_match": true,
+    "phase2_copy_sha_match": true,
+    "bootstrap_cis_recomputed_exactly_from_published_csv": true,
+    "csv_rows": 62,
+    "f5_all_unit_grid_equality": "UNKNOWN_NOT_IMPLEMENTED_AS_ASSERTION",
+    "f7_literal_trigger": true,
+    "f7_mitigation": "Both post-gate edits restored frozen semantics; no checkpoint/threshold/cohort/exclusion/metric-definition/bootstrap change"
+  },
+  "historical_artifacts_modified_by_this_audit": false,
+  "correction_vehicle": "CONFIRMATORY_EXECUTION_INTEGRITY_ADDENDUM.md"
+}
