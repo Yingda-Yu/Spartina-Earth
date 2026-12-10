@@ -468,7 +468,17 @@ class Scheduler:
                         self._append_ledger("PRESERVE_FAILED", jid, error=str(exc))
                 job["attempt"] = int(job.get("attempt", 0)) + 1
                 job["recovery_count"] = int(job.get("recovery_count", 0)) + 1
-                if job["recovery_count"] >= int(job.get("max_recoveries", 5)):
+                if reason == "PID_IDENTITY_MISMATCH":
+                    # A reused pid / wrong start tick is an identity anomaly;
+                    # do not blindly relaunch under a false claim.  Require
+                    # explicit operator reconciliation.
+                    job["state"] = "FAILED"
+                    job["last_error"] = (
+                        "PROCESS_IDENTITY_MISMATCH: manual verification required; "
+                        f"artifact={astate}")
+                    self._append_ledger("JOB_FAILED", jid,
+                                        reason=job["last_error"])
+                elif job["recovery_count"] >= int(job.get("max_recoveries", 5)):
                     job["state"] = "FAILED"
                     job["last_error"] = f"{reason}; recovery budget exhausted; artifact={astate}"
                     self._append_ledger("JOB_FAILED", jid, reason=job["last_error"])
