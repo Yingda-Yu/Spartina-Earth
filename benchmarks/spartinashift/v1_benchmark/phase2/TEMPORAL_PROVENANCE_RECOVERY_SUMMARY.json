@@ -1,0 +1,1290 @@
+{
+ "acquisition_ledgers": {
+  "pilot83": {
+   "counts": {
+    "max_gap": 7,
+    "min_gap": 0,
+    "n_modality_slot_unavailable": 0,
+    "n_paired_lte7d": 207,
+    "n_same_day_gap0": 20,
+    "n_selected_s2_events": 207,
+    "n_sensitivity_lte14d_only": 0,
+    "primary_gap_histogram_days": {
+     "0": 20,
+     "1": 51,
+     "2": 45,
+     "3": 41,
+     "4": 34,
+     "5": 9,
+     "6": 6,
+     "7": 1
+    }
+   },
+   "path": "work/spartinaset/pilot/plan/PILOT83_S1_PAIRING_LEDGER.json",
+   "sha256": "e61e2eb6bfc99b0573446b74dc8aac0311f9546ef8df934fd726f20462d118ed"
+  },
+  "stage_d": {
+   "counts": {
+    "max_gap": 7,
+    "min_gap": 0,
+    "n_modality_slot_unavailable": 3,
+    "n_paired_lte7d": 403,
+    "n_same_day_gap0": 33,
+    "n_selected_s2_events": 410,
+    "n_sensitivity_lte14d_only": 4,
+    "primary_gap_histogram_days": {
+     "0": 33,
+     "1": 96,
+     "2": 114,
+     "3": 110,
+     "4": 27,
+     "5": 10,
+     "6": 12,
+     "7": 1
+    }
+   },
+   "path": "work/spartinaset/stage_d/plan/STAGE_D_S1_PAIRING_LEDGER.json",
+   "sha256": "fa27f073379280914f83361eec5f7a2db36ace8af3e74122311e76187a481359"
+  }
+ },
+ "all_qa_checks_pass": true,
+ "artifact": "TEMPORAL_PROVENANCE_RECOVERY_SUMMARY_V1",
+ "coverage": {
+  "all_landed_indices": {
+   "all": {
+    "ACTUAL": 2055,
+    "precision:timestamp_ms": 2055
+   },
+   "by_sensor": {
+    "landsat7": {
+     "ACTUAL": 33,
+     "dated": 33
+    },
+    "landsat8": {
+     "ACTUAL": 165,
+     "dated": 165
+    },
+    "sentinel1": {
+     "ACTUAL": 919,
+     "dated": 919
+    },
+    "sentinel2": {
+     "ACTUAL": 938,
+     "dated": 938
+    }
+   },
+   "date_ranges": {
+    "landsat7": {
+     "max": "2020-11-12",
+     "min": "2015-09-19",
+     "n": 33
+    },
+    "landsat8": {
+     "max": "2020-11-11",
+     "min": "2015-09-18",
+     "n": 165
+    },
+    "sentinel1": {
+     "max": "2025-11-12",
+     "min": "2020-09-20",
+     "n": 919
+    },
+    "sentinel2": {
+     "max": "2025-11-15",
+     "min": "2020-09-16",
+     "n": 938
+    }
+   },
+   "n_products": 2055
+  },
+  "pilot83_414": {
+   "all": {
+    "ACTUAL": 414,
+    "precision:timestamp_ms": 414
+   },
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 207,
+     "dated": 207
+    },
+    "sentinel2": {
+     "ACTUAL": 207,
+     "dated": 207
+    }
+   },
+   "date_ranges": {
+    "sentinel1": {
+     "max": "2020-11-14",
+     "min": "2020-09-20",
+     "n": 207
+    },
+    "sentinel2": {
+     "max": "2020-11-13",
+     "min": "2020-09-16",
+     "n": 207
+    }
+   },
+   "n_products": 414
+  },
+  "queue_dev_1046": {
+   "all": {
+    "ACTUAL": 1046,
+    "precision:timestamp_ms": 1046
+   },
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 520,
+     "dated": 520
+    },
+    "sentinel2": {
+     "ACTUAL": 526,
+     "dated": 526
+    }
+   },
+   "date_ranges": {
+    "sentinel1": {
+     "max": "2020-11-14",
+     "min": "2020-09-20",
+     "n": 520
+    },
+    "sentinel2": {
+     "max": "2020-11-13",
+     "min": "2020-09-16",
+     "n": 526
+    }
+   },
+   "n_products": 1046
+  },
+  "stage_d_eval_123_metadata_only": {
+   "all": {
+    "ACTUAL": 123,
+    "precision:timestamp_ms": 123
+   },
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 61,
+     "dated": 61
+    },
+    "sentinel2": {
+     "ACTUAL": 62,
+     "dated": 62
+    }
+   },
+   "date_ranges": {
+    "sentinel1": {
+     "max": "2020-11-14",
+     "min": "2020-09-20",
+     "n": 61
+    },
+    "sentinel2": {
+     "max": "2020-11-13",
+     "min": "2020-09-16",
+     "n": 62
+    }
+   },
+   "n_products": 123
+  },
+  "v7_holdout_fusion_products": {
+   "all": {
+    "ACTUAL": 72,
+    "precision:timestamp_ms": 72
+   },
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 36,
+     "dated": 36
+    },
+    "sentinel2": {
+     "ACTUAL": 36,
+     "dated": 36
+    }
+   },
+   "date_ranges": {
+    "sentinel1": {
+     "max": "2020-11-14",
+     "min": "2020-09-20",
+     "n": 36
+    },
+    "sentinel2": {
+     "max": "2020-11-13",
+     "min": "2020-09-16",
+     "n": 36
+    }
+   },
+   "n_products": 72
+  },
+  "v7_train_unique_products_union": {
+   "all": {
+    "ACTUAL": 850,
+    "precision:timestamp_ms": 850
+   },
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 425,
+     "dated": 425
+    },
+    "sentinel2": {
+     "ACTUAL": 425,
+     "dated": 425
+    }
+   },
+   "date_ranges": {
+    "sentinel1": {
+     "max": "2020-11-14",
+     "min": "2020-09-20",
+     "n": 425
+    },
+    "sentinel2": {
+     "max": "2020-11-13",
+     "min": "2020-09-16",
+     "n": 425
+    }
+   },
+   "n_products": 850
+  },
+  "v7_val_fusion_products": {
+   "all": {
+    "ACTUAL": 6,
+    "precision:timestamp_ms": 6
+   },
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 3,
+     "dated": 3
+    },
+    "sentinel2": {
+     "ACTUAL": 3,
+     "dated": 3
+    }
+   },
+   "date_ranges": {
+    "sentinel1": {
+     "max": "2020-11-02",
+     "min": "2020-10-03",
+     "n": 3
+    },
+    "sentinel2": {
+     "max": "2020-10-30",
+     "min": "2020-10-02",
+     "n": 3
+    }
+   },
+   "n_products": 6
+  }
+ },
+ "csv": {
+  "committed_bytes": 994099,
+  "committed_mode": "FULL_CSV",
+  "committed_n_rows": 2055,
+  "committed_path": "benchmarks/spartinashift/v1_benchmark/phase2/TEMPORAL_PROVENANCE_EXTENSION_V1.csv",
+  "committed_sha256": "38db4b4138b8177709a03c3727152056c70e9a3f7424f593eda1498ad2d3d378",
+  "full_n_rows": 2055,
+  "full_path": "benchmarks/spartinashift/v1_benchmark/phase2/TEMPORAL_PROVENANCE_EXTENSION_V1.csv",
+  "full_sha256": "38db4b4138b8177709a03c3727152056c70e9a3f7424f593eda1498ad2d3d378"
+ },
+ "date_semantics": {
+  "ACTUAL": "GEE catalog system:time_start retained in the export manifest; sensing/acquisition time, not export time",
+  "EXPORT_TIME_ONLY": "task creation/update timestamp; never used as sensing time and not emitted as a date",
+  "NOMINAL_YEAR": "index year/tertile only (not emitted when dated)",
+  "SCENE_ID_DERIVED": "parsed from source product/scene ID; used only if no catalog epoch exists",
+  "UNKNOWN": "no defensible sensing date found",
+  "multi_scene_products": "all contributing scenes share one UTC date; representative sensing time is the earliest catalog epoch; source IDs and n_source_scenes are retained"
+ },
+ "frozen_eval_items_sha256_before": "975b62c9ef3431a7ac65ffcd2ba2078be0a62a13c3b48856b56b28237f1cd35a",
+ "generated_utc": "2026-12-10T14:31:10.413449+00:00",
+ "network_access": "NONE",
+ "phase_vii_audit_reused": {
+  "limitation": "Phase VII dated pilot-manifest pairs only; its 'pairs with manifest dates' counts are lower bounds because SD_/V02 manifests were not queried.",
+  "path": "work/experiments_phase3/phase7_runs/audit_phase8/audit_static.json",
+  "report": "benchmarks/spartinashift/v1_benchmark/phase2/PHASE_VII_INDEPENDENT_INTEGRITY_AUDIT.md",
+  "report_section": "4. S1 pairing metadata",
+  "sha256": "f08b53a3eb7a3a87f7a66c27004abcaa83a6f97f1c9da022000d87dde48c1253"
+ },
+ "planned_vs_catalog_time_agreement": {
+  "1h_to_1d": 198,
+  "lt_1s": 1857,
+  "same_utc_calendar_date": 2055
+ },
+ "qa_checks": {
+  "all_dev_520_pairs_have_both_dates": true,
+  "frozen_eval_items_unchanged": true,
+  "holdout_36_pairs_have_both_dates": true,
+  "phase_vii_pilot_subset_counts_and_offsets_reproduced": true,
+  "pilot83_414_all_ACTUAL": true,
+  "planned_event_agrees_on_UTC_date_all_rows": true,
+  "queue_dev_1046_all_ACTUAL": true,
+  "queue_unchanged": true,
+  "registries_unchanged": true,
+  "source_scene_IDs_agree_on_UTC_date_all_rows": true,
+  "stage_d_eval_123_all_ACTUAL_metadata_only": true,
+  "v7_holdout_72_all_ACTUAL": true,
+  "v7_train_union_all_ACTUAL": true,
+  "v7_val_6_all_ACTUAL": true
+ },
+ "queue": {
+  "document_checksum": "e6e336f65baecde33d37f539d0fe1ea8ba7aa9c7d0c99a2d97f5bac2a559744b",
+  "n_dev_product_rows": 1046,
+  "n_dev_units": 227,
+  "n_stage_d_eval_product_rows_metadata_only": 123,
+  "n_stage_d_eval_units_metadata_only": 26,
+  "path": "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json",
+  "product_entry_keys": [
+   "n_bytes",
+   "product_id",
+   "qa_gate_pass",
+   "sensor",
+   "tertile",
+   "year"
+  ],
+  "sha256_file_bytes": "8d84f933da692078d77c671f033f5871a4188ad6598d9cc80148f5711b681d10"
+ },
+ "queue_sha256_before": "8d84f933da692078d77c671f033f5871a4188ad6598d9cc80148f5711b681d10",
+ "raster_or_label_reads": "NONE (JSON metadata and queue structure only)",
+ "registries": {
+  "work/issue21/export/v02_export_index.json": {
+   "by_sensor": {
+    "landsat7": {
+     "ACTUAL": 28,
+     "dated": 28,
+     "precision:timestamp_ms": 28
+    },
+    "landsat8": {
+     "ACTUAL": 135,
+     "dated": 135,
+     "precision:timestamp_ms": 135
+    },
+    "sentinel1": {
+     "ACTUAL": 279,
+     "dated": 279,
+     "precision:timestamp_ms": 279
+    },
+    "sentinel2": {
+     "ACTUAL": 280,
+     "dated": 280,
+     "precision:timestamp_ms": 280
+    }
+   },
+   "date_field_presence_in_manifests": {
+    "acquisition_utc_planned": 722,
+    "day_of_year": 722,
+    "properties.system:time_start": 442,
+    "scene_time_start_epoch_ms": 280,
+    "source_scene_ids": 722
+   },
+   "index_entry_keys": [
+    "cell_id",
+    "manifest",
+    "n_bytes",
+    "product_id",
+    "qa_gate_pass",
+    "sensor",
+    "tertile",
+    "year"
+   ],
+   "n_entries": 722,
+   "n_manifests_found": 722,
+   "sha256": "89944059e92c098697be06b252c850f120c7cc46d6a4901a4641fd1285affd14"
+  },
+  "work/issue21/export_repair/v021_export_index.json": {
+   "by_sensor": {
+    "landsat7": {
+     "ACTUAL": 5,
+     "dated": 5,
+     "precision:timestamp_ms": 5
+    },
+    "landsat8": {
+     "ACTUAL": 30,
+     "dated": 30,
+     "precision:timestamp_ms": 30
+    }
+   },
+   "date_field_presence_in_manifests": {
+    "acquisition_utc_planned": 35,
+    "day_of_year": 35,
+    "properties.system:time_start": 35,
+    "scene_time_start_epoch_ms": 0,
+    "source_scene_ids": 35
+   },
+   "index_entry_keys": [
+    "cell_id",
+    "manifest",
+    "n_bytes",
+    "product_id",
+    "qa_gate_pass",
+    "sensor",
+    "tertile",
+    "year"
+   ],
+   "n_entries": 35,
+   "n_manifests_found": 35,
+   "sha256": "95444e4ec094567a8882e0e2c545b1c8b9cb484dcc938e90cd3040e95a64f25f"
+  },
+  "work/spartinaset/g2/export/g2_export_index.json": {
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 5,
+     "dated": 5,
+     "precision:timestamp_ms": 5
+    },
+    "sentinel2": {
+     "ACTUAL": 15,
+     "dated": 15,
+     "precision:timestamp_ms": 15
+    }
+   },
+   "date_field_presence_in_manifests": {
+    "acquisition_utc_planned": 20,
+    "day_of_year": 20,
+    "properties.system:time_start": 5,
+    "scene_time_start_epoch_ms": 15,
+    "source_scene_ids": 20
+   },
+   "index_entry_keys": [
+    "cell_id",
+    "management_event",
+    "manifest",
+    "n_bytes",
+    "product_id",
+    "qa_gate_pass",
+    "sensor",
+    "tertile",
+    "year"
+   ],
+   "n_entries": 20,
+   "n_manifests_found": 20,
+   "sha256": "aa569a3d51f846b8e467696c7ff68be0e2fd59549f702eed1e9f8741584ec8d6"
+  },
+  "work/spartinaset/intl_h/export/intl_h_export_index.json": {
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 25,
+     "dated": 25,
+     "precision:timestamp_ms": 25
+    },
+    "sentinel2": {
+     "ACTUAL": 26,
+     "dated": 26,
+     "precision:timestamp_ms": 26
+    }
+   },
+   "date_field_presence_in_manifests": {
+    "acquisition_utc_planned": 51,
+    "day_of_year": 51,
+    "properties.system:time_start": 25,
+    "scene_time_start_epoch_ms": 26,
+    "source_scene_ids": 51
+   },
+   "index_entry_keys": [
+    "cell_id",
+    "manifest",
+    "n_bytes",
+    "product_id",
+    "qa_gate_pass",
+    "region",
+    "sensor",
+    "tertile",
+    "year"
+   ],
+   "n_entries": 51,
+   "n_manifests_found": 51,
+   "sha256": "b329096bf2efa7340ceda0a8aac6e3023910c6e9ea726b0d934e6ccb2c70f123"
+  },
+  "work/spartinaset/pilot/export/pilot83_export_index.json": {
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 207,
+     "dated": 207,
+     "precision:timestamp_ms": 207
+    },
+    "sentinel2": {
+     "ACTUAL": 207,
+     "dated": 207,
+     "precision:timestamp_ms": 207
+    }
+   },
+   "date_field_presence_in_manifests": {
+    "acquisition_utc_planned": 414,
+    "day_of_year": 414,
+    "properties.system:time_start": 207,
+    "scene_time_start_epoch_ms": 207,
+    "source_scene_ids": 414
+   },
+   "index_entry_keys": [
+    "cell_id",
+    "manifest",
+    "n_bytes",
+    "product_id",
+    "qa_gate_pass",
+    "sensor",
+    "tertile",
+    "year"
+   ],
+   "n_entries": 414,
+   "n_manifests_found": 414,
+   "sha256": "6299a80624d0ead15160220f1ed386ee5edef5c4a60ce5eab24151e601288e73"
+  },
+  "work/spartinaset/stage_d/export/stage_d_export_index.json": {
+   "by_sensor": {
+    "sentinel1": {
+     "ACTUAL": 403,
+     "dated": 403,
+     "precision:timestamp_ms": 403
+    },
+    "sentinel2": {
+     "ACTUAL": 410,
+     "dated": 410,
+     "precision:timestamp_ms": 410
+    }
+   },
+   "date_field_presence_in_manifests": {
+    "acquisition_utc_planned": 813,
+    "day_of_year": 813,
+    "properties.system:time_start": 403,
+    "scene_time_start_epoch_ms": 410,
+    "source_scene_ids": 813
+   },
+   "index_entry_keys": [
+    "cell_id",
+    "manifest",
+    "n_bytes",
+    "product_id",
+    "qa_gate_pass",
+    "sensor",
+    "tertile",
+    "year"
+   ],
+   "n_entries": 813,
+   "n_manifests_found": 813,
+   "sha256": "c03ce2ca5a360b0249e5662395b81ad80d7a81dc181cdb9f9afac518fe39f5d1"
+  }
+ },
+ "registry_files_unchanged_during_recovery": true,
+ "runner": "scripts/benchmarks/spartinashift/recover_temporal_provenance.py",
+ "scene_id_vs_catalog_date_agreement": {
+  "same_utc_calendar_date": 2055
+ },
+ "v7_pairs": {
+  "all_dev_same_tertile_pairs": {
+   "abs_calendar_day_gap_hist": {
+    "0": 47,
+    "1": 125,
+    "2": 137,
+    "3": 133,
+    "4": 48,
+    "5": 15,
+    "6": 14,
+    "7": 1
+   },
+   "abs_elapsed_days": {
+    "max": 6.697,
+    "mean": 2.2735,
+    "median": 2.3016,
+    "min": 0.2901,
+    "n": 520,
+    "p05": 0.3031,
+    "p95": 4.7953
+   },
+   "n_both_dates": 520,
+   "n_neither": 0,
+   "n_pairs": 520,
+   "n_s1_only": 0,
+   "n_s2_only": 0,
+   "signed_calendar_day_offset_hist_S1_minus_S2": {
+    "-1": 71,
+    "-2": 65,
+    "-3": 65,
+    "-4": 14,
+    "-5": 9,
+    "-6": 7,
+    "-7": 1,
+    "0": 47,
+    "1": 54,
+    "2": 72,
+    "3": 68,
+    "4": 34,
+    "5": 6,
+    "6": 7
+   },
+   "signed_elapsed_days_S1_minus_S2": {
+    "max": 6.3046,
+    "mean": 0.4407,
+    "median": 0.3042,
+    "min": -6.697,
+    "n": 520,
+    "p05": -3.6899,
+    "p95": 4.2998
+   }
+  },
+  "holdout16_fusion": {
+   "abs_calendar_day_gap_hist": {
+    "0": 3,
+    "1": 8,
+    "2": 10,
+    "3": 7,
+    "4": 5,
+    "5": 1,
+    "6": 1,
+    "7": 1
+   },
+   "abs_elapsed_days": {
+    "max": 7.2967,
+    "mean": 2.4112,
+    "median": 2.2954,
+    "min": 0.2904,
+    "n": 36,
+    "p05": 0.303,
+    "p95": 5.4052
+   },
+   "cells_skipped_no_pair": [],
+   "n_both_dates": 36,
+   "n_cells": 16,
+   "n_neither": 0,
+   "n_pairs": 36,
+   "n_s1_only": 0,
+   "n_s2_only": 0,
+   "phase_vii_audit": {
+    "abs_offset_days_max": 7.3,
+    "abs_offset_days_min": 0.29,
+    "cells_skipped_no_pair": [],
+    "n_cells": 16,
+    "n_items": 36,
+    "n_with_manifest_dates": 29
+   },
+   "pilot_only_recomputed": {
+    "n_both_dates": 29
+   },
+   "signed_calendar_day_offset_hist_S1_minus_S2": {
+    "-1": 6,
+    "-2": 6,
+    "-3": 3,
+    "-4": 3,
+    "-6": 1,
+    "0": 3,
+    "1": 2,
+    "2": 4,
+    "3": 4,
+    "4": 2,
+    "5": 1,
+    "7": 1
+   },
+   "signed_elapsed_days_S1_minus_S2": {
+    "max": 7.2967,
+    "mean": 0.2315,
+    "median": -0.6933,
+    "min": -5.6895,
+    "n": 36,
+    "p05": -3.6945,
+    "p95": 4.9241
+   }
+  },
+  "train_per_seed": {
+   "123": {
+    "abs_calendar_day_gap_hist": {
+     "0": 28,
+     "1": 52,
+     "2": 61,
+     "3": 59,
+     "4": 26,
+     "5": 3,
+     "6": 9,
+     "7": 1
+    },
+    "abs_elapsed_days": {
+     "max": 6.697,
+     "mean": 2.2885,
+     "median": 2.2972,
+     "min": 0.2901,
+     "n": 239,
+     "p05": 0.2963,
+     "p95": 4.847
+    },
+    "n_both_dates": 239,
+    "n_neither": 0,
+    "n_pairs": 239,
+    "n_s1_only": 0,
+    "n_s2_only": 0,
+    "n_units_matched": 98,
+    "n_units_selected": 100,
+    "phase_vii_audit": {
+     "abs_offset_days_max": 6.3,
+     "abs_offset_days_min": 0.29,
+     "n_pairs": 239,
+     "n_with_manifest_dates": 99
+    },
+    "phase_vii_reproduced": true,
+    "pilot_only_recomputed": {
+     "abs_offset_days_max": 6.3046,
+     "abs_offset_days_min": 0.2901,
+     "n_both_dates": 99
+    },
+    "signed_calendar_day_offset_hist_S1_minus_S2": {
+     "-1": 33,
+     "-2": 26,
+     "-3": 30,
+     "-4": 7,
+     "-5": 1,
+     "-6": 4,
+     "-7": 1,
+     "0": 28,
+     "1": 19,
+     "2": 35,
+     "3": 29,
+     "4": 19,
+     "5": 2,
+     "6": 5
+    },
+    "signed_elapsed_days_S1_minus_S2": {
+     "max": 6.3046,
+     "mean": 0.544,
+     "median": 0.3023,
+     "min": -6.697,
+     "n": 239,
+     "p05": -3.6895,
+     "p95": 4.7953
+    }
+   },
+   "17": {
+    "abs_calendar_day_gap_hist": {
+     "0": 24,
+     "1": 54,
+     "2": 55,
+     "3": 58,
+     "4": 29,
+     "5": 7,
+     "6": 10
+    },
+    "abs_elapsed_days": {
+     "max": 6.3046,
+     "mean": 2.3777,
+     "median": 2.3016,
+     "min": 0.2901,
+     "n": 237,
+     "p05": 0.2966,
+     "p95": 5.3105
+    },
+    "n_both_dates": 237,
+    "n_neither": 0,
+    "n_pairs": 237,
+    "n_s1_only": 0,
+    "n_s2_only": 0,
+    "n_units_matched": 95,
+    "n_units_selected": 100,
+    "phase_vii_audit": {
+     "abs_offset_days_max": 6.3,
+     "abs_offset_days_min": 0.29,
+     "n_pairs": 237,
+     "n_with_manifest_dates": 109
+    },
+    "phase_vii_reproduced": true,
+    "pilot_only_recomputed": {
+     "abs_offset_days_max": 6.3046,
+     "abs_offset_days_min": 0.2901,
+     "n_both_dates": 109
+    },
+    "signed_calendar_day_offset_hist_S1_minus_S2": {
+     "-1": 34,
+     "-2": 26,
+     "-3": 29,
+     "-4": 7,
+     "-5": 3,
+     "-6": 6,
+     "0": 24,
+     "1": 20,
+     "2": 29,
+     "3": 29,
+     "4": 22,
+     "5": 4,
+     "6": 4
+    },
+    "signed_elapsed_days_S1_minus_S2": {
+     "max": 6.3046,
+     "mean": 0.5161,
+     "median": 0.297,
+     "min": -5.7099,
+     "n": 237,
+     "p05": -3.6901,
+     "p95": 4.7954
+    }
+   },
+   "2026": {
+    "abs_calendar_day_gap_hist": {
+     "0": 23,
+     "1": 49,
+     "2": 57,
+     "3": 59,
+     "4": 30,
+     "5": 5,
+     "6": 11,
+     "7": 1
+    },
+    "abs_elapsed_days": {
+     "max": 6.697,
+     "mean": 2.4579,
+     "median": 2.3074,
+     "min": 0.2901,
+     "n": 235,
+     "p05": 0.2962,
+     "p95": 5.4242
+    },
+    "n_both_dates": 235,
+    "n_neither": 0,
+    "n_pairs": 235,
+    "n_s1_only": 0,
+    "n_s2_only": 0,
+    "n_units_matched": 96,
+    "n_units_selected": 100,
+    "phase_vii_audit": {
+     "abs_offset_days_max": 6.3,
+     "abs_offset_days_min": 0.29,
+     "n_pairs": 235,
+     "n_with_manifest_dates": 89
+    },
+    "phase_vii_reproduced": true,
+    "pilot_only_recomputed": {
+     "abs_offset_days_max": 6.3046,
+     "abs_offset_days_min": 0.2901,
+     "n_both_dates": 89
+    },
+    "signed_calendar_day_offset_hist_S1_minus_S2": {
+     "-1": 28,
+     "-2": 26,
+     "-3": 27,
+     "-4": 8,
+     "-5": 2,
+     "-6": 5,
+     "-7": 1,
+     "0": 23,
+     "1": 21,
+     "2": 31,
+     "3": 32,
+     "4": 22,
+     "5": 3,
+     "6": 6
+    },
+    "signed_elapsed_days_S1_minus_S2": {
+     "max": 6.3046,
+     "mean": 0.663,
+     "median": 0.3108,
+     "min": -6.697,
+     "n": 235,
+     "p05": -3.69,
+     "p95": 4.7954
+    }
+   },
+   "42": {
+    "abs_calendar_day_gap_hist": {
+     "0": 28,
+     "1": 54,
+     "2": 58,
+     "3": 59,
+     "4": 31,
+     "5": 6,
+     "6": 8,
+     "7": 1
+    },
+    "abs_elapsed_days": {
+     "max": 6.697,
+     "mean": 2.354,
+     "median": 2.3016,
+     "min": 0.2901,
+     "n": 245,
+     "p05": 0.296,
+     "p95": 4.7955
+    },
+    "n_both_dates": 245,
+    "n_neither": 0,
+    "n_pairs": 245,
+    "n_s1_only": 0,
+    "n_s2_only": 0,
+    "n_units_matched": 98,
+    "n_units_selected": 100,
+    "phase_vii_audit": {
+     "abs_offset_days_max": 5.69,
+     "abs_offset_days_min": 0.29,
+     "n_pairs": 245,
+     "n_with_manifest_dates": 101
+    },
+    "phase_vii_reproduced": true,
+    "pilot_only_recomputed": {
+     "abs_offset_days_max": 5.6895,
+     "abs_offset_days_min": 0.2901,
+     "n_both_dates": 101
+    },
+    "signed_calendar_day_offset_hist_S1_minus_S2": {
+     "-1": 33,
+     "-2": 24,
+     "-3": 29,
+     "-4": 8,
+     "-5": 3,
+     "-6": 3,
+     "-7": 1,
+     "0": 28,
+     "1": 21,
+     "2": 34,
+     "3": 30,
+     "4": 23,
+     "5": 3,
+     "6": 5
+    },
+    "signed_elapsed_days_S1_minus_S2": {
+     "max": 6.3046,
+     "mean": 0.6419,
+     "median": 0.3031,
+     "min": -6.697,
+     "n": 245,
+     "p05": -3.6898,
+     "p95": 4.7953
+    }
+   },
+   "7": {
+    "abs_calendar_day_gap_hist": {
+     "0": 25,
+     "1": 45,
+     "2": 60,
+     "3": 60,
+     "4": 33,
+     "5": 4,
+     "6": 7
+    },
+    "abs_elapsed_days": {
+     "max": 6.3046,
+     "mean": 2.398,
+     "median": 2.3099,
+     "min": 0.2901,
+     "n": 234,
+     "p05": 0.2959,
+     "p95": 4.7954
+    },
+    "n_both_dates": 234,
+    "n_neither": 0,
+    "n_pairs": 234,
+    "n_s1_only": 0,
+    "n_s2_only": 0,
+    "n_units_matched": 95,
+    "n_units_selected": 100,
+    "phase_vii_audit": {
+     "abs_offset_days_max": 6.3,
+     "abs_offset_days_min": 0.29,
+     "n_pairs": 234,
+     "n_with_manifest_dates": 88
+    },
+    "phase_vii_reproduced": true,
+    "pilot_only_recomputed": {
+     "abs_offset_days_max": 6.3046,
+     "abs_offset_days_min": 0.2901,
+     "n_both_dates": 88
+    },
+    "signed_calendar_day_offset_hist_S1_minus_S2": {
+     "-1": 28,
+     "-2": 24,
+     "-3": 28,
+     "-4": 8,
+     "-5": 3,
+     "-6": 3,
+     "0": 25,
+     "1": 17,
+     "2": 36,
+     "3": 32,
+     "4": 25,
+     "5": 1,
+     "6": 4
+    },
+    "signed_elapsed_days_S1_minus_S2": {
+     "max": 6.3046,
+     "mean": 0.7155,
+     "median": 0.311,
+     "min": -5.7099,
+     "n": 234,
+     "p05": -3.69,
+     "p95": 4.7953
+    }
+   }
+  },
+  "train_union_across_5_seeds": {
+   "abs_calendar_day_gap_hist": {
+    "0": 39,
+    "1": 101,
+    "2": 108,
+    "3": 104,
+    "4": 45,
+    "5": 13,
+    "6": 14,
+    "7": 1
+   },
+   "abs_elapsed_days": {
+    "max": 6.697,
+    "mean": 2.3245,
+    "median": 2.3016,
+    "min": 0.2901,
+    "n": 425,
+    "p05": 0.3031,
+    "p95": 4.7955
+   },
+   "n_both_dates": 425,
+   "n_neither": 0,
+   "n_pairs": 425,
+   "n_s1_only": 0,
+   "n_s2_only": 0,
+   "signed_calendar_day_offset_hist_S1_minus_S2": {
+    "-1": 60,
+    "-2": 50,
+    "-3": 51,
+    "-4": 13,
+    "-5": 8,
+    "-6": 7,
+    "-7": 1,
+    "0": 39,
+    "1": 41,
+    "2": 58,
+    "3": 53,
+    "4": 32,
+    "5": 5,
+    "6": 7
+   },
+   "signed_elapsed_days_S1_minus_S2": {
+    "max": 6.3046,
+    "mean": 0.4558,
+    "median": 0.3031,
+    "min": -6.697,
+    "n": 425,
+    "p05": -3.6901,
+    "p95": 4.3026
+   }
+  },
+  "val_fusion": {
+   "abs_calendar_day_gap_hist": {
+    "1": 1,
+    "2": 1,
+    "3": 1
+   },
+   "abs_elapsed_days": {
+    "max": 3.2957,
+    "mean": 2.0986,
+    "median": 1.6978,
+    "min": 1.3023,
+    "n": 3,
+    "p05": 1.3418,
+    "p95": 3.1359
+   },
+   "n_both_dates": 3,
+   "n_neither": 0,
+   "n_pairs": 3,
+   "n_s1_only": 0,
+   "n_s2_only": 0,
+   "signed_calendar_day_offset_hist_S1_minus_S2": {
+    "-2": 1,
+    "1": 1,
+    "3": 1
+   },
+   "signed_elapsed_days_S1_minus_S2": {
+    "max": 3.2957,
+    "mean": 0.9667,
+    "median": 1.3023,
+    "min": -1.6978,
+    "n": 3,
+    "p05": -1.3978,
+    "p95": 3.0964
+   }
+  }
+ },
+ "within_cell_sequences": {
+  "all_dev": {
+   "consecutive_present_observation_gap_days": {
+    "max": 35.0,
+    "mean": 20.424,
+    "median": 20.0,
+    "min": 5.0,
+    "n": 307,
+    "p05": 10.0,
+    "p95": 35.0
+   },
+   "gap_days_by_tertile_transition": {
+    "EARLY->MID": {
+     "max": 35.0,
+     "mean": 18.77,
+     "median": 15.0,
+     "min": 5.0,
+     "n": 135,
+     "p05": 10.0,
+     "p95": 35.0
+    },
+    "MID->LATE": {
+     "max": 35.0,
+     "mean": 21.722,
+     "median": 20.0,
+     "min": 5.0,
+     "n": 172,
+     "p05": 11.654,
+     "p95": 35.0
+    }
+   },
+   "n_cells_with_dated_s2_observation": 213,
+   "n_observations_per_cell_hist": {
+    "1": 41,
+    "2": 37,
+    "3": 135
+   },
+   "s2_actual_doy_by_tertile": {
+    "EARLY": {
+     "max": 279,
+     "median": 269.0,
+     "min": 260,
+     "n": 137
+    },
+    "LATE": {
+     "max": 318,
+     "median": 312.0,
+     "min": 300,
+     "n": 199
+    },
+    "MID": {
+     "max": 299,
+     "median": 286.0,
+     "min": 283,
+     "n": 184
+    }
+   },
+   "within_cell_first_to_last_span_days_multi_obs_cells": {
+    "max": 55.0,
+    "mean": 36.454,
+    "median": 40.0,
+    "min": 15.0,
+    "n": 172,
+    "p05": 15.0,
+    "p95": 50.0
+   }
+  },
+  "holdout16_fusion": {
+   "consecutive_present_observation_gap_days": {
+    "max": 35.0,
+    "mean": 22.15,
+    "median": 21.503,
+    "min": 5.0,
+    "n": 20,
+    "p05": 12.607,
+    "p95": 35.0
+   },
+   "gap_days_by_tertile_transition": {
+    "EARLY->MID": {
+     "max": 35.0,
+     "mean": 23.856,
+     "median": 20.0,
+     "min": 15.0,
+     "n": 7,
+     "p05": 15.0,
+     "p95": 35.0
+    },
+    "MID->LATE": {
+     "max": 35.0,
+     "mean": 21.232,
+     "median": 23.007,
+     "min": 5.0,
+     "n": 13,
+     "p05": 9.804,
+     "p95": 32.0
+    }
+   },
+   "n_cells_with_dated_s2_observation": 16,
+   "n_observations_per_cell_hist": {
+    "1": 3,
+    "2": 6,
+    "3": 7
+   },
+   "s2_actual_doy_by_tertile": {
+    "EARLY": {
+     "max": 277,
+     "median": 266.0,
+     "min": 260,
+     "n": 8
+    },
+    "LATE": {
+     "max": 318,
+     "median": 311.0,
+     "min": 300,
+     "n": 15
+    },
+    "MID": {
+     "max": 297,
+     "median": 285.0,
+     "min": 283,
+     "n": 13
+    }
+   },
+   "within_cell_first_to_last_span_days_multi_obs_cells": {
+    "max": 50.0,
+    "mean": 34.077,
+    "median": 30.0,
+    "min": 15.0,
+    "n": 13,
+    "p05": 15.0,
+    "p95": 50.0
+   }
+  },
+  "train_union_across_5_seeds": {
+   "consecutive_present_observation_gap_days": {
+    "max": 35.0,
+    "mean": 20.827,
+    "median": 20.0,
+    "min": 5.0,
+    "n": 253,
+    "p05": 10.0,
+    "p95": 35.0
+   },
+   "gap_days_by_tertile_transition": {
+    "EARLY->MID": {
+     "max": 35.0,
+     "mean": 19.574,
+     "median": 15.997,
+     "min": 5.0,
+     "n": 108,
+     "p05": 10.0,
+     "p95": 35.0
+    },
+    "MID->LATE": {
+     "max": 35.0,
+     "mean": 21.76,
+     "median": 20.0,
+     "min": 5.0,
+     "n": 145,
+     "p05": 10.601,
+     "p95": 35.0
+    }
+   },
+   "n_cells_with_dated_s2_observation": 172,
+   "n_observations_per_cell_hist": {
+    "1": 27,
+    "2": 37,
+    "3": 108
+   },
+   "s2_actual_doy_by_tertile": {
+    "EARLY": {
+     "max": 279,
+     "median": 269.0,
+     "min": 260,
+     "n": 110
+    },
+    "LATE": {
+     "max": 318,
+     "median": 312.0,
+     "min": 300,
+     "n": 159
+    },
+    "MID": {
+     "max": 299,
+     "median": 286.0,
+     "min": 283,
+     "n": 156
+    }
+   },
+   "within_cell_first_to_last_span_days_multi_obs_cells": {
+    "max": 55.0,
+    "mean": 36.339,
+    "median": 40.0,
+    "min": 15.0,
+    "n": 145,
+    "p05": 15.0,
+    "p95": 54.0
+   }
+  }
+ }
+}
