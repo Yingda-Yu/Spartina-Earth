@@ -176,6 +176,62 @@ add("PH9-PROT-01",
     "Do not retrofit certainty onto the consumed result or claim the guard "
     "proves future execution before an actual new-cohort integration test.")
 
+add("PH9-V8-01",
+    "Deterministic QA routing improves operational robustness under SAR "
+    "absence and severe partial coverage on the exploratory holdout: "
+    "QA vs always-fusion +0.0471 with SAR missing (5/5), +0.0352 at 25% "
+    "coverage (5/5), +0.0260 at 50% (4/5); at 75% only 2/5 and mean "
+    "+0.0138, so early switching is not supported",
+    "B1/B2 five paired seeds, reused V7B/V7A/T1/R3 checkpoints, synthetic "
+    "spatial block masks at 240 m, exact source-count identity checks",
+    "V8_PARTIAL_SAR_REPORT.md; V8_ROUTING_RESULTS.csv; "
+    "V8_ITEM_RESULTS.csv; V8_PAIRED_STATS.json; SPARTINAFM_V8_IMPLEMENTATION.md",
+    "5/5 seeds, 2250 aggregate rows, all smoke checks PASS; FULL B 0.1830 "
+    "vs QA 0.1830; SAR_MISSING B 0.0017/QA 0.0488; partial25 B 0.0246/QA "
+    "0.0598; partial50 0.0508/0.0768; partial75 0.1050/0.1188; n=5 exact "
+    "floor p=0.0625",
+    "DIRECTIONAL_OPERATIONAL_BENEFIT_EXPLORATORY_ONLY",
+    "Synthetic missingness, not observed outages; SILVER 16-cell holdout; "
+    "abstentions counted as FN for operational IoU; no geographic "
+    "confirmation or species accuracy.",
+    "Do not claim superiority at 75% coverage, on real outage patterns, or "
+    "in independent regions; never quote served-only conditional IoU as "
+    "whole-region performance.")
+
+add("PH9-V8-02",
+    "The current 2 px registration fallback is too aggressive: always-fusion "
+    "retains IoU 0.1752 under a synthetic 2 px SAR shift while the QA rule "
+    "switches to optical and drops to 0.0488 (mean -0.1264, 0/5); 1 px shift "
+    "leaves both at 0.1828",
+    "B1 SAR-only spatial shift stress test, 5 seeds",
+    "V8_PARTIAL_SAR_REPORT.md; V8_ROUTING_RESULTS.csv",
+    "2px: B 0.1752±0.0218 vs QA 0.0488±0.0322; 1px: 0.1828 both; "
+    "predeclared rule had treated 2px as FAIL",
+    "NEGATIVE_RESULT_RULE_NEEDS_REVISION",
+    "Synthetic shift is not measured real co-registration error and does "
+    "not prove 2 px is harmless in all regions; it shows automatic discard "
+    "is not justified by this test.",
+    "Do not auto-abandon fusion at 2 px on this evidence; use a warning/"
+    "review threshold and validate on actual registration strata.")
+
+add("PH9-V8-03",
+    "Native optical R3 is a non-degenerate fallback and outperforms V7A "
+    "optical-only under SAR absence (0.0844 vs 0.0488 mean IoU), while "
+    "optical-block degradation reduces optical performance and QA coverage "
+    "must be reported jointly (0.500 pixel coverage in the 50% block test)",
+    "B3 native optical expert + optical degradation/abstention analysis",
+    "V8_SELECTIVE_PREDICTION_REPORT.md; V8_ROUTING_RESULTS.csv; "
+    "NATIVE_RESOLUTION_SCIENTIFIC_REPORT.md",
+    "R3 full 0.0844±0.0456 vs A 0.0488±0.0322; OPTICAL_BLOCK50 A 0.0268, "
+    "QA operational 0.1259 with 0.5 coverage vs conditional ~0.19; "
+    "abstained positives counted as FN",
+    "SUPPORTED_AS_FALLBACK_NOT_SPECIES_VALIDATION",
+    "R3 predictions are scored on the 30 m-comparable weak-reference "
+    "protocol; no valid 10 m species-boundary truth; synthetic optical "
+    "block is one predeclared level.",
+    "Do not claim validated 10 m boundaries or hide abstained regions; "
+    "report coverage and operational IoU together.")
+
 # Pending workstream rows are appended only when their final numbers exist.
 # Build script fails if a PENDING placeholder is present at finalization.
 PENDING: list[dict] = []
