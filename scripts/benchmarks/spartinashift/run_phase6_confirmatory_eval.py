@@ -20,6 +20,41 @@ Modes:
 
 CPU-only by design (CUDA_VISIBLE_DEVICES may be set externally; no GPU is
 required and none is requested).
+
+PHASE IX FUTURE-INTEGRATION NOTE (comments only; A3 executable semantics are
+preserved).  This script is the historical consumed-cohort runner.  Do NOT
+execute it against stage_d_eval again, including with --execute.  For a FUTURE
+NEW, Owner-approved cohort, copy/adapt this runner under a new protocol version
+and use ``src/spartina/evaluation/confirmation_guard.py`` at these points:
+
+1. main() before selection/preprocessing: assert the cohort is unconsumed,
+   build the execution bundle (checkpoint, cohort/preregistration, runner,
+   dataset/loader/metrics/bootstrap/model code, thresholds, environment), and
+   AttemptGuard.start() in PREFLIGHT.  Capture raw stdout/stderr externally.
+2. verify_manifests() below verifies only product-manifest grids and their
+   within-cell uniqueness.  It is NOT whole-cohort label/prediction equality.
+   Before complete_preflight(), inspect every expected item's reference,
+   label-header and prediction/output grid with audit_grid_contract() using
+   the complete expected-item set; declare any permitted resampling explicitly.
+   Header inspection is metadata-only and must not read label pixels.
+3. After ALL F1-F6/preflight checks pass and the immutable bundle verifies,
+   call lock_label_access(OwnerApproval(...)) before the first confirmation
+   label-pixel read.  Then inference_started(); run_gated_evaluation() is the
+   future integration point for model/inference work.
+4. aggregation_started() must precede pooled aggregation near the bottom of
+   run_gated_evaluation().  Immediately after per-item rows and both pooled
+   dictionaries exist, call write_first_aggregation_checkpoint() BEFORE
+   cluster_bootstrap(); this preserves evidence if bootstrap later crashes.
+5. Replace direct RESULTS_DIR json/csv/audit writes in the future adapter with
+   one persist_results(files=..., output_dir=...) call.  It stages/fsyncs and
+   exclusively links results, then writes the durable PERSISTED marker.
+
+The historical results-path existence check below is insufficient for failed
+attempts: it does not prevent post-label-access code edits or a retry after a
+crash before RESULTS.json exists.  The new journal closes that gap.  Any code
+or frozen-input mutation after LOCKED_LABEL_ACCESS requires a NEW protocol
+version and NEW Owner approval; a consumed cohort is never unlocked by a
+version bump.  See CONFIRMATORY_PROTOCOL_HARDENING_REPORT.md.
 """
 from __future__ import annotations
 
