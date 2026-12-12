@@ -1,0 +1,7 @@
+configuration,status,trainable_runs,seeds,evaluation_domain,result,reason,next_gate
+T0_single_observation,REUSED_PHASE_VII,5,42;17;2026;7;123,16-cell exploratory holdout,V7B mean IoU 0.1830 +/- 0.0237 (base 5),Accepted Phase VII/VIII baseline; not confirmatory,Use as fixed comparator only
+T1_seasonal_summary_channels,DATA_LAYER_ONLY_NOT_RUN,0,NOT_RUN,same 2020 label construct,NO_MODEL_RESULT,phase9_temporal_stack.py implements 19ch mean/max/min+count and passes synthetic shape tests; source v7 training loop reloads single-date holdout and needs a validated multi-observation adapter,"Implement adapter; end-to-end smoke; >=5 paired seeds; only then compare"
+T2_multi_observation_pooling,DATA_LAYER_ONLY_NOT_RUN,0,NOT_RUN,same 2020 label construct,NO_MODEL_RESULT,21ch fixed E/M/L+slot-mask layout implemented; no training,After T1 shows measurable benefit
+T3_time_aware_encoder,NOT_RUN,0,NOT_RUN,same 2020 label construct,NO_MODEL_RESULT,No evidence justifying added complexity; C2 amplitude AUC 0.400,Only after simple temporal baselines improve
+T4_irregular_observation_encoder,NOT_RUN,0,NOT_RUN,same-year dates recovered; cross-year labels absent,NO_MODEL_RESULT,Actual dates exist but valid multi-year supervision does not; irregular within-2020 intervals remain possible,After T1/T2 and valid QA-mask audit
+observation_counts_4_6_12,NOT_FEASIBLE_FROM_CURRENT_PRODUCTS,0,NOT_RUN,N/A,NO_MODEL_RESULT,Most cells have 2-3 same-year observations; 4/6/12 require new acquisitions or another product leg,Owner-approved evidence-driven acquisition only

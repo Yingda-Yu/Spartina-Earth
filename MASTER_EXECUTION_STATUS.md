@@ -1,5 +1,32 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
+## PHASE IX — FINAL SCIENTIFIC SYNTHESIS COMPLETE; ACCEPTANCE AUDIT PENDING (2026-12-13)
+
+PR #22 OPEN/unmerged. Baseline `517009b`; Phase IX final report
+`PHASE_IX_FINAL_SCIENTIFIC_REPORT.md`, registry V4, V8 scientific decision,
+Atlas IX dashboard/casebook produced. No confirmation evaluation executed
+(0 eligible new units; no Owner approval); no large-scale pretraining,
+purchase, Reserve or consumed-cohort access.
+
+**Headline terminal results:** GOLD=0 (15 packages document-ready, 0
+spatial-annotation/reviewer-ready); unified evidence registry 43 rows (24
+China + 19 intl; China 81 coordinate rows/5 source families); new cohort
+eligible universe **0**, power need ~70–90 clusters minimum / 110–150 robust;
+V8 routing 5/5 seeds (missing SAR QA 0.0488 vs fusion 0.0017; partial25
+0.0598 vs 0.0246; partial50 0.0768 vs 0.0508; 75% only 2/5 wins; 2px shift
+fallback −0.1264 => revise rule); temporal C1 305 2020 cell-years / 256
+multi-obs but one label vintage; C2 amplitude null (AUC 0.400, 4/18 better
+than best single); C3 trainable NOT_RUN (data layer only); geographic
+support associations not causes. F5 UNKNOWN historically/F7 disclosed;
+future guard 11/11 tests. Atlas IX no new inference; dashboard <1 MiB.
+
+**Owner decisions requested:** new geography/acquisition and reviewer/GOLD
+labels; whether to accept a smaller prospective cohort; approval for small
+T1 multi-observation adapter and real-outage/registration validation;
+revised routing policy before operational use.
+
+---
+
 ## PHASE IX — EXECUTION IN PROGRESS (baseline accepted 2026-12-12T21:06Z)
 
 PR #22 OPEN/unmerged; Phase VIII HEAD `517009b` verified and pushed at
