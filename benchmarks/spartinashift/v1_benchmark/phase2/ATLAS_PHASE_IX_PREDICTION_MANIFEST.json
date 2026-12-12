@@ -1,11 +1,11 @@
 {
  "product": "ATLAS_PHASE_IX_PREDICTION_MANIFEST",
- "generated_utc": "2026-12-12T21:31:31.910085+00:00",
+ "generated_utc": "2026-12-12T22:27:59.012491+00:00",
  "repository": "Yingda-Yu/Spartina-Earth",
  "branch": "reboot/spartina-earth-m2-7-repair",
  "semantics": "This manifest catalogs artifacts, NOT verified species area. Prediction layers are model outputs; evidence layers retain their actual grade; abstained/unobserved footprints must remain visible.",
  "gold_confirmed_species_sites": 0,
- "routing_result_rows": 0,
+ "routing_result_rows": 2250,
  "layers": [
   {
    "layer": "scientific_limitations",
@@ -18,57 +18,57 @@
   {
    "layer": "ecological_evidence_registry",
    "kind": "species_evidence",
-   "status": "NOT_PRODUCED",
+   "status": "PRESENT",
    "path": "benchmarks/spartinashift/v1_benchmark/phase2/INDEPENDENT_ECOLOGICAL_EVIDENCE_REGISTRY.csv",
-   "sha256": null,
+   "sha256": "89d1a2abcba79f8b1d65d24a21b7ed1795aabdea4a68edcbcecb0275b4cb75a0",
    "note": "GOLD remains 0 unless registry rows pass acceptance"
   },
   {
    "layer": "china_evidence_registry",
    "kind": "species_evidence",
-   "status": "NOT_PRODUCED",
+   "status": "PRESENT",
    "path": "benchmarks/spartinashift/v1_benchmark/phase2/INDEPENDENT_ECOLOGICAL_EVIDENCE_REGISTRY_CHINA.csv",
-   "sha256": null,
+   "sha256": "5036a9e2a8f33fea1989210d886b5a8a21c12f7f45674f6743ddefff46cc908b",
    "note": ""
   },
   {
    "layer": "international_evidence_registry",
    "kind": "species_evidence",
-   "status": "NOT_PRODUCED",
+   "status": "PRESENT",
    "path": "benchmarks/spartinashift/v1_benchmark/phase2/INDEPENDENT_ECOLOGICAL_EVIDENCE_REGISTRY_INTERNATIONAL_PHASE_IX.csv",
-   "sha256": null,
+   "sha256": "c18ae7cd6a6a9974baba99e291f100402af06aea7bd0a10d4fc6617b50cabe34",
    "note": ""
   },
   {
    "layer": "gold_progress",
    "kind": "review_status",
-   "status": "NOT_PRODUCED",
+   "status": "PRESENT",
    "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_IX_PROGRESS.csv",
-   "sha256": null,
+   "sha256": "406383594cf1414eb03cbbff9d352c3139034c0e0aed856b69408cc4fbc62a62",
    "note": ""
   },
   {
    "layer": "routing_results",
    "kind": "model_routing",
-   "status": "NOT_PRODUCED",
+   "status": "PRESENT",
    "path": "benchmarks/spartinashift/v1_benchmark/phase2/V8_ROUTING_RESULTS.csv",
-   "sha256": null,
+   "sha256": "af62fe617521a42140584b650dff72e05c93dd6dc41e9be188851b12c6fc000d",
    "note": "per-seed condition/policy/region coverage and confusion counts"
   },
   {
    "layer": "partial_sar",
    "kind": "modality_qa",
-   "status": "NOT_PRODUCED",
+   "status": "PRESENT",
    "path": "benchmarks/spartinashift/v1_benchmark/phase2/V8_PARTIAL_SAR_REPORT.md",
-   "sha256": null,
+   "sha256": "477581ad05dfa5d7023dfe91cc4364fab4b25f5743b49d50bdf4ba68d9701138",
    "note": ""
   },
   {
    "layer": "selective_prediction",
    "kind": "abstention",
-   "status": "NOT_PRODUCED",
+   "status": "PRESENT",
    "path": "benchmarks/spartinashift/v1_benchmark/phase2/V8_SELECTIVE_PREDICTION_REPORT.md",
-   "sha256": null,
+   "sha256": "361f0994f9ed1559fee57775bb1fc75795732eafd17ed9115f7cca9ed3048fdf",
    "note": ""
   },
   {
