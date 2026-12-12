@@ -61,6 +61,12 @@ def _header_item(
     )
 
 
+def _preflight_checks() -> dict[str, bool]:
+    """Synthetic state-machine inputs, not evidence about a real cohort."""
+
+    return {name: True for name in ("F1", "F2", "F3", "F4", "F5")}
+
+
 def _pass_report(item_ids: list[str]) -> dict[str, Any]:
     return {
         "status": "PASS",
@@ -72,9 +78,14 @@ def _pass_report(item_ids: list[str]) -> dict[str, Any]:
     }
 
 
-def _bundle(tmp_path: Path, *, protocol: str = "protocol-v1") -> dict[str, Any]:
+def _bundle(
+    tmp_path: Path,
+    *,
+    protocol: str = "protocol-v1",
+    checkpoint_content: bytes = b"synthetic-checkpoint-not-a-model",
+) -> dict[str, Any]:
     ckpt = tmp_path / "synthetic.ckpt"
-    ckpt.write_bytes(b"synthetic-checkpoint-not-a-model")
+    ckpt.write_bytes(checkpoint_content)
     cohort = tmp_path / "cohort.json"
     cohort.write_text('{"units": ["synthetic-unit"]}\n', encoding="utf-8")
     prereg = tmp_path / "PREREG.md"
@@ -107,11 +118,16 @@ def _guard(tmp_path: Path, bundle: dict[str, Any], **kwargs: Any) -> cg.AttemptG
 def _locked_guard(tmp_path: Path, bundle: dict[str, Any]) -> cg.AttemptGuard:
     guard = _guard(tmp_path, bundle)
     guard.start(bundle)
-    guard.complete_preflight(_pass_report(["synthetic-item"]))
+    guard.complete_preflight(
+        _pass_report(["synthetic-item"]),
+        expected_item_ids=["synthetic-item"],
+        checks=_preflight_checks(),
+    )
     guard.lock_label_access(
         cg.OwnerApproval(
             approval_id="owner-test-approval",
             protocol_version=bundle["protocol_version"],
+            bundle_sha256=bundle["bundle_sha256"],
         )
     )
     return guard
@@ -209,13 +225,25 @@ def test_successful_lifecycle_atomic_results_and_one_shot(tmp_path: Path) -> Non
     assert guard.state == "PREFLIGHT"
     with pytest.raises(cg.InvalidTransitionError):
         guard.lock_label_access(
-            cg.OwnerApproval("approval", protocol_version="protocol-v1")
+            cg.OwnerApproval(
+                "approval",
+                protocol_version="protocol-v1",
+                bundle_sha256=bundle["bundle_sha256"],
+            )
         )
-    guard.complete_preflight(_pass_report(["item-0"]))
+    guard.complete_preflight(
+        _pass_report(["item-0"]),
+        expected_item_ids=["item-0"],
+        checks=_preflight_checks(),
+    )
     with guard.record_transcripts() as paths:
         print("synthetic raw transcript line", flush=True)
         guard.lock_label_access(
-            cg.OwnerApproval("owner-1", protocol_version="protocol-v1")
+            cg.OwnerApproval(
+                "owner-1",
+                protocol_version="protocol-v1",
+                bundle_sha256=bundle["bundle_sha256"],
+            )
         )
         guard.inference_started()
         guard.aggregation_started()
@@ -266,6 +294,55 @@ def test_successful_lifecycle_atomic_results_and_one_shot(tmp_path: Path) -> Non
     bumped.close()
 
 
+def test_approval_must_match_exact_bundle_and_preflight_must_be_complete(
+    tmp_path: Path,
+) -> None:
+    bundle = _bundle(tmp_path)
+    guard = _guard(tmp_path, bundle)
+    guard.start(bundle)
+    with pytest.raises(cg.GridContractError):
+        guard.complete_preflight(
+            _pass_report(["item-0"]),
+            expected_item_ids=["item-0", "item-1"],
+            checks=_preflight_checks(),
+        )
+    with pytest.raises(cg.ConfirmationGuardError, match="missing required preflight"):
+        guard.complete_preflight(
+            _pass_report(["item-0"]), expected_item_ids=["item-0"], checks={}
+        )
+    guard.complete_preflight(
+        _pass_report(["item-0"]),
+        expected_item_ids=["item-0"],
+        checks=_preflight_checks(),
+    )
+    with pytest.raises(cg.ApprovalError, match="exact frozen execution bundle"):
+        guard.lock_label_access(
+            cg.OwnerApproval(
+                "wrong-bundle",
+                protocol_version="protocol-v1",
+                bundle_sha256="0" * 64,
+            )
+        )
+    assert guard.state == "PREFLIGHT"
+    guard.close()
+
+
+def test_same_protocol_cannot_switch_checkpoint_after_lock(tmp_path: Path) -> None:
+    first_bundle = _bundle(tmp_path)
+    first = _locked_guard(tmp_path, first_bundle)
+    first.close()
+    second_bundle = _bundle(
+        tmp_path, checkpoint_content=b"different-synthetic-checkpoint"
+    )
+    assert second_bundle["files"]["checkpoint"]["sha256"] != first_bundle["files"]["checkpoint"][
+        "sha256"
+    ]
+    second = _guard(tmp_path, second_bundle)
+    with pytest.raises(cg.OneShotError, match="different checkpoint"):
+        second.start(second_bundle)
+    second.close()
+
+
 def test_code_mutation_after_label_lock_is_detected(tmp_path: Path) -> None:
     bundle = _bundle(tmp_path)
     guard = _locked_guard(tmp_path, bundle)
@@ -314,8 +391,12 @@ guard = AttemptGuard(
 guard.start(bundle)
 guard.complete_preflight({"status": "PASS", "n_expected": 1,
                           "n_checked": 1, "checked_item_ids": ["i"],
-                          "failures": []})
-guard.lock_label_access(OwnerApproval("crash-test", protocol_version="protocol-v1"))
+                          "failures": []},
+                         expected_item_ids=["i"],
+                         checks={k: True for k in ("F1", "F2", "F3", "F4", "F5")})
+guard.lock_label_access(OwnerApproval(
+    "crash-test", protocol_version="protocol-v1",
+    bundle_sha256=bundle["bundle_sha256"]))
 os._exit(97)
 """
     env = dict(os.environ)
@@ -360,6 +441,9 @@ def test_journal_tampering_is_detected(tmp_path: Path) -> None:
 def test_real_consumed_ledger_refuses_stage_d_id_and_all_26_units() -> None:
     ledger = cg.DEFAULT_CONSUMED_LEDGER
     assert ledger.is_file()
+    prereg = ledger.parent / "CONFIRMATORY_EVALUATION_PREREGISTRATION.md"
+    prereg_ids = set(re.findall(r"`(CNA10K-R\d{5}-C\d{5})`", prereg.read_text(encoding="utf-8")))
+    assert prereg_ids == cg.STAGE_D_EVAL_UNIT_IDS
     cg.assert_cohort_unconsumed("unrelated-synthetic-cohort", ledger_path=ledger)
     with pytest.raises(cg.CohortConsumedError):
         cg.assert_cohort_unconsumed("stage_d_eval", ledger_path=ledger)
@@ -369,6 +453,8 @@ def test_real_consumed_ledger_refuses_stage_d_id_and_all_26_units() -> None:
             cg.assert_cohort_unconsumed(
                 "renamed-future-cohort", unit_ids=[unit_id], ledger_path=ledger
             )
+        with pytest.raises(cg.CohortConsumedError):
+            cg.assert_cohort_unconsumed(unit_id, ledger_path=ledger)
 
     guard = cg.AttemptGuard(
         Path("/definitely/not/used"),

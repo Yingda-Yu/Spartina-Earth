@@ -57,9 +57,17 @@ def run_selftest() -> dict[str, object]:
             "failures": [],
             "declared_resampling": [],
         }
-        guard.complete_preflight(report)
+        guard.complete_preflight(
+            report,
+            expected_item_ids=["synthetic-item"],
+            checks={name: True for name in ("F1", "F2", "F3", "F4", "F5")},
+        )
         guard.lock_label_access(
-            OwnerApproval("synthetic-approval", protocol_version="synthetic-v1")
+            OwnerApproval(
+                "synthetic-approval",
+                protocol_version="synthetic-v1",
+                bundle_sha256=bundle["bundle_sha256"],
+            )
         )
         guard.inference_started()
         guard.aggregation_started()
@@ -85,6 +93,12 @@ def run_selftest() -> dict[str, object]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--self-test-fixtures",
+        action="store_true",
+        required=True,
+        help="run only the temporary synthetic fixture lifecycle",
+    )
     parser.parse_args()
     print(json.dumps(run_selftest(), indent=2, sort_keys=True))
     return 0

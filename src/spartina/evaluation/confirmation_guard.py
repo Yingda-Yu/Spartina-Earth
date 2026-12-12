@@ -25,6 +25,7 @@ accidentally.  Synthetic tests should always use temporary directories.
 from __future__ import annotations
 
 import contextlib
+import copy
 import fcntl
 import hashlib
 import importlib.metadata
@@ -273,10 +274,15 @@ class GridSpec:
             raise ValueError(f"transform must contain six finite coefficients: {self.transform!r}")
         if self.height <= 0 or self.width <= 0:
             raise ValueError("raster height and width must be positive")
-        if not str(self.crs).strip():
-            raise ValueError("CRS must be explicitly declared")
+        if not str(self.crs).strip() or str(self.crs).strip().upper() in {"NONE", "UNKNOWN"}:
+            raise ValueError("CRS must be explicitly declared and known")
         if self.pixel_size is None:
-            pixel_size = (abs(transform[0]), abs(transform[4]))
+            # Lengths of the first two affine column vectors also handle
+            # rotated rasters; transform equality remains a separate check.
+            pixel_size = (
+                math.hypot(transform[0], transform[1]),
+                math.hypot(transform[3], transform[4]),
+            )
         else:
             pixel_size = (float(self.pixel_size[0]), float(self.pixel_size[1]))
         if pixel_size[0] <= 0 or pixel_size[1] <= 0:
@@ -311,6 +317,8 @@ class GridSpec:
     def from_mapping(cls, value: Mapping[str, Any]) -> GridSpec:
         height = int(value["height"])
         width = int(value["width"])
+        if value.get("crs") is None:
+            raise ValueError(f"grid mapping has no explicit CRS: {value!r}")
         crs = value["crs"]
         pixel_size = (
             _resolution(value["pixel_size"])
@@ -559,6 +567,7 @@ def build_execution_bundle(
     extra_files: Mapping[str, str | Path] | None = None,
     git_commit: str | None = None,
     root: str | Path | None = None,
+    required_preflight_checks: Collection[str] = ("F1", "F2", "F3", "F4", "F5"),
 ) -> dict[str, Any]:
     """Freeze all scientific inputs before label-pixel access.
 
@@ -601,6 +610,8 @@ def build_execution_bundle(
         "git_commit": git_commit,
         "files": files,
         "thresholds": dict(thresholds),
+        "required_preflight_checks": sorted(set(required_preflight_checks)),
+        "environment_is_live": environment is None,
         "environment": dict(environment) if environment is not None else capture_environment(),
     }
     for role, record in files.items():
@@ -624,6 +635,16 @@ def bundle_mutations(manifest: Mapping[str, Any]) -> list[dict[str, Any]]:
         current = _file_digest(Path(frozen["path"]))
         if not current.get("exists") or current.get("sha256") != frozen.get("sha256"):
             changes.append({"role": role, "frozen": frozen, "current": current})
+    if manifest.get("environment_is_live"):
+        current_environment = capture_environment()
+        if current_environment != manifest.get("environment"):
+            changes.append(
+                {
+                    "role": "environment",
+                    "frozen": manifest.get("environment"),
+                    "current": current_environment,
+                }
+            )
     return changes
 
 
@@ -633,6 +654,7 @@ class OwnerApproval:
 
     approval_id: str
     protocol_version: str
+    bundle_sha256: str
     approved_by: str = "OWNER"
     approved_at_utc: str = ""
     note: str = ""
@@ -641,6 +663,7 @@ class OwnerApproval:
         return {
             "approval_id": self.approval_id,
             "protocol_version": self.protocol_version,
+            "bundle_sha256": self.bundle_sha256,
             "approved_by": self.approved_by,
             "approved_at_utc": self.approved_at_utc,
             "note": self.note,
@@ -784,13 +807,13 @@ class AttemptGuard:
     def journal_records(self) -> list[dict[str, Any]]:
         return [dict(record) for record in self._records]
 
-    def _verify_journal(self) -> list[dict[str, Any]]:
-        if not self.journal_path.exists():
+    def _verify_journal_file(self, path: Path) -> list[dict[str, Any]]:
+        if not path.exists():
             return []
         records: list[dict[str, Any]] = []
         prev_hash = "GENESIS"
         for line_number, line in enumerate(
-            self.journal_path.read_text(encoding="utf-8").splitlines(), start=1
+            path.read_text(encoding="utf-8").splitlines(), start=1
         ):
             try:
                 record = json.loads(line)
@@ -806,6 +829,9 @@ class AttemptGuard:
             records.append(record)
             prev_hash = stored_hash
         return records
+
+    def _verify_journal(self) -> list[dict[str, Any]]:
+        return self._verify_journal_file(self.journal_path)
 
     def _lock_one(self, path: Path, description: str) -> int:
         fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
@@ -868,19 +894,41 @@ class AttemptGuard:
 
     def _assert_no_prior_gated_attempt(self, records: Sequence[Mapping[str, Any]]) -> None:
         self._assert_no_persisted_result_for_cohort()
+        if self.persisted_path.exists():
+            raise OneShotError(f"results already persisted: {self.persisted_path}")
         gated_attempts = {
             str(record["attempt_id"])
             for record in records
             if record.get("to_state") in _GATED_STATES
         }
-        if self.persisted_path.exists():
-            raise OneShotError(f"results already persisted: {self.persisted_path}")
+        # Also cover a checkpoint change, which changes this guard directory's
+        # key.  Every sibling journal for the same cohort/protocol is verified
+        # before its gated transitions count as prior consumption.
+        for journal in self._state_root.glob("*--*/journal.jsonl"):
+            if journal == self.journal_path or not journal.is_file():
+                continue
+            sibling_records = self._verify_journal_file(journal)
+            start = next((r for r in sibling_records if r.get("to_state") == "PREFLIGHT"), None)
+            if start is None:
+                continue
+            attempt_id = str(start.get("attempt_id", ""))
+            bundle_path = journal.parent / "attempts" / attempt_id / "execution_bundle.json"
+            if not bundle_path.is_file():
+                raise JournalError(f"prior attempt bundle is missing: {bundle_path}")
+            prior_bundle = json.loads(bundle_path.read_text(encoding="utf-8"))
+            if (
+                prior_bundle.get("cohort_id") == self.cohort_id
+                and prior_bundle.get("protocol_version") == self.protocol_version
+                and any(r.get("to_state") in _GATED_STATES for r in sibling_records)
+            ):
+                gated_attempts.add(attempt_id)
         if gated_attempts:
             raise OneShotError(
                 "a prior attempt already reached LOCKED_LABEL_ACCESS or later "
                 f"({sorted(gated_attempts)}); same-protocol retry is forbidden "
-                "even after a crash. A changed protocol version and new Owner "
-                "approval are required; consumed cohorts remain forbidden."
+                "even after a crash, including with a different checkpoint. "
+                "A changed protocol version and new Owner approval are "
+                "required; consumed cohorts remain forbidden."
             )
 
     def start(self, bundle: Mapping[str, Any]) -> str:
@@ -918,8 +966,10 @@ class AttemptGuard:
             atomic_write_json(attempt_dir / "execution_bundle.json", bundle)
             self._attempt_id = attempt_id
             self._attempt_dir = attempt_dir
-            self._bundle = dict(bundle)
+            self._bundle = copy.deepcopy(dict(bundle))
             self._state = None
+            self._preflight_complete = False
+            self._aggregation_checkpoint_written = False
             self._append(
                 event="STATE_TRANSITION",
                 to_state="PREFLIGHT",
@@ -999,30 +1049,95 @@ class AttemptGuard:
                 )
             raise ProtocolMutationError(changes)
 
-    def complete_preflight(self, report: Mapping[str, Any]) -> None:
-        """Persist and hash the all-item grid report before label access."""
+    def complete_preflight(
+        self,
+        report: Mapping[str, Any],
+        *,
+        expected_item_ids: Collection[str],
+        checks: Mapping[str, Any] | None = None,
+    ) -> None:
+        """Persist and hash all preflight evidence before label access.
+
+        ``checks`` maps every other required preflight check (for example
+        ``F1_cohort``, ``F2_disjointness``, ``F3_checksums``, ``F4_thresholds``,
+        ``F5_preprocessing``) to either ``True``, ``{"status": "PASS"}`` or a
+        mapping containing ``passed: true``.  F6 is an output/cohort-
+        sufficiency rule and is not falsified early; the future adapter must
+        record its post-evaluation verdict separately.
+        """
 
         self._require_active()
-        if self._state != "PREFLIGHT":
-            raise InvalidTransitionError("preflight can only complete in PREFLIGHT")
+        if self._state != "PREFLIGHT" or self._preflight_complete:
+            raise InvalidTransitionError("preflight can only complete once per attempt")
         if report.get("status") != "PASS":
             raise GridContractError(report)
+        expected_ids = list(dict.fromkeys(str(v) for v in expected_item_ids))
+        checked_ids = [str(v) for v in report.get("checked_item_ids", [])]
         expected = int(report.get("n_expected", -1))
         checked = int(report.get("n_checked", -2))
-        if expected <= 0 or checked != expected or report.get("failures"):
+        if (
+            not expected_ids
+            or expected != len(expected_ids)
+            or checked != expected
+            or sorted(checked_ids) != sorted(expected_ids)
+            or len(checked_ids) != len(set(checked_ids))
+            or report.get("failures")
+        ):
             raise GridContractError(report)
+        check_evidence: dict[str, Any] = {}
+        supplied_checks = dict(checks or {})
+        missing_checks = [
+            name
+            for name in self._bundle.get("required_preflight_checks", [])
+            if name not in supplied_checks
+        ] if self._bundle is not None else []
+        if missing_checks:
+            raise ConfirmationGuardError(f"missing required preflight checks: {missing_checks}")
+        for name, evidence in supplied_checks.items():
+            if evidence is True:
+                passed = True
+                normalized: Any = {"status": "PASS"}
+            elif isinstance(evidence, Mapping):
+                passed = evidence.get("status") == "PASS" or evidence.get("passed") is True
+                normalized = dict(evidence)
+            else:
+                passed = False
+                normalized = evidence
+            if not passed:
+                raise ConfirmationGuardError(f"preflight check {name!r} is not PASS")
+            check_evidence[name] = normalized
         if self._bundle is not None and bundle_mutations(self._bundle):
-            raise ProtocolMutationError(bundle_mutations(self._bundle))
+            changes = bundle_mutations(self._bundle)
+            self._append(
+                event="STATE_TRANSITION",
+                to_state="FAILED",
+                payload={"reason": "FROZEN_BUNDLE_MUTATION_BEFORE_GATE", "changes": changes},
+            )
+            raise ProtocolMutationError(changes)
         assert self._attempt_dir is not None
         path = self._attempt_dir / "grid_preflight.json"
         atomic_write_json(path, report)
+        preflight_document = {
+            "schema_version": 1,
+            "attempt_id": self._attempt_id,
+            "expected_item_ids": expected_ids,
+            "grid_report": str(path),
+            "grid_report_sha256": sha256_file(path),
+            "checks": check_evidence,
+            "completed_at_utc": utc_now(),
+        }
+        preflight_path = self._attempt_dir / "preflight.json"
+        atomic_write_json(preflight_path, preflight_document)
         self._append(
             event="PREFLIGHT_COMPLETE",
             to_state="PREFLIGHT",
             payload={
+                "preflight": str(preflight_path),
+                "preflight_sha256": sha256_file(preflight_path),
                 "grid_report": str(path),
                 "grid_report_sha256": sha256_file(path),
                 "n_items": checked,
+                "checks": sorted(check_evidence),
             },
         )
         self._preflight_complete = True
@@ -1040,6 +1155,8 @@ class AttemptGuard:
                 f"approval protocol {approval.protocol_version!r} does not match "
                 f"frozen protocol {self.protocol_version!r}; a new bundle is required"
             )
+        if self._bundle is None or approval.bundle_sha256 != self._bundle["bundle_sha256"]:
+            raise ApprovalError("approval is not bound to this exact frozen execution bundle")
         self._transition("LOCKED_LABEL_ACCESS", {"approval": approval.as_dict()})
 
     def inference_started(self) -> None:

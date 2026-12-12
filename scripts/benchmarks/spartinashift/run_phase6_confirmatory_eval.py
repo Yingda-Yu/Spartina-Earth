@@ -37,10 +37,14 @@ and use ``src/spartina/evaluation/confirmation_guard.py`` at these points:
    label-header and prediction/output grid with audit_grid_contract() using
    the complete expected-item set; declare any permitted resampling explicitly.
    Header inspection is metadata-only and must not read label pixels.
-3. After ALL F1-F6/preflight checks pass and the immutable bundle verifies,
+3. After ALL F1-F5/preflight checks pass and the immutable bundle verifies,
    call lock_label_access(OwnerApproval(...)) before the first confirmation
    label-pixel read.  Then inference_started(); run_gated_evaluation() is the
-   future integration point for model/inference work.
+   future integration point for model/inference work.  F6 cohort sufficiency
+   is determined after item evaluation and recorded with the verdict.  The
+   OwnerApproval must carry both the frozen protocol version and exact
+   bundle_sha256; complete_preflight() requires expected_item_ids and PASS
+   evidence for every bundle-required F1-F5 check.
 4. aggregation_started() must precede pooled aggregation near the bottom of
    run_gated_evaluation().  Immediately after per-item rows and both pooled
    dictionaries exist, call write_first_aggregation_checkpoint() BEFORE
