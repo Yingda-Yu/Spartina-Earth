@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-12T22:24:19.901396+00:00",
+ "generated_utc": "2026-12-12T22:27:11.685280+00:00",
  "seeds": [
   42,
   17,
@@ -1027,5 +1027,66 @@
    "sign_test": null,
    "n_seeds": 5
   }
- ]
+ ],
+ "b3_optical_valid_domain": {
+  "domain": "OPTICAL_VALID / NATURAL_SAR_VALIDITY; 30 m-comparable R3 reprojection; no 10 m boundary claim",
+  "per_seed": [
+   {
+    "seed": 42,
+    "A_iou": 0.07064573262,
+    "R3_iou": 0.1036570654,
+    "R3_minus_A": 0.03301133278,
+    "ref_pixels": 4086130,
+    "sar_valid_fraction_mean": 0.9996726918
+   },
+   {
+    "seed": 17,
+    "A_iou": 0.08839811864,
+    "R3_iou": 0.1111292108,
+    "R3_minus_A": 0.022731092160000008,
+    "ref_pixels": 4086130,
+    "sar_valid_fraction_mean": 0.9996726918
+   },
+   {
+    "seed": 2026,
+    "A_iou": 0.02983141181,
+    "R3_iou": 0.04976186523,
+    "R3_minus_A": 0.01993045342,
+    "ref_pixels": 4086130,
+    "sar_valid_fraction_mean": 0.9996726918
+   },
+   {
+    "seed": 7,
+    "A_iou": 0.04797882523,
+    "R3_iou": 0.1333984803,
+    "R3_minus_A": 0.08541965507000002,
+    "ref_pixels": 4086130,
+    "sar_valid_fraction_mean": 0.9996726918
+   },
+   {
+    "seed": 123,
+    "A_iou": 0.007078359351,
+    "R3_iou": 0.02424433249,
+    "R3_minus_A": 0.017165973139,
+    "ref_pixels": 4086130,
+    "sar_valid_fraction_mean": 0.9996726918
+   }
+  ],
+  "n_seeds": 5,
+  "mean_A_iou": 0.0487864895302,
+  "mean_R3_iou": 0.084438190844,
+  "mean_delta": 0.03565170131380001,
+  "improved": 5,
+  "sign_test": {
+   "n_nonzero": 5,
+   "n_pos": 5,
+   "n_neg": 0,
+   "p_exact_two_sided": 0.0625
+  },
+  "wilcoxon": {
+   "n": 5,
+   "w_pos": 15.0,
+   "p_exact_two_sided": 0.0625
+  }
+ }
 }
