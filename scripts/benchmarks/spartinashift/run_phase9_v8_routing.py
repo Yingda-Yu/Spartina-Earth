@@ -19,8 +19,10 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import csv
 import datetime as dt
+import fcntl
 import hashlib
 import importlib.util
 import json
@@ -28,6 +30,7 @@ import math
 import os
 import shutil
 import sys
+import time
 import traceback
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -111,6 +114,24 @@ def canonical_hash(doc) -> str:
 
 def run_dir(seed: int) -> Path:
     return EXP / f"V8_ROUTING_s{seed}"
+
+
+@contextlib.contextmanager
+def seed_run_lock(seed: int):
+    """Second process for the same seed fails before touching its run dir."""
+    EXP.mkdir(parents=True, exist_ok=True)
+    path = EXP / f".V8_ROUTING_s{seed}.lock"
+    fh = open(path, "a+")
+    try:
+        try:
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError(f"another V8 process holds {path}") from exc
+        fh.seek(0); fh.truncate(); fh.write(str(os.getpid())); fh.flush()
+        yield
+    finally:
+        fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        fh.close()
 
 
 def read_json(path: Path):
@@ -648,15 +669,15 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
                 ref = ctx["ref_mask"]
                 t_b = t_a = t_t1 = 0.0
                 if infer_cost:
-                    t = time_now().timestamp()
+                    t = time.perf_counter()
                     bp = predict_normalized(models["B"], bx, device, pad_hw)
-                    t_b = (time_now().timestamp() - t) * 1000
-                    t = time_now().timestamp()
+                    t_b = (time.perf_counter() - t) * 1000
+                    t = time.perf_counter()
                     ap = predict_normalized(models["A"], ax[:4], device, pad_hw)
-                    t_a = (time_now().timestamp() - t) * 1000
-                    t = time_now().timestamp()
+                    t_a = (time.perf_counter() - t) * 1000
+                    t = time.perf_counter()
                     tp1 = predict_normalized(models["T1"], bx, device, pad_hw)
-                    t_t1 = (time_now().timestamp() - t) * 1000
+                    t_t1 = (time.perf_counter() - t) * 1000
                 else:
                     raise RuntimeError("inference must be explicit")
                 assert bp.shape == y.shape == ap.shape == tp1.shape
@@ -761,7 +782,8 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
                         "offset_days": ctx["offset_days"],
                     }
                     item_rows.append(item)
-                full_clean_probs[ctx["it"]["s2_pid"]] = (bp, ap)
+                if condition == "FULL":
+                    full_clean_probs[ctx["it"]["s2_pid"]] = (bp, ap)
                 return bp, ap
 
             for ctx in samples:
@@ -817,8 +839,13 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
             # even when optical and full-SAR masks happen to be identical.
             clean_probs = full_clean_probs
             assert len(clean_probs) == len(samples)
+            # Source-domain positive set for the optical S2-leg rows.
+            optical_positive_pids = {
+                ctx["it"]["s2_pid"] for ctx in samples
+                if ((ctx["s2"].label == 1) & ctx["opt_mask"]).any()}
             for ctx in samples:
                 s = ctx["s"]
+                s2 = ctx["s2"]
                 bp, ap = clean_probs[ctx["it"]["s2_pid"]]
                 # General helper for this rare domain difference.
                 choice = route_experts(bp, ap, ctx["sar_valid"], ctx["opt_valid"], False)
@@ -831,8 +858,11 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
                 }
                 for policy, (prob, thr, serve) in policies.items():
                     pred = prob >= thr
-                    tp, fp, fn = confusion_counts(pred, s.label, mask)
-                    stp, sfp, sfn = confusion_counts(pred, s.label, mask & serve)
+                    # Optical-domain rows must use the S2-leg label array and
+                    # its own eval mask; mixing the fusion sample label with
+                    # the optical mask breaks source-count identity.
+                    tp, fp, fn = confusion_counts(pred, s2.label, mask)
+                    stp, sfp, sfn = confusion_counts(pred, s2.label, mask & serve)
                     item = {
                         "seed": seed, "condition": "NATURAL_SAR_VALIDITY",
                         "domain": "OPTICAL_VALID", "policy": policy,
@@ -848,7 +878,7 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
                         "coverage_pixel": 1.0, "coverage_item_any": 1.0,
                         "coverage_item_full": 1.0, "abstained_pixels": 0,
                         "abstained_positive": 0, "ref_pixels": int(mask.sum()),
-                        "ref_positive": int(((s.label == 1) & mask).sum()),
+                        "ref_positive": int(((s2.label == 1) & mask).sum()),
                         "sar_valid_fraction_mean": float((ctx["sar_valid"] & mask).sum() / mask.sum()),
                         "optical_valid_fraction_mean": 1.0,
                         "registration_status": "OK", "thresholds": str(thr),
@@ -867,9 +897,14 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
                              if ((ctx["s"].label == 1) & ctx["ref_mask"]).any()}
 
             def actual_counts(condition, policy, domain):
+                # Each source identity is evaluated on its OWN positive-
+                # bearing product set: fusion/T1 use the fusion sample;
+                # optical A/R3 use the S2-leg sample.
+                pids = (optical_positive_pids if domain == "OPTICAL_VALID"
+                        else positive_pids)
                 rs = [r for r in item_rows if r["condition"] == condition
                       and r["policy"] == policy and r["domain"] == domain
-                      and r["product_id"] in positive_pids]
+                      and r["product_id"] in pids]
                 return [sum(r[k] for r in rs) for k in ("tp", "fp", "fn")]
 
             identity_specs = [
@@ -953,6 +988,10 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
         finally:
             guard.restore()
     except Exception:
+        if not d.is_dir():
+            print("FAILED; run dir already absent, nothing to preserve:", d,
+                  file=sys.stderr, flush=True)
+            raise
         (d / "FAILURE.json").write_text(json.dumps({
             "failed_utc": utcnow(), "seed": seed,
             "traceback": traceback.format_exc()}, indent=1))
@@ -1488,13 +1527,14 @@ def report(agg: dict):
           "excluded-region item counts. Confidence-only retention is not "
           "revalidated here because Phase VIII showed non-monotone item risk.",
           "",
-          "ECE10 uses confidence versus thresholded correctness and is "
-          "background-dominated. `ece_positive` and `ece_negative` are "
+          "ECE10 uses mean predicted probability versus observed positive rate "
+          "and is background-dominated. `ece_positive` and `ece_negative` are "
           "class-conditional diagnostics; none certifies a calibrated "
-          "probability on new geography. Latency columns measure selected "
-          "expert passes on the same hardware path; R3 rows are reprojection "
-          "cost-free inference reuse and must not be read as native-model "
-          "latency.",
+          "probability on new geography. The research matrix computes B/A/T1 "
+          "on every item. Latency columns are individual expert forward-pass "
+          "times and QA_GATE is an expert-pass estimate (B+A when both occur), "
+          "not end-to-end production routing latency. R3 rows reuse saved "
+          "probabilities and contain no native-model inference latency.",
           "",
           "## Routing verdict", "",
           "The CSV and tables are the verdict evidence; no router was tuned on "
@@ -1540,7 +1580,9 @@ def main():
             cvd = os.environ.get("CUDA_VISIBLE_DEVICES", "")
             assert cvd.split(",")[0] in ("1", "2", "3"), (
                 f"refusing unapproved physical GPU visibility: {cvd!r}")
-        run_seed(args.seed, args.smoke, device); return
+        with seed_run_lock(args.seed):
+            run_seed(args.seed, args.smoke, device)
+        return
     if args.stage == "collect":
         agg = collect()
         print(json.dumps({"seeds": agg["seeds_completed"],
