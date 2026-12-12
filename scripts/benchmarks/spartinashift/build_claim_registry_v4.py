@@ -106,6 +106,76 @@ add("PH9-GEO-02",
     "No region-specific deployment, causal mechanism claim, or few-shot "
     "efficacy claim without the required controlled comparison.")
 
+add("PH9-EVID-01",
+    "Independent ecological evidence acquisition remains insufficient for "
+    "GOLD: China search yielded 21 source-lineage rows / 81 coordinate rows "
+    "from only 5 original source families, and international A3 added 19 "
+    "records (8 primary files verified) with S1=0; GOLD remains 0 and none "
+    "of the Chinese coordinates is demonstrably linked to the 15 candidate "
+    "cells within 20 km",
+    "A1/A2 China + A3 international systematic search, download and "
+    "provenance audit",
+    "INDEPENDENT_ECOLOGICAL_EVIDENCE_REGISTRY.csv; "
+    "CHINA_SPECIES_EVIDENCE_REPORT.md; "
+    "INTERNATIONAL_SPECIES_EVIDENCE_UPDATE.md; GOLD_PHASE_IX_PROGRESS.csv; "
+    "GOLD_PHASE_IX_SUMMARY.json",
+    "China 21 source rows/81 point rows/5 source families/61 southern point "
+    "rows; 15 packages document-ready but spatial-annotation-ready=0, "
+    "field geometries=0, independent reviews=0; international 19 rows "
+    "S1=0/S2=4/S3=1/S4=4/S5=1/S6=9; combined registry 40 rows",
+    "DATA_BOUND_GOLD_ZERO",
+    "Presence, soil/genetic samples, specimens and expert image interpretation "
+    "are not segmentation labels; independence from CMSA does not imply no "
+    "other model use or permission to redistribute. Search/download manifests "
+    "and SHA-256 recorded per source.",
+    "Do not call coordinates GOLD points, independent validation polygons, "
+    "or evidence of absence; do not merge species or assume license clearance.")
+
+add("PH9-COHORT-01",
+    "A genuinely new national confirmation cohort is currently INFEASIBLE: "
+    "after strict historical-use and lineage exclusion the V8 eligible "
+    "universe is 0 (the residual 3 units are all within prior v1/v2 proposals "
+    "and are rejected as a national cohort)",
+    "V8 cohort independence audit over 2,933-cell scouting universe + power "
+    "analysis from published confirmatory cluster structure",
+    "V8_CONFIRMATION_COHORT_DESIGN.md; "
+    "V8_CONFIRMATION_COHORT_INDEPENDENCE_AUDIT.json; "
+    "V8_CONFIRMATION_POWER_ANALYSIS.md; V8_CONFIRMATION_POWER_RESULTS.json; "
+    "V8_CONFIRMATION_COHORT_PROPOSED.json",
+    "overall NO_ELIGIBLE_UNIVERSE / NOT_FEASIBLE_ZERO_V8_NEW; 24 assertions "
+    "23 PASS + 1 BLOCKED (GOLD); recommended national minimum 70-90 "
+    "evaluable clusters, robust start 110-150; delta-IoU 0.03/0.02 ~339/762 "
+    "clusters for 80% power under stated approximations; labels unread",
+    "BLOCKED_NO_ELIGIBLE_GEOGRAPHY",
+    "Power numbers are planning approximations, not guarantees; new "
+    "geography/EO availability, attrition and independent labels remain "
+    "unknown. Reference-product agreement and species-confirmed cohorts "
+    "are designed separately; the latter is DATA_BOUND.",
+    "Do not promote the 3-unit residual or reuse v1/v2/consumed/Reserve "
+    "units as a new national confirmation; no evaluation without Owner "
+    "approval and frozen protocol.")
+
+add("PH9-PROT-01",
+    "F5 remains UNKNOWN historically (no whole-cohort label/prediction grid "
+    "assertion; product-manifest checks only) and F7 is literally triggered "
+    "by post-label-access plumbing edits; future evaluations now have a "
+    "tested guard for grid contracts, immutable bundle hashes, approval-"
+    "bound label locking, attempt journal, crash/no-retry semantics, atomic "
+    "persistence and first-aggregation checkpointing",
+    "P0 F5/F7 audit + confirmation_guard implementation and synthetic tests",
+    "CONFIRMATORY_PROTOCOL_HARDENING_REPORT.md; "
+    "src/spartina/evaluation/confirmation_guard.py; "
+    "tests/unit/test_confirmation_guard.py",
+    "11/11 tests passed in final agent verification (9/9 at orchestrator "
+    "intermediate check); historical runner changed by comments only; no "
+    "consumed cohort rerun or historical-result modification",
+    "HARDENED_FOR_FUTURE_COHORTS_HISTORY_UNCHANGED",
+    "Guard is not yet wired to a real new-cohort adapter; external shell "
+    "transcript capture and scripts outside the guard remain process risks. "
+    "Historical exposure remains UNKNOWN_BOUNDED.",
+    "Do not retrofit certainty onto the consumed result or claim the guard "
+    "proves future execution before an actual new-cohort integration test.")
+
 # Pending workstream rows are appended only when their final numbers exist.
 # Build script fails if a PENDING placeholder is present at finalization.
 PENDING: list[dict] = []
