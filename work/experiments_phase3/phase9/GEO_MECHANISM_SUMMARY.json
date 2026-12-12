@@ -1,0 +1,54 @@
+{
+ "generated_utc": "2026-12-12T21:21:39.076881+00:00",
+ "n_fold_arm_rows": 51,
+ "associations": {
+  "LOPO:iou_vs_n_eval_units": {
+   "spearman_rank_corr_descriptive": 0.683,
+   "n_folds": 9
+  },
+  "LOPO:iou_vs_n_eval_items": {
+   "spearman_rank_corr_descriptive": 0.783,
+   "n_folds": 9
+  },
+  "LOPO:iou_vs_n_positive_bearing_items": {
+   "spearman_rank_corr_descriptive": 0.85,
+   "n_folds": 9
+  },
+  "LOPO:iou_vs_n_train_units": {
+   "spearman_rank_corr_descriptive": -0.667,
+   "n_folds": 9
+  },
+  "LOPO:iou_vs_threshold_best_gain_mean": {
+   "spearman_rank_corr_descriptive": 0.233,
+   "n_folds": 9
+  },
+  "LOPO:iou_vs_s1s2_offset_median_days_eval": {
+   "spearman_rank_corr_descriptive": -0.067,
+   "n_folds": 9
+  },
+  "ALL_REGIONAL:iou_vs_n_eval_units": {
+   "spearman_rank_corr_descriptive": 0.214,
+   "n_folds": 15
+  },
+  "ALL_REGIONAL:iou_vs_n_eval_items": {
+   "spearman_rank_corr_descriptive": 0.236,
+   "n_folds": 15
+  },
+  "ALL_REGIONAL:iou_vs_n_positive_bearing_items": {
+   "spearman_rank_corr_descriptive": 0.286,
+   "n_folds": 15
+  },
+  "ALL_REGIONAL:iou_vs_n_train_units": {
+   "spearman_rank_corr_descriptive": -0.246,
+   "n_folds": 15
+  },
+  "ALL_REGIONAL:iou_vs_threshold_best_gain_mean": {
+   "spearman_rank_corr_descriptive": 0.268,
+   "n_folds": 15
+  },
+  "ALL_REGIONAL:iou_vs_s1s2_offset_median_days_eval": {
+   "spearman_rank_corr_descriptive": -0.025,
+   "n_folds": 15
+  }
+ }
+}
