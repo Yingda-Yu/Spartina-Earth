@@ -1,0 +1,61 @@
+{
+ "product": "PHASE_IX_ACCEPTANCE_AUDIT",
+ "generated_utc": "2026-12-12T22:30:49.511545+00:00",
+ "verdict": "PASS",
+ "n_checks": 8,
+ "checks": [
+  {
+   "check": "required_deliverables",
+   "status": "PASS",
+   "detail": {
+    "n": 25,
+    "missing": []
+   }
+  },
+  {
+   "check": "registry",
+   "status": "PASS",
+   "detail": {
+    "rows": 77
+   }
+  },
+  {
+   "check": "dashboard_under_1MiB",
+   "status": "PASS",
+   "detail": {
+    "bytes": 736992
+   }
+  },
+  {
+   "check": "v8_queue_terminal",
+   "status": "PASS",
+   "detail": {
+    "SUCCEEDED": 5
+   }
+  },
+  {
+   "check": "pr22_open_unmerged",
+   "status": "PASS",
+   "detail": {
+    "mergedAt": null,
+    "state": "OPEN"
+   }
+  },
+  {
+   "check": "no_confirmation_rerun",
+   "status": "PASS",
+   "detail": "No --execute against consumed cohort; historical results/ledger untouched; guard tests synthetic only"
+  },
+  {
+   "check": "gold_zero",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "check": "cohort_zero",
+   "status": "PASS",
+   "detail": {}
+  }
+ ],
+ "note": "Presence/schema/status acceptance; scientific limitations remain as stated in the final report. No ecological validation implied."
+}
