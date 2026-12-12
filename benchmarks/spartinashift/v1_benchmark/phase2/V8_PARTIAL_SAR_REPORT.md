@@ -1,6 +1,6 @@
 # V8 PARTIAL-SAR REPORT
 
-Generated: 2026-12-12T22:24:23.037549+00:00  
+Generated: 2026-12-12T22:29:59.499310+00:00
 Seeds complete: **5/5** [42, 17, 2026, 7, 123]; missing: [].
 
 ## Smoke gate
@@ -70,6 +70,19 @@ All partial-coverage rows below are **SYNTHETIC_PARTIAL_SAR_COVERAGE** (240 m de
 | 123 | SAR_REG_SHIFT_1PX | 0.2120 | 0.0071 | 0.1257 | 0.2120 | 1.000 | — |
 | 123 | SAR_REG_SHIFT_2PX | 0.1985 | 0.0071 | 0.1171 | 0.0071 | 1.000 | — |
 | 123 | OPTICAL_BLOCK50 | 0.1210 | 0.0087 | 0.1600 | 0.1669 | 0.500 | — |
+
+## Actual recovered temporal-offset strata (descriptive only)
+
+No temporal offset was synthesized. Counts are products with both S1/S2 actual sensing timestamps; values average seed-level pooled IoU. Strata are observational and confounded, not a randomized temporal intervention.
+
+| condition | stratum | n seed rows | B mean IoU | QA mean IoU |
+|---|---|---:|---:|---:|
+| FULL | LE2D | 5 | 0.2198 | 0.2198 |
+| FULL | 3_4D | 5 | 0.1512 | 0.1512 |
+| FULL | GE5D | 5 | 0.1220 | 0.1220 |
+| SAR_MISSING | LE2D | 5 | 0.0015 | 0.0576 |
+| SAR_MISSING | 3_4D | 5 | 0.0030 | 0.0533 |
+| SAR_MISSING | GE5D | 5 | 0.0003 | 0.0316 |
 
 ## Reading rule
 

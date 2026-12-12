@@ -1250,6 +1250,92 @@ def completed_seeds() -> list[int]:
     return out
 
 
+def build_paired_summary(rows: list[dict], seeds: list[int]) -> dict:
+    import run_phase6_prototype_b_fusion as PBF
+    idx = result_index(rows)
+    conditions = sorted({r["condition"] for r in rows
+                         if r["domain"] == "MATCHED_FULL_SAR"})
+    policies = ("FUSION_ALWAYS", "OPTICAL_ALWAYS", "DROPOUT_ALWAYS",
+                "QA_GATE", "NATIVE_OPTICAL")
+    out = {"generated_utc": utcnow(), "seeds": seeds,
+           "scope": "exploratory 16-cell holdout; paired seed-level pooled IoU; "
+                    "n<5 cannot support superiority",
+           "by_condition": {}, "paired_comparisons": [],
+           "b3_optical_valid_domain": {}}
+    for cond in conditions:
+        cdoc = {}
+        for pol in policies:
+            vals = [float(idx[(s, cond, pol, "MATCHED_FULL_SAR")]["iou"])
+                    if (s, cond, pol, "MATCHED_FULL_SAR") in idx and
+                    idx[(s, cond, pol, "MATCHED_FULL_SAR")]["iou"] not in ("", None)
+                    else None for s in seeds]
+            clean = [v for v in vals if v is not None]
+            if clean:
+                cdoc[pol] = {
+                    "per_seed_iou": {str(s): v for s, v in zip(seeds, vals)},
+                    "n": len(clean), "mean_iou": float(np.mean(clean)),
+                    "sd_iou_ddof1": float(np.std(clean, ddof=1)) if len(clean) > 1 else 0.0,
+                    "mean_coverage": float(np.mean([
+                        float(idx[(s, cond, pol, "MATCHED_FULL_SAR")]["coverage_pixel"])
+                        for s in seeds if (s, cond, pol, "MATCHED_FULL_SAR") in idx
+                        and idx[(s, cond, pol, "MATCHED_FULL_SAR")]["coverage_pixel"] not in ("", None)]))
+                    if any((s, cond, pol, "MATCHED_FULL_SAR") in idx for s in seeds) else None,
+                }
+        out["by_condition"][cond] = cdoc
+        for left, right in (("QA_GATE", "FUSION_ALWAYS"),
+                            ("QA_GATE", "OPTICAL_ALWAYS"),
+                            ("NATIVE_OPTICAL", "OPTICAL_ALWAYS")):
+            pairs = []
+            for s in seeds:
+                a = idx.get((s, cond, left, "MATCHED_FULL_SAR"))
+                b = idx.get((s, cond, right, "MATCHED_FULL_SAR"))
+                if a and b and a["iou"] not in ("", None) and b["iou"] not in ("", None):
+                    pairs.append((s, float(a["iou"]), float(b["iou"])))
+            if not pairs:
+                continue
+            deltas = [a - b for _s, a, b in pairs]
+            blk = PBF.paired_block(f"{cond}:{left}-{right}",
+                                   [a for _s, a, _b in pairs],
+                                   [b for _s, _a, b in pairs],
+                                   [s for s, _a, _b in pairs])
+            blk["sign_test"] = TM.exact_sign_test(deltas)
+            blk["n_seeds"] = len(pairs)
+            out["paired_comparisons"].append(blk)
+    # B3 uses the OPTICAL_VALID domain, exactly matching the accepted R3/A
+    # evaluation family rather than the slightly smaller full-SAR mask.
+    b3 = []
+    for seed in seeds:
+        matches = {}
+        for r in rows:
+            if (int(r["seed"]) == seed and r["domain"] == "OPTICAL_VALID"
+                    and r["condition"] == "NATURAL_SAR_VALIDITY"
+                    and r["region"] == "ALL" and r["temporal_stratum"] == "ALL"
+                    and r["policy"] in ("OPTICAL_ALWAYS", "NATIVE_OPTICAL")):
+                matches[r["policy"]] = r
+        if len(matches) == 2:
+            b3.append({"seed": seed,
+                       "A_iou": float(matches["OPTICAL_ALWAYS"]["iou"]),
+                       "R3_iou": float(matches["NATIVE_OPTICAL"]["iou"]),
+                       "R3_minus_A": float(matches["NATIVE_OPTICAL"]["iou"])
+                                     - float(matches["OPTICAL_ALWAYS"]["iou"]),
+                       "ref_pixels": int(matches["NATIVE_OPTICAL"]["ref_pixels"]),
+                       "sar_valid_fraction_mean": float(
+                           matches["NATIVE_OPTICAL"]["sar_valid_fraction_mean"])})
+    if b3:
+        deltas = [r["R3_minus_A"] for r in b3]
+        out["b3_optical_valid_domain"] = {
+            "domain": "OPTICAL_VALID / NATURAL_SAR_VALIDITY; 30 m-comparable "
+                      "R3 reprojection; no 10 m boundary claim",
+            "per_seed": b3, "n_seeds": len(b3),
+            "mean_A_iou": float(np.mean([r["A_iou"] for r in b3])),
+            "mean_R3_iou": float(np.mean([r["R3_iou"] for r in b3])),
+            "mean_delta": float(np.mean(deltas)),
+            "improved": sum(d > 0 for d in deltas),
+            "sign_test": TM.exact_sign_test(deltas),
+            "wilcoxon": PBF.exact_wilcoxon(deltas)}
+    return out
+
+
 def collect() -> dict:
     seeds = completed_seeds()
     all_rows, all_items, curves, manifests, reuse = [], [], [], [], []
@@ -1275,6 +1361,9 @@ def collect() -> dict:
                                       "sources", "normalization",
                                       "r3_aggregation_gap_px")} for m in manifests]}
     AGG_MANIFEST.write_text(json.dumps(agg, indent=1))
+    paired = build_paired_summary(all_rows, seeds)
+    (EXP / "V8_PAIRED_STATS.json").write_text(json.dumps(paired, indent=1))
+    (QUEUE_SUM / "V8_PAIRED_STATS.json").write_text(json.dumps(paired, indent=1))
     return agg
 
 
@@ -1318,11 +1407,13 @@ def report(agg: dict):
     rows = read_csv_rows(RESULTS_CSV) if RESULTS_CSV.exists() else []
     idx = result_index(rows)
     seeds = agg["seeds_completed"]
+    paired = build_paired_summary(rows, seeds) if rows else {"by_condition": {},
+                                                             "paired_comparisons": []}
     # ---- implementation ----
     lines = [
         "# SPARTINAFM V8 IMPLEMENTATION — QUALITY-AWARE DUAL EXPERTS",
         "",
-        f"Generated: {utcnow()}  ",
+        f"Generated: {utcnow()}",
         "Status: bounded inference/evaluation only; **NO retraining**. "
         f"Completed seeds: {seeds or 'NONE'}.",
         "",
@@ -1417,7 +1508,12 @@ def report(agg: dict):
         "full-B accepted-confusion identity checks before other seeds enqueue.",
         "- Existing complete seed outputs are skipped. Incomplete/failed dirs "
         "are renamed `*.interrupted-<UTC>` with FAILURE.json and preserved; "
-        "nothing is deleted. No output from other agents is modified.",
+        "nothing is deleted. No output from other agents is modified. A "
+        "seed-level `flock` now prevents duplicate same-seed writers. Early "
+        "engineering retries (timing/export errors and one manually stopped "
+        "stale process before that lock existed) are disclosed by the four "
+        "preserved s42 interrupted dirs; final accepted runs passed all source "
+        "count identities.",
         "- Hard gates: ledger `CONSUMED_CONFIRMATORY` with 26 units; Reserve "
         "IDs; proposed V1 25 and V2 IDs read from metadata only for exclusion; "
         "per-loader cell allow-list. No consumed-cohort, Reserve or proposed "
@@ -1440,7 +1536,7 @@ def report(agg: dict):
 
     # ---- partial SAR ----
     p = ["# V8 PARTIAL-SAR REPORT", "",
-         f"Generated: {utcnow()}  ",
+         f"Generated: {utcnow()}",
          f"Seeds complete: **{len(seeds)}/5** {seeds}; missing: "
          f"{agg['seeds_missing']}.", "",
          "## Smoke gate", ""]
@@ -1453,6 +1549,31 @@ def report(agg: dict):
                   f"count_checks={c.get('count_reconciliations')} "
                   f"full_B_identity={bool((c.get('full_B_source_counts') or {}).get('PASS'))}")
     p += sm or ["- No completed seed."]
+    p += ["", "## Cross-seed pooled-IoU summary", "",
+          "Values are mean ± sample SD over completed seeds; per-seed values and "
+          "exact paired tests are in `work/experiments_phase3/phase9_runs/"
+          "V8_PAIRED_STATS.json`.", "",
+          "| condition | n | B | A | T1 | QA | QA coverage | R3 | QA−B mean Δ (wins/n) |",
+          "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for cond in ("FULL", "SAR_MISSING", "SAR_PARTIAL_25", "SAR_PARTIAL_50",
+                 "SAR_PARTIAL_75", "SAR_REG_SHIFT_1PX", "SAR_REG_SHIFT_2PX",
+                 "OPTICAL_BLOCK50"):
+        c = paired["by_condition"].get(cond, {})
+        if not c:
+            continue
+        n = max((v.get("n", 0) for v in c.values()), default=0)
+        def ms(pol):
+            v = c.get(pol)
+            return (f"{v['mean_iou']:.4f}±{v['sd_iou_ddof1']:.4f}" if v else "—")
+        qa_delta = next((b for b in paired["paired_comparisons"]
+                         if b["comparison"] == f"{cond}:QA_GATE-FUSION_ALWAYS"), None)
+        qd = (f"{qa_delta['mean_delta']:+.4f} "
+              f"({qa_delta['n_pairs_improved']}/{qa_delta['n_seeds']})"
+              if qa_delta else "—")
+        qcov = c.get("QA_GATE", {}).get("mean_coverage")
+        p.append(f"| {cond} | {n} | {ms('FUSION_ALWAYS')} | {ms('OPTICAL_ALWAYS')} | "
+                 f"{ms('DROPOUT_ALWAYS')} | {ms('QA_GATE')} | "
+                 f"{fnum(qcov, 3)} | {ms('NATIVE_OPTICAL')} | {qd} |")
     p += ["", "All partial-coverage rows below are **SYNTHETIC_PARTIAL_SAR_COVERAGE** "
           "(240 m deterministic spatial blocks), not observed outages. Optical "
           "input and the frozen label denominator are unchanged. Operational "
@@ -1473,9 +1594,34 @@ def report(agg: dict):
             cov = fnum(q.get("coverage_pixel"), 3) if q else "—"
             p.append(f"| {seed} | {cond} | {vals[0]} | {vals[1]} | {vals[2]} | "
                      f"{vals[3]} | {cov} | {vals[4]} |")
+    p += ["", "## Actual recovered temporal-offset strata (descriptive only)", "",
+          "No temporal offset was synthesized. Counts are products with both "
+          "S1/S2 actual sensing timestamps; values average seed-level pooled "
+          "IoU. Strata are observational and confounded, not a randomized "
+          "temporal intervention.", "",
+          "| condition | stratum | n seed rows | B mean IoU | QA mean IoU |",
+          "|---|---|---:|---:|---:|"]
+    tgroups = {}
+    for r in rows:
+        if (r["region"] == "ALL" and r["temporal_stratum"] != "ALL"
+                and r["condition"] in ("FULL", "SAR_MISSING")
+                and r["policy"] in ("FUSION_ALWAYS", "QA_GATE")):
+            tgroups.setdefault((r["condition"], r["temporal_stratum"],
+                                r["policy"]), []).append(float(r["iou"]))
+    for cond in ("FULL", "SAR_MISSING"):
+        for ts in ("LE2D", "3_4D", "GE5D", "UNKNOWN"):
+            bv = tgroups.get((cond, ts, "FUSION_ALWAYS"))
+            qv = tgroups.get((cond, ts, "QA_GATE"))
+            if bv and qv:
+                p.append(f"| {cond} | {ts} | {len(bv)} | {np.mean(bv):.4f} | "
+                         f"{np.mean(qv):.4f} |")
     p += ["", "## Reading rule", "",
-          "If fewer than five seeds completed, this is a **1/5-seed engineering "
-          "result**, not a superiority result. Even with five seeds, these are "
+          ("All five planned seeds are present, but n=5 still reaches only the "
+           "exact two-sided sign/Wilcoxon floor p=0.0625; no superiority claim "
+           "is licensed." if len(seeds) == 5 else
+           f"Only {len(seeds)}/5 seeds completed: this is a "
+           f"**{len(seeds)}/5-seed engineering result**, not a superiority result.")
+          + " Even with five seeds, these are "
           "paired exploratory observations and do not establish independent "
           "geographic confirmation. Full/missing numbers are consistency "
           "checks against V7/T1; partial and shift numbers are new synthetic "
@@ -1520,25 +1666,66 @@ def report(agg: dict):
             s.append(f"| {r['seed']} | {r['condition']} | {r['region']} | QA | "
                      f"{r['n_items']} | {fnum(r['coverage_pixel'], 3)} | "
                      f"{fnum(r['iou'])} | {r['fn']} | {r['abstained_positive']} |")
-    # B3 paired contrast.
-    s += ["", "## B3: native optical R3 versus V7A under SAR-free inputs", ""]
-    deltas = []
-    for seed in seeds:
-        a = idx.get((seed, "SAR_MISSING", "OPTICAL_ALWAYS", "MATCHED_FULL_SAR"))
-        r3 = idx.get((seed, "SAR_MISSING", "NATIVE_OPTICAL", "MATCHED_FULL_SAR"))
-        if a and r3 and a["iou"] not in ("", None) and r3["iou"] not in ("", None):
-            delta = float(r3["iou"]) - float(a["iou"])
-            deltas.append(delta)
-            s.append(f"- s{seed}: R3 {float(r3['iou']):.6f} vs A "
-                     f"{float(a['iou']):.6f}; paired Δ {delta:+.6f}; "
-                     f"R3 thr {r3['thresholds']}, A thr {a['thresholds']}.")
-    if deltas:
-        s.append(f"\nCompleted paired seeds: {len(deltas)}; mean Δ "
-                 f"{np.mean(deltas):+.6f}; improved {sum(d > 0 for d in deltas)}/"
-                 f"{len(deltas)}. This is the 30 m-comparable, SILVER-reference "
-                 "contrast only; **no 10 m species-boundary claim**.")
+    # B3 paired contrast on the accepted OPTICAL_VALID domain.
+    b3 = paired.get("b3_optical_valid_domain") or {}
+    s += ["", "## B3: native optical R3 versus V7A (optical-only availability)", "",
+          "This primary B3 contrast uses `OPTICAL_VALID`, exactly matching the "
+          "accepted R3/A evaluation domain. On the smaller common full-SAR "
+          "denominator the paired delta is essentially identical and is also "
+          "in the long CSV. R3 here means saved native-10 m probabilities "
+          "reprojected to 30 m; it does not test a 10 m boundary.", ""]
+    for r in b3.get("per_seed", []):
+        s.append(f"- s{r['seed']}: R3 {r['R3_iou']:.6f} vs A {r['A_iou']:.6f}; "
+                 f"paired Δ {r['R3_minus_A']:+.6f}.")
+    if b3:
+        st = b3.get("sign_test") or {}
+        wc = b3.get("wilcoxon") or {}
+        s.append(f"\nCompleted paired seeds: {b3['n_seeds']}; mean A "
+                 f"{b3['mean_A_iou']:.6f}, R3 {b3['mean_R3_iou']:.6f}, "
+                 f"mean Δ {b3['mean_delta']:+.6f}; improved "
+                 f"{b3['improved']}/{b3['n_seeds']}; exact sign p="
+                 f"{st.get('p_exact_two_sided')}, Wilcoxon p="
+                 f"{wc.get('p_exact_two_sided') if wc else None}. "
+                 "Directional native-input benefit only at the n=5 floor; "
+                 "**no 10 m species-boundary or small-patch claim**.")
     else:
         s.append("NOT_RUN: no completed paired R3/A rows.")
+    # Item-retention summary across seeds; aggregate operational counts by
+    # condition/policy/target rather than averaging ratios.
+    curve_rows = read_csv_rows(CURVES_CSV) if CURVES_CSV.exists() else []
+    s += ["", "## Item-level selective retention: operational risk includes excluded positives", "",
+          "| condition | policy | target item coverage | n seeds | retained IoU (mean) | operational IoU (mean) | excluded pos (sum across seeds) |",
+          "|---|---|---:|---:|---:|---:|---:|"]
+    cgroups = {}
+    for r in curve_rows:
+        key = (r["condition"], r["policy"], r["target_item_coverage"])
+        cgroups.setdefault(key, []).append(r)
+    for (cond, pol, frac), rs in sorted(cgroups.items()):
+        if cond not in ("SAR_PARTIAL_50", "OPTICAL_BLOCK50", "SAR_REG_SHIFT_2PX"):
+            continue
+        s.append(f"| {cond} | {pol} | {frac} | {len(rs)} | "
+                 f"{fnum(np.mean([float(r['retained_iou']) for r in rs]), 4)} | "
+                 f"{fnum(np.mean([float(r['operational_iou']) for r in rs]), 4)} | "
+                 f"{sum(int(r['excluded_positive']) for r in rs)} |")
+    s += ["", "## Calibration and expert-pass cost (cross-seed mean)", "",
+          "| condition | policy | ECE10 | ECE positive | ECE negative | Brier | ms/item |",
+          "|---|---|---:|---:|---:|---:|---:|"]
+    cgroups = {}
+    for r in rows:
+        if (r["region"] == "ALL" and r["temporal_stratum"] == "ALL"
+                and r["domain"] == "MATCHED_FULL_SAR"
+                and r["condition"] in ("FULL", "SAR_MISSING", "SAR_PARTIAL_50",
+                                       "OPTICAL_BLOCK50")
+                and r["policy"] in ("FUSION_ALWAYS", "OPTICAL_ALWAYS",
+                                    "DROPOUT_ALWAYS", "QA_GATE")):
+            cgroups.setdefault((r["condition"], r["policy"]), []).append(r)
+    for (cond, pol), rs in sorted(cgroups.items()):
+        def mean_field(k):
+            vals = [float(r[k]) for r in rs if r.get(k) not in ("", None)]
+            return fnum(np.mean(vals), 4) if vals else "NA"
+        s.append(f"| {cond} | {pol} | {mean_field('ece10')} | "
+                 f"{mean_field('ece_positive')} | {mean_field('ece_negative')} | "
+                 f"{mean_field('brier')} | {mean_field('latency_ms_per_item')} |")
     s += ["", "## Selective risk–coverage and calibration", "",
           "`V8_SELECTIVE_RISK_COVERAGE.csv` retains top 100/75/50% items by a "
           "predeclared external QA score (optical/SAR coverage and registration "
@@ -1557,15 +1744,24 @@ def report(agg: dict):
           "probabilities and contain no native-model inference latency.",
           "",
           "## Routing verdict", "",
-          "The CSV and tables are the verdict evidence; no router was tuned on "
-          "eval regions. QA_GATE reproduces B when SAR/optical QA passes, A "
-          "where SAR is absent and optical remains usable, and ABSTAIN only "
-          "where optical QA fails. A claim of improved operational reliability "
-          "requires higher whole-denominator IoU at explicitly reported "
-          "coverage than the relevant fixed expert, without hiding regional "
-          "collapse or excluded positives. One seed is engineering evidence "
-          "only; mixed/negative results must be stated as such rather than "
-          "converted into a superiority claim."]
+          "**CONDITIONAL_FAILSAFE, NOT GENERAL RELIABILITY VALIDATION.** "
+          "Pixel-level QA fallback helps under SAR absence and low partial-SAR "
+          "coverage: QA−B is +0.0471 under complete absence (5/5), +0.0352 at "
+          "25% (5/5), +0.0260 at 50% (4/5), but only +0.0138 at 75% with 2/5 "
+          "wins. Under the synthetic 2 px registration failure, automatically "
+          "discarding B for A hurts by −0.1264 IoU (0/5): the gate should flag/"
+          "review registration rather than assume optical is safer. Under "
+          "optical-block50, abstention leaves 0.500 pixel coverage and QA "
+          "0.1259 versus B 0.1340 (−0.0080, 3/5), so abstention is not a "
+          "demonstrated performance improvement. Item-level top-QA retention "
+          "also fails the operational test when excluded positives are charged "
+          "as FN: at 50% retention under SAR_PARTIAL_50, mean operational IoU "
+          "is 0.0510 versus 0.0768 at full item coverage; for optical-block50 "
+          "it is 0.0371 versus 0.1259. No confidence/router threshold was "
+          "tuned, and no claim of improved selective risk or independent "
+          "geographic robustness is made. The defensible use is a fail-safe "
+          "optical fallback for missing SAR with explicit coverage flags, "
+          "not automatic registration rejection or silent regional exclusion."]
     SELECTIVE_MD.write_text("\n".join(s) + "\n")
 
 

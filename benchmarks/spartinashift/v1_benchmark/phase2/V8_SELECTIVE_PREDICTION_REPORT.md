@@ -1,6 +1,6 @@
 # V8 SELECTIVE PREDICTION REPORT
 
-Generated: 2026-12-12T22:24:23.037958+00:00 · seeds [42, 17, 2026, 7, 123].
+Generated: 2026-12-12T22:29:59.500122+00:00 · seeds [42, 17, 2026, 7, 123].
 
 ## Operational coverage and abstention
 
@@ -204,15 +204,88 @@ Generated: 2026-12-12T22:24:23.037958+00:00 · seeds [42, 17, 2026, 7, 123].
 | 123 | SAR_PARTIAL_50 | Yellow_Sea | QA | 8 | 1.000 | 0.0990 | 33801 | 0 |
 | 123 | SAR_PARTIAL_50 | Zhejiang | QA | 1 | 1.000 | 0.0000 | 434 | 0 |
 
-## B3: native optical R3 versus V7A under SAR-free inputs
+## B3: native optical R3 versus V7A (optical-only availability)
 
-- s42: R3 0.103657 vs A 0.070646; paired Δ +0.033011; R3 thr 0.3, A thr 0.5.
-- s17: R3 0.111129 vs A 0.088398; paired Δ +0.022731; R3 thr 0.3, A thr 0.35.
-- s2026: R3 0.049762 vs A 0.029929; paired Δ +0.019833; R3 thr 0.3, A thr 0.4.
-- s7: R3 0.133398 vs A 0.047979; paired Δ +0.085420; R3 thr 0.5, A thr 0.3.
-- s123: R3 0.024244 vs A 0.007078; paired Δ +0.017166; R3 thr 0.3, A thr 0.3.
+This primary B3 contrast uses `OPTICAL_VALID`, exactly matching the accepted R3/A evaluation domain. On the smaller common full-SAR denominator the paired delta is essentially identical and is also in the long CSV. R3 here means saved native-10 m probabilities reprojected to 30 m; it does not test a 10 m boundary.
 
-Completed paired seeds: 5; mean Δ +0.035632; improved 5/5. This is the 30 m-comparable, SILVER-reference contrast only; **no 10 m species-boundary claim**.
+- s42: R3 0.103657 vs A 0.070646; paired Δ +0.033011.
+- s17: R3 0.111129 vs A 0.088398; paired Δ +0.022731.
+- s2026: R3 0.049762 vs A 0.029831; paired Δ +0.019930.
+- s7: R3 0.133398 vs A 0.047979; paired Δ +0.085420.
+- s123: R3 0.024244 vs A 0.007078; paired Δ +0.017166.
+
+Completed paired seeds: 5; mean A 0.048786, R3 0.084438, mean Δ +0.035652; improved 5/5; exact sign p=0.0625, Wilcoxon p=0.0625. Directional native-input benefit only at the n=5 floor; **no 10 m species-boundary or small-patch claim**.
+
+## Item-level selective retention: operational risk includes excluded positives
+
+| condition | policy | target item coverage | n seeds | retained IoU (mean) | operational IoU (mean) | excluded pos (sum across seeds) |
+|---|---|---:|---:|---:|---:|---:|
+| OPTICAL_BLOCK50 | ABSTAIN_ALL | 0.5 | 5 | 0.0000 | 0.0000 | 165290 |
+| OPTICAL_BLOCK50 | ABSTAIN_ALL | 0.75 | 5 | 0.0000 | 0.0000 | 30255 |
+| OPTICAL_BLOCK50 | ABSTAIN_ALL | 1.0 | 5 | 0.0000 | 0.0000 | 0 |
+| OPTICAL_BLOCK50 | DROPOUT_ALWAYS | 0.5 | 5 | 0.1209 | 0.0707 | 165290 |
+| OPTICAL_BLOCK50 | DROPOUT_ALWAYS | 0.75 | 5 | 0.1608 | 0.1501 | 30255 |
+| OPTICAL_BLOCK50 | DROPOUT_ALWAYS | 1.0 | 5 | 0.1551 | 0.1551 | 0 |
+| OPTICAL_BLOCK50 | FUSION_ALWAYS | 0.5 | 5 | 0.0774 | 0.0551 | 165290 |
+| OPTICAL_BLOCK50 | FUSION_ALWAYS | 0.75 | 5 | 0.1445 | 0.1378 | 30255 |
+| OPTICAL_BLOCK50 | FUSION_ALWAYS | 1.0 | 5 | 0.1340 | 0.1340 | 0 |
+| OPTICAL_BLOCK50 | OPTICAL_ALWAYS | 0.5 | 5 | 0.0213 | 0.0186 | 165290 |
+| OPTICAL_BLOCK50 | OPTICAL_ALWAYS | 0.75 | 5 | 0.0309 | 0.0303 | 30255 |
+| OPTICAL_BLOCK50 | OPTICAL_ALWAYS | 1.0 | 5 | 0.0268 | 0.0268 | 0 |
+| OPTICAL_BLOCK50 | QA_GATE | 0.5 | 5 | 0.0687 | 0.0371 | 165290 |
+| OPTICAL_BLOCK50 | QA_GATE | 0.75 | 5 | 0.1246 | 0.1148 | 30255 |
+| OPTICAL_BLOCK50 | QA_GATE | 1.0 | 5 | 0.1259 | 0.1259 | 0 |
+| SAR_PARTIAL_50 | ABSTAIN_ALL | 0.5 | 5 | 0.0000 | 0.0000 | 67965 |
+| SAR_PARTIAL_50 | ABSTAIN_ALL | 0.75 | 5 | 0.0000 | 0.0000 | 42080 |
+| SAR_PARTIAL_50 | ABSTAIN_ALL | 1.0 | 5 | 0.0000 | 0.0000 | 0 |
+| SAR_PARTIAL_50 | DROPOUT_ALWAYS | 0.5 | 5 | 0.0590 | 0.0466 | 67965 |
+| SAR_PARTIAL_50 | DROPOUT_ALWAYS | 0.75 | 5 | 0.0640 | 0.0563 | 42080 |
+| SAR_PARTIAL_50 | DROPOUT_ALWAYS | 1.0 | 5 | 0.0710 | 0.0710 | 0 |
+| SAR_PARTIAL_50 | FUSION_ALWAYS | 0.5 | 5 | 0.0417 | 0.0348 | 67965 |
+| SAR_PARTIAL_50 | FUSION_ALWAYS | 0.75 | 5 | 0.0451 | 0.0408 | 42080 |
+| SAR_PARTIAL_50 | FUSION_ALWAYS | 1.0 | 5 | 0.0508 | 0.0508 | 0 |
+| SAR_PARTIAL_50 | OPTICAL_ALWAYS | 0.5 | 5 | 0.0395 | 0.0346 | 67965 |
+| SAR_PARTIAL_50 | OPTICAL_ALWAYS | 0.75 | 5 | 0.0439 | 0.0409 | 42080 |
+| SAR_PARTIAL_50 | OPTICAL_ALWAYS | 1.0 | 5 | 0.0488 | 0.0488 | 0 |
+| SAR_PARTIAL_50 | QA_GATE | 0.5 | 5 | 0.0597 | 0.0510 | 67965 |
+| SAR_PARTIAL_50 | QA_GATE | 0.75 | 5 | 0.0671 | 0.0617 | 42080 |
+| SAR_PARTIAL_50 | QA_GATE | 1.0 | 5 | 0.0768 | 0.0768 | 0 |
+| SAR_REG_SHIFT_2PX | ABSTAIN_ALL | 0.5 | 5 | 0.0000 | 0.0000 | 35325 |
+| SAR_REG_SHIFT_2PX | ABSTAIN_ALL | 0.75 | 5 | 0.0000 | 0.0000 | 3850 |
+| SAR_REG_SHIFT_2PX | ABSTAIN_ALL | 1.0 | 5 | 0.0000 | 0.0000 | 0 |
+| SAR_REG_SHIFT_2PX | DROPOUT_ALWAYS | 0.5 | 5 | 0.1389 | 0.1242 | 35325 |
+| SAR_REG_SHIFT_2PX | DROPOUT_ALWAYS | 0.75 | 5 | 0.1417 | 0.1402 | 3850 |
+| SAR_REG_SHIFT_2PX | DROPOUT_ALWAYS | 1.0 | 5 | 0.1356 | 0.1356 | 0 |
+| SAR_REG_SHIFT_2PX | FUSION_ALWAYS | 0.5 | 5 | 0.1904 | 0.1724 | 35325 |
+| SAR_REG_SHIFT_2PX | FUSION_ALWAYS | 0.75 | 5 | 0.1883 | 0.1866 | 3850 |
+| SAR_REG_SHIFT_2PX | FUSION_ALWAYS | 1.0 | 5 | 0.1752 | 0.1752 | 0 |
+| SAR_REG_SHIFT_2PX | OPTICAL_ALWAYS | 0.5 | 5 | 0.0444 | 0.0419 | 35325 |
+| SAR_REG_SHIFT_2PX | OPTICAL_ALWAYS | 0.75 | 5 | 0.0512 | 0.0509 | 3850 |
+| SAR_REG_SHIFT_2PX | OPTICAL_ALWAYS | 1.0 | 5 | 0.0488 | 0.0488 | 0 |
+| SAR_REG_SHIFT_2PX | QA_GATE | 0.5 | 5 | 0.0444 | 0.0419 | 35325 |
+| SAR_REG_SHIFT_2PX | QA_GATE | 0.75 | 5 | 0.0512 | 0.0509 | 3850 |
+| SAR_REG_SHIFT_2PX | QA_GATE | 1.0 | 5 | 0.0488 | 0.0488 | 0 |
+
+## Calibration and expert-pass cost (cross-seed mean)
+
+| condition | policy | ECE10 | ECE positive | ECE negative | Brier | ms/item |
+|---|---|---:|---:|---:|---:|---:|
+| FULL | DROPOUT_ALWAYS | 0.0659 | 0.6973 | 0.0758 | 0.0268 | 7.6234 |
+| FULL | FUSION_ALWAYS | 0.0336 | 0.6574 | 0.0425 | 0.0153 | 12.0994 |
+| FULL | OPTICAL_ALWAYS | 0.0583 | 0.7931 | 0.0674 | 0.0284 | 7.1220 |
+| FULL | QA_GATE | NA | NA | NA | NA | 12.0994 |
+| OPTICAL_BLOCK50 | DROPOUT_ALWAYS | 0.0875 | 0.6107 | 0.0966 | 0.0350 | 7.6302 |
+| OPTICAL_BLOCK50 | FUSION_ALWAYS | 0.0754 | 0.5450 | 0.0835 | 0.0330 | 7.9828 |
+| OPTICAL_BLOCK50 | OPTICAL_ALWAYS | 0.1976 | 0.6779 | 0.2090 | 0.0915 | 7.1906 |
+| OPTICAL_BLOCK50 | QA_GATE | NA | NA | NA | NA | 7.9828 |
+| SAR_MISSING | DROPOUT_ALWAYS | 0.1303 | 0.7825 | 0.1422 | 0.0506 | 7.6302 |
+| SAR_MISSING | FUSION_ALWAYS | 0.1073 | 0.9183 | 0.1204 | 0.0501 | 7.9248 |
+| SAR_MISSING | OPTICAL_ALWAYS | 0.0583 | 0.7931 | 0.0674 | 0.0284 | 7.1482 |
+| SAR_MISSING | QA_GATE | NA | NA | NA | NA | 7.1482 |
+| SAR_PARTIAL_50 | DROPOUT_ALWAYS | 0.0902 | 0.7426 | 0.1010 | 0.0348 | 7.5892 |
+| SAR_PARTIAL_50 | FUSION_ALWAYS | 0.0666 | 0.7923 | 0.0777 | 0.0298 | 7.7058 |
+| SAR_PARTIAL_50 | OPTICAL_ALWAYS | 0.0583 | 0.7931 | 0.0674 | 0.0284 | 7.1350 |
+| SAR_PARTIAL_50 | QA_GATE | NA | NA | NA | NA | 14.8410 |
 
 ## Selective risk–coverage and calibration
 
@@ -222,4 +295,4 @@ ECE10 uses mean predicted probability versus observed positive rate and is backg
 
 ## Routing verdict
 
-The CSV and tables are the verdict evidence; no router was tuned on eval regions. QA_GATE reproduces B when SAR/optical QA passes, A where SAR is absent and optical remains usable, and ABSTAIN only where optical QA fails. A claim of improved operational reliability requires higher whole-denominator IoU at explicitly reported coverage than the relevant fixed expert, without hiding regional collapse or excluded positives. One seed is engineering evidence only; mixed/negative results must be stated as such rather than converted into a superiority claim.
+**CONDITIONAL_FAILSAFE, NOT GENERAL RELIABILITY VALIDATION.** Pixel-level QA fallback helps under SAR absence and low partial-SAR coverage: QA−B is +0.0471 under complete absence (5/5), +0.0352 at 25% (5/5), +0.0260 at 50% (4/5), but only +0.0138 at 75% with 2/5 wins. Under the synthetic 2 px registration failure, automatically discarding B for A hurts by −0.1264 IoU (0/5): the gate should flag/review registration rather than assume optical is safer. Under optical-block50, abstention leaves 0.500 pixel coverage and QA 0.1259 versus B 0.1340 (−0.0080, 3/5), so abstention is not a demonstrated performance improvement. Item-level top-QA retention also fails the operational test when excluded positives are charged as FN: at 50% retention under SAR_PARTIAL_50, mean operational IoU is 0.0510 versus 0.0768 at full item coverage; for optical-block50 it is 0.0371 versus 0.1259. No confidence/router threshold was tuned, and no claim of improved selective risk or independent geographic robustness is made. The defensible use is a fail-safe optical fallback for missing SAR with explicit coverage flags, not automatic registration rejection or silent regional exclusion.

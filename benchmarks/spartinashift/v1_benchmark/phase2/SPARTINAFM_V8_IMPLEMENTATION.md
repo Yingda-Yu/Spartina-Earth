@@ -1,6 +1,6 @@
 # SPARTINAFM V8 IMPLEMENTATION — QUALITY-AWARE DUAL EXPERTS
 
-Generated: 2026-12-12T22:24:23.037119+00:00  
+Generated: 2026-12-12T22:29:59.498872+00:00
 Status: bounded inference/evaluation only; **NO retraining**. Completed seeds: [42, 17, 2026, 7, 123].
 
 ## 1. Scope and architecture
@@ -72,7 +72,7 @@ Actual SAR validity is additionally scored on the broader `OPTICAL_VALID` domain
 
 - Queue root: `work/experiments_phase3/phase9_queue`; one flock-protected daemon via `phase9_scheduler.py daemon`; GPU 0 forbidden, physical 1–3 only, scheduler minimum 8192 MiB free (stricter than 4096), <=3 jobs, one job/GPU. Foreign processes are never signalled.
 - s42 `--smoke` runs the full condition matrix and must pass mask geometry, SAR-only mutation, routing, grid, count-reconciliation and full-B accepted-confusion identity checks before other seeds enqueue.
-- Existing complete seed outputs are skipped. Incomplete/failed dirs are renamed `*.interrupted-<UTC>` with FAILURE.json and preserved; nothing is deleted. No output from other agents is modified.
+- Existing complete seed outputs are skipped. Incomplete/failed dirs are renamed `*.interrupted-<UTC>` with FAILURE.json and preserved; nothing is deleted. No output from other agents is modified. A seed-level `flock` now prevents duplicate same-seed writers. Early engineering retries (timing/export errors and one manually stopped stale process before that lock existed) are disclosed by the four preserved s42 interrupted dirs; final accepted runs passed all source count identities.
 - Hard gates: ledger `CONSUMED_CONFIRMATORY` with 26 units; Reserve IDs; proposed V1 25 and V2 IDs read from metadata only for exclusion; per-loader cell allow-list. No consumed-cohort, Reserve or proposed labels or inference products are accessed.
 - Reproduce: `python scripts/benchmarks/spartinashift/run_phase9_v8_routing.py --stage unit-test`; then scheduler enqueue/daemon; `--stage collect` and `--stage report`.
 
