@@ -10,6 +10,24 @@
   },
   "requests": [
     {
+      "request_id": "AQ-CN-000",
+      "priority": "P0",
+      "source_record_id": "CE-CN-022",
+      "site": "China coastal area; 2013-2017 wetland plant formations survey",
+      "evidence_backing": "DataCite metadata explicitly promises location, longitude/latitude, altitude, soil type and plant species; CC-BY-4.0 declared.",
+      "obtain_from": "ScienceDB DOI 10.57760/sciencedb.iga.00342 through a normal human access/application flow if required; no permission bypass.",
+      "required_files": [
+        "original species-by-site table",
+        "survey dates and field protocol",
+        "datum and coordinate uncertainty",
+        "formation/plot geometry",
+        "Spartina alterniflora identification method and vouchers if any",
+        "producer validation usage and relationship to GEODATA 2015 field points"
+      ],
+      "required_eo": "After dates and coordinates: date-matched native archive EO; no new purchase.",
+      "blocker": "Anonymous ScienceDB details returned code 70001/no access and no file table was obtained; S. alterniflora row count unknown."
+    },
+    {
       "request_id": "AQ-CN-001",
       "priority": "P0",
       "source_record_id": "CE-CN-015",
@@ -116,8 +134,8 @@
     {
       "request_id": "AQ-CN-007",
       "priority": "HOLD_UNTIL_LINEAGE_AUDIT",
-      "source_record_id": "CE-CN-016",
-      "site": "CCAV-10m east-coast China",
+      "source_record_id": "CE-CN-016;CE-CN-024",
+      "site": "CCAV-10m east-coast China and Jiuduansha reference samples",
       "evidence_backing": "Paper reports 2,665 ground-truth points including 948 S. alterniflora and +/-5 m quadrat GPS, but mixes own field, literature and Google Earth points.",
       "obtain_from": "ScienceDB DOI 10.57760/sciencedb.31077 only after file inventory and provenance review.",
       "required_files": [

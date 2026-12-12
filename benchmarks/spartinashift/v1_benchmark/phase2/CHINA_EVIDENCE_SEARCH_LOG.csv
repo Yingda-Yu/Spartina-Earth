@@ -41,3 +41,7 @@ access_date,scope_province,channel,query_or_URL,outcome,notes
 2026-12-13,NATIONAL,DIRECT_API,Zenodo records 10663033 and 8428500 official file endpoints,DOWNLOADED,Phenotype CSV/README and RawData.xlsx/README; hashes recorded.
 2026-12-13,FJ,DIRECT_FETCH,DataCite DOI 10.57760/sciencedb.o00119.00069 and public ScienceDB page,METADATA_ONLY,CC-BY-NC-SA-4.0; public file-info returned not found for guessed V4; root children empty; no files claimed downloaded.
 2026-12-13,NATIONAL,DIRECT_FETCH,DataCite DOI 10.57760/sciencedb.31077,METADATA_ONLY,"CC-BY-4.0; abstract describes annual maps, not raw validation points."
+2026-12-13,NATIONAL,DATACITE_API,query titles.title:Spartina / 互花米草 / wetland plants; 100 records per query,FOUND_NEW_LEADS,Resolved the 2013-2017 coastal wetland plant survey DOI and Jiuduansha/management datasets.
+2026-12-13,NATIONAL,DIRECT_FETCH,DataCite DOI 10.57760/sciencedb.iga.00342 + ScienceDB details,NO_FILE_ACCESS,CC-BY-4.0 metadata promises lon/lat and species; details API code 70001 no access; no table downloaded.
+2026-12-13,SH,ZENODO_API,records 20148717/20148718/21797109,XLSX_DOWNLOADED,"256 treatment/recurrence rows with province+anonymous ID, no coordinates; not ecological point evidence."
+2026-12-13,SH,FIGSHARE,article 34876044 Jiuduansha sample points + ndownloader ZIP,PAGE_OK_DOWNLOAD_403,Labels from literature/visual interpretation; no bytes; exclude from field GOLD.
