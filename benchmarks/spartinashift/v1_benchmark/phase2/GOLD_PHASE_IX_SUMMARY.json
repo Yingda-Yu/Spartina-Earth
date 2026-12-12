@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-13",
+  "gold_verified_sites": 0,
+  "packages_total": 15,
+  "document_precheck_ready": 15,
+  "spatial_annotation_ready": 0,
+  "field_survey_geometries_in_packages": 0,
+  "independent_reviews": 0,
+  "registry_sources": 21,
+  "point_rows": 81,
+  "point_rows_excluding_material_sample": 80,
+  "point_source_families": 5,
+  "southern_point_rows_zhejiang_fujian_guangdong_guangxi": 61,
+  "search_log_rows": 42,
+  "download_manifest_rows": 54,
+  "frozen_registry_sha256": {
+    "GOLD_ANNOTATION_PROGRESS.csv": "6879823bb0486d6f30e19386df2451b6e472e4fd257eb7363523857951d9530d",
+    "GOLD_NEW_CANDIDATE_REGISTRY.csv": "a96a2ac704f8531286a7125fa6eb665d06be1971be1f390a464f4d3643cfcf2e",
+    "GOLD_EVIDENCE_REGISTRY.csv": "c4ca78041c41e76f610bee26e5acd4fcc897709c8325e765026dce7e5dc76951",
+    "GOLD_REVIEW_STATUS.csv": "e70f9d9e4a5c109f3cad2e55f4ea9df54a3542479bbac8620da9ce0e78b2b0ed"
+  },
+  "validation_errors": [],
+  "status": "PASS"
+}

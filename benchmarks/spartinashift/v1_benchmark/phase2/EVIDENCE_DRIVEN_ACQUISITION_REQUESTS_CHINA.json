@@ -1,0 +1,133 @@
+{
+  "schema_version": "PHASE_IX_CHINA_ACQ_REQUESTS_V1",
+  "generated_date": "2026-12-13",
+  "status": "PREPARATION_ONLY_NO_REQUEST_SUBMITTED_NO_PURCHASE_NO_GEE_TASK",
+  "rules": {
+    "protected_data": "Do not open consumed/reserve/proposed-cohort labels. These requests concern new external evidence only.",
+    "eo_policy": "Use existing public archives where possible. No new purchase and no bulk/national export without separate owner approval.",
+    "promotion": "Points are leads, not polygons. A point does not authorize expansion into a coverage polygon; GOLD still requires independent expert review, date, geometry, licence and adjudication.",
+    "date_matching": "Match EO acquisition to actual field date; if only 2020 imagery is available, label the evidence as historical mismatch, not contemporaneous validation."
+  },
+  "requests": [
+    {
+      "request_id": "AQ-CN-001",
+      "priority": "P0",
+      "source_record_id": "CE-CN-015",
+      "site": "China coast; 375 field GPS points from Chen Siming 2018",
+      "evidence_backing": "Peer-reviewed methods explicitly report 2018-03/10 low-tide handheld-GPS S. alterniflora points, preferably >1 km apart.",
+      "obtain_from": "Authors / journal data-availability contact through a future approved human request; no contact made in this phase.",
+      "required_files": [
+        "raw point table",
+        "point IDs",
+        "observed dates",
+        "datum",
+        "GPS uncertainty",
+        "field species-identification method",
+        "distinguish 375 field points from 339 image and 115 literature points"
+      ],
+      "required_eo": "Only after point dates are recovered: contemporaneous Sentinel-2/Landsat archive scenes at native resolution with scene IDs and QA; no purchase.",
+      "blocker": "Coordinates are only graphical in Fig.1; raw table not found or downloaded."
+    },
+    {
+      "request_id": "AQ-CN-002",
+      "priority": "P0",
+      "source_record_id": "CE-CN-017",
+      "site": "Fujian Zhangjiang Estuary",
+      "evidence_backing": "DataCite/NESDC record: 10 UAV orthomosaics and 10 S. alterniflora classified TIFs, 20 cm, WGS84/UTM50N, 2013-2022.",
+      "obtain_from": "ScienceDB/NESDC public dataset CSTR:15732.11.sciencedb.00069 via human registration/purpose flow if required.",
+      "required_files": [
+        "10 classified TIFs (listed 10.7 MB)",
+        "exact acquisition dates",
+        "accuracy assessment and extraction method",
+        "orthomosaics only as needed (listed 1.7 GB)",
+        "licence snapshot"
+      ],
+      "required_eo": "Native UAV DOM/classification first; selected Sentinel-2 scenes only for 30 m support and cross-sensor comparison; preserve 20 cm provenance.",
+      "blocker": "Direct file endpoint not resolved by anonymous public metadata calls; no login/form/JWT attempted. CC-BY-NC-SA-4.0 per DataCite."
+    },
+    {
+      "request_id": "AQ-CN-003",
+      "priority": "P1",
+      "source_record_id": "CE-CN-008",
+      "site": "21 paired soil/saltmarsh sites in Shanghai/Zhejiang/Fujian/Guangdong/Guangxi",
+      "evidence_backing": "Table 1 gives coordinates for 21 sites; methods describe three S.-alterniflora soil cores and three bare-flat cores per site, paired <500 m.",
+      "obtain_from": "Ye Yueling et al. / Wetland Science supplementary data or author request after approval.",
+      "required_files": [
+        "sampling campaign dates",
+        "datum and GPS error",
+        "exact Spartina-stand and bare-flat sampling geometry",
+        "site photos",
+        "species identification/voucher information"
+      ],
+      "required_eo": "Date-matched Sentinel-2 archive for each usable site; tide/cloud QA; do not infer a 10 km cell label from a <500 m paired-soil plot.",
+      "blocker": "Sampling date and plot polygons absent; article licence/figure-derivation terms unverified."
+    },
+    {
+      "request_id": "AQ-CN-004",
+      "priority": "P1",
+      "source_record_id": "CE-CN-009",
+      "site": "Four main S. alterniflora areas, Leizhou Peninsula, Guangdong",
+      "evidence_backing": "Published 2020-2022 UAV study reports 8.21 cm imagery, VDVI interpretation and four area GPS localities; reserve totals 36.0/41.0/38.1 ha.",
+      "obtain_from": "Zhang Wei / Zhanjiang Mangrove National Nature Reserve and coauthor Wang Jing.",
+      "required_files": [
+        "annual classified polygons",
+        "exact flight dates",
+        "GPS/ground-control accuracy",
+        "interpretation QC and any field validation",
+        "licence/permission for derivative labels"
+      ],
+      "required_eo": "Original UAV orthomosaics plus date-matched Sentinel-2; no new purchase.",
+      "blocker": "Only area GPS and figures published; no polygons or independent review."
+    },
+    {
+      "request_id": "AQ-CN-005",
+      "priority": "P1",
+      "source_record_id": "CE-CN-010;CE-CN-011",
+      "site": "Leizhou coastal tidal flats, Guangdong",
+      "evidence_backing": "2025 survey: 14 monitoring points/5 temporary plots; 2026 repeat: 12 points/28 plots; field grid + UAV + handheld terminals.",
+      "obtain_from": "Leizhou Forest Pest Control Station / Zhanjiang Mangrove NNR through official owner-approved channel.",
+      "required_files": [
+        "point/plot coordinates and dates",
+        "plot photos",
+        "UAV orthomosaics and polygons",
+        "control/treatment history",
+        "data-use permission"
+      ],
+      "required_eo": "Low-tide Sentinel-2 archive matching 2025-09 and 2026-08 field campaigns; historical 2020 scenes only for change context, not same-date confirmation.",
+      "blocker": "Public bulletins name only 滩涂1-3 and publish no coordinates."
+    },
+    {
+      "request_id": "AQ-CN-006",
+      "priority": "P2",
+      "source_record_id": "CE-CN-004;CE-CN-005;CE-CN-018",
+      "site": "Nine Xia 2020 populations, eleven Shang 2019 populations, IOZ Ningde specimen",
+      "evidence_backing": "Published population coordinates and one dated voucher; independent of EO map lineage but not stand polygons.",
+      "obtain_from": "Original authors / Shang supplementary table / IOZ specimen record after human verification.",
+      "required_files": [
+        "exact collection dates",
+        "datum/GPS uncertainty",
+        "population extent or plot coordinates",
+        "voucher duplicates and identifier confirmation",
+        "Shang Supplementary Table 1"
+      ],
+      "required_eo": "Only after dates/extent: matched archive imagery; otherwise use as presence-only records and never train/evaluate pixel IoU as polygons.",
+      "blocker": "Missing dates for Xia/Shang; original Shang supplement not retrieved; IOZ HTTP download timed out."
+    },
+    {
+      "request_id": "AQ-CN-007",
+      "priority": "HOLD_UNTIL_LINEAGE_AUDIT",
+      "source_record_id": "CE-CN-016",
+      "site": "CCAV-10m east-coast China",
+      "evidence_backing": "Paper reports 2,665 ground-truth points including 948 S. alterniflora and +/-5 m quadrat GPS, but mixes own field, literature and Google Earth points.",
+      "obtain_from": "ScienceDB DOI 10.57760/sciencedb.31077 only after file inventory and provenance review.",
+      "required_files": [
+        "raw sample table with source column",
+        "train/validation split and sample dates",
+        "overlap check against SpartinaEarth pilot83/Stage D/reserve/historical cohorts",
+        "map lineage and licence"
+      ],
+      "required_eo": "No new EO request until historical usage and split independence are proven; annual maps themselves are NOT independent GOLD.",
+      "blocker": "Producer training/validation use and possible benchmark overlap disqualify naive use as an independent test set."
+    }
+  ]
+}

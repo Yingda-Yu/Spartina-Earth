@@ -1,0 +1,43 @@
+access_date,scope_province,channel,query_or_URL,outcome,notes
+2026-12-13,NATIONAL,WebSearch,中国 互花米草 野外观测 样方 坐标 数据集 下载 浙江 福建 广东 广西,FOUND_LEADS,GEODATA 2015; Zhangjiang UAV; CASEarth 2015-2020; not counted as new field points.
+2026-12-13,NATIONAL,WebSearch,Spartina alterniflora China occurrence dataset GBIF field survey coordinates Guangdong Guangxi Fujian Zhejiang,FOUND_LEADS,GBIF and life-history population-coordinate paper.
+2026-12-13,NATIONAL,WebSearch,site:data.tpdc.ac.cn 互花米草 数据集,NO_DIRECT_HIT,Results generic/unrelated; no dataset acquired.
+2026-12-13,NATIONAL,WebSearch,site:geodata.cn 互花米草 分布 数据 下载,KNOWN_FAMILY,"Found 1990/2000/2015 and biomass records; existing EO family, not independent field evidence."
+2026-12-13,NATIONAL,WebSearch,"""互花米草"" ""样方"" ""坐标"" 数据集 野外 调查 下载",FOUND_LEADS,Plot studies and Chongming reports; no open national raw plot table.
+2026-12-13,NATIONAL,WebSearch,"""Spartina alterniflora"" field survey dataset China plots coordinates Dryad Zenodo figshare",FOUND_DOWNLOADS,Dryad phenotypic and genetic-population datasets; later downloaded via Zenodo mirror.
+2026-12-13,GX,WebSearch,广西 互花米草 分布 监测 调查 样地 2023 2024 报告 山口 北仑河,FOUND_GOV,2023/2024 bulletins and 2023-2024 Shankou UAV dataset lead; no station coordinates.
+2026-12-13,GD,WebSearch,广东 互花米草 野外调查 样点 分布 数据集 湛江 雷州 深圳 珠海 汕头 2023,FOUND_FIELD,Leizhou 2025 survey; Guangdong provincial census; Zhanjiang UAV paper; Guangdong/Guangxi regional abstract.
+2026-12-13,FJ,WebSearch,"""漳江口"" ""互花米草"" 数据集 下载 sciencedb 00069",FOUND_DATASET,"NESDC/ScienceDB DOI and paper; metadata accessed, files not downloaded."
+2026-12-13,NATIONAL,WebSearch,site:gbif.org 中国 互花米草 Spartina alterniflora Guangdong Fujian occurrence,NO_RESULTS,Search engine returned no results; direct GBIF API was subsequently successful.
+2026-12-13,NATIONAL,WebSearch,中国 互花米草 标本 数字 平台 CVH 坐标 广东 福建 广西,FOUND_SPECIMEN,CVH list and IOZ Ningde specimen; detail access limited.
+2026-12-13,NATIONAL,WebSearch,"""Spartina alterniflora"" China ""GPS"" ""plots"" dataset 2021 2022 field survey Guangxi Guangdong",FOUND_CCAV_AND_BEIHai,CCAV field samples and Beihai soil study; raw point table not found.
+2026-12-13,FJ,WebSearch,福建 互花米草 调查 样地 坐标 数据集 漳江口 无人机 2013 2022 下载 许可,FOUND_METADATA,"Confirmed 20 cm UAV, 10 DOM +10 classified, 1.7 GB +10.7 MB; no direct bytes."
+2026-12-13,NATIONAL,WebSearch,"""互花米草"" ""375"" ""分布点"" 2018 调查 数据 共享",FOUND_375_GPS,Chen 2021 methods; raw coordinates not tabulated.
+2026-12-13,NATIONAL,WebSearch,"""中国沿海"" ""互花米草"" ""375个"" 点位 潜在分布 气候变化 作者",FOUND_PAPER,DOI 10.19741/j.issn.1673-4831.2021.0509; PDF downloaded.
+2026-12-13,NATIONAL,WebSearch,"""CCA-V-10m"" data availability field survey China wetland vegetation download",FOUND_PRODUCT,CCAV paper and ScienceDB product; raw sample availability unresolved.
+2026-12-13,NATIONAL,WebSearch,"""375"" ""互花米草"" ""分布点"" 陈思明 数据 申请 野外 调查 点位",NO_RAW_TABLE,No raw table or author data deposit found.
+2026-12-13,ZJ,WebSearch,浙江 互花米草 调查 2024 样地 点位 乐清湾 温州 台州 宁波 实地核实 坐标,FOUND_GOV,Provincial and local management news; no public plot coordinates.
+2026-12-13,JS,WebSearch,江苏 互花米草 野外调查 样方 坐标 2022 2023 盐城 南通 连云港 监测 公报,FOUND_GOV,2025 Jiangsu bulletin and local field experiment; no raw survey points.
+2026-12-13,SH,WebSearch,上海 互花米草 野外监测 样点 坐标 2021 2022 崇明 九段沙 东滩 数据集,FOUND_STATIONS,JDS-S tower coordinate and Dongtan reports; tower footprint is not a polygon label.
+2026-12-13,SD,WebSearch,山东 互花米草 field survey GPS 样点 黄河三角洲 莱州湾 胶州湾 2022 2023 监测,FOUND_GOV,2023 bulletin and treatment reports; no public raw points.
+2026-12-13,LN,WebSearch,辽宁 互花米草 鸭绿江口 辽河口 调查 标本 2023 2024 点位 鉴定,FOUND_GOV,Provincial distribution database described but not public; Yalu species conflict remains.
+2026-12-13,HB_TJ,WebSearch,河北 天津 互花米草 野外调查 点位 2022 2023 黄骅 唐海 数据集,FOUND_SURVEY,2023 area and 21 Cangzhou plots described; no coordinate table.
+2026-12-13,GX,WebSearch,2024 广西海洋生态预警监测公报 互花米草 站位 面积 丹兜 英罗 茅尾海,DOWNLOADED,2024 PDF downloaded and text extracted.
+2026-12-13,GD,WebSearch,2024 广东 海洋生态预警监测公报 互花米草 调查 站位 面积 江门 阳江 湛江 潮州,PARTIAL,Found South China Sea 2024 bulletin and Guangdong pest article; no raw station table.
+2026-12-13,NATIONAL,WebSearch,国家海洋科学数据中心 互花米草 数据 下载 现场 调查 中国 滨海 湿地,FOUND_PORTAL,NMdis landing and NODC UAV segmentation lead; no relevant raw species points downloaded.
+2026-12-13,NATIONAL,WebSearch,"""Survey Dataset of Wetland Plants in Coastal Areas of China (2013-2017)"" DOI",INCOMPLETE,Only secondary citation; exact dataset DOI/id not resolved.
+2026-12-13,NATIONAL,WebSearch,"""中国滨海湿地植物调查数据集"" 2013-2017 下载 坐标 互花米草",NO_DIRECT_HIT,No direct dataset found in this search.
+2026-12-13,NATIONAL,WebSearch,"""CCA-V-10m"" Zenodo OR figshare OR ""data availability""",NO_REPOSITORY_HIT,ScienceDB product found through paper instead.
+2026-12-13,NATIONAL,WebSearch,"""互花米草"" ""分布图"" ""2018"" ""375"" 陈思明 福建 广东 浙江 点位 图1",NO_RAW_TABLE,Figure-only point locations; no digitization performed.
+2026-12-13,NATIONAL,WebSearch,"""互花米草"" ""调查点"" ""经纬度"" 广东 广西 福建 浙江 2022 2023",FOUND_SOIL_TABLE,Ye et al. 2025 Table 1 with 21 coordinates.
+2026-12-13,FJ,WebSearch,福建 浙江 互花米草 无人机 样本 数据集 科学数据 2024 2025 分布 精度评价 GPS,FOUND_GOV,Zhejiang spring survey and Fujian modelling; no independent raw validation set.
+2026-12-13,NATIONAL,WebSearch,"""High-throughput DNA sequencing identifies population genetic structure"" Spartina 17 populations sampling sites coordinates table",NO_COORDINATE_TABLE,Dryad phenotype CSV lacks coordinates; article access did not expose a table in fetched content.
+2026-12-13,NATIONAL,WebSearch,site:zenodo.org Spartina alterniflora China field validation points dataset,FOUND_NEW_PRODUCTS,2026 management time series and Yellow River derived data; not treated as independent field truth.
+2026-12-13,NATIONAL,DIRECT_API,GBIF occurrence search taxonKey=9394776 country=CN limit=300,DOWNLOADED_22,14 georeferenced; SHA in registry.
+2026-12-13,FJ,DIRECT_API,GBIF occurrence search taxonKey=9394776 country=TW limit=300,DOWNLOADED_50,22 rows stateProvince=Fujian selected; original country/province fields retained.
+2026-12-13,NATIONAL,DIRECT_API,GBIF species keys 9394776 and 9398259; rejected earlier use of 9393876 for S. anglica,TAXONOMY_CORRECTED,9393876 = Sporobolus x townsendii; 9398259 = Sporobolus anglicus. Five S. anglica CN records obtained separately.
+2026-12-13,NATIONAL,DIRECT_API,iNaturalist /v1/observations/{52 IDs} in batches of 20,DOWNLOADED_METADATA,52 research-grade observations; photos not downloaded.
+2026-12-13,NATIONAL,DIRECT_API,Dryad API v2 datasets doi:10.5061/dryad.c866t1gcg and ...9zw3r22mt,METADATA_CC0,Download endpoint returned 401; file_stream returned anti-validation HTML; no bypass.
+2026-12-13,NATIONAL,DIRECT_API,Zenodo records 10663033 and 8428500 official file endpoints,DOWNLOADED,Phenotype CSV/README and RawData.xlsx/README; hashes recorded.
+2026-12-13,FJ,DIRECT_FETCH,DataCite DOI 10.57760/sciencedb.o00119.00069 and public ScienceDB page,METADATA_ONLY,CC-BY-NC-SA-4.0; public file-info returned not found for guessed V4; root children empty; no files claimed downloaded.
+2026-12-13,NATIONAL,DIRECT_FETCH,DataCite DOI 10.57760/sciencedb.31077,METADATA_ONLY,"CC-BY-4.0; abstract describes annual maps, not raw validation points."
