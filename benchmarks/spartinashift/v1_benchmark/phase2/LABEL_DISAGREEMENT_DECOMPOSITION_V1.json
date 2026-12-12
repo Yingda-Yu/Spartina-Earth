@@ -1,0 +1,716 @@
+{
+  "product": "LABEL_DISAGREEMENT_DECOMPOSITION_V1",
+  "basis": {
+    "supports_csv_sha256_head": "0fefc0bb49a29d574e766579c320f1e4815d6b30493c2eb1c6d79f03f7b8290b",
+    "matrix": "phase2/PILOT83_LABEL_DISAGREEMENT_V1.json",
+    "covariates_source": "datasets/spartinaset/LABEL_SOURCE_REGISTRY.csv (spatial_resolution / reference_year / mapping_methodology)",
+    "semantics": "cell-level positive_area_km2; CM-SSM two window rows summed per cell; geodata-1990 reported as era stratum, excluded from modern strata"
+  },
+  "source_covariates": {
+    "cmsa-2017": {
+      "res_m": 10,
+      "year": 2017,
+      "method": "DeepLabv3+ segmentation",
+      "method_family": "DEEP_SEG",
+      "total_km2": 331.4
+    },
+    "cmsa-2018": {
+      "res_m": 10,
+      "year": 2018,
+      "method": "DeepLabv3+ segmentation",
+      "method_family": "DEEP_SEG",
+      "total_km2": 337.0
+    },
+    "cmsa-2019": {
+      "res_m": 10,
+      "year": 2019,
+      "method": "DeepLabv3+ segmentation",
+      "method_family": "DEEP_SEG",
+      "total_km2": 345.3
+    },
+    "cmsa-2020": {
+      "res_m": 10,
+      "year": 2020,
+      "method": "DeepLabv3+ segmentation",
+      "method_family": "DEEP_SEG",
+      "total_km2": 361.6
+    },
+    "cmsa-2021": {
+      "res_m": 10,
+      "year": 2021,
+      "method": "DeepLabv3+ segmentation",
+      "method_family": "DEEP_SEG",
+      "total_km2": 372.2
+    },
+    "cmssm-2020": {
+      "res_m": 0.9,
+      "year": 2020,
+      "method": "OSPPF object segmentation + RF",
+      "method_family": "OBJECT_RF",
+      "total_km2": 371.5
+    },
+    "geodata-1990": {
+      "res_m": null,
+      "year": 1990,
+      "method": "OBIA (resolution UNKNOWN, portal-blocked)",
+      "method_family": "OBIA",
+      "total_km2": 13.3
+    },
+    "geodata-2000": {
+      "res_m": null,
+      "year": 2000,
+      "method": "OBIA",
+      "method_family": "OBIA",
+      "total_km2": 120.4
+    },
+    "geodata-2015": {
+      "res_m": 30,
+      "year": 2015,
+      "method": "OBIA+SVM+expert editing",
+      "method_family": "OBIA_ML",
+      "total_km2": 345.3
+    },
+    "geodata-2020": {
+      "res_m": 30,
+      "year": 2020,
+      "method": "UNKNOWN (title-only 30 m; product family GEODATA; treat as 30 m with caveat)",
+      "method_family": "UNKNOWN",
+      "total_km2": 295.4
+    }
+  },
+  "geodata_1990_era_total_km2": 13.3,
+  "modern_source_totals_km2": {
+    "cmsa-2017": 331.4,
+    "cmsa-2018": 337.0,
+    "cmsa-2019": 345.3,
+    "cmsa-2020": 361.6,
+    "cmsa-2021": 372.2,
+    "cmssm-2020": 371.5,
+    "geodata-2015": 345.3,
+    "geodata-2020": 295.4
+  },
+  "stratum_summary": {
+    "cmsa_within_family_across_years": {
+      "n_pairs": 10,
+      "median_of_mean_abs_delta_km2": 0.622,
+      "median_of_median_ratio": 1.18,
+      "pairs": []
+    },
+    "cross_method_family": {
+      "n_pairs": 18,
+      "median_of_mean_abs_delta_km2": 1.195,
+      "median_of_median_ratio": 1.4,
+      "pairs": []
+    },
+    "cross_resolution": {
+      "n_pairs": 17,
+      "median_of_mean_abs_delta_km2": 1.191,
+      "median_of_median_ratio": 1.39,
+      "pairs": []
+    },
+    "cross_year": {
+      "n_pairs": 25,
+      "median_of_mean_abs_delta_km2": 1.055,
+      "median_of_median_ratio": 1.31,
+      "pairs": []
+    },
+    "geodata_within_family_across_years": {
+      "n_pairs": 1,
+      "median_of_mean_abs_delta_km2": 1.295,
+      "median_of_median_ratio": 1.64,
+      "pairs": []
+    },
+    "same_method_family": {
+      "n_pairs": 10,
+      "median_of_mean_abs_delta_km2": 0.622,
+      "median_of_median_ratio": 1.18,
+      "pairs": []
+    },
+    "same_resolution": {
+      "n_pairs": 11,
+      "median_of_mean_abs_delta_km2": 0.633,
+      "median_of_median_ratio": 1.19,
+      "pairs": []
+    },
+    "same_year": {
+      "n_pairs": 3,
+      "median_of_mean_abs_delta_km2": 1.322,
+      "median_of_median_ratio": 1.39,
+      "pairs": []
+    }
+  },
+  "resolution_effect_at_year_2020": {
+    "sources": [
+      "cmssm-2020",
+      "cmsa-2020",
+      "geodata-2020"
+    ],
+    "pairwise": {
+      "cmssm-2020|cmsa-2020": {
+        "n_cells_both_available": 83,
+        "mean_abs_delta_km2": 1.048,
+        "median_abs_delta_km2": 0.187,
+        "median_ratio_max_over_min": 1.18,
+        "max_ratio_max_over_min": 47.6,
+        "mean_abs_delta_when_both_positive_km2": 1.104
+      },
+      "cmssm-2020|geodata-2020": {
+        "n_cells_both_available": 83,
+        "mean_abs_delta_km2": 1.828,
+        "median_abs_delta_km2": 0.374,
+        "median_ratio_max_over_min": 1.48,
+        "max_ratio_max_over_min": 116.2,
+        "mean_abs_delta_when_both_positive_km2": 2.056
+      },
+      "cmsa-2020|geodata-2020": {
+        "n_cells_both_available": 83,
+        "mean_abs_delta_km2": 1.322,
+        "median_abs_delta_km2": 0.428,
+        "median_ratio_max_over_min": 1.39,
+        "max_ratio_max_over_min": 20.4,
+        "mean_abs_delta_when_both_positive_km2": 1.485
+      }
+    },
+    "total_km2_by_resolution": {
+      "0.9m_cmssm": 371.5,
+      "10m_cmsa": 361.6,
+      "30m_geodata": 295.4
+    }
+  },
+  "year_effect_within_cmsa_10m": {
+    "totals_by_year": {
+      "2017": 331.4,
+      "2018": 337.0,
+      "2019": 345.3,
+      "2020": 361.6,
+      "2021": 372.2
+    },
+    "note": "DeepLabv3+ annual series, same resolution+method: isolates the year/phenology effect"
+  },
+  "year_effect_within_geodata": {
+    "totals": {
+      "2015": 345.3,
+      "2020": 295.4
+    },
+    "note": "GEODATA 2015 vs 2020 differ in BOTH year and post-processing family metadata; treat as family+year, not pure year effect"
+  },
+  "per_pair": {
+    "cmsa-2017|cmsa-2018": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.633,
+      "median_abs_delta_km2": 0.15,
+      "median_ratio_max_over_min": 1.17,
+      "max_ratio_max_over_min": 8.9,
+      "mean_abs_delta_when_both_positive_km2": 0.73,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2017|cmsa-2019": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.794,
+      "median_abs_delta_km2": 0.212,
+      "median_ratio_max_over_min": 1.19,
+      "max_ratio_max_over_min": 14.6,
+      "mean_abs_delta_when_both_positive_km2": 0.919,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2017|cmsa-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.899,
+      "median_abs_delta_km2": 0.258,
+      "median_ratio_max_over_min": 1.33,
+      "max_ratio_max_over_min": 22.3,
+      "mean_abs_delta_when_both_positive_km2": 1.012,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2017|cmsa-2021": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.055,
+      "median_abs_delta_km2": 0.307,
+      "median_ratio_max_over_min": 1.41,
+      "max_ratio_max_over_min": 35.8,
+      "mean_abs_delta_when_both_positive_km2": 1.176,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2017|cmssm-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.384,
+      "median_abs_delta_km2": 0.34,
+      "median_ratio_max_over_min": 1.53,
+      "max_ratio_max_over_min": 109.8,
+      "mean_abs_delta_when_both_positive_km2": 1.515,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2017|geodata-1990": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 4.002,
+      "median_abs_delta_km2": 0.981,
+      "median_ratio_max_over_min": 10.96,
+      "max_ratio_max_over_min": 2263.4,
+      "mean_abs_delta_when_both_positive_km2": 2.569,
+      "strata": []
+    },
+    "cmsa-2017|geodata-2000": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 3.077,
+      "median_abs_delta_km2": 0.773,
+      "median_ratio_max_over_min": 2.42,
+      "max_ratio_max_over_min": 217.5,
+      "mean_abs_delta_when_both_positive_km2": 3.901,
+      "strata": []
+    },
+    "cmsa-2017|geodata-2015": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.814,
+      "median_abs_delta_km2": 0.266,
+      "median_ratio_max_over_min": 1.3,
+      "max_ratio_max_over_min": 281.1,
+      "mean_abs_delta_when_both_positive_km2": 0.858,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2017|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.997,
+      "median_abs_delta_km2": 0.373,
+      "median_ratio_max_over_min": 1.45,
+      "max_ratio_max_over_min": 94.6,
+      "mean_abs_delta_when_both_positive_km2": 1.146,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2018|cmsa-2019": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.424,
+      "median_abs_delta_km2": 0.166,
+      "median_ratio_max_over_min": 1.15,
+      "max_ratio_max_over_min": 5.0,
+      "mean_abs_delta_when_both_positive_km2": 0.485,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2018|cmsa-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.611,
+      "median_abs_delta_km2": 0.241,
+      "median_ratio_max_over_min": 1.22,
+      "max_ratio_max_over_min": 11.2,
+      "mean_abs_delta_when_both_positive_km2": 0.685,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2018|cmsa-2021": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.891,
+      "median_abs_delta_km2": 0.34,
+      "median_ratio_max_over_min": 1.29,
+      "max_ratio_max_over_min": 9.2,
+      "mean_abs_delta_when_both_positive_km2": 1.018,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2018|cmssm-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.145,
+      "median_abs_delta_km2": 0.278,
+      "median_ratio_max_over_min": 1.26,
+      "max_ratio_max_over_min": 37.8,
+      "mean_abs_delta_when_both_positive_km2": 1.242,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2018|geodata-1990": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 4.009,
+      "median_abs_delta_km2": 1.091,
+      "median_ratio_max_over_min": 9.36,
+      "max_ratio_max_over_min": 2344.3,
+      "mean_abs_delta_when_both_positive_km2": 2.699,
+      "strata": []
+    },
+    "cmsa-2018|geodata-2000": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 2.994,
+      "median_abs_delta_km2": 0.758,
+      "median_ratio_max_over_min": 2.14,
+      "max_ratio_max_over_min": 195.5,
+      "mean_abs_delta_when_both_positive_km2": 3.574,
+      "strata": []
+    },
+    "cmsa-2018|geodata-2015": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.933,
+      "median_abs_delta_km2": 0.466,
+      "median_ratio_max_over_min": 1.35,
+      "max_ratio_max_over_min": 29.5,
+      "mean_abs_delta_when_both_positive_km2": 0.931,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2018|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.235,
+      "median_abs_delta_km2": 0.39,
+      "median_ratio_max_over_min": 1.47,
+      "max_ratio_max_over_min": 17.2,
+      "mean_abs_delta_when_both_positive_km2": 1.392,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2019|cmsa-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.346,
+      "median_abs_delta_km2": 0.139,
+      "median_ratio_max_over_min": 1.09,
+      "max_ratio_max_over_min": 8.1,
+      "mean_abs_delta_when_both_positive_km2": 0.393,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2019|cmsa-2021": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.594,
+      "median_abs_delta_km2": 0.191,
+      "median_ratio_max_over_min": 1.15,
+      "max_ratio_max_over_min": 7.0,
+      "mean_abs_delta_when_both_positive_km2": 0.68,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2019|cmssm-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.117,
+      "median_abs_delta_km2": 0.173,
+      "median_ratio_max_over_min": 1.16,
+      "max_ratio_max_over_min": 49.1,
+      "mean_abs_delta_when_both_positive_km2": 1.23,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2019|geodata-1990": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 4.113,
+      "median_abs_delta_km2": 1.422,
+      "median_ratio_max_over_min": 8.25,
+      "max_ratio_max_over_min": 2361.4,
+      "mean_abs_delta_when_both_positive_km2": 2.962,
+      "strata": []
+    },
+    "cmsa-2019|geodata-2000": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 3.081,
+      "median_abs_delta_km2": 1.125,
+      "median_ratio_max_over_min": 2.0,
+      "max_ratio_max_over_min": 230.2,
+      "mean_abs_delta_when_both_positive_km2": 3.889,
+      "strata": []
+    },
+    "cmsa-2019|geodata-2015": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.1,
+      "median_abs_delta_km2": 0.588,
+      "median_ratio_max_over_min": 1.32,
+      "max_ratio_max_over_min": 65.7,
+      "mean_abs_delta_when_both_positive_km2": 1.106,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2019|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.199,
+      "median_abs_delta_km2": 0.357,
+      "median_ratio_max_over_min": 1.3,
+      "max_ratio_max_over_min": 18.8,
+      "mean_abs_delta_when_both_positive_km2": 1.375,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2020|cmsa-2021": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 0.466,
+      "median_abs_delta_km2": 0.172,
+      "median_ratio_max_over_min": 1.12,
+      "max_ratio_max_over_min": 8.8,
+      "mean_abs_delta_when_both_positive_km2": 0.513,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "same_method_family"
+      ]
+    },
+    "cmsa-2020|cmssm-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.048,
+      "median_abs_delta_km2": 0.187,
+      "median_ratio_max_over_min": 1.18,
+      "max_ratio_max_over_min": 47.6,
+      "mean_abs_delta_when_both_positive_km2": 1.104,
+      "strata": [
+        "cross_resolution",
+        "same_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2020|geodata-1990": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 4.302,
+      "median_abs_delta_km2": 1.566,
+      "median_ratio_max_over_min": 8.49,
+      "max_ratio_max_over_min": 2532.0,
+      "mean_abs_delta_when_both_positive_km2": 3.07,
+      "strata": []
+    },
+    "cmsa-2020|geodata-2000": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 3.18,
+      "median_abs_delta_km2": 0.978,
+      "median_ratio_max_over_min": 2.23,
+      "max_ratio_max_over_min": 240.0,
+      "mean_abs_delta_when_both_positive_km2": 3.718,
+      "strata": []
+    },
+    "cmsa-2020|geodata-2015": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.191,
+      "median_abs_delta_km2": 0.635,
+      "median_ratio_max_over_min": 1.48,
+      "max_ratio_max_over_min": 66.8,
+      "mean_abs_delta_when_both_positive_km2": 1.197,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2020|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.322,
+      "median_abs_delta_km2": 0.428,
+      "median_ratio_max_over_min": 1.39,
+      "max_ratio_max_over_min": 20.4,
+      "mean_abs_delta_when_both_positive_km2": 1.485,
+      "strata": [
+        "cross_resolution",
+        "same_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2021|cmssm-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.16,
+      "median_abs_delta_km2": 0.268,
+      "median_ratio_max_over_min": 1.31,
+      "max_ratio_max_over_min": 38.5,
+      "mean_abs_delta_when_both_positive_km2": 1.268,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2021|geodata-1990": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 4.445,
+      "median_abs_delta_km2": 1.495,
+      "median_ratio_max_over_min": 8.84,
+      "max_ratio_max_over_min": 2715.2,
+      "mean_abs_delta_when_both_positive_km2": 3.245,
+      "strata": []
+    },
+    "cmsa-2021|geodata-2000": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 3.311,
+      "median_abs_delta_km2": 0.789,
+      "median_ratio_max_over_min": 2.26,
+      "max_ratio_max_over_min": 270.3,
+      "mean_abs_delta_when_both_positive_km2": 4.015,
+      "strata": []
+    },
+    "cmsa-2021|geodata-2015": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.441,
+      "median_abs_delta_km2": 0.613,
+      "median_ratio_max_over_min": 1.71,
+      "max_ratio_max_over_min": 67.3,
+      "mean_abs_delta_when_both_positive_km2": 1.551,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmsa-2021|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.432,
+      "median_abs_delta_km2": 0.437,
+      "median_ratio_max_over_min": 1.41,
+      "max_ratio_max_over_min": 19.1,
+      "mean_abs_delta_when_both_positive_km2": 1.66,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmssm-2020|geodata-1990": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 4.417,
+      "median_abs_delta_km2": 1.16,
+      "median_ratio_max_over_min": 6.4,
+      "max_ratio_max_over_min": 2380.5,
+      "mean_abs_delta_when_both_positive_km2": 2.621,
+      "strata": []
+    },
+    "cmssm-2020|geodata-2000": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 3.506,
+      "median_abs_delta_km2": 0.861,
+      "median_ratio_max_over_min": 2.09,
+      "max_ratio_max_over_min": 269.9,
+      "mean_abs_delta_when_both_positive_km2": 4.394,
+      "strata": []
+    },
+    "cmssm-2020|geodata-2015": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.602,
+      "median_abs_delta_km2": 0.602,
+      "median_ratio_max_over_min": 1.56,
+      "max_ratio_max_over_min": 143.0,
+      "mean_abs_delta_when_both_positive_km2": 1.718,
+      "strata": [
+        "cross_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    },
+    "cmssm-2020|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.828,
+      "median_abs_delta_km2": 0.374,
+      "median_ratio_max_over_min": 1.48,
+      "max_ratio_max_over_min": 116.2,
+      "mean_abs_delta_when_both_positive_km2": 2.056,
+      "strata": [
+        "cross_resolution",
+        "same_year",
+        "cross_method_family"
+      ]
+    },
+    "geodata-1990|geodata-2000": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.386,
+      "median_abs_delta_km2": 0.006,
+      "median_ratio_max_over_min": 5.26,
+      "max_ratio_max_over_min": 601.8,
+      "mean_abs_delta_when_both_positive_km2": 2.448,
+      "strata": []
+    },
+    "geodata-1990|geodata-2015": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 4.075,
+      "median_abs_delta_km2": 1.048,
+      "median_ratio_max_over_min": 7.01,
+      "max_ratio_max_over_min": 1827.0,
+      "mean_abs_delta_when_both_positive_km2": 2.614,
+      "strata": []
+    },
+    "geodata-1990|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 3.544,
+      "median_abs_delta_km2": 1.462,
+      "median_ratio_max_over_min": 6.77,
+      "max_ratio_max_over_min": 2057.0,
+      "mean_abs_delta_when_both_positive_km2": 2.29,
+      "strata": []
+    },
+    "geodata-2000|geodata-2015": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 3.062,
+      "median_abs_delta_km2": 1.015,
+      "median_ratio_max_over_min": 2.85,
+      "max_ratio_max_over_min": 226.8,
+      "mean_abs_delta_when_both_positive_km2": 3.83,
+      "strata": []
+    },
+    "geodata-2000|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 2.655,
+      "median_abs_delta_km2": 0.828,
+      "median_ratio_max_over_min": 2.77,
+      "max_ratio_max_over_min": 265.7,
+      "mean_abs_delta_when_both_positive_km2": 3.053,
+      "strata": []
+    },
+    "geodata-2015|geodata-2020": {
+      "n_cells_both_available": 83,
+      "mean_abs_delta_km2": 1.295,
+      "median_abs_delta_km2": 0.508,
+      "median_ratio_max_over_min": 1.64,
+      "max_ratio_max_over_min": 79.4,
+      "mean_abs_delta_when_both_positive_km2": 1.42,
+      "strata": [
+        "same_resolution",
+        "cross_year",
+        "cross_method_family"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3327 @@
+{
+  "product": "GLOBAL_SPECIES_DATA_ACQUISITION",
+  "workstream": "Phase V / H5 - species-specific global Spartina evidence acquisition",
+  "generated_utc": "2026-12-06T12:48:16Z",
+  "script": "work/external/international_species/h5_acquire.py (raw log: work/external/international_species/h5_acquisition_raw.json)",
+  "rules": [
+    "species-level only; generic marsh (H2) stays background",
+    "no occurrence-point-to-pixel-label expansion",
+    "treatment footprints recorded as S4, never as coverage",
+    "DEA Australia stays environmental-background control"
+  ],
+  "taxonomy_resolution": {
+    "portal": "GBIF /v1/species/match + /v1/species/{key}",
+    "resolved": {
+      "Spartina alterniflora": {
+        "accepted": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "accepted_key": 9394776,
+        "matched_via": "ACCEPTED"
+      },
+      "Spartina anglica": {
+        "accepted": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "accepted_key": 9398259,
+        "matched_via": "ACCEPTED"
+      },
+      "Spartina maritima": {
+        "accepted": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "accepted_key": 9396295,
+        "matched_via": "ACCEPTED"
+      },
+      "Spartina x townsendii (sterile hybrid)": {
+        "accepted": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "accepted_key": 9393876,
+        "matched_via": "ACCEPTED_VIA_SYNONYM_MATCH"
+      },
+      "Spartina foliosa (US Pacific native, context)": {
+        "accepted": "Spartina foliosa Trin.",
+        "accepted_key": 9382743,
+        "matched_via": "ACCEPTED_VIA_SYNONYM_MATCH"
+      }
+    },
+    "note": "GBIF backbone follows Sporobolus spp. (Peterson & Saarela transfers); Spartina L. is treated as a synonym of Sporobolus P.Beauv. in the GBIF backbone - occurrence keys resolved via acceptedUsageKey so synonym names (Spartina alterniflora etc.) still return the accepted key's records."
+  },
+  "api_queries": {
+    "gbif": [
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "AU",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "BE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "CA",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "DE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "DK",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "ES",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "FR",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "GB",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "IE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "JP",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "KR",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "MX",
+        "status": "OK",
+        "count": 152
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "NL",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "NO",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "NZ",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "PT",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "SE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina foliosa Trin.",
+        "country": "US",
+        "status": "OK",
+        "count": 521
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "AU",
+        "status": "OK",
+        "count": 27
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "BE",
+        "status": "OK",
+        "count": 3503
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "CA",
+        "status": "OK",
+        "count": 5
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "DE",
+        "status": "OK",
+        "count": 34
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "DK",
+        "status": "OK",
+        "count": 53
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "ES",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "FR",
+        "status": "OK",
+        "count": 218
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "GB",
+        "status": "OK",
+        "count": 36
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "IE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "JP",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "KR",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "MX",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "NL",
+        "status": "OK",
+        "count": 173
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "NO",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "NZ",
+        "status": "OK",
+        "count": 52
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "PT",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "SE",
+        "status": "OK",
+        "count": 11
+      },
+      {
+        "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+        "country": "US",
+        "status": "OK",
+        "count": 5
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "AU",
+        "status": "OK",
+        "count": 16
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "BE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "CA",
+        "status": "OK",
+        "count": 765
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "DE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "DK",
+        "status": "OK",
+        "count": 25
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "ES",
+        "status": "OK",
+        "count": 88
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "FR",
+        "status": "OK",
+        "count": 182
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "GB",
+        "status": "OK",
+        "count": 66
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "IE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "JP",
+        "status": "OK",
+        "count": 10
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "KR",
+        "status": "OK",
+        "count": 10
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "MX",
+        "status": "OK",
+        "count": 4
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "NL",
+        "status": "OK",
+        "count": 3
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "NO",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "NZ",
+        "status": "OK",
+        "count": 108
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "PT",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "SE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+        "country": "US",
+        "status": "OK",
+        "count": 3227
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "AU",
+        "status": "OK",
+        "count": 179
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "BE",
+        "status": "OK",
+        "count": 1116
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "CA",
+        "status": "OK",
+        "count": 34
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "DE",
+        "status": "OK",
+        "count": 414
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "DK",
+        "status": "OK",
+        "count": 449
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "ES",
+        "status": "OK",
+        "count": 1
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "FR",
+        "status": "OK",
+        "count": 1012
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "GB",
+        "status": "OK",
+        "count": 14629
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "IE",
+        "status": "OK",
+        "count": 68
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "JP",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "KR",
+        "status": "OK",
+        "count": 15
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "MX",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "NL",
+        "status": "OK",
+        "count": 12687
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "NO",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "NZ",
+        "status": "OK",
+        "count": 203
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "PT",
+        "status": "OK",
+        "count": 1
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "SE",
+        "status": "OK",
+        "count": 19
+      },
+      {
+        "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+        "country": "US",
+        "status": "OK",
+        "count": 225
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "AU",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "BE",
+        "status": "OK",
+        "count": 49
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "CA",
+        "status": "OK",
+        "count": 3
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "DE",
+        "status": "OK",
+        "count": 1
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "DK",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "ES",
+        "status": "OK",
+        "count": 354
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "FR",
+        "status": "OK",
+        "count": 492
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "GB",
+        "status": "OK",
+        "count": 1123
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "IE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "JP",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "KR",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "MX",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "NL",
+        "status": "OK",
+        "count": 652
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "NO",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "NZ",
+        "status": "OK",
+        "count": 3
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "PT",
+        "status": "OK",
+        "count": 255
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "SE",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+        "country": "US",
+        "status": "OK",
+        "count": 10
+      }
+    ],
+    "obis": [
+      {
+        "scientificname": "Spartina alterniflora Loisel.",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Spartina anglica C.E.Hubb.",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Spartina foliosa",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Spartina foliosa Trin.",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Spartina maritima (Curtis) Fernald",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Spartina townsendii H.Groves & J.Groves",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Spartina x townsendii",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Spartina x townsendii agg.",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Sporobolus alterniflorus",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Sporobolus anglicus",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "scientificname": "Sporobolus maritimus",
+        "status": "OK",
+        "count": 0
+      }
+    ],
+    "zenodo": [
+      {
+        "q": "7 search terms (Spartina alterniflora distribution / remote sensing / anglica / invasive mapping / Willapa / SF Bay / salt marsh species)",
+        "status": "UNREACHABLE",
+        "detail": "Zenodo API degraded during acquisition window: HTTP 504 Gateway Timeout (66-90 s) on most attempts and intermittent 403; 3 full attempt rounds across ~40 min. Zenodo WAS reachable on 2026-12-05 for H2 (record 8420753 downloaded). Zero hits retrieved this window."
+      }
+    ],
+    "dryad": [
+      {
+        "q": "Spartina alterniflora",
+        "status": "OK",
+        "total": 62
+      },
+      {
+        "q": "Spartina anglica",
+        "status": "OK",
+        "total": 6
+      },
+      {
+        "q": "invasive Spartina",
+        "status": "OK",
+        "total": 34
+      }
+    ],
+    "edi": [
+      {
+        "q": "Spartina alterniflora",
+        "status": "FAILED_AUTH",
+        "detail": "HTTP 406; body: "
+      }
+    ],
+    "sciencebase": [
+      {
+        "q": "Spartina",
+        "status": "UNREACHABLE",
+        "detail": "HTTP 403 Cloudflare challenge (as in H2)"
+      }
+    ],
+    "governance": [
+      {
+        "portal": "data.ca.gov CKAN package_search q=spartina",
+        "status": "OK",
+        "count": 0
+      },
+      {
+        "portal": "data.wa.gov Socrata catalog",
+        "status": "UNREACHABLE",
+        "detail": "HTTP 403"
+      },
+      {
+        "portal": "data-wadnr.opendata.arcgis.com (WA DNR)",
+        "status": "OK",
+        "spartina_keyword_hits": 0
+      },
+      {
+        "portal": "data-wdfw.opendata.arcgis.com (WA Dept of Fish and Wildlife)",
+        "status": "OK",
+        "spartina_keyword_hits": 0
+      },
+      {
+        "portal": "www.spartina.org (SF Bay Invasive Spartina Project)",
+        "status": "OK-THEN-UNREACHABLE",
+        "detail": "Cloudflare 403/5xx at first probes; HTTP 200 homepage + portal reachable later in window"
+      },
+      {
+        "portal": "portal.spartina.org (SF Bay ISP) sharing/rest/search q=spartina",
+        "status": "OK",
+        "total_hits": 9
+      },
+      {
+        "portal": "portal.spartina.org Hosted FeatureServers",
+        "services": "PublicWebMap2025Layers(0,10,20); PublicWebMap2024Layers(10,20); Castro_Cove_Spartina_2024(0)",
+        "status": "OK"
+      },
+      {
+        "portal": "NBN Atlas",
+        "status": "UNREACHABLE",
+        "detail": "HTTP 403 - api.nbnatlas.org blocks this client IP/UA"
+      },
+      {
+        "portal": "ALA occurrences/occurrences/search",
+        "q": "Spartina anglica",
+        "status": "OK",
+        "totalRecords": 331
+      },
+      {
+        "portal": "ALA occurrences/occurrences/search",
+        "q": "Spartina anglica dump download",
+        "status": "UNREACHABLE",
+        "detail": "HTTP 503 persisted across 12+ retries in 3 attempts (incl. lsid route); count known, dump not acquired"
+      },
+      {
+        "portal": "ALA occurrences/occurrences/search",
+        "q": "Spartina alterniflora",
+        "status": "OK",
+        "totalRecords": 26
+      },
+      {
+        "portal": "ALA occurrences/occurrences/search",
+        "q": "Spartina maritima",
+        "status": "OK",
+        "totalRecords": 2
+      },
+      {
+        "portal": "ALA occurrences/occurrences/search",
+        "q": "Spartina townsendii",
+        "status": "OK",
+        "totalRecords": 94
+      }
+    ]
+  },
+  "inaturalist_resolution": {
+    "taxa": {
+      "Sporobolus foliosus": {
+        "taxon_id": 772992,
+        "name": "Sporobolus foliosus"
+      },
+      "Sporobolus \u00d7 townsendii": {
+        "taxon_id": 773009,
+        "name": "Sporobolus \u00d7 townsendii"
+      },
+      "Sporobolus alterniflorus": {
+        "taxon_id": 772903,
+        "name": "Sporobolus alterniflorus"
+      },
+      "Sporobolus anglicus": {
+        "taxon_id": 772983,
+        "name": "Sporobolus anglicus"
+      },
+      "Sporobolus maritimus": {
+        "taxon_id": 772998,
+        "name": "Sporobolus maritimus"
+      }
+    },
+    "places": {
+      "Australia": {
+        "place_id": 6744,
+        "display_name": "Australia"
+      },
+      "Belgium": {
+        "place_id": 7008,
+        "display_name": "Belgium"
+      },
+      "Canada": {
+        "place_id": 6712,
+        "display_name": "Canada"
+      },
+      "Denmark": {
+        "place_id": 8051,
+        "display_name": "Denmark"
+      },
+      "France": {
+        "place_id": 6753,
+        "display_name": "France"
+      },
+      "Germany": {
+        "place_id": 7207,
+        "display_name": "Germany"
+      },
+      "Ireland": {
+        "place_id": 6718,
+        "display_name": "Ireland"
+      },
+      "Japan": {
+        "place_id": 6737,
+        "display_name": "Japan"
+      },
+      "Mexico": {
+        "place_id": 6793,
+        "display_name": "Mexico"
+      },
+      "Netherlands": {
+        "place_id": 7506,
+        "display_name": "Netherlands"
+      },
+      "New Zealand": {
+        "place_id": 6803,
+        "display_name": "New Zealand"
+      },
+      "Norway": {
+        "place_id": 7016,
+        "display_name": "Norway"
+      },
+      "Portugal": {
+        "place_id": 7122,
+        "display_name": "Portugal"
+      },
+      "South Korea": {
+        "place_id": 6891,
+        "display_name": "South Korea"
+      },
+      "Spain": {
+        "place_id": 6774,
+        "display_name": "Spain"
+      },
+      "Sweden": {
+        "place_id": 7599,
+        "display_name": "Sweden"
+      },
+      "United Kingdom": {
+        "place_id": 6857,
+        "display_name": "United Kingdom"
+      },
+      "United States": {
+        "place_id": 1,
+        "display_name": "United States"
+      }
+    },
+    "queries": [
+      {
+        "taxon": "Sporobolus foliosus",
+        "place": "Mexico",
+        "status": "OK",
+        "total_results": 109,
+        "downloaded": 109
+      },
+      {
+        "taxon": "Sporobolus foliosus",
+        "place": "United States",
+        "status": "OK",
+        "total_results": 940,
+        "downloaded": 940
+      },
+      {
+        "taxon": "Sporobolus \u00d7 townsendii",
+        "place": "Australia",
+        "status": "OK",
+        "total_results": 1,
+        "downloaded": 1
+      },
+      {
+        "taxon": "Sporobolus \u00d7 townsendii",
+        "place": "Belgium",
+        "status": "OK",
+        "total_results": 1,
+        "downloaded": 1
+      },
+      {
+        "taxon": "Sporobolus \u00d7 townsendii",
+        "place": "Denmark",
+        "status": "OK",
+        "total_results": 8,
+        "downloaded": 8
+      },
+      {
+        "taxon": "Sporobolus \u00d7 townsendii",
+        "place": "France",
+        "status": "OK",
+        "total_results": 4,
+        "downloaded": 4
+      },
+      {
+        "taxon": "Sporobolus \u00d7 townsendii",
+        "place": "Germany",
+        "status": "OK",
+        "total_results": 3,
+        "downloaded": 3
+      },
+      {
+        "taxon": "Sporobolus \u00d7 townsendii",
+        "place": "Netherlands",
+        "status": "OK",
+        "total_results": 5,
+        "downloaded": 5
+      },
+      {
+        "taxon": "Sporobolus \u00d7 townsendii",
+        "place": "New Zealand",
+        "status": "OK",
+        "total_results": 6,
+        "downloaded": 6
+      },
+      {
+        "taxon": "Sporobolus \u00d7 townsendii",
+        "place": "United Kingdom",
+        "status": "OK",
+        "total_results": 3,
+        "downloaded": 3
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "Canada",
+        "status": "OK",
+        "total_results": 921,
+        "downloaded": 921
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "Denmark",
+        "status": "OK",
+        "total_results": 2,
+        "downloaded": 2
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "France",
+        "status": "OK",
+        "total_results": 3,
+        "downloaded": 3
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "Germany",
+        "status": "OK",
+        "total_results": 2,
+        "downloaded": 2
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "Mexico",
+        "status": "OK",
+        "total_results": 7,
+        "downloaded": 7
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "Netherlands",
+        "status": "OK",
+        "total_results": 1,
+        "downloaded": 1
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "New Zealand",
+        "status": "OK",
+        "total_results": 15,
+        "downloaded": 15
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "Portugal",
+        "status": "OK",
+        "total_results": 1,
+        "downloaded": 1
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "South Korea",
+        "status": "OK",
+        "total_results": 1,
+        "downloaded": 1
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "Spain",
+        "status": "OK",
+        "total_results": 1,
+        "downloaded": 1
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "United Kingdom",
+        "status": "OK",
+        "total_results": 3,
+        "downloaded": 3
+      },
+      {
+        "taxon": "Sporobolus alterniflorus",
+        "place": "United States",
+        "status": "OK",
+        "total_results": 8208,
+        "downloaded": 1000
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Australia",
+        "status": "OK",
+        "total_results": 13,
+        "downloaded": 13
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Belgium",
+        "status": "OK",
+        "total_results": 24,
+        "downloaded": 24
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Canada",
+        "status": "OK",
+        "total_results": 19,
+        "downloaded": 19
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Denmark",
+        "status": "OK",
+        "total_results": 73,
+        "downloaded": 73
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "France",
+        "status": "OK",
+        "total_results": 181,
+        "downloaded": 181
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Germany",
+        "status": "OK",
+        "total_results": 245,
+        "downloaded": 245
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Ireland",
+        "status": "OK",
+        "total_results": 20,
+        "downloaded": 20
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Netherlands",
+        "status": "OK",
+        "total_results": 110,
+        "downloaded": 110
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "New Zealand",
+        "status": "OK",
+        "total_results": 32,
+        "downloaded": 32
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Portugal",
+        "status": "OK",
+        "total_results": 1,
+        "downloaded": 1
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "South Korea",
+        "status": "OK",
+        "total_results": 13,
+        "downloaded": 13
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "Spain",
+        "status": "OK",
+        "total_results": 2,
+        "downloaded": 2
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "United Kingdom",
+        "status": "OK",
+        "total_results": 668,
+        "downloaded": 668
+      },
+      {
+        "taxon": "Sporobolus anglicus",
+        "place": "United States",
+        "status": "OK",
+        "total_results": 37,
+        "downloaded": 37
+      },
+      {
+        "taxon": "Sporobolus maritimus",
+        "place": "France",
+        "status": "OK",
+        "total_results": 21,
+        "downloaded": 21
+      },
+      {
+        "taxon": "Sporobolus maritimus",
+        "place": "Netherlands",
+        "status": "OK",
+        "total_results": 2,
+        "downloaded": 2
+      },
+      {
+        "taxon": "Sporobolus maritimus",
+        "place": "Portugal",
+        "status": "OK",
+        "total_results": 130,
+        "downloaded": 130
+      },
+      {
+        "taxon": "Sporobolus maritimus",
+        "place": "Spain",
+        "status": "OK",
+        "total_results": 16,
+        "downloaded": 16
+      },
+      {
+        "taxon": "Sporobolus maritimus",
+        "place": "United Kingdom",
+        "status": "OK",
+        "total_results": 6,
+        "downloaded": 6
+      },
+      {
+        "taxon": "Sporobolus maritimus",
+        "place": "United States",
+        "status": "OK",
+        "total_results": 9,
+        "downloaded": 9
+      }
+    ]
+  },
+  "zenodo_hits_considered": 0,
+  "dryad_hits": [
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.c866t1gcg",
+      "title": "Phenotypic traits of 17 populations of Spartina alterniflora in China",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.c866t1gcg"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.9412sq70",
+      "title": "Data from: Genotypic diversity enhances invasive ability of Spartina alterniflora",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.9412sq70"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.905qfttg4",
+      "title": "Monitoring of the invasion of Spartina alterniflora from 1985 to 2015 in Zhejiang Province, China",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.905qfttg4"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.5qfttdzc1",
+      "title": "Data for: Drainage impacts on the productivity of wetland species Spartina alterniflora and Salicornia pacifica",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.5qfttdzc1"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.3bq1qm4",
+      "title": "Data from: Competitive reversal between plant species is driven by species-specific tolerance to flooding stress and nutrient acquisition during early marsh succession",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.3bq1qm4"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.kp0rc5s",
+      "title": "Data from: Transcriptome response of the foundation plant Spartina alterniflora to the Deepwater Horizon oil spill",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.kp0rc5s"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.pf0s5",
+      "title": "Data from: Genetic and epigenetic variation in Spartina alterniflora following the Deepwater Horizon oil spill",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.pf0s5"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.djh9w0vwj",
+      "title": "Contrasting latitudinal clines of nematode diversity in Spartina alterniflora saltmarshes between native and introduced ranges",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.djh9w0vwj"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.h32p6",
+      "title": "Data from: Spartina alterniflora genotypic identity affects plant and consumer responses in an experimental marsh community",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.h32p6"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.kprr4xhb0",
+      "title": "Nutrient enrichment undermines invasion resistance to Spartina alterniflora in a saltmarsh: Insights from modern coexistence theory",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.kprr4xhb0"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.f598t2b",
+      "title": "Data from: Mismatches between the resources for adult herbivores and their offspring suggest invasive Spartina alterniflora is an ecological trap",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.f598t2b"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.m905qfv35",
+      "title": "Long-term Spartina alterniflora invasion simplified soil seed bank and regenerated community in a coastal marsh wetland",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.m905qfv35"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.msbcc2g78",
+      "title": "Data from: Environmental stress and resource availability affect the maintenance of genetic variation in a dominant marsh plant (Spartina alterniflora)",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.msbcc2g78"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.qrfj6q5z9",
+      "title": "Changes in surface-elevation and sedimentary processes following <em>Spartina alterniflora</em> invasion, removal, and native species restoration",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.qrfj6q5z9"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.9ghx3ffdx",
+      "title": "Consistent pattern of higher lability of leaves from high latitudes for both native Phragmites australis and exotic Spartina alterniflora",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.9ghx3ffdx"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.t76hdr85g",
+      "title": "Ecological consequences of plant genotypic diversity within a foundation plant, Spartina alterniflora, are pervasive but not universal across multiple stress gradients",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.t76hdr85g"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.47d7wm3v3",
+      "title": "Data from: Mining recalcitrant soil phosphorus (P) contributes to <em>Spartina alterniflora</em> invasion along the Chinese coast",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.47d7wm3v3"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.6f60v3q",
+      "title": "Data from: Spartina alterniflora invasion drastically increases methane production potential by shifting methanogenesis from hydrogenotrophic to methylotrophic pathway in a coastal marsh",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.6f60v3q"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.898t03g",
+      "title": "Data from: Soil erodibility differs according to heritable trait variation and nutrient-induced plasticity in the salt marsh engineer Spartina alterniflora",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.898t03g"
+    },
+    {
+      "q": "Spartina alterniflora",
+      "identifier": "doi:10.5061/dryad.j5148",
+      "title": "Data from: Increased nitrogen input enhances Kandelia obovata seedling growth in the presence of invasive Spartina alterniflora in subtropical regions of China",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.j5148"
+    },
+    {
+      "q": "Spartina anglica",
+      "identifier": "doi:10.5061/dryad.23j62",
+      "title": "Data from: Interactive effects between physical forces and ecosystem engineers on seed burial: a case study using Spartina anglica",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.23j62"
+    },
+    {
+      "q": "Spartina anglica",
+      "identifier": "doi:10.5061/dryad.7174h",
+      "title": "Data from: Vegetation recovery in tidal marshes reveals critical slowing down under increased inundation",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.7174h"
+    },
+    {
+      "q": "Spartina anglica",
+      "identifier": "doi:10.5061/dryad.6c03bm4",
+      "title": "Data from: Manipulating saltmarsh microtopography modulates the effects of elevation on sediment redox potential and halophyte distribution",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.6c03bm4"
+    },
+    {
+      "q": "Spartina anglica",
+      "identifier": "doi:10.5061/dryad.380g2",
+      "title": "Data from: Is saltmarsh restoration success constrained by matching natural environments or altered succession? a test using niche models",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.380g2"
+    },
+    {
+      "q": "Spartina anglica",
+      "identifier": "doi:10.5061/dryad.8cz8w9h6c",
+      "title": "Data from: Ecotonal gradients shape biodiversity of multiple estuarine taxa",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.8cz8w9h6c"
+    },
+    {
+      "q": "Spartina anglica",
+      "identifier": "doi:10.5061/dryad.qv3811j",
+      "title": "Data from: More is less: net gain in species richness, but biotic homogenization over 140 years",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.qv3811j"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.rbnzs7hdd",
+      "title": "Unraveling the effects of cold strati\ufb01cation and temperature on the seed germination of invasive Spartina alterni\ufb02ora across latitude",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.rbnzs7hdd"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.3xsj3txhz",
+      "title": "Data from: Geographic variation of litter chemistry and palatability in an invasive plant versus its native competitor",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.3xsj3txhz"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.8mm4h",
+      "title": "Data from: Restoration of native mangrove wetlands can reverse diet shifts of benthic macrofauna caused by invasive cordgrass",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.8mm4h"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.2rbnzs7q7",
+      "title": "Does the effect of flowering time on biomass allocation across latitude differ between invasive and native salt marsh grass Spartina alterniflora?",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.2rbnzs7q7"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.t384224",
+      "title": "Data from: Genetic admixture accelerates invasion via provisioning rapid adaptive evolution",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.t384224"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.5v5fk4s",
+      "title": "Data from: Human eutrophication drives biogeographic saltmarsh productivity patterns in China",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.5v5fk4s"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.9zw3r22mt",
+      "title": "Data from: Revealing biogeographic patterns in genetic diversity of native and invasive plants and their association with soil community diversity in the Chinese coast",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.9zw3r22mt"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.xpnvx0kfq",
+      "title": "Biomass allocation in response to salinity and competition in native and invasive species",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.xpnvx0kfq"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.vmcvdncs7",
+      "title": "Effects of salt marsh vegetation zonation on carbon and nitrogen cycling in Connecticut",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.vmcvdncs7"
+    },
+    {
+      "q": "invasive Spartina",
+      "identifier": "doi:10.5061/dryad.q573n5tnp",
+      "title": "Tidal channel meanders serve as stepping-stones to facilitate cordgrass landward spread by creating invasion windows",
+      "year": null,
+      "status": null,
+      "authors": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.q573n5tnp"
+    }
+  ],
+  "edi_hits_count": 0,
+  "sciencebase_queries": [
+    {
+      "q": "Spartina",
+      "status": "UNREACHABLE",
+      "detail": "HTTP 403 Cloudflare challenge (as in H2)"
+    }
+  ],
+  "files": [
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__AU.json.gz",
+      "size_bytes": 432,
+      "sha256": "c847bd7996b747d57d7e641665578e5e7f151a6127b297e8d4c70166a7597969",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "AU",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__BE.json.gz",
+      "size_bytes": 434,
+      "sha256": "0f1a65122daa5b780f87594e1f206de9b73d3a252a5b3def16fba905c30735fc",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "BE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__CA.json.gz",
+      "size_bytes": 446,
+      "sha256": "b01b3ca20d948185ec37f97df06a9d55399d1a1b4ce3cd0d13aec3e1f1eeaeeb",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "CA",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__DE.json.gz",
+      "size_bytes": 433,
+      "sha256": "53a1465838846ca1eb5fc761b9041eee25e72ebdf77953e1c75bc494452019e8",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "DE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__DK.json.gz",
+      "size_bytes": 435,
+      "sha256": "8936f71b549c8fabb401e4965790053f2a3c13026ae484c0d7416f47488e7bc0",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "DK",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__ES.json.gz",
+      "size_bytes": 449,
+      "sha256": "b93dfde056cb839cf1bf18f02f2fdc5e59221dcb26108ee5a725138fba107da6",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "ES",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__FR.json.gz",
+      "size_bytes": 435,
+      "sha256": "ca31366123639ac91d1904e76b16384a9b21ea5b867f914afe11086eead0a442",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "FR",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__GB.json.gz",
+      "size_bytes": 436,
+      "sha256": "8e1cb22c2188947424580586a25436b29183d0358e914f3816dc3030e6762886",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "GB",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__IE.json.gz",
+      "size_bytes": 433,
+      "sha256": "63acfa0c6e1750a4352034c9d58e1a94493b2bfe7dfc5835100f6aa488c43cf0",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "IE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__JP.json.gz",
+      "size_bytes": 431,
+      "sha256": "46981e1c8cc7c82d2ed768c5b04284277b7df8a7ebd1bd0143d3de92f1503734",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "JP",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__KR.json.gz",
+      "size_bytes": 430,
+      "sha256": "c481b44dd7fd6e3a91cddc199aa894366ac0ce38294f967f6be0d6cabe192bb6",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "KR",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__MX.json.gz",
+      "size_bytes": 80009,
+      "sha256": "f716f793d57aa00ebbb7920015203f11f2223a6e58a07b36dba33792abbcfadb",
+      "records": 152,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "MX",
+      "server_total": 152
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__NL.json.gz",
+      "size_bytes": 435,
+      "sha256": "a825176a7f4824468b739fe6b93e2df98b25be2d18e83547008501eed350989d",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "NL",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__NO.json.gz",
+      "size_bytes": 435,
+      "sha256": "3ca62247bbe92d963c539951711a9c7460911ccdb3c2525b4593a8f372614ac2",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "NO",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__NZ.json.gz",
+      "size_bytes": 435,
+      "sha256": "305a53087c14b5defae7d1e5a1529c50803f8ecfc64a960f44c294b8bc848f9e",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "NZ",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__PT.json.gz",
+      "size_bytes": 449,
+      "sha256": "87c0f4d00d55985e53d83ba0b890c07b22a59ff0f4d18e07d2ba1dc5194cf1d3",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "PT",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__SE.json.gz",
+      "size_bytes": 433,
+      "sha256": "85990e45a572436d43e0ae3f4cb6972a19ffe30bc01ddb5f8b9e4882ae793017",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "SE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_foliosa_Trin__US.json.gz",
+      "size_bytes": 220656,
+      "sha256": "c6c1b4a6ab3dc3e3f745420b16d3abee3ae3110b6babb8f23125164b4fe2bb09",
+      "records": 521,
+      "status": "OK",
+      "taxon": "Spartina foliosa Trin.",
+      "country": "US",
+      "server_total": 521
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_AU.json.gz",
+      "size_bytes": 13184,
+      "sha256": "d0158a9155574efd232f5ecaf00eec78fb80543b71fc421c4c756e7c20488d91",
+      "records": 27,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "AU",
+      "server_total": 27
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_BE.json.gz",
+      "size_bytes": 252471,
+      "sha256": "9b5d5124fe785a71588b846c48e32055f7cedff5ca636039f00dc889a9cd248c",
+      "records": 3000,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "BE",
+      "server_total": 3503
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_CA.json.gz",
+      "size_bytes": 7732,
+      "sha256": "884244678b5966af37ba7342639b81abbeb071d6289a55dc6f5b688f7f46f0c1",
+      "records": 5,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "CA",
+      "server_total": 5
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_DE.json.gz",
+      "size_bytes": 9357,
+      "sha256": "db10f660b8d4b1904ffe884c9bdad75a11d3c0a53dbdc59704084cf5b5b76868",
+      "records": 34,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "DE",
+      "server_total": 34
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_DK.json.gz",
+      "size_bytes": 14017,
+      "sha256": "4ce01b6c027202b3b39d139692f6404cd18d5848c9c9ca1966a369755071b9a0",
+      "records": 53,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "DK",
+      "server_total": 53
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_ES.json.gz",
+      "size_bytes": 481,
+      "sha256": "7ca6a675d6437d3482b9b3beb1f60213e39c8f3cfb7b783efa50722e06968070",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "ES",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_FR.json.gz",
+      "size_bytes": 55739,
+      "sha256": "ef262aeaebe92471e2cfe9fa26ba03c2c2a65ffa8cb94c3109bfaaf4bac0444a",
+      "records": 218,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "FR",
+      "server_total": 218
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_GB.json.gz",
+      "size_bytes": 18968,
+      "sha256": "e87fddcfe9d9a72984d7cd827262e2bed40a7b5672e49238f43e29da40ffbf4a",
+      "records": 36,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "GB",
+      "server_total": 36
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_IE.json.gz",
+      "size_bytes": 466,
+      "sha256": "5ea8888177fc0d472ae7a3065982f9edcf642aa600f1634bcb8763b11c45a1d7",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "IE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_JP.json.gz",
+      "size_bytes": 462,
+      "sha256": "7a1ded87bc6899bd7348d19eebe90036149656b909bb0c1f3a390e2de211f0eb",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "JP",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_KR.json.gz",
+      "size_bytes": 462,
+      "sha256": "9963ba4a42797b10eb22b16be3324d04d8edf3480454d1b65153662ef88615c1",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "KR",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_MX.json.gz",
+      "size_bytes": 474,
+      "sha256": "e6f943fc07f73625fc72471b592c0ef9eb225aa40a6dc5c03e74f98578553712",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "MX",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_NL.json.gz",
+      "size_bytes": 29325,
+      "sha256": "109b0c457f4e249297d3987e541d80711b5b5184d2278623bad3b531bc7758fc",
+      "records": 173,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "NL",
+      "server_total": 173
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_NO.json.gz",
+      "size_bytes": 467,
+      "sha256": "f76cc29c3819b73c265f32d776ef9790e93d2d0f800aa7c5e00d198231658792",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "NO",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_NZ.json.gz",
+      "size_bytes": 28843,
+      "sha256": "917d0446b7d1d0f00dc68cf8aa3de5dadd0cce20b84f15688132c31e45452682",
+      "records": 52,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "NZ",
+      "server_total": 52
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_PT.json.gz",
+      "size_bytes": 481,
+      "sha256": "2acce2939420c867a01ff5ca07178cc6a784a3bd67286054d6c13bd1f38bd5e7",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "PT",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_SE.json.gz",
+      "size_bytes": 5706,
+      "sha256": "6170c03a2a762e6624b7bef6b2638ffd7e2f114371f76c383b7c7db4812679fb",
+      "records": 11,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "SE",
+      "server_total": 11
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Spartina_townsendii_H_Groves_J_Groves_US.json.gz",
+      "size_bytes": 4811,
+      "sha256": "31fb7d72344fcfe0c6c8ae96aa8837c5dd6c116aac18441793da7152f2e59313",
+      "records": 5,
+      "status": "OK",
+      "taxon": "Spartina \u00d7 townsendii H.Groves & J.Groves",
+      "country": "US",
+      "server_total": 5
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_AU.json.gz",
+      "size_bytes": 3660,
+      "sha256": "45a1dfc453dd06c869114e7ab9205969073141eda52e6625762c65a083149a0e",
+      "records": 16,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "AU",
+      "server_total": 16
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_BE.json.gz",
+      "size_bytes": 478,
+      "sha256": "fe8e3956a8d576f84aea44941e0f00ab4d6da4db3460ae1fc6be0c41b14d37a0",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "BE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_CA.json.gz",
+      "size_bytes": 265484,
+      "sha256": "69c4a22555bdf9a549c2d7089fed086fee38be9a644473a19c086f2c29b178f1",
+      "records": 765,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "CA",
+      "server_total": 765
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_DE.json.gz",
+      "size_bytes": 478,
+      "sha256": "a3b8cb11b3b906c4da35ec79f91855841b6fd188b0f31ee6924df25fe42d4c23",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "DE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_DK.json.gz",
+      "size_bytes": 7276,
+      "sha256": "27a341f37b872196cc7fcc10b319ef8f2709725dcc95a41065dbfb327684c844",
+      "records": 25,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "DK",
+      "server_total": 25
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_ES.json.gz",
+      "size_bytes": 16820,
+      "sha256": "ca7c1269015090ccc06d79235ec7eea02e9e0110d09590414da120434530c2cc",
+      "records": 88,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "ES",
+      "server_total": 88
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_FR.json.gz",
+      "size_bytes": 40408,
+      "sha256": "e0c15645f2414b769127e9dc5d87e79e9e5c17acbfe554f5ed54b335f77403b3",
+      "records": 182,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "FR",
+      "server_total": 182
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_GB.json.gz",
+      "size_bytes": 17100,
+      "sha256": "fff3e23d67c381ce83bb5c022019dd2a87c04ed01e8cd9a5096ff12395f1fddb",
+      "records": 66,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "GB",
+      "server_total": 66
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_IE.json.gz",
+      "size_bytes": 478,
+      "sha256": "99750b698fff9fccb272378cc9ed850e28b7fa2dff7c7df55fcb741ac2f81476",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "IE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_JP.json.gz",
+      "size_bytes": 3684,
+      "sha256": "5fa7a4e491ab4111d7024b6aa36b0388b0691c805647fa836e760869ee7edd47",
+      "records": 10,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "JP",
+      "server_total": 10
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_KR.json.gz",
+      "size_bytes": 3756,
+      "sha256": "8851f3e9b2fe24bd0829fa3bdeb3c8610d9fa033b6eab7c8c7a45d2bb1ad14b7",
+      "records": 10,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "KR",
+      "server_total": 10
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_MX.json.gz",
+      "size_bytes": 5337,
+      "sha256": "ed633c245f4089236cf37fe28daa17cc0274c54c0fafa4303eeb68feb4e83361",
+      "records": 4,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "MX",
+      "server_total": 4
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_NL.json.gz",
+      "size_bytes": 2830,
+      "sha256": "e222cfd83537e15679e85ba1ae258c9679002b772307c1ba95aeb8c403a615ab",
+      "records": 3,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "NL",
+      "server_total": 3
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_NO.json.gz",
+      "size_bytes": 479,
+      "sha256": "aab7df2f80c2b501a4dc6ee2c9f720797c819a4245fd2fdc48c6863a87d2f46f",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "NO",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_NZ.json.gz",
+      "size_bytes": 37770,
+      "sha256": "1c0374e1220ed8f59220ac654c293cc9b0513daaf5f172c76a8191532070b254",
+      "records": 108,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "NZ",
+      "server_total": 108
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_PT.json.gz",
+      "size_bytes": 493,
+      "sha256": "2a4486af3bec050fb4545b6e39769044e1ae91bd51a1f883076cb4ba8f19a045",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "PT",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_SE.json.gz",
+      "size_bytes": 477,
+      "sha256": "b69bcf2e87bf7dd6ab2d0384c8c7884c4e6130a849a81398fdf6f77b9e3a9f82",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "SE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_alterniflorus_Loisel_P_M_Pete_US.json.gz",
+      "size_bytes": 1401846,
+      "sha256": "e97ee393b2d5e8f34102b45c8a010ffbda1e53490692e2854d21c91caa48c5db",
+      "records": 3227,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus (Loisel.) P.M.Peterson & Saarela",
+      "country": "US",
+      "server_total": 3227
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_AU.json.gz",
+      "size_bytes": 65220,
+      "sha256": "270ba75ca383dc36b86ea313237835bf15d801e077fe3097d56c4e6d1e741538",
+      "records": 179,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "AU",
+      "server_total": 179
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_BE.json.gz",
+      "size_bytes": 132683,
+      "sha256": "b4ce02728c45d00ccac673757a6f9fa1485977f5f68782b4d791fbef90f72753",
+      "records": 1116,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "BE",
+      "server_total": 1116
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_CA.json.gz",
+      "size_bytes": 15047,
+      "sha256": "ce594de3e1aa30cbb163925fcf73cc363f1e07600dd204eeafbd8111bf24bd6e",
+      "records": 34,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "CA",
+      "server_total": 34
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_DE.json.gz",
+      "size_bytes": 96502,
+      "sha256": "4394dd815e46be05e6a7e469cf20f11f276eeb1f5c545dfef4f9bc20d61a40d3",
+      "records": 414,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "DE",
+      "server_total": 414
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_DK.json.gz",
+      "size_bytes": 91784,
+      "sha256": "66bb542adf1df559d01d50558fd4ba012e43fae14e4d1db2794d561553881bbc",
+      "records": 449,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "DK",
+      "server_total": 449
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_ES.json.gz",
+      "size_bytes": 2371,
+      "sha256": "af9334da6c789de4742f6d08da7c64a4a321ede40066af332b9659d81909cd1d",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "ES",
+      "server_total": 1
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_FR.json.gz",
+      "size_bytes": 254969,
+      "sha256": "775dca915824fb6041313215e288fc0f551ba425af65358830e29887655a6a3d",
+      "records": 1012,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "FR",
+      "server_total": 1012
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_GB.json.gz",
+      "size_bytes": 1115041,
+      "sha256": "341b87beaa88c0392ddb9c4cf652cf50bf7fee2a190064849542b140932ab413",
+      "records": 6000,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "GB",
+      "server_total": 14629
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_IE.json.gz",
+      "size_bytes": 19562,
+      "sha256": "6654eab1bd0337416b5fbae7030b2cf6fc18cd14aad3e3b7b9b8d07fb16c70f1",
+      "records": 68,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "IE",
+      "server_total": 68
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_JP.json.gz",
+      "size_bytes": 475,
+      "sha256": "e3a0cf17a665230ed46cbebd8d1cc4615a78bcbc9ff4e72aeb344d3d7e588190",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "JP",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_KR.json.gz",
+      "size_bytes": 4531,
+      "sha256": "3c8855b13f0a5b6b758012f983d3e49390fa662f9c554140cce2a7e9ca52c14d",
+      "records": 15,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "KR",
+      "server_total": 15
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_MX.json.gz",
+      "size_bytes": 486,
+      "sha256": "62950e511b3f38a66de0e468c3b107b6da788cdef3246cf0a5429d48733cb894",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "MX",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_NL.json.gz",
+      "size_bytes": 558913,
+      "sha256": "fba4387cd9beb133cff0dc81271756ac1a1d9ad5189518730afb9a034e2951b4",
+      "records": 3000,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "NL",
+      "server_total": 12687
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_NO.json.gz",
+      "size_bytes": 479,
+      "sha256": "db868b1355c575b234af2736251944c9ab3ae503c49a808a60c29469c413524a",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "NO",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_NZ.json.gz",
+      "size_bytes": 73406,
+      "sha256": "2078af1f49d90a7551af3b6222b089b4a54cdfc365d96a71d2b72ae8a9886288",
+      "records": 203,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "NZ",
+      "server_total": 203
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_PT.json.gz",
+      "size_bytes": 2077,
+      "sha256": "b0e84c7af130aff14e17af54525a4d1b8b204e36a11f36a72b3b73f5ecd9e775",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "PT",
+      "server_total": 1
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_SE.json.gz",
+      "size_bytes": 6744,
+      "sha256": "48082241578151bd6c27d1601a75ee4adcd0e7095988e4cce7440945b3445d2c",
+      "records": 19,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "SE",
+      "server_total": 19
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_anglicus_C_E_Hubb_P_M_Peterso_US.json.gz",
+      "size_bytes": 162338,
+      "sha256": "481e9675bfbf0b99f189197dd273f9e8012342ab376369cbc1dba9d95e6cc833",
+      "records": 225,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus (C.E.Hubb.) P.M.Peterson & Saarela",
+      "country": "US",
+      "server_total": 225
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_AU.json.gz",
+      "size_bytes": 472,
+      "sha256": "598f92ca17b02c2f6e67c1ec39c89f0ff3caeb3f4e0551a5543b4b3196d59528",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "AU",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_BE.json.gz",
+      "size_bytes": 15216,
+      "sha256": "2dc236727869b63e28fe59735d03a05cd9403e16f13b67b3b49f3d22e56ac754",
+      "records": 49,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "BE",
+      "server_total": 49
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_CA.json.gz",
+      "size_bytes": 3339,
+      "sha256": "555672019caffff73d858c3f64faccf9e38da856aa1f165c5646fd0935707202",
+      "records": 3,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "CA",
+      "server_total": 3
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_DE.json.gz",
+      "size_bytes": 1998,
+      "sha256": "76fc930aa7161113898bc2c7812af6a30c139dffab3d1a5979d309a3052fafe4",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "DE",
+      "server_total": 1
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_DK.json.gz",
+      "size_bytes": 475,
+      "sha256": "13ce21d2a1cdc7d686387342452fbd16572156ec0ad4c4389bc201e0a048d19a",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "DK",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_ES.json.gz",
+      "size_bytes": 53184,
+      "sha256": "07b7abf5d8377bba9bf60ad98b73de01d77d41438b3f42a9cd4e40ed72fe040d",
+      "records": 354,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "ES",
+      "server_total": 354
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_FR.json.gz",
+      "size_bytes": 105702,
+      "sha256": "505e75931ae78c702118753b410706500f3337f43abb10d916f8c3c8ee2353f9",
+      "records": 492,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "FR",
+      "server_total": 492
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_GB.json.gz",
+      "size_bytes": 177130,
+      "sha256": "7bb64ecaafd2d2019d587124a3616dff417bca2a02e8e1d73a9e8dd821594d66",
+      "records": 1123,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "GB",
+      "server_total": 1123
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_IE.json.gz",
+      "size_bytes": 474,
+      "sha256": "d988199fe1b71f073e7f1589f3b5d44632b7ef85474e1d69ccf1cfc4f204a3a0",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "IE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_JP.json.gz",
+      "size_bytes": 471,
+      "sha256": "17975b2811b648ce1ef97cce4294de1f46cf2b7f8bcfb7ead8f5815f6c8b8bb8",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "JP",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_KR.json.gz",
+      "size_bytes": 471,
+      "sha256": "6a33d670d6058999f89f61469d069a7d2db3f4eb574ced79594efe4eec080b6d",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "KR",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_MX.json.gz",
+      "size_bytes": 482,
+      "sha256": "3c1481b13c96f4395340087c5f04726f50f5233eb71c00384ad5d37d68aeadc9",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "MX",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_NL.json.gz",
+      "size_bytes": 124119,
+      "sha256": "eb8ef17a2c401b96f0b9c2427b0293b5bc9523685830e48324b0257ecf9ed5e7",
+      "records": 652,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "NL",
+      "server_total": 652
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_NO.json.gz",
+      "size_bytes": 475,
+      "sha256": "cfbbb6a0b6c97de997beaf65bb72a8bb6025ac0f6a7bfef063f8a70ea880bb3b",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "NO",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_NZ.json.gz",
+      "size_bytes": 4018,
+      "sha256": "20e38a47302caa43a04b58734ec8213aa251e0b55dfabbbc40375cefdf937268",
+      "records": 3,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "NZ",
+      "server_total": 3
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_PT.json.gz",
+      "size_bytes": 61432,
+      "sha256": "f2fc20a2f784eedfd224ea49411e11a6bda4412c5ded1f8b8f84f5ef79c01933",
+      "records": 255,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "PT",
+      "server_total": 255
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_SE.json.gz",
+      "size_bytes": 473,
+      "sha256": "7d9bd6674ef4e4b492a8cee240734e79fb722631613658107cad6360667b6c52",
+      "records": 0,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "SE",
+      "server_total": 0
+    },
+    {
+      "portal": "GBIF",
+      "file": "work/external/international_species/gbif/Sporobolus_maritimus_Curtis_P_M_Peterson_US.json.gz",
+      "size_bytes": 6259,
+      "sha256": "08376b5162fa77513610f99b847ad21de2c761440c90f990b526fefd5cf96d64",
+      "records": 10,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus (Curtis) P.M.Peterson & Saarela",
+      "country": "US",
+      "server_total": 10
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Spartina_alterniflora_Loisel.json",
+      "size_bytes": 157,
+      "sha256": "ec22caea99dece850b52f3be6bd0e7116963f9178ed41919cf902c81cb875bfe",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Spartina alterniflora Loisel.",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Spartina_anglica_C_E_Hubb.json",
+      "size_bytes": 154,
+      "sha256": "2ba12ada43228bd6f8ac84e6c2b9c5ac950cf85447e8bec76baca83f1218beea",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Spartina anglica C.E.Hubb.",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Spartina_foliosa.json",
+      "size_bytes": 144,
+      "sha256": "cd923d9e7ea58e7a463d961050ee581b2b2df8990ddb2c0928ceb16975dd2482",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Spartina foliosa",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Spartina_foliosa_Trin.json",
+      "size_bytes": 150,
+      "sha256": "abd3e238d42c0c427032d1709ab98338d81133dbbb66dbd4639462b7e312c447",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Spartina foliosa Trin.",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Spartina_maritima_Curtis_Fernald.json",
+      "size_bytes": 162,
+      "sha256": "6411fbb6cb455bbec23212969c7de83a925ddcc95f904f6f506552decf0cf55a",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Spartina maritima (Curtis) Fernald",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Spartina_townsendii_H_Groves_J_Groves.json",
+      "size_bytes": 167,
+      "sha256": "5aa875bc7da054f2e5964c3afafb83f5634d2189e5c32ab626ed15d428bbe571",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Spartina townsendii H.Groves & J.Groves",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Spartina_x_townsendii.json",
+      "size_bytes": 149,
+      "sha256": "2dfda019a390fd655885890fd300b0d489d17a525b5a6d2014beae32899b17fe",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Spartina x townsendii",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Spartina_x_townsendii_agg.json",
+      "size_bytes": 154,
+      "sha256": "e52501b6cb0085e691c191e6d1f55b046bf963e1eadd5825e6d5c49b6fe8e4fb",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Spartina x townsendii agg.",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Sporobolus_alterniflorus.json",
+      "size_bytes": 152,
+      "sha256": "1e9060d6165f1610ebfecb82a44a328dacc1ae31c724693952fa147e48887e31",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Sporobolus alterniflorus",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Sporobolus_anglicus.json",
+      "size_bytes": 147,
+      "sha256": "e139203192ae0c17227d10f8182de31cb70295c5c7d02ab64093890da5bd7fac",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Sporobolus anglicus",
+      "server_total": 0
+    },
+    {
+      "portal": "OBIS",
+      "file": "work/external/international_species/obis/Sporobolus_maritimus.json",
+      "size_bytes": 148,
+      "sha256": "275767e7812b56371f47fd98dc9eeebc8ce73e3763f6a280882698c2cdbd62d9",
+      "records": 0,
+      "status": "OK_ZERO_RECORDS",
+      "scientificname": "Sporobolus maritimus",
+      "server_total": 0
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_foliosa__Mexico.json.gz",
+      "size_bytes": 198735,
+      "sha256": "0c667888b2846cd0d4fee787b132ef4e46a32a0a802d9c1c9a5cc2854eca7633",
+      "records": 109,
+      "status": "OK",
+      "taxon": "Sporobolus foliosus",
+      "place": "Mexico",
+      "total_results": 109
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_foliosa__United_States.json.gz",
+      "size_bytes": 1585040,
+      "sha256": "d48266d0b7a75adf497ade2c05860ba5542e555afad1365c4d4fdef672d4375f",
+      "records": 940,
+      "status": "OK",
+      "taxon": "Sporobolus foliosus",
+      "place": "United States",
+      "total_results": 940
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_x_townsendii__Australia.json.gz",
+      "size_bytes": 3759,
+      "sha256": "8e3ce7ae2dec70ac2cac1647569d89ba15e533405d14c734959dde8c1c1f1d47",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus \u00d7 townsendii",
+      "place": "Australia",
+      "total_results": 1
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_x_townsendii__Belgium.json.gz",
+      "size_bytes": 4099,
+      "sha256": "dfc061eb6756c2915be7fbcab8f05b59d6e98c85cd108c008b78720e4b920ca3",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus \u00d7 townsendii",
+      "place": "Belgium",
+      "total_results": 1
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_x_townsendii__Denmark.json.gz",
+      "size_bytes": 11817,
+      "sha256": "ece95214b3b632ddede5831de0ef56ed08e7116e4758d2a6bc299d076015cb06",
+      "records": 8,
+      "status": "OK",
+      "taxon": "Sporobolus \u00d7 townsendii",
+      "place": "Denmark",
+      "total_results": 8
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_x_townsendii__France.json.gz",
+      "size_bytes": 7009,
+      "sha256": "dd6a73703d308c1281014704ce264a68176188e762f5e59bdf2bde76fdd14fb0",
+      "records": 4,
+      "status": "OK",
+      "taxon": "Sporobolus \u00d7 townsendii",
+      "place": "France",
+      "total_results": 4
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_x_townsendii__Germany.json.gz",
+      "size_bytes": 6042,
+      "sha256": "a4113c5f04c3b9c51f709ad12d85b41098d0fa19d779c28e6d9aecb52f058020",
+      "records": 3,
+      "status": "OK",
+      "taxon": "Sporobolus \u00d7 townsendii",
+      "place": "Germany",
+      "total_results": 3
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_x_townsendii__Netherlands.json.gz",
+      "size_bytes": 5706,
+      "sha256": "a49279a20aeff9c7d19368ef41c71783c61b323321b8dca38e51eee180f98350",
+      "records": 5,
+      "status": "OK",
+      "taxon": "Sporobolus \u00d7 townsendii",
+      "place": "Netherlands",
+      "total_results": 5
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_x_townsendii__New_Zealand.json.gz",
+      "size_bytes": 32252,
+      "sha256": "ad6f6f38bca4cebbf76b7b2ef740d85702166e5f128eb4e0c9d3c32da41e59e7",
+      "records": 6,
+      "status": "OK",
+      "taxon": "Sporobolus \u00d7 townsendii",
+      "place": "New Zealand",
+      "total_results": 6
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Spartina_x_townsendii__United_Kingdom.json.gz",
+      "size_bytes": 6571,
+      "sha256": "0da8d47ea36a6613d9feea43c2aaf38269c30f75397de0672405b2996ed0a32a",
+      "records": 3,
+      "status": "OK",
+      "taxon": "Sporobolus \u00d7 townsendii",
+      "place": "United Kingdom",
+      "total_results": 3
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__Canada.json.gz",
+      "size_bytes": 1225970,
+      "sha256": "b06ad01991f267955b054ec3dcedb192b566fe9ca090e65cdcf0852f99d35d71",
+      "records": 921,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "Canada",
+      "total_results": 921
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__Denmark.json.gz",
+      "size_bytes": 4193,
+      "sha256": "1d1784d344fbad5da194879c451c80a93ed56c43ddec299c32b50fc53195d867",
+      "records": 2,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "Denmark",
+      "total_results": 2
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__France.json.gz",
+      "size_bytes": 8997,
+      "sha256": "f48d0e2c2cf351b72a62d0f1c59bb8d89a7c7cf94433bcb14642e70b628db830",
+      "records": 3,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "France",
+      "total_results": 3
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__Germany.json.gz",
+      "size_bytes": 4616,
+      "sha256": "35338d67c3af3e7f653127601f49994ca8ad91da4bf11f1b3f278a842c8cbeea",
+      "records": 2,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "Germany",
+      "total_results": 2
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__Mexico.json.gz",
+      "size_bytes": 13974,
+      "sha256": "6200ff63764ddf83ba0a1b51bb0521ec7125ac7a8980012240bba642c1159144",
+      "records": 7,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "Mexico",
+      "total_results": 7
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__Netherlands.json.gz",
+      "size_bytes": 3577,
+      "sha256": "03bb233806b1af2c0bed81194be689dd7a5715fdb857c1aa25617a07e0a6f6dc",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "Netherlands",
+      "total_results": 1
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__New_Zealand.json.gz",
+      "size_bytes": 29338,
+      "sha256": "0741d9e9d01d897598054c7ac03419128b3a0c9a2ec3524f19eaabf3af5fc1f0",
+      "records": 15,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "New Zealand",
+      "total_results": 15
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__Portugal.json.gz",
+      "size_bytes": 3512,
+      "sha256": "e26b4ff0261d0e6833e1ef96f3c350e7c94ad9dd8b36d684b55f844e3ad2d644",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "Portugal",
+      "total_results": 1
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__South_Korea.json.gz",
+      "size_bytes": 4233,
+      "sha256": "da8b30d57192402dd194f19f5ae429d9d7589ae3ca1137dca5ecf0065577b03a",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "South Korea",
+      "total_results": 1
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__Spain.json.gz",
+      "size_bytes": 3753,
+      "sha256": "e93c824892eb6ed7018ee849d86a0dc332e05886b30fb93090b853f89caf751f",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "Spain",
+      "total_results": 1
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__United_Kingdom.json.gz",
+      "size_bytes": 6611,
+      "sha256": "4daa2508da429185f1057843d55abd8c7c7e700fac0435ced8e801556f36bd87",
+      "records": 3,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "United Kingdom",
+      "total_results": 3
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_alterniflorus__United_States.json.gz",
+      "size_bytes": 1256724,
+      "sha256": "ce8374e2420540e31edddfce994273fd51d34545dda649683defd1f6111383cb",
+      "records": 1000,
+      "status": "OK",
+      "taxon": "Sporobolus alterniflorus",
+      "place": "United States",
+      "total_results": 8208
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Australia.json.gz",
+      "size_bytes": 34359,
+      "sha256": "b7094a8ca5aeb66a6af69297af4c9f9573641cc62b1bde5ac15224e7aff6634e",
+      "records": 13,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Australia",
+      "total_results": 13
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Belgium.json.gz",
+      "size_bytes": 22516,
+      "sha256": "f8e6fe145d88ba4eb1fbfc4c7f0c5a3b3023ff20fb4f8a3a27c20cad7fd6eb47",
+      "records": 24,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Belgium",
+      "total_results": 24
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Canada.json.gz",
+      "size_bytes": 48723,
+      "sha256": "bb7493e08326c227342c00f6e1ac7b8c006859895c4db6e841f49a99100fdef2",
+      "records": 19,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Canada",
+      "total_results": 19
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Denmark.json.gz",
+      "size_bytes": 74487,
+      "sha256": "6801030f5506c551a7a9ac7dd034942f5d3e528f0f3591c044d0f049c1b5bbd5",
+      "records": 73,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Denmark",
+      "total_results": 73
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__France.json.gz",
+      "size_bytes": 350509,
+      "sha256": "f99e0cb893bd9cee135c2951de3683d74c7e6ea97c177a7b235b8c4539ced409",
+      "records": 181,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "France",
+      "total_results": 181
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Germany.json.gz",
+      "size_bytes": 304356,
+      "sha256": "867ecee481f133728cdd4de5eec3217e1abe28ac6874b8617a837cdde1c07177",
+      "records": 245,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Germany",
+      "total_results": 245
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Ireland.json.gz",
+      "size_bytes": 24694,
+      "sha256": "fa61cb4127c6243eac6feaee6fde05b5a497a15b501712872728c691857bd62c",
+      "records": 20,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Ireland",
+      "total_results": 20
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Netherlands.json.gz",
+      "size_bytes": 134929,
+      "sha256": "de45109e53c8770d27998061fe29a3a15bb52bc97dc6e40833e7e4220fda9e02",
+      "records": 110,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Netherlands",
+      "total_results": 110
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__New_Zealand.json.gz",
+      "size_bytes": 96966,
+      "sha256": "75fbbac387e056ac004f7815e036636557026c2d784ee269c302fcd72ce55705",
+      "records": 32,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "New Zealand",
+      "total_results": 32
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Portugal.json.gz",
+      "size_bytes": 3942,
+      "sha256": "bd62c522fc645141d949c045fae4a5d699d704cf8357de9ac55093ad546b615f",
+      "records": 1,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Portugal",
+      "total_results": 1
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__South_Korea.json.gz",
+      "size_bytes": 8393,
+      "sha256": "52434fc693e726be8cec58c4ac316827d7ed80474e93543328a6f60c67181a81",
+      "records": 13,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "South Korea",
+      "total_results": 13
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__Spain.json.gz",
+      "size_bytes": 5009,
+      "sha256": "c0252c061a77e3cb62e8e7b21e749f9e37730edc72b1a0565d89448a4b9b2a20",
+      "records": 2,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "Spain",
+      "total_results": 2
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__United_Kingdom.json.gz",
+      "size_bytes": 973869,
+      "sha256": "299c20de34b7aa06a1ffaafcc23e9a4ace9aa8e261f9e8f325c51b128df40b92",
+      "records": 668,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "United Kingdom",
+      "total_results": 668
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_anglicus__United_States.json.gz",
+      "size_bytes": 59970,
+      "sha256": "3a3667f6f1d47a5b1c220093ebc47e8ded88aaf8286fb712ee5f7e74be4b7a32",
+      "records": 37,
+      "status": "OK",
+      "taxon": "Sporobolus anglicus",
+      "place": "United States",
+      "total_results": 37
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_maritimus__France.json.gz",
+      "size_bytes": 30388,
+      "sha256": "fc881e8ab11972db9074dab35b55caeb4d96d5d1c9472fae65083c1617a50beb",
+      "records": 21,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus",
+      "place": "France",
+      "total_results": 21
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_maritimus__Netherlands.json.gz",
+      "size_bytes": 4348,
+      "sha256": "30ee0ffa544b578fb395af477488c43c01ff3123fb95ec3783c126548170cd0b",
+      "records": 2,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus",
+      "place": "Netherlands",
+      "total_results": 2
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_maritimus__Portugal.json.gz",
+      "size_bytes": 209404,
+      "sha256": "84f688369ddc6136efcbf963530ed82cdd4e816aefb98245bc0ea4614ab852fc",
+      "records": 130,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus",
+      "place": "Portugal",
+      "total_results": 130
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_maritimus__Spain.json.gz",
+      "size_bytes": 19034,
+      "sha256": "561ebbb6b9e4f1e0cb6daf3587e9a1d16b270c7e3dc34ae79ab5467e10a4010f",
+      "records": 16,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus",
+      "place": "Spain",
+      "total_results": 16
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_maritimus__United_Kingdom.json.gz",
+      "size_bytes": 8510,
+      "sha256": "1cc9c9cef1e4eb2321c6d7d1ad360dbae691c38f0e731f8f6b2dcebe2bb096f2",
+      "records": 6,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus",
+      "place": "United Kingdom",
+      "total_results": 6
+    },
+    {
+      "portal": "iNaturalist",
+      "file": "work/external/international_species/inaturalist/Sporobolus_maritimus__United_States.json.gz",
+      "size_bytes": 11834,
+      "sha256": "96bffa3ee49a92b57f028a4c7637261088ab3e5449be4349e457de3a5ba0fa42",
+      "records": 9,
+      "status": "OK",
+      "taxon": "Sporobolus maritimus",
+      "place": "United States",
+      "total_results": 9
+    },
+    {
+      "portal": "ALA",
+      "file": "work/external/international_species/governance/ala_au_spartina_alterniflora.json.gz",
+      "size_bytes": 3590,
+      "sha256": "feaca4bb7b03f264ae33bbd812790828d6c8ce4f308ddd9eda49efe8e1a75a86",
+      "records": "",
+      "status": "OK"
+    },
+    {
+      "portal": "ALA",
+      "file": "work/external/international_species/governance/ala_au_spartina_maritima.json.gz",
+      "size_bytes": 1337,
+      "sha256": "96e869f161ae6c112e2f5d6830634e1057a107430d47d9e2a4e5bb72a61868f2",
+      "records": "",
+      "status": "OK"
+    },
+    {
+      "portal": "ALA",
+      "file": "work/external/international_species/governance/ala_au_spartina_townsendii.json.gz",
+      "size_bytes": 18273,
+      "sha256": "a02647c86ae9c3baf3d60ea5bf7622b43293f01021d21bd8f396d5c4f727518d",
+      "records": "",
+      "status": "OK"
+    },
+    {
+      "portal": "ISP portal.spartina.org",
+      "file": "work/external/international_species/governance/isp_sfbay/Castro_Cove_Spartina_2024_layer0_castrocove_allspartina241021.geojson",
+      "size_bytes": 41080,
+      "sha256": "25dd3d7535fe635e2cb383d9df23c3567f5a65c267c0a1f710055dbc56b36134",
+      "records": "",
+      "status": "OK"
+    },
+    {
+      "portal": "ISP portal.spartina.org",
+      "file": "work/external/international_species/governance/isp_sfbay/PublicWebMap2024Layers_layer10_ReportingRegions_publicwebmap.geojson",
+      "size_bytes": 98007,
+      "sha256": "187d61c7aa64331c8098ea8e9eb79908233c57cb59e381925a4c5e733b78985b",
+      "records": "",
+      "status": "OK"
+    },
+    {
+      "portal": "ISP portal.spartina.org",
+      "file": "work/external/international_species/governance/isp_sfbay/PublicWebMap2024Layers_layer20_Split24Subareas_publicwebmap.geojson",
+      "size_bytes": 1103658,
+      "sha256": "1c1e2d6d040d51f48715562be08d0c5d942c18907bd22d040607e7a285a0b883",
+      "records": "",
+      "status": "OK"
+    },
+    {
+      "portal": "ISP portal.spartina.org",
+      "file": "work/external/international_species/governance/isp_sfbay/PublicWebMap2025Layers_layer0_ReportingRegion25_LabelPts.geojson",
+      "size_bytes": 8008,
+      "sha256": "60187933d5b73ef32b6fb4da3617b5c70e298ae2ecabf8efd4c58dccc2f8afa6",
+      "records": "",
+      "status": "OK"
+    },
+    {
+      "portal": "ISP portal.spartina.org",
+      "file": "work/external/international_species/governance/isp_sfbay/PublicWebMap2025Layers_layer10_ReportingRegions25_publicvwebmap.geojson",
+      "size_bytes": 99623,
+      "sha256": "5e4d7a1bccd68db91b04e519f97e8c85be80acb67168c148619f52c669749a58",
+      "records": "",
+      "status": "OK"
+    },
+    {
+      "portal": "ISP portal.spartina.org",
+      "file": "work/external/international_species/governance/isp_sfbay/PublicWebMap2025Layers_layer20_Split25Subareas_publicwebmap.geojson",
+      "size_bytes": 1115677,
+      "sha256": "2dd90a00e73f5913c395ece1f5ec1bf3ec64155480ef7bd4d7fab4d47847b466",
+      "records": "",
+      "status": "OK"
+    }
+  ],
+  "totals": {
+    "files_downloaded_this_workstream": 152,
+    "bytes_downloaded_this_workstream": 15062469,
+    "gbif_server_side_record_total": 43288
+  },
+  "honest_status_legend": {
+    "OK": "downloaded and checksummed",
+    "METADATA_ONLY": "record metadata retrieved, data not downloaded",
+    "UNREACHABLE": "no bytes retrievable (network/Cloudflare/429)",
+    "FAILED_AUTH": "requires account credentials not held"
+  }
+}

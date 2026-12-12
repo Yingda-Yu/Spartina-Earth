@@ -1,0 +1,21 @@
+# E01-E06 baseline experiment configs (shared fields).
+# Task/split provenance: tasks.py (SPLIT_V1_SEED42_DEV29).
+
+defaults: &defaults
+  data:
+    split_id: SPLIT_V1_SEED42_DEV29
+    qa_ledger_ref: benchmarks/spartinashift/v0_2_1_repair/V0_2_2_READINESS_DECISION.json
+    seeds: [42, 17, 2026]
+    roles_allowed: [train, validation]   # test touched once per frozen protocol
+  training:
+    equal_budget: 1
+    early_stop_patience: 10
+  evaluation:
+    threshold: 0.5
+    bootstrap: {clusters: cell, n_boot: 2000, seed: 2026, level: 0.95}
+    metrics: [iou, f1, precision, recall, boundary_f1, small_patch_recall,
+              area_bias, area_error, ece, brier, nll]
+    small_patch_max_px: 9
+  resources:
+    max_gpus: 3
+    forbidden_gpus: [0]

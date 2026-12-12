@@ -1,0 +1,420 @@
+{
+  "product": "SPARTINASET_G2_ACCEPTANCE_QA",
+  "workstream": "Phase V G2 (management before/after observation)",
+  "mode": "FINAL",
+  "generated_utc": "2026-12-07T10:36:33.223925+00:00",
+  "basis": {
+    "g2_plan_checksum_current": "2afbd0aed1458bf904b79da9a67446f88ac507cc0a462a9da0ee39ea0a9e4b59",
+    "g2_plan_status_current": "ACCEPTED",
+    "g2_plan_json_sha256_submitted": "9185c079ef032a881983f7459600b1c35ec75e44648dfddf5fe62e157aa5c54f",
+    "g2_plan_document_checksum_submitted": "8c51b9233c1bf2ab4e048306810ff3aa727e0c28ef3684e0ba8533e907d992b6",
+    "plan_status_note": "the G2 plan status field advanced PREPARED_NOT_SUBMITTED -> SUBMITTED -> LANDED/ACCEPTED across the campaign; the checksum scheme covers `status`, so the submitted-version checksums are pinned by the export index and cross-checked against every landed manifest",
+    "g2_s2_plan_checksum": "34f4c45bf82b4bb32741b594f1927908207ca9ae433dccc823c1af67615cbd8e",
+    "g2_s1_ledger_checksum": "d376347d471077b35e9a3f4de41d564af428b6e2ce3127bd2256f1e1d5c1f829"
+  },
+  "interpretation_caveats": {
+    "M3_2024_autumn": "immediate PRE-treatment (Chongming treatment started 2024-12)",
+    "M4_2024_autumn": "MID-treatment (herbicide active)",
+    "both_2025_autumn": "post-treatment",
+    "window_note": "acquisition windows follow the frozen plan verbatim; caveats affect interpretation only, never windows or thresholds"
+  },
+  "reconciliation": {
+    "n_scope": 20,
+    "n_landed": 20,
+    "n_unlanded": 0,
+    "open_export_failures": 0,
+    "by_sensor_scope": {
+      "sentinel1": 5,
+      "sentinel2": 15
+    },
+    "by_sensor_landed": {
+      "sentinel2": 15,
+      "sentinel1": 5
+    },
+    "cell_years_scope": 6,
+    "cell_years_all_products_landed": 6,
+    "per_cell_year": {
+      "CNA10K-R00342-C00158|2024": {
+        "scope": 4,
+        "landed": 4
+      },
+      "CNA10K-R00342-C00158|2025": {
+        "scope": 6,
+        "landed": 6
+      },
+      "CNA10K-R00348-C00155|2024": {
+        "scope": 2,
+        "landed": 2
+      },
+      "CNA10K-R00348-C00155|2025": {
+        "scope": 3,
+        "landed": 3
+      },
+      "CNA10K-R00348-C00156|2024": {
+        "scope": 2,
+        "landed": 2
+      },
+      "CNA10K-R00348-C00156|2025": {
+        "scope": 3,
+        "landed": 3
+      }
+    },
+    "per_management_event_year": {
+      "M3|2024": {
+        "scope": 4,
+        "landed": 4
+      },
+      "M3|2025": {
+        "scope": 6,
+        "landed": 6
+      },
+      "M4|2024": {
+        "scope": 4,
+        "landed": 4
+      },
+      "M4|2025": {
+        "scope": 6,
+        "landed": 6
+      }
+    },
+    "est_bytes_gb": 0.293,
+    "phase_v_cumulative_products": 1247,
+    "phase_v_cumulative_products_cap": 2000,
+    "phase_v_cumulative_gb": 15.83
+  },
+  "gates": {
+    "actual_mask_gate": 0.95,
+    "n_products_with_fraction": 20,
+    "n_fraction_below_gate": 0,
+    "min_fraction_landed": 0.999949978440708,
+    "qa_block_failures": 0,
+    "role_failures": 0,
+    "sha_or_size_failures": 0,
+    "provenance_failures": 0,
+    "files_checked": 40,
+    "files_ok": 40,
+    "label_alignment": "N/A for G2: label-independent acquisition; interpretation caveats are recorded provenance, never labels"
+  },
+  "verdict": "QA_PASS",
+  "completeness": "PASS",
+  "final_checks": {
+    "raster_reverify": {
+      "files_checked": 40,
+      "files_ok": 40,
+      "failures": [],
+      "n_failures": 0
+    },
+    "retry_lineage": {
+      "task_records_total": 35,
+      "task_states": {
+        "COMPLETED": 35
+      },
+      "distinct_products_in_store": 20,
+      "products_with_multiple_tasks": 15,
+      "note_multi_task": "multi-task products are per-role export tasks (S2 sr+valid, multi-scene), NOT duplicate submissions of the same product",
+      "tasks_with_errors_or_retries": 0,
+      "product_count_rule": "accepted products are counted from landed manifests (one per product), never from task records"
+    },
+    "purge_ledger_reconciliation": {
+      "ledger": "/data/yingda/Spartina-Earth/work/spartinaset/stage_d/qa/DRIVE_CLEANUP_LEDGER.jsonl",
+      "purged_drive_files": 667,
+      "purged_bytes_gb": 5.78,
+      "counted_as_products": 0,
+      "note": "purged Drive files are transfer temporaries whose canonical local copies were sha256-verified before deletion (Stage D rotation campaign + G2 pre-flight purge of verified Stage D leftovers); they are excluded from all product counts"
+    },
+    "sensor_identity": {
+      "s1_server_identity_check": "embedded per-manifest qa.server_identity_check re-read for every S1 product; dB floors from v0.2 contract",
+      "s2": "S2 identity carried by embedded event_selection scene_ids + build_revision contract"
+    }
+  },
+  "detail": {
+    "qa_block_fail_pids": [],
+    "role_fail_pids": [],
+    "sha_fail": [],
+    "provenance_fail_pids": [],
+    "open_failures": []
+  },
+  "products": [
+    {
+      "product_id": "G2_R00342-C00158_S1_2024_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2024,
+      "tertile": "LATE",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 11959132,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2024_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2024,
+      "tertile": "MID",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 11924230,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_E",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "tertile": "EARLY",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 11961210,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "tertile": "LATE",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 11946013,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S1_2025_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel1",
+      "year": 2025,
+      "tertile": "MID",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 11991767,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2024_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "tertile": "LATE",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 16299426,
+      "actual_observed_fraction_in_w10_cell": 0.9999609792019146,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2024_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "tertile": "MID",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 17928707,
+      "actual_observed_fraction_in_w10_cell": 0.9999599786686304,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_E",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "EARLY",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 16162877,
+      "actual_observed_fraction_in_w10_cell": 0.999995997866863,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_L",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "LATE",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 17478817,
+      "actual_observed_fraction_in_w10_cell": 0.9999969984001473,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00342-C00158_S2_2025_M",
+      "cell_id": "CNA10K-R00342-C00158",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "MID",
+      "management_event": "M4",
+      "state": "LANDED",
+      "n_bytes": 15349203,
+      "actual_observed_fraction_in_w10_cell": 0.9999989994667158,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2024_L",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "tertile": "LATE",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 18386867,
+      "actual_observed_fraction_in_w10_cell": 0.9999719879267964,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2024_M",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "tertile": "MID",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 17350453,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_E",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "EARLY",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 17026169,
+      "actual_observed_fraction_in_w10_cell": 0.9999989995688141,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_L",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "LATE",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 17383976,
+      "actual_observed_fraction_in_w10_cell": 0.999949978440708,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00155_S2_2025_M",
+      "cell_id": "CNA10K-R00348-C00155",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "MID",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 17706565,
+      "actual_observed_fraction_in_w10_cell": 0.9999859939633983,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2024_L",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "tertile": "LATE",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 16852791,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2024_M",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2024,
+      "tertile": "MID",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 16307969,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_E",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "EARLY",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 15950473,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_L",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "LATE",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 16610124,
+      "actual_observed_fraction_in_w10_cell": 1.0,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    },
+    {
+      "product_id": "G2_R00348-C00156_S2_2025_M",
+      "cell_id": "CNA10K-R00348-C00156",
+      "sensor": "sentinel2",
+      "year": 2025,
+      "tertile": "MID",
+      "management_event": "M3",
+      "state": "LANDED",
+      "n_bytes": 18385286,
+      "actual_observed_fraction_in_w10_cell": 0.9999959980510509,
+      "n_files": 2,
+      "files_sha_ok": true,
+      "qa_gate_pass": true
+    }
+  ],
+  "document_checksum": "bfe9e6cc1a2c4d3db69a92e4cb39149be0f2937b635e3a696ef047dacb308a9c"
+}

@@ -1,0 +1,120 @@
+{
+ "stage": "phase6_prototype_A",
+ "hypothesis": "a correctly calibrated soft multi-source objective reduces the effect of source disagreement without destabilizing positive-class learning",
+ "created_utc": "2026-12-08T15:57:06.533215+00:00",
+ "host": "GuanchaoTong",
+ "gpu_policy": {
+  "allowed_physical": [
+   1,
+   2,
+   3
+  ],
+  "forbidden": [
+   0
+  ],
+  "max_used_mib": 4096,
+  "one_run_per_gpu": true,
+  "max_gpus": 3,
+  "assertion": "cuda_id must be in {1,2,3} before CUDA_VISIBLE_DEVICES is set (asserted in admission_check and re-asserted inside every run-one child); nvidia-smi re-checked before EVERY launch",
+  "wait_poll_sec": 900,
+  "wait_max_sec": 10800
+ },
+ "gpu_records": [
+  {
+   "run_id": "PA_A4_k100_s17",
+   "gpu_physical": 1,
+   "pid": 575649,
+   "started_utc": "2026-12-08T15:57:06.640750+00:00",
+   "ended_utc": "2026-12-08T16:00:06.998015+00:00",
+   "exit_code": 0
+  },
+  {
+   "run_id": "PA_A4_k100_s2026",
+   "gpu_physical": 1,
+   "pid": 585777,
+   "started_utc": "2026-12-08T16:00:07.108310+00:00",
+   "ended_utc": "2026-12-08T16:03:07.446395+00:00",
+   "exit_code": 0
+  },
+  {
+   "run_id": "PA_A4_k100_s7",
+   "gpu_physical": 1,
+   "pid": 598160,
+   "started_utc": "2026-12-08T16:03:07.541459+00:00",
+   "ended_utc": "2026-12-08T16:06:07.900961+00:00",
+   "exit_code": 0
+  },
+  {
+   "run_id": "PA_A4_k100_s123",
+   "gpu_physical": 1,
+   "pid": 607265,
+   "started_utc": "2026-12-08T16:06:07.996453+00:00",
+   "ended_utc": "2026-12-08T16:08:50.841114+00:00",
+   "exit_code": 0
+  }
+ ],
+ "quarantined": [],
+ "runs": {
+  "PA_A4_k100_s17": {
+   "status": "completed",
+   "arm": "A4",
+   "seed": 17,
+   "run_id": "PA_A4_k100_s17",
+   "started_utc": "2026-12-08T15:57:06.640723+00:00",
+   "pid": 575649,
+   "gpu_physical": 1,
+   "ended_utc": "2026-12-08T16:00:06.997983+00:00",
+   "exit_code": 0,
+   "wall_sec": 180.4,
+   "error": null
+  },
+  "PA_A4_k100_s2026": {
+   "status": "completed",
+   "arm": "A4",
+   "seed": 2026,
+   "run_id": "PA_A4_k100_s2026",
+   "started_utc": "2026-12-08T16:00:07.108290+00:00",
+   "pid": 585777,
+   "gpu_physical": 1,
+   "ended_utc": "2026-12-08T16:03:07.446364+00:00",
+   "exit_code": 0,
+   "wall_sec": 180.3,
+   "error": null
+  },
+  "PA_A4_k100_s7": {
+   "status": "completed",
+   "arm": "A4",
+   "seed": 7,
+   "run_id": "PA_A4_k100_s7",
+   "started_utc": "2026-12-08T16:03:07.541441+00:00",
+   "pid": 598160,
+   "gpu_physical": 1,
+   "ended_utc": "2026-12-08T16:06:07.900930+00:00",
+   "exit_code": 0,
+   "wall_sec": 180.4,
+   "error": null
+  },
+  "PA_A4_k100_s123": {
+   "status": "completed",
+   "arm": "A4",
+   "seed": 123,
+   "run_id": "PA_A4_k100_s123",
+   "started_utc": "2026-12-08T16:06:07.996431+00:00",
+   "pid": 607265,
+   "gpu_physical": 1,
+   "ended_utc": "2026-12-08T16:08:50.841089+00:00",
+   "exit_code": 0,
+   "wall_sec": 162.8,
+   "error": null
+  }
+ },
+ "counts": {
+  "completed": 4,
+  "failed": 0,
+  "running": 0,
+  "pending": 0
+ },
+ "updated_utc": "2026-12-08T16:32:16.743163+00:00",
+ "collect_generated_utc": "2026-12-08T16:32:16.743146+00:00",
+ "reused_verified": true
+}

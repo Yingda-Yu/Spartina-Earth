@@ -1,0 +1,11 @@
+native_res scheduler: 15 specs, 15 pending
+launched R3_native4ch_a4_s42 on gpu 1 pid 1141254
+finished R3_native4ch_a4_s42 on gpu 1
+launched R3_native4ch_a4_s17 on gpu 1 pid 1220787
+finished R3_native4ch_a4_s17 on gpu 1
+launched R3_native4ch_a4_s2026 on gpu 1 pid 1284723
+finished R3_native4ch_a4_s2026 on gpu 1
+launched R3_native4ch_a4_s7 on gpu 1 pid 1362702
+finished R3_native4ch_a4_s7 on gpu 1
+launched R3_native4ch_a4_s123 on gpu 1 pid 1516283
+finished R3_native4ch_a4_s123 on gpu 1

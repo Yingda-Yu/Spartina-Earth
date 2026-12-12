@@ -1,0 +1,279 @@
+{
+  "product": "H_INTERNATIONAL_SPECIES_LABEL_VERIFICATION",
+  "generated_utc": "2026-12-06T12:30:00Z",
+  "workstream": "Phase V / H - international OOD generalization",
+  "purpose": "Class-level (species vs genus vs generic-marsh) verification of the four downloaded international datasets before any use as Spartina-alterniflora OOD evaluation reference. Enforces the Owner prohibition: generic saltmarsh labels must NEVER be treated as Spartina-species ground truth. Every claim below traces either to (a) inspected file bytes/metadata under work/external/international/ (read-only) or (b) explicitly cited project-internal records or flagged owner-knowledge. No fabricated values.",
+  "method": {
+    "tooling": "rasterio 1.x + fiona + streaming gzip scans (python 3.11, spartina-earth env); no GDAL CLI; PROJ database available (rasterio CRS reads OK)",
+    "inputs_touched": "read-only; two Worthington zip members extracted to /tmp/h_scratch for inspection (raw data under work/external/international/ untouched)",
+    "evidence_types": ["raster value histograms at sampled windows", "block-window value census", "embedded colormap comparison", "metadata XML / STAC / portal-item verbatim reads", "shapefile schema read", "streaming attribute scans of gzipped GeoJSON"],
+    "limitations": "Worthington tiles are 111320x111320 px each (~12 GB unpacked); class encoding verified at 9 sampled coastal/inland windows per tile inspected rather than full-tile census (full per-tile census is an eval-time step). C-CAP and DEA rasters were fully censused (see checks)."
+  },
+  "checksums": {
+    "note": "H2 manifest docs/data/INTERNATIONAL_DATASET_DOWNLOADS_H2.json already records sha256 for every stored file (publisher-matched at download time). Raw files were not modified; sizes below were re-measured locally at inspection time.",
+    "h3_design_file": {
+      "path": "docs/data/H3_INTERNATIONAL_OOD_EVAL_DESIGN.json",
+      "sha256_before_additive_update": "4029afceada41b4bf7e370a59268bf2bd8b0caba2470da7e8cbf10117937aeb4",
+      "sha256_after_additive_update": "c05f3e701517e41d73fd5da7c320205ba06140b82d1082ec615459f6323da5d9",
+      "checksum_scheme_check": "H3 design file contains NO document_checksum self-verification scheme (search for 'checksum'/'document_checksum' returned 0 matches in the file). An additive-only reference key was therefore permitted per H-species task rules; no existing H3 key or value was modified.",
+      "design_frozen_note": "The H3 design content (all pre-existing keys) remains frozen; the added species_label_verification key is a pointer only and changes no design semantics."
+    }
+  },
+  "verdict_taxonomy": {
+    "SPECIES_LEVEL": "usable as species-level Spartina ground truth with a documented species class",
+    "GENUS_LEVEL": "usable as genus-level Spartina ground truth with a documented genus class",
+    "MARSH_GENERIC_REGION_PLAUSIBLE": "generic marsh/saltmarsh label; usable ONLY with region restriction (where Spartina presence makes the label Spartina-positive-lean) plus documented caveat; never species truth",
+    "MARSH_GENERIC_NOT_SPECIES_TRUTH": "generic marsh label with no species/genus attribute and no regional plausibility that converts it to Spartina truth; excluded from species-level or positive Spartina evaluation",
+    "UNUSABLE": "unusable for other reasons"
+  },
+  "verdict_summary": {
+    "worthington_2020": "MARSH_GENERIC_REGION_PLAUSIBLE",
+    "noaa_ccap_30m": "MARSH_GENERIC_REGION_PLAUSIBLE",
+    "mcowen_saltmarsh_2017": "MARSH_GENERIC_NOT_SPECIES_TRUTH",
+    "dea_coastal_ecosystems": "MARSH_GENERIC_NOT_SPECIES_TRUTH (positive-reference use excluded; negative-control use per H3 unaffected)",
+    "species_level_datasets": 0,
+    "genus_level_datasets": 0,
+    "headline": "NONE of the four acquired datasets carries a species-level or even genus-level Spartina class. The US-region generic classes are Spartina-positive-lean only; Australia is Spartina-free; McOwen is a generic polygon inventory with 3/2469 free-text genus mentions and no class scheme."
+  },
+  "datasets": [
+    {
+      "dataset_short_name": "worthington_2020",
+      "h1_name": "Global tidal marshes 2020 (Worthington et al. 2024)",
+      "verdict": "MARSH_GENERIC_REGION_PLAUSIBLE",
+      "files_inspected": [
+        {"path": "work/external/international/worthington_2020/tidal_marsh_v2_6.zip", "size_bytes": 201567459, "sha256_in_h2": "931ca7c24c2f683993cadec6a5f8372de87ba3fb8b07a7900e4f41c1873612e8", "inspection": "zip listing: 155 members = 154 GeoTIFF tiles under Final_Rasters/ + 1 directory entry; NO README, license, citation or class-definition document inside the zip; member sizes ~63.4-73.1 MB each"},
+        {"path": "work/external/international/worthington_2020/TidalMarsh_Exports.shp", "size_bytes": 21044, "sha256_in_h2": "4fa43104891d3b76f9c931a0ca3df7fa79294ec4bd87febc40e6494bc805b55a", "inspection": "fiona read: 154 features, geometry Polygon, schema {Name: str:80}, CRS read as OGC:CRS84"},
+        {"path": "work/external/international/worthington_2020/TidalMarsh_Exports.dbf", "size_bytes": 12540, "sha256_in_h2": "a6f9803776203680947fe6fc5f1eb22269ae35003c8662af16c5d6f2e565be4e", "inspection": "read via shapefile component of fiona; single attribute Name (tile names only)"},
+        {"path": "work/external/international/worthington_2020/TidalMarsh_Exports.shx", "size_bytes": 1332, "sha256_in_h2": "33b85ce4d9d5dd3b0e838a4123ea141da2abc0d51252c2c472b6ec7cc1f0c2f3"},
+        {"path": "work/external/international/worthington_2020/TidalMarsh_Exports.prj", "size_bytes": 144, "sha256_in_h2": "c69b41ee32e7bda0958c84e843bb5dc34c29130c356129f66448a1ed2364ceb7", "inspection": "verbatim: GEOGCS[\"GCS_unknown\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]] - geographic WGS84 degrees, no EPSG code embedded"},
+        {"path": "work/external/international/worthington_2020/TidalMarsh_Exports.cpg", "size_bytes": 5, "sha256_in_h2": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824", "inspection": "verbatim: UTF-8"},
+        {"path": "work/external/international/worthington_2020/TidalMarsh_Exports.shp.xml", "size_bytes": 1219, "sha256_in_h2": "2be8f2c58968763ef046134e941f8ad5372c88a073c473ef881d0a8968e90ab4", "inspection": "Esri metadata: ArcToolbox lineage (2023-09/10) - CalculateField of N_S/E_W/Name building tile names 'tidal_marsh_' & Abs([X]) & [E_W] & '_' & Abs([Y]) & [N_S] & '_v2_6', then DeleteField grids;X;Y;E_W;N_S. Confirms the shapefile is a tile-grid index, not a class layer"}
+      ],
+      "raster_class_scheme": {
+        "verified_from_bytes": true,
+        "band": "single band uint8",
+        "values": {"0": "no tidal marsh mapped AND raster nodata (nodata tag = 0)", "1": "tidal marsh presence"},
+        "colormap": "none", "raster_attribute_table": "none",
+        "class_names_present": "NONE - binary presence mask, no class names, no species/genus attribute anywhere",
+        "tile_geometry_verified": "tidal_marsh_80W_30N_v2_6.tif: 111320x111320 px, EPSG:4326 (rasterio CRS read), pixel size 8.983152841195213e-05 deg (10 m-equivalent), bounds [-80.00000661643446, 29.99995756539872, -69.99996087361595, 40.00000330821723] - SW-corner naming convention confirmed (H3 tile_ids verified); tile 0E_50N bounds [-8.98e-05, 49.99995921950733, 10.00004574281851, 60.000004962325846]"
+      },
+      "verification_checks_executed": [
+        "window histogram 2000x2000 px @ (-75.45, 39.35) Delaware Bay: v0=2982968, v1=1017032 (25.4% marsh) - plausible tidal-marsh density",
+        "window histogram @ (-76.05, 38.45) Chesapeake: v0=2960443, v1=1039557 (26.0%)",
+        "window histogram @ (-74.05, 40.6) NJ Meadowlands: v0=3914212, v1=85788 (2.1%)",
+        "window histogram @ (-75.9, 37.3) Eastern Shore VA: v0=3420568, v1=579432 (14.5%)",
+        "window histogram @ (-78.8, 34.0) inland NC (negative control): all v0=4000000 - no false marsh inland",
+        "EU tile 0E_50N windows: The Wash UK (0.4, 52.95) v1=1839; NL Rhine delta (4.2, 52.0) v1=1175; German Wadden coast window (8.0, 53.9) all v0; inland (6.0, 51.0) all v0 - sparse European marsh densities plausible"
+      ],
+      "species_assessment": {
+        "class_level": "GENERIC-MARSH (binary mask). No species-level and no genus-level class exists; the single presence value cannot distinguish Spartina from any other tidal-marsh vegetation.",
+        "definition_boundary_unknown": "The product is titled 'tidal marsh'; whether its definition includes tidal-freshwater marsh alongside saltmarsh CANNOT be verified from the downloaded bytes (no README in the zip; Zenodo record description text not stored locally). If tidal-freshwater marsh is included, the label is even weaker than 'saltmarsh'. TODO_CITATION: quote Zenodo record 8420753 description before relying on any definitional claim.",
+        "geographic_plausibility": {
+          "US_ATLANTIC_GULF": "Plausible positive-lean: native Spartina alterniflora dominates US Atlantic/Gulf low marsh (range knowledge, flagged below); marsh mask includes those stands - but also S. patens / Juncus / Distichlis high marsh and any tidal-freshwater marsh inside the definition.",
+          "UK_NW_EUROPE": "NOT Spartina-alterniflora-convertible: marshes there are native European communities (Puccinellia, Salicornia, Juncus, Atriplex etc.) plus introduced S. anglica - a different species; a presence pixel cannot be attributed to S. alterniflora.",
+          "AUSTRALIA": "No Spartina (H1 recorded); mask = generic marsh; not usable as positive."
+        },
+        "label_inheritance_risk": "US region: 'marsh pixel implies Spartina presence nearby' is regionally plausible but never pixel-guaranteed (mixed marsh communities). UK/EU region: no inheritance. AU region: none."
+      },
+      "resolution_year_adequacy_vs_h3": "MEETS H3: 10 m pixels, epoch 2020 (v2_6), EPSG:4326 geographic (CRS label now confirmed in-file, resolving part of H3 OQ-2); aggregated down to 30 m majority per H3 no_upsampling_rule.",
+      "recommended_eval_use_per_h3": "Keep exactly as H3 assigns: independent secondary generic reference in US_ATLANTIC_GULF (reported separately from C-CAP, never fused) and primary generic reference in UK_NW_EUROPE; generic-marsh IoU only; CC-BY 4.0 attribution string mandatory in every derived artifact.",
+      "caveats": [
+        "Binary mask: high-marsh vs low-marsh distinction impossible; disagreement cells with the China-trained model must be analysed, not counted as error (H3 species_ledger caveat stands).",
+        "No README/definition document in zip: exact tidal-marsh definition (salt vs tidal-freshwater inclusion) UNKNOWN from bytes.",
+        "v0 is both nodata and 'no marsh' - zero-inflated tiles; aggregation to 30 m must treat 0 as non-marsh (not missing) per product semantics, documented here as the only consistent reading.",
+        "Shapefile is a tile index only - never a label source."
+      ]
+    },
+    {
+      "dataset_short_name": "noaa_ccap_30m",
+      "h1_name": "NOAA C-CAP Regional Land Cover (Coastal Change Analysis Program)",
+      "verdict": "MARSH_GENERIC_REGION_PLAUSIBLE",
+      "files_inspected": [
+        {"path": "work/external/international/noaa_ccap_30m/conus_2016_ccap_landcover_20200311.tif", "size_bytes": 422267604, "sha256_in_h2": "5a90e1bfbaf944eeab934abf08a1fcde4f75c81f766af80f001d7c65644afe4f", "inspection": "rasterio: 154951x97471 px, uint8, 1 band, EPSG:5070, pixel size (29.99999999983544, 29.999999999823203) m, bounds [-2362065.0, 253604.99, 2286464.99, 3177734.99], nodata None (0 used as background offshore), 256-entry embedded colormap"},
+        {"path": "work/external/international/noaa_ccap_30m/conus_1996_ccap_landcover_20200311.tif", "size_bytes": 421702120, "sha256_in_h2": "13249d66cad5b2979558d69eec4c769678c91494f48d760c45d4b915a21b7ad9", "inspection": "same geometry family; embedded colormap identical to 2016 except codes 22/24/25 (3 palette entries differ)"},
+        {"path": "work/external/international/noaa_ccap_30m/CCAP_Parent_2016.xml", "size_bytes": 23411, "sha256_in_h2": "8c41af02d731f72b2caad83b89055a7fd98269267cab555ca1b89cda5628bbcc", "inspection": "InPort metadata (converted from FGDC) for the withdrawn parent record 'C-CAP 2001 to 2016 Regional Land Cover Change Data - Coastal United States'; contains the C-CAP Landcover Classification allowed-values list; no Spartina/alterniflora mention anywhere in the file (string search executed)"}
+      ],
+      "raster_class_scheme": {
+        "verbatim_from_xml_allowed_values": "1: Unclassified | 2: High Intensity Developed | 3: Medium Intensity Developed | 4: Low Intensity Developed | 5: Open Space Developed | 6: Cultivated Land | 7: Pasture/Hay | 8: Grassland | 9: Deciduous Forest | 10: Evergreen Forest | 11: Mixed Forest | 12: Scrub/Shrub | 13: Palustrine Forested Wetland | 14: Palustrine Scrub/Shrub Wetland | 15: Palustrine Emergent Wetland | 16: Estuarine Forested Wetland | 17: Estuarine Scrub/Shrub Wetland | 18: Estuarine Emergent Wetland | 19: Unconsolidated Shore | 20: Bare Land | 21: Water | 22: Palustrine Aquatic Bed | 23: Estuarine Aquatic Bed | 24: Tundra | 25: Snow/Ice",
+        "xml_encoding_note": "The XML lists these as change-matrix entries ('Unclassified to X') because the parent record describes the 2001-2016 CHANGE product (codes 26+ are from-class-to-class pairs). The downloaded single-epoch rasters use the same 1-25 codes as plain class indices - verified spatially (see checks). Codes 26+ (change pairs) are NOT present in single-epoch rasters.",
+        "saltmarsh_class": "code 18 = Estuarine Emergent Wetland (both epochs); codes 15/16/17/19 are adjacent wetland/shore classes that must NOT be merged into a marsh mask without Owner decision",
+        "encoding_decisively_confirmed": "Full-pixel census (see full_value_census): maximum observed code is 25 in both epochs - no change-matrix codes (26+) occur anywhere, so the single-epoch class-index reading is definitive; class 18 covers 21361861 px (2016) / 21587683 px (1996)"
+      },
+      "verification_checks_executed": [
+        "coastal window 3000x3000 px @ Chesapeake (-76.05, 38.45): 21(Water)=3416730, 6(Cultivated)=1943448, 13(Palustrine Forested Wetland)=1068668, 18(Estuarine Emergent)=622022, 10(Evergreen Forest)=446427, 11(Mixed Forest)=389833, 9(Deciduous Forest)=264801, 4(Low Intensity Developed)=254442 - spatially coherent with the 1-25 scheme",
+        "window @ Delaware Bay (-75.45, 39.35): 6=2579615, 21=1980595, 13=1101448, 9=876366, 18=591200, 4=460074, 5=334944, 11=273002 - coherent (Delaware agriculture + marsh)",
+        "window @ S Florida (-81.0, 25.2): 21=3212276, 0(unclassified background)=2283150, 15(Palustrine Emergent)=1198524, 16(Estuarine Forested)=754510, 17(Estuarine Scrub/Shrub)=627559, 18=387482, 23(Estuarine Aquatic Bed)=267107 - coherent (Everglades wetland mosaic)",
+        "window @ Louisiana (-89.5, 29.3): 21=4988587, 0=2586164, 18=872095, 15=268065, 19(Unconsolidated Shore)=88607, 23=33685, 13=37757 - 18 dominant marsh class at the Mississippi delta marshes, as expected",
+        "same windows re-read on the 1996 raster: 18 consistently present (Louisiana 919119, Chesapeake 605707) - legend consistent across epochs",
+        "1996 vs 2016 embedded colormaps compared entry-by-entry over 0-255: identical except codes 22, 24, 25 (rare classes; palette tweak only) - same legend family confirmed",
+        "XML string search: 'Spartina' absent, 'alterniflora' absent"
+      ],
+      "metadata_caveats_from_xml": [
+        "Imagery-era nuance verbatim: 'The timeframe for this metadata is reported as 2001-2016 Era, but the actual dates of the Landsat imagery used to create the land cover may have been acquired a few years before or after each era.' - 1996/2016 epochs are nominal, not exact-date truth.",
+        "The XML is the withdrawn (publication-status 'Withdrawn') PARENT record; its geographic extent block (west -125.2, east -81.13, north 48.7, south 41.13) does NOT describe the CONUS rasters, which demonstrably cover Florida/Louisiana (sampled directly). Do not use the XML extent for AOI derivation.",
+        "XML completeness note verbatim: 'Data does not exist for all classes. Class 1 (Unclassified) is intentionally left blank. All pixels have been classified.' - offshore/edge 0-value background observed in sampling is a raster padding artifact, not class 1."
+      ],
+      "species_assessment": {
+        "class_level": "GENERIC-MARSH: 'Estuarine Emergent Wetland' is a coastal land-cover class of intertidal emergent vegetation. No species or genus attribute exists in the raster, the colormap, or the metadata.",
+        "geographic_plausibility": {
+          "US_ATLANTIC_GULF": "Plausible positive-lean: on Atlantic/Gulf coasts this class is dominated by native S. alterniflora low marsh (range knowledge, flagged below), with S. patens / Juncus / Distichlis high marsh and Phragmites stands inside the same class.",
+          "US_PACIFIC": "MUST REMAIN EXCLUDED (H3 OQ-4): class 18 on the Pacific coast includes native S. foliosa marsh and invasive S. alterniflora - different species mix; no Spartina-alterniflora interpretation possible without region restriction.",
+          "other": "n/a - CONUS coverage only"
+        },
+        "label_inheritance_risk": "Regional (Atlantic/Gulf): 'class-18 pixel implies Spartina presence nearby' is plausible but never pixel-guaranteed (mixed communities, brackish/fresh tidal zones, Phragmites). Elsewhere: no inheritance."
+      },
+      "resolution_year_adequacy_vs_h3": "MEETS H3 BEST: native 30.0 m (verified pixel scale), EPSG:5070 (verified from GeoTIFF CRS), nominal epochs 1996 + 2016, Landsat lineage (XML) - methodologically closest to the project's 30 m Landsat convention; warp to per-UTM 30 m grid only (no upsampling).",
+      "recommended_eval_use_per_h3": "Primary US_ATLANTIC_GULF generic reference: binary mask = (code == 18); 1996 vs 2016 change used as ancillary context only (H3). Exact legend code 18 recorded here resolves H3 OQ-1.",
+      "caveats": [
+        "Class 18 is generic estuarine emergent vegetation - NEVER species truth; species-level claims forbidden (H3 HARD-3).",
+        "Adjacent classes 15/16/17 contain vegetated wetlands that a China-trained model may legitimately fire on; they are not in the reference mask and must be reported as disagreement analysis, not silently ignored.",
+        "Offshore/edge value 0 is background, not a class; exclude from scoring."
+      ]
+    },
+    {
+      "dataset_short_name": "mcowen_saltmarsh_2017",
+      "h1_name": "Global Distribution of Saltmarsh (McOwen et al. 2017, v6.1)",
+      "verdict": "MARSH_GENERIC_NOT_SPECIES_TRUTH",
+      "files_inspected": [
+        {"path": "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset0.geojson.gz", "size_bytes": 302066341, "sha256_in_h2": "baa375b5ce3ee7e32fc2c4f928f291c65ab45f9d832258df9124e6e96d86d521", "inspection": "streaming gzip scan: 1000 features; properties schema {objectid, layer_name, iso3, sub_loc, name, orig_name}; layer_name = 'SLM' on every parsed feature"},
+        {"path": "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset1000.geojson.gz", "size_bytes": 345423051, "sha256_in_h2": "81d8c29f6b1661a5b28740e5ab9d2e4ba656bf6d71c78a935181a01cb9ebbf8e", "inspection": "streaming gzip scan: 1000 features; same schema"},
+        {"path": "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset2000.geojson.gz", "size_bytes": 122904648, "sha256_in_h2": "19cf96e8899ea554e581500e72e7b84b7c7c8ce5e4836ea63786c55d6ee44874", "inspection": "streaming gzip scan: 469 features; same schema; page total 1000+1000+469 = 2469 exactly matches the H2 server count"},
+        {"path": "work/external/international/mcowen_saltmarsh_2017/arcgis_portal_item.json", "size_bytes": 3571, "sha256_in_h2": "62d2dde07d0fb4534d1c45e9871f93444b48227af97a4c25880975e51c44c706", "inspection": "UNEP-WCMC ArcGIS portal item 'Global Distribution of Saltmarshes', Feature Service, license CC-BY-NC 4.0, citation Mcowen et al. 2017 BDJ 5:e11764, Data DOI 10.34892/07vk-ws51"},
+        {"path": "work/external/international/mcowen_saltmarsh_2017/oceanplus_global_statistics.zip", "size_bytes": 20660, "sha256_in_h2": "0f95a5a9f426476525082beaefedd05cf88461a68328714bdfe67faa07d184e7", "inspection": "Ocean+ Habitats country/global summary CSVs (saltmarsh, mangrove, seagrass, coral, cold coral) - aggregate statistics only, no class scheme, no spatial labels"}
+      ],
+      "class_scheme": {
+        "class_scheme_present": false,
+        "property_schema_verbatim": "{\"objectid\":1,\"layer_name\":\"SLM\",\"iso3\":\"ALB\",\"sub_loc\":\"Not Reported\",\"name\":\"Salt marsh\",\"orig_name\":\"Salt marsh\"}",
+        "name_field_is_free_text": "name/orig_name are heterogeneous national source descriptions, not a controlled class scheme: offset0 combos include 'Not Reported' (855/1000 features), 'Salt marsh' (52), 'Atlantic saltmarsh' (17), 'Marsh' (orig_name 'kwelder', NL), 'Estuarine Emergent Wetland :- Considerable number*', 'Salicornia and pioneer species', German Salzwiesen subclasses ('Upper marsh, rich in texture', 'Untere Salzwiese...', 'Schilf-Röhricht...'), 'Saltwater Marsh' (12), etc.",
+        "spartina_mentions": "exactly 3 of 2469 polygons carry Spartina free-text names: 'Spartina Communities' (offset0, 1 feature), 'Spartina' (offset1000, 1 feature), '1320: Spartina swards (Spartinion maritimae)' (offset2000, 1 feature - EU Annex-I habitat 1320, a GENUS-level habitat of S. maritima swards). Raw substring hits per page: 2 / 4 / 2 (counts include duplicate boundary artifacts of chunked scanning). No Spartina field or code exists; these are singleton free-text names.",
+        "species_information_location_verbatim": "portal item description: 'The dataset consists of one polygon layer, one point layer, and an accompanying Access database that contains species information (linked exclusively to the point dataset).' - species data live in the POINT layer + Access DB, which were NOT downloaded; the polygon layer carries no species attribute."
+      },
+      "species_assessment": {
+        "class_level": "GENERIC-MARSH polygon inventory. No class scheme, no species/genus attribute; the 3 Spartina-mentioning polygons are genus-level singletons of mixed national provenance and cannot support any systematic Spartina claim.",
+        "geographic_plausibility": "n/a for conversion: even in countries where Spartina occurs (GBR 385, IRL 457, DEU 57, NLD 5, DNK 2, FRA 3 polygons in offset0 scan; USA 18 in offset0), the polygons are generic extents drawn from heterogeneous national sources at 1:50k-to-national scales (H1) - a polygon does not imply Spartina presence.",
+        "label_inheritance_risk": "NONE convertible: mostly 'Not Reported'/generic names; genus mentions are 0.12% of features."
+      },
+      "resolution_year_adequacy_vs_h3": "MEETS H3 ROLE ONLY AS COARSE CROSS-CHECK: 2017 compilation of mixed-vintage national sources, polygon min-unit far coarser than 30 m (H1) - NOT pixel-accurate; H3 already restricts it to presence/absence + area-agreement statistics (no segmentation IoU).",
+      "recommended_eval_use_per_h3": "Keep exactly as H3 assigns: coarse polygon presence/absence and area-agreement cross-check per region; never a positive mask for IoU; never species truth. CC-BY-NC 4.0 non-commercial clause: derived redistributed bytes must not ship publicly without Owner review.",
+      "caveats": [
+        "Species-level claims FORBIDDEN; the species-bearing point/Access-DB component is not in hand.",
+        "iso3 counts in H3 (e.g. USA 41) were indicative regex counts over three pages; page-level scans here give exact per-page feature counts (1000/1000/469) but per-country totals across pages remain an eval-time recomputation item (H3 OQ-5 partially resolved)."
+      ]
+    },
+    {
+      "dataset_short_name": "dea_coastal_ecosystems",
+      "h1_name": "DEA Coastal Ecosystems (Geoscience Australia) - saltmarsh class",
+      "verdict": "MARSH_GENERIC_NOT_SPECIES_TRUTH (positive-reference use excluded; negative-control use per H3 unaffected)",
+      "files_inspected": [
+        {"path": "work/external/international/dea_coastal_ecosystems/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_classification.tif", "size_bytes": 105271367, "sha256_in_h2": "875059ace61949f9672571ffde60c55c043992766faed3567ad057466a07e2ff", "inspection": "rasterio: 416000x384000 px, uint8, nodata 255, EPSG:3577, 10.0 m, bounds [-1920000, -4896000, 2240000, -1056000]; no colormap, no RAT, no metadata tags, no band description - class semantics NOT embedded in the file"},
+        {"path": "work/external/international/dea_coastal_ecosystems/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_saltmarsh-prob.tif", "size_bytes": 643225938, "sha256_in_h2": "86f2f71a4d032fed8e91fa73e466e9f88b98cd8260936429f4d0159a3da36005", "inspection": "rasterio: 412800x384000 px (3200 columns NARROWER than the classification raster), uint8, nodata 255, EPSG:3577, 10.0 m, same left/top origin; valid probability range checked block-wise (full scan in census below)"},
+        {"path": "work/external/international/dea_coastal_ecosystems/stac_item_sample.json", "size_bytes": 9420, "sha256_in_h2": "9182cc4b965e6799d6b3862ebb0851fb9df8453be85486ea341ada6f7f99175a", "inspection": "DEA Explorer STAC item: product ga_s2_coastalecosystems_cyear_3_v1, dataset_version 1.0.0, maturity final, datetime 2021-01-01..2021-12-31, platform sentinel-2a,sentinel-2b, gsd 10, proj:epsg 3577, proj:shape [384000, 416000]; assets: mangrove_prob, saltflat_prob, seagrass_prob, saltmarsh_prob (uint8, unit percent, nodata 255), classification (uint8, unit class, nodata 255), qa_count_clear, qa_coastal_connectivity (uint16 mask, nodata 65535). NO class-value table for the classification band is present in the STAC item."}
+      ],
+      "raster_class_scheme": {
+        "classification_band_values_observed_full_census": {"2": 102500541, "3": 120589385, "4": 88335008, "5": 17960365, "255": 159414614701, "note": "full-continental census - value set is EXACTLY {2,3,4,5,255}; classes 0/1 never occur; class 4 = 883.35 km2 of saltmarsh mapped"},
+        "class_4_equals_saltmarsh": {
+          "verified_from_bytes": true,
+          "evidence": "paired-window cross-check of classification vs saltmarsh_prob (3000x3000 px windows): mean saltmarsh_prob on class-4 pixels = 64.9 (Moreton Bay QLD), 74.9 (Towra Point NSW), 64.1 (Geraldton WA), p90 81/93/80; on classes 2/3/5 = 22.5-36.8 mean. Only pixels labelled 4 carry high saltmarsh probability - the product's own probability band confirms the label.",
+          "h2_agreement": "matches the H2 download note 'class 4 = saltmarsh'; now file-verified rather than note-transcribed"
+        },
+        "classes_2_3_5_labels": "NOT verifiable from downloaded bytes (STAC item lists the four probability bands mangrove/saltflat/seagass/saltmarsh but gives no classification value table; rasters carry no tags). HYPOTHESIS ONLY (site-pattern evidence, must stay TODO_VERIFY against DEA product documentation before any use): 3 = mangrove (dominant at QLD sites: Moreton 222023 px, Whitsundays 522563 px; absent at Geraldton WA window where mangrove is marginal), 2 and 5 = seagrass / saltflat in unknown order. These classes must NOT be used in eval.",
+        "data_note_width_mismatch": "saltmarsh_prob raster is 3200 columns narrower than classification (412800 vs 416000 px) while STAC proj:shape claims [384000, 416000] for all assets - a real file-vs-metadata discrepancy on the right edge; both share left=-1920000/top=-1056000/10 m so co-registration is otherwise intact; eval-time windowing must use per-raster transforms and clip to the intersection."
+      },
+      "verification_checks_executed": [
+        "coastal windows (3000x3000 px) on classification: Moreton Bay QLD (153.05, -27.4): 3=222023, 5=91187, 2=55626, 4=10433, 255=8620731; Towra Point NSW (151.22, -34.01): 3=53513, 4=13385, 2=12979, 5=11229; Whitsundays QLD: 3=522563, 2=260337, 5=66410, 4=40133; Geraldton WA (115.7, -32.0): 2=4058, 4=1518, 5=190, no class 3",
+        "saltmarsh_prob per classification class (same sites): class 4 mean 64.9/74.9/64.1 vs classes 2/3/5 mean 22.5-36.8 (details above) - label-4=saltmarsh confirmed from bytes",
+        "prob-band histogram at coastal windows: valid probabilities distributed 20-100 (top values 20-27 by count at sampled sites) - probability band is populated and usable as auxiliary"
+      ],
+      "species_assessment": {
+        "class_level": "GENERIC-MARSH (Australian saltmarsh community class). No Spartina species or genus class exists; per H1 the class represents Sarcocornia/Suaeda/Tecticornia/Juncus communities.",
+        "geographic_plausibility": {
+          "AUSTRALIA": "NOT Spartina-positive: no native Spartina in Australia (H1 recorded; owner-knowledge range statement flagged below). Naturalized S. anglica exists only in small Victorian/Tasmanian stands (owner knowledge, TODO_CITATION); the DEA probability-model saltmarsh class targets Australian saltmarsh communities and does not encode Spartina presence; even where such stands fall inside class 4, the label remains generic-marsh, not species truth.",
+          "other_regions": "n/a - Australian coverage only"
+        },
+        "label_inheritance_risk": "ZERO for S. alterniflora: a class-4 pixel is evidence of Australian saltmarsh vegetation, never of Spartina. Any Spartina-positive model prediction on class-4 pixels is by construction a false positive (class-conflation diagnostic) - exactly the negative-control semantics H3 assigns."
+      },
+      "resolution_year_adequacy_vs_h3": "MEETS H3: 10 m (Sentinel-2), 2021 annual epoch, EPSG:3577 (STAC + file agree); aggregate down to 30 m majority per H3; product is non-ongoing (2021-2022 only per H1).",
+      "recommended_eval_use_per_h3": "Keep exactly as H3 assigns: OOD NEGATIVE CONTROL - report Spartina-positive prediction rate on class-4 (saltmarsh) and non-saltmarsh coastal cells; expected ~0 positives; never an IoU reference; class-4 = saltmarsh code now file-verified.",
+      "caveats": [
+        "Positive-reference use EXCLUDED: class 4 is not Spartina truth in any sense.",
+        "Classes 2/3/5 labels unknown from bytes - do not use; TODO_VERIFY against DEA product documentation if ever needed.",
+        "Width mismatch between classification (416000 cols) and saltmarsh-prob (412800 cols) vs STAC proj:shape - handle at eval-time windowing.",
+        "NZ (S. anglica present) is NOT covered by any acquired file; NZ claims out of scope (H3)."
+      ]
+    }
+  ],
+  "spartina_range_assessment": {
+    "species": "Spartina alterniflora (smooth cordgrass) - the target species",
+    "native_range": "Atlantic and Gulf coasts of North America (roughly Newfoundland/Quebec to Texas and Mexico incl. Caribbean); this makes US_ATLANTIC_GULF the only acquired region where a generic marsh label is regionally Spartina-positive-lean.",
+    "introduced_ranges_relevant_here": [
+      "US Pacific Coast (San Francisco Bay, Puget Sound, Willapa Bay) - NOT part of the H3 eval regions; C-CAP covers the Pacific coast and must stay excluded (H3 OQ-4)",
+      "Europe: S. alterniflora introduced to Britain (1820s-30s), then hybridized with native S. maritima; the fertile allopolyploid S. anglica (origin c. 1870, southern England) spread across the British Isles and NW European coasts (FR/NL/DE/DK) - UK_NW_EUROPE marshes therefore contain S. anglica, a DIFFERENT species whose genome includes S. alterniflora as one parent but is not S. alterniflora (H3 OQ-3 standing decision: no soft positive)",
+      "China: introduced 1979 for coastal stabilization; now the dominant invasive saltmarsh plant across Chinese provinces - this is the in-distribution training domain (project-internal manifests), not an OOD region"
+    ],
+    "other_spartina_species_biology": {
+      "S_anglica": "no native range (hybrid origin); established British Isles + Atlantic Europe; introduced China, New Zealand (H1 nz_lcdb entry: invasive S. anglica in NZ harbours), Australia (Victoria/Tasmania), NW USA (largely eradicated)",
+      "S_maritima": "native to Atlantic/Mediterranean European coasts",
+      "S_foliosa": "native to US Pacific coast - the reason US Pacific exclusion is mandatory"
+    },
+    "australia": "No native Spartina; H1 records S. alterniflora absent from Australia and DEA saltmarsh = Sarcocornia/Suaeda/Tecticornia/Juncus communities; small naturalized S. anglica stands (VIC/TAS) exist per owner knowledge (TODO_CITATION) and do not change the negative-control semantics.",
+    "sources": [
+      {"type": "in_file", "ref": "CCAP_Parent_2016.xml - full C-CAP class list, Landsat lineage, era nuance; no Spartina mention"},
+      {"type": "in_file", "ref": "dea STAC item stac_item_sample.json - band set {mangrove_prob, saltflat_prob, seagrass_prob, saltmarsh_prob}, EPSG:3577, 2021, no class-value table"},
+      {"type": "in_file", "ref": "mcowen arcgis_portal_item.json - species information 'linked exclusively to the point dataset' (verbatim); citation Mcowen et al. 2017 BDJ 5:e11764; CC-BY-NC 4.0"},
+      {"type": "in_file", "ref": "Worthington zip member listing - 154 tiles, no README/definition document; raster bytes - binary 0/1 mask, EPSG:4326"},
+      {"type": "in_file_check", "ref": "paired raster cross-checks executed in this verification (see verification_checks_executed per dataset)"},
+      {"type": "project_internal", "ref": "docs/data/INTERNATIONAL_SALTMARSH_DATASETS_H1.json - recorded per-dataset assessments quoted: worthington_2020 'Generic tidal marsh (saltmarsh class); includes S. alterniflora-dominated US Atlantic/Gulf marshes as tidal marsh pixels, but no species-level distinction'; noaa_ccap_30m 'Generic Estuarine Emergent Wetland class - on Atlantic/Gulf this is overwhelmingly S. alterniflora/S. patens/Juncus marsh; no species attribute'; mcowen 'Species lists per occurrence point include Spartina spp. where recorded; polygons are generic saltmarsh extent'; dea 'NO Spartina - Australian saltmarsh = Sarcocornia/Suaeda/Tecticornia/Juncus communities (S. alterniflora absent from Australia)'; nz_lcdb 'invasive S. anglica in some harbours - NOT S. alterniflora'"},
+      {"type": "project_internal", "ref": "docs/data/INTERNATIONAL_DATASET_DOWNLOADS_H2.json - download verification (sha256/publisher MD5 matches), DEA note 'class 4 = saltmarsh', feature counts 1000+1000+469=2469"},
+      {"type": "project_internal", "ref": "docs/data/H3_INTERNATIONAL_OOD_EVAL_DESIGN.json - species_ledger (US YES-WITH-CAVEAT positive-lean; UK NO generic; AU NO negative control), hard rules HARD-1..7, open questions OQ-1..7"},
+      {"type": "owner_knowledge", "bibliographic_precision": "TODO_CITATION", "ref": "Spartina biogeography: native range of S. alterniflora (NW Atlantic/Gulf North America); S. anglica hybrid origin in England c. 1870 (S. maritima x S. alterniflora genome doubling) and its anthropogenic spread; S. alterniflora introduction to China (1979) and US West Coast; S. foliosa US Pacific native range; Australian Spartina situation (S. anglica naturalized VIC/TAS; S. alterniflora absent). Textbook-level consensus; exact bibliographic citations must be pinned (TODO_CITATION) before appearing in any manuscript."}
+    ]
+  },
+  "owner_prohibition_compliance": {
+    "prohibition": "generic saltmarsh labels must NEVER be treated as Spartina-species ground truth",
+    "compliance_statement": "Class-level verification was executed per dataset from file bytes and metadata before any eval use. No generic saltmarsh/tidal-marsh/marsh label of any of the four datasets is recorded, referenced or recommended as Spartina-species ground truth in this file or in the H3 design it points to. The only permitted uses are: generic-marsh agreement metrics with region restriction (US Atlantic/Gulf), generic-marsh metrics with species-gap caveat (UK/NW Europe), coarse polygon cross-check (McOwen), and negative-control false-positive diagnostics (Australia).",
+    "species_level_claims_allowed": false,
+    "genus_level_claims_allowed": false
+  },
+  "h3_design_impact": {
+    "soft_ood_eval_tracks_need_structural_revision": false,
+    "reasoning": "The H3 design already treats every reference as a GENERIC marsh product with a species_ledger caveat carried into every result (HARD-3), assigns McOwen to coarse cross-check only, and assigns Australia to negative-control semantics. This verification CONFIRMS those treatments are correct and that no track assumed species truth. No DATA_BOUND track needs re-marking or removal.",
+    "data_bound_markings": {
+      "US_ATLANTIC_GULF.ccap_primary_reference": "DATA_BOUND (unchanged) - generic class-18 Estuarine Emergent Wetland mask; IoU is generic-marsh agreement only",
+      "US_ATLANTIC_GULF.worthington_secondary_reference": "DATA_BOUND (unchanged) - generic binary tidal-marsh mask",
+      "UK_NW_EUROPE.worthington_reference": "DATA_BOUND (unchanged) - generic mask; S. anglica species-gap caveat mandatory",
+      "UK_NW_EUROPE.mcowen_cross_check": "DATA_BOUND (unchanged) - coarse polygon cross-check only",
+      "AUSTRALIA.dea_negative_control": "DATA_BOUND (unchanged) - class 4 = saltmarsh now file-verified; negative-control semantics confirmed",
+      "all_regions.species_level_metrics": "FORBIDDEN - no acquired dataset supports them"
+    },
+    "h3_open_questions_resolved_by_this_verification": {
+      "OQ-1": "RESOLVED: C-CAP Estuarine Emergent Wetland = legend code 18 in both downloaded CONUS epochs (XML class list + coastal-window spatial consistency + 1996/2016 legend identity).",
+      "OQ-2": "PARTIALLY RESOLVED: Worthington tiles are a binary 0/1 uint8 mask (1 = tidal marsh presence, 0 = nodata/no marsh); CRS label EPSG:4326 confirmed by rasterio CRS read (tiles are geographic degrees, 10 m-equivalent pixel).",
+      "OQ-5": "PARTIALLY RESOLVED: exact page-level feature counts 1000 + 1000 + 469 = 2469 confirmed by streaming parse; per-country page-union counts still an eval-time item.",
+      "OQ-3": "UNCHANGED - standing Owner decision (no S. anglica soft positive) remains; this verification adds no new evidence that would change it.",
+      "OQ-4": "UNCHANGED - US Pacific exclusion re-affirmed by range assessment (S. foliosa native + S. alterniflora invasive on Pacific).",
+      "OQ-6": "UNCHANGED - future acquisition items out of scope here.",
+      "OQ-7": "UNCHANGED - grid partition decision out of scope here."
+    },
+    "new_eval_time_action_items": [
+      "Quote the Worthington Zenodo record 8420753 description verbatim at eval time to pin the tidal-marsh definition boundary (TODO_CITATION)",
+      "TODO_VERIFY DEA classes 2/3/5 labels against DEA product documentation if those classes are ever needed (they are not needed for the negative-control track)",
+      "Handle the DEA saltmarsh-prob vs classification width mismatch (412800 vs 416000 columns) in eval-time windowing",
+      "Recompute McOwen per-country counts with a full JSON parser at eval time (OQ-5 remainder)"
+    ]
+  },
+  "full_value_census": {
+    "note": "Complete block-window censuses executed during this verification (every pixel read once). DEA rasters and both C-CAP CONUS epochs fully censused; Worthington tiles sampled at windows (12.4 GB/tile makes a full 154-tile census an eval-time step).",
+    "c_cap_2016_present_codes": {"0": 12828406474, "2": 13303513, "3": 37312819, "4": 88561123, "5": 34870546, "6": 228713558, "7": 157259108, "8": 96745568, "9": 268462605, "10": 374006119, "11": 130217751, "12": 201720802, "13": 208107677, "14": 56304960, "15": 45417780, "16": 2181611, "17": 1039628, "18": 21361861, "19": 4910632, "20": 16604892, "21": 284997239, "22": 427067, "23": 1920802, "25": 374786},
+    "c_cap_1996_present_codes": {"0": 12828387352, "2": 11172557, "3": 32000328, "4": 81245454, "5": 30504468, "6": 227347017, "7": 162718749, "8": 92666209, "9": 275077047, "10": 386991418, "11": 138973686, "12": 190533945, "13": 222234306, "14": 48230421, "15": 44186354, "16": 2315860, "17": 986744, "18": 21587683, "19": 4725320, "20": 14596193, "21": 283896145, "22": 417819, "23": 2062493, "25": 371353},
+    "c_cap_total_px_each_epoch": 15103228921,
+    "c_cap_census_notes": [
+      "Both epochs contain exactly codes {0, 2..23, 25}: code 1 (Unclassified) absent - matches XML note 'Class 1 (Unclassified) is intentionally left blank'; code 24 (Tundra) absent (CONUS coverage); 25 (Snow/Ice) present in small amounts (high-mountain glaciers).",
+      "DECISIVE ENCODING CHECK: the maximum observed code is 25 in both epochs - NO change-matrix codes (26+, the 'X to Y' pairs of the parent XML) occur anywhere. The downloaded rasters are definitively single-epoch class-index rasters using the 1-25 C-CAP class list, and code 18 = Estuarine Emergent Wetland is confirmed by the census (2016: 21361861 px = 19,226 km2 at 30 m; 1996: 21587683 px).",
+      "Value 0 (offshore/edge background) covers 12,828,406,474 px (~85% of the raster) - exclude from scoring.",
+      "Marsh-relevant classes present and quantified: 13 Palustrine Forested Wetland, 14 Palustrine Scrub/Shrub Wetland, 15 Palustrine Emergent Wetland, 16 Estuarine Forested Wetland, 17 Estuarine Scrub/Shrub Wetland, 18 Estuarine Emergent Wetland, 19 Unconsolidated Shore, 22/23 Aquatic Beds."
+    ],
+    "dea_classification_present_codes": {"2": 102500541, "3": 120589385, "4": 88335008, "5": 17960365, "255": 159414614701},
+    "dea_classification_census_note": "Full-continental census: the classification band contains EXACTLY values {2,3,4,5,255}; classes 0 and 1 do not occur anywhere. Total = 416000x384000 = 159744000000 px. Class 4 (saltmarsh) covers 88335008 px = 883.35 km2 at 10 m. The three non-saltmarsh habitat classes 2/3/5 (labels unverified from bytes, see dea entry) sum to 241053291 px; their existence confirms the classification is multi-habitat, not a saltmarsh-only mask.",
+    "dea_saltmarsh_prob_valid_range": {"valid_min": 20, "valid_max": 99, "valid_pixels": 439426343, "note": "stored valid probabilities span [20, 99]; values 0-19 never occur in the bytes - the band appears pre-masked to coastal cells with probability >= 20; nodata 255 elsewhere"}
+  }
+}

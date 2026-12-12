@@ -1,0 +1,9 @@
+{
+ "running": {
+  "V7D_k50_s42": "1"
+ },
+ "created_utc": "2026-12-09T08:19:00Z",
+ "schema": "{\"running\": {run_id: gpu}} \u2014 SHARED cross-agent coordination file (Phase VIII V7-scaling agent + SAR-ablation agent). Read-modify-write under PROGRESS.json.lock (fcntl) with atomic rename. Total concurrent training runs across BOTH agents <= 3. Physical GPU 0 PROHIBITED; allowed 1,2,3; nvidia-smi used < 4096 MiB before every launch; ONE run per GPU.",
+ "note": "run_id 'V7[ BDE]_k*' entries belong to the V7-scaling agent; all other entries belong to the SAR-ablation agent. Foreign jobs are never touched.",
+ "updated_utc": "2026-12-09T10:08:31.702585+00:00"
+}

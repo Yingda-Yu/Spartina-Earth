@@ -1,0 +1,831 @@
+{
+ "stage": "phase5_P7_spartina_atlas_inference",
+ "generated_utc": "2026-12-07T23:22:35.267661+00:00",
+ "checkpoint": {
+  "path": "work/experiments_phase3/b_scaling_v3/B_unet_k200_clu_s42_20261207/ckpt.pt",
+  "sha256": "fb3e165bcd4f4bbc631b68447d568a2acd11889ee84bf92849827fd70f021923",
+  "config_path": "work/experiments_phase3/b_scaling_v3/B_unet_k200_clu_s42_20261207/config.json",
+  "config_sha256": "755c08ef16f32885768bdcd078dc8a64e40ccb823a8cb868f1d7bb66d8138f9e",
+  "run_id": "B_unet_k200_clu_s42_20261207",
+  "model_impl": "segmentation_models_pytorch 0.4.0 smp.Unet(resnet18, encoder_weights=None, classes=1) — phase3_v2_baseline recipe",
+  "threshold_frozen": 0.3
+ },
+ "uncertainty_checkpoint": {
+  "path": "work/experiments_phase3/b_scaling_v3/B_unet_k200_clu_s17_20261207/ckpt.pt",
+  "sha256": "104e8d150fcefffbac3b26ffa41c3a84e9a54f8b93877b0c2991d816ff942b65",
+  "run_id": "B_unet_k200_clu_s17_20261207"
+ },
+ "normalization": {
+  "run_id": "B_unet_k200_clu_s42_20261207",
+  "selection": {
+   "mode": "clu",
+   "k": 200,
+   "seed": 42
+  },
+  "dataset_checksum_recomputed": "f0e0ac929c2186c5abd97623404e23f2dfc336d11327a8a0a2568035f701b25d",
+  "dataset_checksum_in_config": "f0e0ac929c2186c5abd97623404e23f2dfc336d11327a8a0a2568035f701b25d",
+  "dataset_checksum_match": true,
+  "n_items": 476,
+  "threshold_frozen": 0.3,
+  "recipe": "compute_band_statistics over usable train items (run_phase5_b_scaling.deep_train convention)"
+ },
+ "inference_grid": {
+  "analysis_m": 30,
+  "note": "frozen 30 m analysis grid recipe (dataset.ANALYSIS_M); 10 m products aggregated DOWN, never upsampled"
+ },
+ "regions": [
+  {
+   "region_key": "SHANGHAI",
+   "province": "Shanghai",
+   "description": "Yangtze estuary (Chongming/Jiuduansha)",
+   "cell_id": "CNA10K-R00344-C00158",
+   "product_id": "P83_R00344-C00158_S2_2020_E",
+   "sensor": "sentinel2",
+   "observation_date": "2020-10-02",
+   "product_paths": {
+    "sr": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00344-C00158_S2_2020_E_sr_20201002_p83r1.tif",
+    "valid": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00344-C00158_S2_2020_E_valid_20201002_p83r1.tif"
+   },
+   "product_sha256": {
+    "sr": "3ffc8c8d1c0557be264189afebdfdf18fd867358161044a9f0fdfb085f777beb",
+    "valid": "349e9cf3730d3420f2195085dbedae02d8ee90f607ca4b8528d76dcd007f2f4e"
+   },
+   "label_supports_dir": "work/spartinaset/pilot/labels/R00344-C00158",
+   "checkpoint": "B_unet_k200_clu_s42_20261207",
+   "threshold": 0.3,
+   "predicted_km2": 28.2429,
+   "reference_cmsa_km2_evaluable": 29.475,
+   "reference_cmsa_km2_full_grid": 32.3559,
+   "valid_frac": 0.892,
+   "uncertainty": {
+    "unc_mean_abs_seed_diff": 0.11269374191761017,
+    "unc_disagree_gt05_frac": 0.045761830473218926,
+    "unc_margin_stats": {
+     "mean": 0.394,
+     "p90": 0.4898,
+     "frac_near_05_lt0p1": 0.0656
+    }
+   },
+   "top_errors": [
+    {
+     "kind": "false_positive",
+     "area_km2": 5.0814,
+     "n_px": 5646
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 2.997,
+     "n_px": 3330
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 1.7379,
+     "n_px": 1931
+    },
+    {
+     "kind": "false_negative",
+     "area_km2": 12.7566,
+     "n_px": 14174
+    }
+   ],
+   "extent_wgs84": [
+    121.89107740621493,
+    122.01630594650806,
+    31.17360296884268,
+    31.278268359840105
+   ],
+   "figures": [
+    "ATLAS_SHANGHAI_202010_P1_TRUECOLOR.png",
+    "ATLAS_SHANGHAI_202010_P2_CMSA_REF.png",
+    "ATLAS_SHANGHAI_202010_P3_PROB.png",
+    "ATLAS_SHANGHAI_202010_P4_BINARY.png",
+    "ATLAS_SHANGHAI_202010_P5_UNCERTAINTY.png",
+    "ATLAS_SHANGHAI_202010_P6_REF_DISAGREEMENT.png",
+    "ATLAS_SHANGHAI_202010_P7_COVERAGE.png",
+    "ATLAS_SHANGHAI_202010_P8_ERRORS.png",
+    "ATLAS_REGION_SHANGHAI_PANELS.png"
+   ]
+  },
+  {
+   "region_key": "JIANGSU",
+   "province": "Jiangsu",
+   "description": "Jiangsu central coast",
+   "cell_id": "CNA10K-R00368-C00142",
+   "product_id": "P83_R00368-C00142_S2_2020_E",
+   "sensor": "sentinel2",
+   "observation_date": "2020-09-20",
+   "product_paths": {
+    "sr": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00368-C00142_S2_2020_E_sr_20200920_p83r1.tif",
+    "valid": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00368-C00142_S2_2020_E_valid_20200920_p83r1.tif"
+   },
+   "product_sha256": {
+    "sr": "5274bb6c2b389d53cfa48eb761fbacf8cc6261118d6d54b2c2605786bf0c8ddd",
+    "valid": "43d2d8a12e1c1fe4d352168d89465ffba6209f972a0cc25e7e43b1a8effb4097"
+   },
+   "label_supports_dir": "work/spartinaset/pilot/labels/R00368-C00142",
+   "checkpoint": "B_unet_k200_clu_s42_20261207",
+   "threshold": 0.3,
+   "predicted_km2": 3.7044,
+   "reference_cmsa_km2_evaluable": 23.6835,
+   "reference_cmsa_km2_full_grid": 25.0119,
+   "valid_frac": 0.9643,
+   "uncertainty": {
+    "unc_mean_abs_seed_diff": 0.0598563589155674,
+    "unc_disagree_gt05_frac": 0.009926442864683664,
+    "unc_margin_stats": {
+     "mean": 0.4826,
+     "p90": 0.4982,
+     "frac_near_05_lt0p1": 0.0059
+    }
+   },
+   "top_errors": [
+    {
+     "kind": "false_positive",
+     "area_km2": 0.648,
+     "n_px": 720
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.2997,
+     "n_px": 333
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.225,
+     "n_px": 250
+    },
+    {
+     "kind": "false_negative",
+     "area_km2": 20.313,
+     "n_px": 22570
+    }
+   ],
+   "extent_wgs84": [
+    120.60793216916457,
+    120.73858563745964,
+    33.50744529616364,
+    33.61312875788324
+   ],
+   "figures": [
+    "ATLAS_JIANGSU_202009_P1_TRUECOLOR.png",
+    "ATLAS_JIANGSU_202009_P2_CMSA_REF.png",
+    "ATLAS_JIANGSU_202009_P3_PROB.png",
+    "ATLAS_JIANGSU_202009_P4_BINARY.png",
+    "ATLAS_JIANGSU_202009_P5_UNCERTAINTY.png",
+    "ATLAS_JIANGSU_202009_P6_REF_DISAGREEMENT.png",
+    "ATLAS_JIANGSU_202009_P7_COVERAGE.png",
+    "ATLAS_JIANGSU_202009_P8_ERRORS.png",
+    "ATLAS_REGION_JIANGSU_PANELS.png"
+   ]
+  },
+  {
+   "region_key": "SHANDONG",
+   "province": "Shandong",
+   "description": "Yellow River delta coast",
+   "cell_id": "CNA10K-R00383-C00127",
+   "product_id": "P83_R00383-C00127_S2_2020_E",
+   "sensor": "sentinel2",
+   "observation_date": "2020-09-18",
+   "product_paths": {
+    "sr": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00383-C00127_S2_2020_E_sr_20200918_p83r1.tif",
+    "valid": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00383-C00127_S2_2020_E_valid_20200918_p83r1.tif"
+   },
+   "product_sha256": {
+    "sr": "9beaae7f2a286bf6de4a152120d40b30a76a834d40a3b14967bf37ba29418c26",
+    "valid": "0e8c5dc88cc89b0b87ac5105b220d343c62930efe861f2f2ebc678b2c26cd5c6"
+   },
+   "label_supports_dir": "work/spartinaset/pilot/labels/R00383-C00127",
+   "checkpoint": "B_unet_k200_clu_s42_20261207",
+   "threshold": 0.3,
+   "predicted_km2": 0.5094,
+   "reference_cmsa_km2_evaluable": 3.4731,
+   "reference_cmsa_km2_full_grid": 3.4731,
+   "valid_frac": 0.9881,
+   "uncertainty": {
+    "unc_mean_abs_seed_diff": 0.016491618007421494,
+    "unc_disagree_gt05_frac": 0.0,
+    "unc_margin_stats": {
+     "mean": 0.4865,
+     "p90": 0.4998,
+     "frac_near_05_lt0p1": 0.0011
+    }
+   },
+   "top_errors": [
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0828,
+     "n_px": 92
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0603,
+     "n_px": 67
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0225,
+     "n_px": 25
+    },
+    {
+     "kind": "false_negative",
+     "area_km2": 1.8963,
+     "n_px": 2107
+    }
+   ],
+   "extent_wgs84": [
+    119.21908243501699,
+    119.34645198677264,
+    35.0229619980469,
+    35.12424006347685
+   ],
+   "figures": [
+    "ATLAS_SHANDONG_202009_P1_TRUECOLOR.png",
+    "ATLAS_SHANDONG_202009_P2_CMSA_REF.png",
+    "ATLAS_SHANDONG_202009_P3_PROB.png",
+    "ATLAS_SHANDONG_202009_P4_BINARY.png",
+    "ATLAS_SHANDONG_202009_P5_UNCERTAINTY.png",
+    "ATLAS_SHANDONG_202009_P6_REF_DISAGREEMENT.png",
+    "ATLAS_SHANDONG_202009_P7_COVERAGE.png",
+    "ATLAS_SHANDONG_202009_P8_ERRORS.png",
+    "ATLAS_REGION_SHANDONG_PANELS.png"
+   ]
+  },
+  {
+   "region_key": "FUJIAN",
+   "province": "Fujian",
+   "description": "Fujian estuary/bay coast",
+   "cell_id": "CNA10K-R00292-C00148",
+   "product_id": "P83_R00292-C00148_S2_2020_E",
+   "sensor": "sentinel2",
+   "observation_date": "2020-09-25",
+   "product_paths": {
+    "sr": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00292-C00148_S2_2020_E_sr_20200925_p83r1.tif",
+    "valid": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00292-C00148_S2_2020_E_valid_20200925_p83r1.tif"
+   },
+   "product_sha256": {
+    "sr": "8e52ab0458142cb85011783b47388e25d5349f4bcbad46f2afec10e1f230581b",
+    "valid": "949f898ec44fa4543713363617c6d6b5bde176ba8b569f7ead51c6571679d8cf"
+   },
+   "label_supports_dir": "work/spartinaset/pilot/labels/R00292-C00148",
+   "checkpoint": "B_unet_k200_clu_s42_20261207",
+   "threshold": 0.3,
+   "predicted_km2": 2.1051,
+   "reference_cmsa_km2_evaluable": 0.1485,
+   "reference_cmsa_km2_full_grid": 6.1866,
+   "valid_frac": 0.8239,
+   "uncertainty": {
+    "unc_mean_abs_seed_diff": 0.024127714335918427,
+    "unc_disagree_gt05_frac": 0.0001209355574726081,
+    "unc_margin_stats": {
+     "mean": 0.4732,
+     "p90": 0.4999,
+     "frac_near_05_lt0p1": 0.0105
+    }
+   },
+   "top_errors": [
+    {
+     "kind": "false_positive",
+     "area_km2": 0.2844,
+     "n_px": 316
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.1224,
+     "n_px": 136
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0963,
+     "n_px": 107
+    },
+    {
+     "kind": "false_negative",
+     "area_km2": 0.0063,
+     "n_px": 7
+    }
+   ],
+   "extent_wgs84": [
+    120.00452449061648,
+    120.12475921698552,
+    26.73063061684676,
+    26.83748485937836
+   ],
+   "figures": [
+    "ATLAS_FUJIAN_202009_P1_TRUECOLOR.png",
+    "ATLAS_FUJIAN_202009_P2_CMSA_REF.png",
+    "ATLAS_FUJIAN_202009_P3_PROB.png",
+    "ATLAS_FUJIAN_202009_P4_BINARY.png",
+    "ATLAS_FUJIAN_202009_P5_UNCERTAINTY.png",
+    "ATLAS_FUJIAN_202009_P6_REF_DISAGREEMENT.png",
+    "ATLAS_FUJIAN_202009_P7_COVERAGE.png",
+    "ATLAS_FUJIAN_202009_P8_ERRORS.png",
+    "ATLAS_REGION_FUJIAN_PANELS.png"
+   ]
+  },
+  {
+   "region_key": "GUANGDONG",
+   "province": "Guangdong",
+   "description": "Pearl estuary / Guangdong coast",
+   "cell_id": "CNA10K-R00218-C00056",
+   "product_id": "P83_R00218-C00056_S2_2020_L",
+   "sensor": "sentinel2",
+   "observation_date": "2020-11-13",
+   "product_paths": {
+    "sr": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00218-C00056_S2_2020_L_sr_20201113_p83r1.tif",
+    "valid": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00218-C00056_S2_2020_L_valid_20201113_p83r1.tif"
+   },
+   "product_sha256": {
+    "sr": "312d7bb9c84104e5861c502f5b07ef89217908d447ddc79ab1549b8feed3c7f9",
+    "valid": "be65e83330a236f553cc5bb709a764fa90ce466b60570a8b99adf6cc810462e9"
+   },
+   "label_supports_dir": "work/spartinaset/pilot/labels/R00218-C00056",
+   "checkpoint": "B_unet_k200_clu_s42_20261207",
+   "threshold": 0.3,
+   "predicted_km2": 0.396,
+   "reference_cmsa_km2_evaluable": 0.4077,
+   "reference_cmsa_km2_full_grid": 0.4293,
+   "valid_frac": 0.9962,
+   "uncertainty": {
+    "unc_mean_abs_seed_diff": 0.01450960524380207,
+    "unc_disagree_gt05_frac": 0.0030777659608753104,
+    "unc_margin_stats": {
+     "mean": 0.4885,
+     "p90": 0.4977,
+     "frac_near_05_lt0p1": 0.0021
+    }
+   },
+   "top_errors": [
+    {
+     "kind": "false_positive",
+     "area_km2": 0.036,
+     "n_px": 40
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0144,
+     "n_px": 16
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0108,
+     "n_px": 12
+    },
+    {
+     "kind": "false_negative",
+     "area_km2": 0.1413,
+     "n_px": 157
+    }
+   ],
+   "extent_wgs84": [
+    110.31131952953962,
+    110.41244057138752,
+    20.91378968232895,
+    21.01093276020785
+   ],
+   "figures": [
+    "ATLAS_GUANGDONG_202011_P1_TRUECOLOR.png",
+    "ATLAS_GUANGDONG_202011_P2_CMSA_REF.png",
+    "ATLAS_GUANGDONG_202011_P3_PROB.png",
+    "ATLAS_GUANGDONG_202011_P4_BINARY.png",
+    "ATLAS_GUANGDONG_202011_P5_UNCERTAINTY.png",
+    "ATLAS_GUANGDONG_202011_P6_REF_DISAGREEMENT.png",
+    "ATLAS_GUANGDONG_202011_P7_COVERAGE.png",
+    "ATLAS_GUANGDONG_202011_P8_ERRORS.png",
+    "ATLAS_REGION_GUANGDONG_PANELS.png"
+   ]
+  },
+  {
+   "region_key": "GUANGXI",
+   "province": "Guangxi",
+   "description": "Beibu Gulf (Guangxi) coast",
+   "cell_id": "CNA10K-R00224-C00048",
+   "product_id": "P83_R00224-C00048_S2_2020_E",
+   "sensor": "sentinel2",
+   "observation_date": "2020-09-24",
+   "product_paths": {
+    "sr": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00224-C00048_S2_2020_E_sr_20200924_p83r1.tif",
+    "valid": "work/spartinaset/pilot/export/products/spartinaset_pilot_P83_R00224-C00048_S2_2020_E_valid_20200924_p83r1.tif"
+   },
+   "product_sha256": {
+    "sr": "bde4e9a0ac35285b7989b243ad002a01609bba168284c6fea8bd4c1efc1c81c8",
+    "valid": "f617a7b86f6744b53aea2fb78a0f097515444b0b2b9c6d6e178f1622819ef2b1"
+   },
+   "label_supports_dir": "work/spartinaset/pilot/labels/R00224-C00048",
+   "checkpoint": "B_unet_k200_clu_s42_20261207",
+   "threshold": 0.3,
+   "predicted_km2": 0.3303,
+   "reference_cmsa_km2_evaluable": 1.962,
+   "reference_cmsa_km2_full_grid": 2.6712,
+   "valid_frac": 0.7484,
+   "uncertainty": {
+    "unc_mean_abs_seed_diff": 0.00410254905000329,
+    "unc_disagree_gt05_frac": 0.0007528824642918602,
+    "unc_margin_stats": {
+     "mean": 0.4924,
+     "p90": 0.4972,
+     "frac_near_05_lt0p1": 0.0017
+    }
+   },
+   "top_errors": [
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0441,
+     "n_px": 49
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0369,
+     "n_px": 41
+    },
+    {
+     "kind": "false_positive",
+     "area_km2": 0.0252,
+     "n_px": 28
+    },
+    {
+     "kind": "false_negative",
+     "area_km2": 0.2196,
+     "n_px": 244
+    }
+   ],
+   "extent_wgs84": [
+    109.5794881741147,
+    109.68119269713421,
+    21.49843390015839,
+    21.59599964682413
+   ],
+   "figures": [
+    "ATLAS_GUANGXI_202009_P1_TRUECOLOR.png",
+    "ATLAS_GUANGXI_202009_P2_CMSA_REF.png",
+    "ATLAS_GUANGXI_202009_P3_PROB.png",
+    "ATLAS_GUANGXI_202009_P4_BINARY.png",
+    "ATLAS_GUANGXI_202009_P5_UNCERTAINTY.png",
+    "ATLAS_GUANGXI_202009_P6_REF_DISAGREEMENT.png",
+    "ATLAS_GUANGXI_202009_P7_COVERAGE.png",
+    "ATLAS_GUANGXI_202009_P8_ERRORS.png",
+    "ATLAS_REGION_GUANGXI_PANELS.png"
+   ]
+  }
+ ],
+ "management_cases": [
+  {
+   "cell_id": "CNA10K-R00348-C00155",
+   "event": "M3",
+   "reference_cmsa_2020_km2": 30.8691,
+   "series": [
+    {
+     "stage": "2020 baseline (pilot83)",
+     "product_id": "P83_R00348-C00155_S2_2020_M",
+     "obs_date": "2020-10-12",
+     "pred_km2_thr_frozen": 5.6754,
+     "pred_px": 6306,
+     "valid_frac": 0.8045,
+     "unc_mean_abs_seed_diff": 0.047505829483270645,
+     "product_sha256": {
+      "sr": "9c3c23c049832d3d6e5586d96fe47950795d0d6236e6c897ae0eee2b8adfd395",
+      "valid": "07733c2964b0aeb65129cc3f0e9cc59bc5f9b8370bbc85e27efe7818893266ec"
+     }
+    },
+    {
+     "stage": "2024 (G2, MID)",
+     "product_id": "G2_R00348-C00155_S2_2024_M",
+     "obs_date": "2024-10-11",
+     "pred_km2_thr_frozen": 1.0062,
+     "pred_px": 1118,
+     "valid_frac": 0.5021,
+     "unc_mean_abs_seed_diff": 0.014878183603286743,
+     "product_sha256": {
+      "sr": "9df8e5653809a5271c014155726258f393f7e2a23600fa9a18b73b306c84bd9c",
+      "valid": "a3e3ebbed2939f38d624e074748234174c3a14691f314e8996eac9aff8a501b4"
+     }
+    },
+    {
+     "stage": "2025 (G2, MID)",
+     "product_id": "G2_R00348-C00155_S2_2025_M",
+     "obs_date": "2025-10-09",
+     "pred_km2_thr_frozen": 0.7173,
+     "pred_px": 797,
+     "valid_frac": 0.5313,
+     "unc_mean_abs_seed_diff": 0.02859794907271862,
+     "product_sha256": {
+      "sr": "0ac8bd5276f6f616bd3d43f7aa3cc5e1eab4f7a19079d3b3bcd072077861c972",
+      "valid": "d9ba122d91600fbbacc194623dc5de0539c2ed4174e1574ac694fd56a8a91567"
+     }
+    }
+   ],
+   "figure": "ATLAS_CASE_R00348-C00155_PANELS.png"
+  },
+  {
+   "cell_id": "CNA10K-R00348-C00156",
+   "event": "M3",
+   "reference_cmsa_2020_km2": 15.0111,
+   "series": [
+    {
+     "stage": "2020 baseline (pilot83)",
+     "product_id": "P83_R00348-C00156_S2_2020_M",
+     "obs_date": "2020-10-12",
+     "pred_km2_thr_frozen": 8.4033,
+     "pred_px": 9337,
+     "valid_frac": 0.8704,
+     "unc_mean_abs_seed_diff": 0.07634291797876358,
+     "product_sha256": {
+      "sr": "3ba7623d45a2c04bdf50b8110b477eaa7c74342717dbf4c1e11bad97ddbbdb03",
+      "valid": "bbc67438c4a4598e01dcfed1d08bcd2e3f41383d4d676b6f55a184ccf558440d"
+     }
+    },
+    {
+     "stage": "2024 (G2, MID)",
+     "product_id": "G2_R00348-C00156_S2_2024_M",
+     "obs_date": "2024-10-11",
+     "pred_km2_thr_frozen": 2.6433,
+     "pred_px": 2937,
+     "valid_frac": 0.5795,
+     "unc_mean_abs_seed_diff": 0.028921283781528473,
+     "product_sha256": {
+      "sr": "e1d27851909546261a4fe5108294f8e389cf03a852985473c5f3fc3866dfc973",
+      "valid": "bf31bb507a875e4c09b13318a1a7de1122557e32920f91d83083bc65b5a6ed83"
+     }
+    },
+    {
+     "stage": "2025 (G2, MID)",
+     "product_id": "G2_R00348-C00156_S2_2025_M",
+     "obs_date": "2025-10-09",
+     "pred_km2_thr_frozen": 0.7875,
+     "pred_px": 875,
+     "valid_frac": 0.2151,
+     "unc_mean_abs_seed_diff": 0.028645727783441544,
+     "product_sha256": {
+      "sr": "b2968cb1ec3cb055c2092a966584810af076d44db8d98b722731a60dc82ca601",
+      "valid": "a6ff31e9b2d54db763305a3c8e052f1546102ce972b696bb9a3236538910f63c"
+     }
+    }
+   ],
+   "figure": "ATLAS_CASE_R00348-C00156_PANELS.png"
+  },
+  {
+   "cell_id": "CNA10K-R00342-C00158",
+   "event": "M4",
+   "reference_cmsa_2020_km2": 5.9616,
+   "series": [
+    {
+     "stage": "2020 baseline (pilot83)",
+     "product_id": "P83_R00342-C00158_S2_2020_M",
+     "obs_date": "2020-10-17",
+     "pred_km2_thr_frozen": 11.8116,
+     "pred_px": 13124,
+     "valid_frac": 0.9664,
+     "unc_mean_abs_seed_diff": 0.11948034167289734,
+     "product_sha256": {
+      "sr": "ed211e49b55715107f30d90fea9932d86f7381950ba068b26b8a858f2731dc5c",
+      "valid": "67fb18436c38cf43f11c1be4b354b2caad21ef269ae333918a29beead5493749"
+     }
+    },
+    {
+     "stage": "2024 (G2, MID)",
+     "product_id": "G2_R00342-C00158_S2_2024_M",
+     "obs_date": "2024-10-11",
+     "pred_km2_thr_frozen": 13.5909,
+     "pred_px": 15101,
+     "valid_frac": 0.6884,
+     "unc_mean_abs_seed_diff": 0.04666263237595558,
+     "product_sha256": {
+      "sr": "054a256344a5c0de8fb1bc4992aaa67e9635fe2eb29fdee673e2fc49d335706d",
+      "valid": "078be8666c01b106a6b8d8ff7160405153daa24c371b51b3f6f1c0cd4a0259d7"
+     }
+    },
+    {
+     "stage": "2025 (G2, MID)",
+     "product_id": "G2_R00342-C00158_S2_2025_M",
+     "obs_date": "2025-10-24",
+     "pred_km2_thr_frozen": 7.0614,
+     "pred_px": 7846,
+     "valid_frac": 0.943,
+     "unc_mean_abs_seed_diff": 0.08451302349567413,
+     "product_sha256": {
+      "sr": "a9e25bd9f2d1cc178cf5e591a08df1a4c32412700a4697cfdd9fd302d1f6cf88",
+      "valid": "365191974ae06974ba46e892615f8c9facce819335ea511a0a310682e7af3a08"
+     }
+    }
+   ],
+   "figure": "ATLAS_CASE_R00342-C00158_PANELS.png"
+  }
+ ],
+ "international": [
+  {
+   "cell_id": "IH10K-Z11N-R00360-C00048",
+   "region": "US_PACIFIC",
+   "epsg": 32611,
+   "product_id": "IH_Z11N-R00360-C00048_S2_2024_M",
+   "observation_date": "2024-10-21",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z11N-R00360-C00048_S2_2024_M_sr_20241021_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z11N-R00360-C00048_S2_2024_M_valid_20241021_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "9e89563ae2a427f375c0a4e5422d176e9978b00e2dc0707ba595982d96e0efaa",
+    "valid": "93ec53014fedfaa7dabb1df4e62691b9bf2579acab9e30f606822f226ac409aa"
+   },
+   "predicted_km2": 0.2583,
+   "valid_frac": 0.9999,
+   "n_presence_points": 78,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.012671977281570435,
+   "figure": "ATLAS_INTL_Z11N-R00360-C00048_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z11N-R00362-C00047",
+   "region": "US_PACIFIC",
+   "epsg": 32611,
+   "product_id": "IH_Z11N-R00362-C00047_S2_2024_M",
+   "observation_date": "2024-10-21",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z11N-R00362-C00047_S2_2024_M_sr_20241021_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z11N-R00362-C00047_S2_2024_M_valid_20241021_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "0d2faa0c8b3870f92d55e9beb24a3413e4d2d37a922c115e5ca180b63fcc35b7",
+    "valid": "79d534fb3f3d90ab2cff26ab0786e9ef66a7fa187265a96ab3349b89020c3630"
+   },
+   "predicted_km2": 0.5166,
+   "valid_frac": 1.0,
+   "n_presence_points": 86,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.01716464012861252,
+   "figure": "ATLAS_INTL_Z11N-R00362-C00047_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z17N-R00362-C00060",
+   "region": "US_ATLANTIC_GULF",
+   "epsg": 32617,
+   "product_id": "IH_Z17N-R00362-C00060_S2_2024_M",
+   "observation_date": "2024-10-24",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z17N-R00362-C00060_S2_2024_M_sr_20241024_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z17N-R00362-C00060_S2_2024_M_valid_20241024_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "47aa33afe9543dbe4b637d4cd0c7bc63f32139b0b7ebc798c7dae74216e0a65c",
+    "valid": "7e590377647d8652fdc7f4eecc377c427265eba9e7d3febe07b9148b0110600d"
+   },
+   "predicted_km2": 1.2267,
+   "valid_frac": 0.9965,
+   "n_presence_points": 42,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.022137697786092758,
+   "figure": "ATLAS_INTL_Z17N-R00362-C00060_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z18N-R00419-C00046",
+   "region": "US_ATLANTIC_GULF",
+   "epsg": 32618,
+   "product_id": "IH_Z18N-R00419-C00046_S2_2024_M",
+   "observation_date": "2024-10-21",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z18N-R00419-C00046_S2_2024_M_sr_20241021_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z18N-R00419-C00046_S2_2024_M_valid_20241021_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "38ccc934ff3fe7e6b74d0fbdb57c3f3cc0c323ce5b438cb36615b53cc7bbd8f7",
+    "valid": "15e8b94c8a537e652527d9fa45e0c3b5e4c107170dba21d791c4db826bc9286b"
+   },
+   "predicted_km2": 0.5652,
+   "valid_frac": 0.9983,
+   "n_presence_points": 35,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.019872967153787613,
+   "figure": "ATLAS_INTL_Z18N-R00419-C00046_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z31N-R00566-C00048",
+   "region": "UK_NW_EUROPE",
+   "epsg": 32631,
+   "product_id": "IH_Z31N-R00566-C00048_S2_2024_M",
+   "observation_date": "2024-10-24",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z31N-R00566-C00048_S2_2024_M_sr_20241024_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z31N-R00566-C00048_S2_2024_M_valid_20241024_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "e36a3f1279fb0b6012a1a2eb75c230ae5ee9192f0289793bc60d40db9b00cd88",
+    "valid": "639b6c83248a6fa07e21d7aad94974982ae9b35364424427d18eadb87ea357d3"
+   },
+   "predicted_km2": 4.3569,
+   "valid_frac": 1.0,
+   "n_presence_points": 1899,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.06278348714113235,
+   "figure": "ATLAS_INTL_Z31N-R00566-C00048_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z31N-R00569-C00052",
+   "region": "UK_NW_EUROPE",
+   "epsg": 32631,
+   "product_id": "IH_Z31N-R00569-C00052_S2_2024_M",
+   "observation_date": "2024-10-24",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z31N-R00569-C00052_S2_2024_M_sr_20241024_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z31N-R00569-C00052_S2_2024_M_valid_20241024_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "3ace89e1f9499e53ddead64e7d0a3853a0a294f3d51b0d2bb52ffa0bf1eccda1",
+    "valid": "69e44598f63561a51e6cc526a0262a593590617c343d8dfc6b25fb3a77f03d2c"
+   },
+   "predicted_km2": 1.1142,
+   "valid_frac": 0.9999,
+   "n_presence_points": 1306,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.017835810780525208,
+   "figure": "ATLAS_INTL_Z31N-R00569-C00052_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z31N-R00576-C00038",
+   "region": "UK_NW_EUROPE",
+   "epsg": 32631,
+   "product_id": "IH_Z31N-R00576-C00038_S2_2024_M",
+   "observation_date": "2024-10-24",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z31N-R00576-C00038_S2_2024_M_sr_20241024_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z31N-R00576-C00038_S2_2024_M_valid_20241024_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "305ffc163c3716c719c63d5d64edf61d1fcb3706054cd0be1f631fe40f948e0f",
+    "valid": "6ab241aae61dac97a3d303f6e4d0035c55e1805514df685e99cdaf75e56dd84f"
+   },
+   "predicted_km2": 9.5778,
+   "valid_frac": 0.9992,
+   "n_presence_points": 353,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.07346900552511215,
+   "figure": "ATLAS_INTL_Z31N-R00576-C00038_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z31N-R00588-C00062",
+   "region": "UK_NW_EUROPE",
+   "epsg": 32631,
+   "product_id": "IH_Z31N-R00588-C00062_S2_2024_M",
+   "observation_date": "2024-10-11",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z31N-R00588-C00062_S2_2024_M_sr_20241011_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z31N-R00588-C00062_S2_2024_M_valid_20241011_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "e9db43dd6100c0bb63ec17832daec659cbb9742a0466cf17601ab47851cd8093",
+    "valid": "5a5b7aaaa67011ae0f2966dafd9d0fb44041dd770e19d513b5c5e4c7a82aa6b2"
+   },
+   "predicted_km2": 0.1863,
+   "valid_frac": 0.5997,
+   "n_presence_points": 337,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.007070055231451988,
+   "figure": "ATLAS_INTL_Z31N-R00588-C00062_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z55S-R00542-C00050",
+   "region": "AUSTRALIA",
+   "epsg": 32755,
+   "product_id": "IH_Z55S-R00542-C00050_S2_2024_M",
+   "observation_date": "2024-10-25",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z55S-R00542-C00050_S2_2024_M_sr_20241025_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z55S-R00542-C00050_S2_2024_M_valid_20241025_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "20476f638cc48445e23dbfeec1f9026b185ce57af4559d91ffec1f94ec494e88",
+    "valid": "4ac34e7831aa1aefa63e2b067f63f9eaee863beec4282728b9496374c661365c"
+   },
+   "predicted_km2": 0.5751,
+   "valid_frac": 0.852,
+   "n_presence_points": 40,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.034406647086143494,
+   "figure": "ATLAS_INTL_Z55S-R00542-C00050_PANELS.png"
+  },
+  {
+   "cell_id": "IH10K-Z55S-R00572-C00039",
+   "region": "AUSTRALIA",
+   "epsg": 32755,
+   "product_id": "IH_Z55S-R00572-C00039_S2_2021_M",
+   "observation_date": "2021-10-14",
+   "product_paths": {
+    "sr": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z55S-R00572-C00039_S2_2021_M_sr_20211014_ihr1.tif",
+    "valid": "work/spartinaset/intl_h/export/products/spartinaset_intlh_IH_Z55S-R00572-C00039_S2_2021_M_valid_20211014_ihr1.tif"
+   },
+   "product_sha256": {
+    "sr": "4eba98a149e0aa183653716da22b63e98a71bbc2ea1f0ef2e4b019b8b2108e14",
+    "valid": "43166349bda442ebbb5d54f7d4118c4bf5572e374101927ed61d8670771d24d6"
+   },
+   "predicted_km2": 0.7155,
+   "valid_frac": 0.9776,
+   "n_presence_points": 19,
+   "presence_points_semantics": "PRESENCE_ONLY_OCCURRENCE_POINTS (GBIF S3 evidence) — never pixel or segmentation labels",
+   "uncertainty_mean_abs_seed_diff": 0.022481350228190422,
+   "figure": "ATLAS_INTL_Z55S-R00572-C00039_PANELS.png"
+  }
+ ],
+ "caveats": {
+  "prediction_semantics": "Model-predicted S. alterniflora probability/extent (CMSA_2020-trained U-Net) — NOT species ground truth.",
+  "missing_observation": "Missing observation ≠ species absence (grey = NO_VALID_OBSERVATION, not zero).",
+  "management_confound": "predicted-extent change between 2020/2024/2025 may be treatment-driven AND phenology/tide-driven; M3 2024-autumn = PRE-treatment (treatment started 2024-12); M4 2024-autumn = MID-treatment (herbicide active); 2025 = post-treatment.",
+  "international": "exploratory zero-shot transfer; presence-only points are not segmentation labels; no international reference rasters exist."
+ }
+}

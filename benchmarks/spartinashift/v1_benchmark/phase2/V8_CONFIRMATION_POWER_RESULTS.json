@@ -1,0 +1,347 @@
+{
+  "schema": "spartina.v8_confirmation_power.v1",
+  "generated_utc": "2026-12-12T22:01:53Z",
+  "metadata_and_published_metrics_only": true,
+  "labels_read": false,
+  "inference_or_confirmation_evaluation_run": false,
+  "sources": {
+    "work/experiments_phase3/phase6_confirmatory_eval/RESULTS.csv": "450e3dcb676270e2c6d183ddd9d5b023f5a9831b9e14993e7ec5c337e2c4271e",
+    "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_EVALUATION_RESULTS.json": "3c43ec56334c0c07a647a4e77856e51a17bc159afda10cedcbe5942bb83af146",
+    "benchmarks/spartinashift/v1_benchmark/phase2/V7_GEOGRAPHIC_GENERALIZATION_RESULTS.csv": "7d24c3bd157355dcc42eafe5ffe2260a203e973d4da125ffed9e6379adc97c3b",
+    "scripts/benchmarks/spartinashift/build_phase9_v8_independence_and_power.py": "bc4adb7a332aa7e4ea4414da1ea977fe176876a43cb9225380843def7c9c7a77"
+  },
+  "actual_confirmatory_structure": {
+    "registered_units": 26,
+    "usable_units": 25,
+    "items": 62,
+    "usable_clusters": 23,
+    "units_per_cluster_distribution": {
+      "1": 21,
+      "2": 2
+    },
+    "mean_units_per_cluster": 1.0869565217391304,
+    "mean_items_per_cluster": 2.6956521739130435,
+    "item_count_per_cluster_distribution": {
+      "1": 3,
+      "2": 3,
+      "3": 15,
+      "4": 2
+    },
+    "pooled_iou": 0.08189559798826689,
+    "recomputed_cluster_bootstrap_ci95": [
+      0.009702951948641294,
+      0.13470129366556244
+    ],
+    "published_ci95": [
+      0.009702951948641294,
+      0.13470129366556244
+    ],
+    "cluster_iou_zero_count": 9,
+    "cluster_iou_quantiles": {
+      "0": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.00024084778420038535,
+      "0.75": 0.013666040449359984,
+      "0.9": 0.0663041636481172,
+      "0.95": 0.10191476770721608,
+      "1.0": 0.17057228725751875
+    },
+    "largest_tp_cluster": {
+      "cluster_id": "CNA10K-R00368-C00141",
+      "share_of_all_tp": 0.8889700244623754,
+      "note": "Single-cluster dominance makes national mean and variance sensitive to one geography."
+    },
+    "icc_assumption": "A reliable national ICC cannot be estimated from only 23 clusters and two two-unit clusters; date-items within a unit are not independent. Planning must resample ecological clusters. For a future mean of m units/cluster, sensitivity DEFF=1+(m-1)rho: at m=2 and rho=0.25/0.5, DEFF=1.25/1.5. The K calculations below are already cluster-level and need no additional item DEFF."
+  },
+  "ratio_influence_approximation": {
+    "formula": "theta=T/S, S=TP+FP+FN; w_c=TP_c-theta*S_c; Var(theta) approx Var(w)/(K*mean(S_c)^2); K=z^2 Var(w)/(h^2 mean(S_c)^2).",
+    "mean_s_confusion_sum": 14540.782608695652,
+    "var_w": 8200320.524210877,
+    "se_at_k23_normal_approx": 0.04106423289443788,
+    "normal_approx_ci95_at_k23": [
+      0.001411180462403669,
+      0.16238001551413012
+    ],
+    "warning": "The normal interval is wider and less asymmetric than the percentile bootstrap because cluster sizes/outliers dominate; use K values as planning ranges, not guarantees."
+  },
+  "precision_targets": [
+    {
+      "target_halfwidth_iou": 0.05,
+      "clusters_required_normal_approx": 60,
+      "clusters_with_15pct_unusable_inflation": 71,
+      "approx_units_at_1p1_to_1p5_per_cluster": [
+        66,
+        90
+      ]
+    },
+    {
+      "target_halfwidth_iou": 0.04,
+      "clusters_required_normal_approx": 94,
+      "clusters_with_15pct_unusable_inflation": 111,
+      "approx_units_at_1p1_to_1p5_per_cluster": [
+        104,
+        141
+      ]
+    },
+    {
+      "target_halfwidth_iou": 0.03,
+      "clusters_required_normal_approx": 166,
+      "clusters_with_15pct_unusable_inflation": 196,
+      "approx_units_at_1p1_to_1p5_per_cluster": [
+        183,
+        249
+      ]
+    },
+    {
+      "target_halfwidth_iou": 0.025,
+      "clusters_required_normal_approx": 239,
+      "clusters_with_15pct_unusable_inflation": 282,
+      "approx_units_at_1p1_to_1p5_per_cluster": [
+        263,
+        359
+      ]
+    },
+    {
+      "target_halfwidth_iou": 0.02,
+      "clusters_required_normal_approx": 373,
+      "clusters_with_15pct_unusable_inflation": 439,
+      "approx_units_at_1p1_to_1p5_per_cluster": [
+        411,
+        560
+      ]
+    }
+  ],
+  "difference_from_fixed_exploratory_reference": {
+    "exploratory_iou": 0.13282,
+    "observed_confirmatory_iou": 0.08189559798826689,
+    "observed_difference": 0.05092440201173311,
+    "rows": [
+      {
+        "absolute_difference_from_fixed_reference": 0.08,
+        "clusters_80pct_power": 48,
+        "clusters_90pct_power": 64,
+        "interpretation": "Planning approximation for a one-sample comparison with a fixed numeric reference under the observed ratio-influence variance; not a clean test against selected exploratory 0.13282 and not a guarantee."
+      },
+      {
+        "absolute_difference_from_fixed_reference": 0.05092440201173311,
+        "clusters_80pct_power": 118,
+        "clusters_90pct_power": 158,
+        "interpretation": "Planning approximation for a one-sample comparison with a fixed numeric reference under the observed ratio-influence variance; not a clean test against selected exploratory 0.13282 and not a guarantee."
+      },
+      {
+        "absolute_difference_from_fixed_reference": 0.05,
+        "clusters_80pct_power": 122,
+        "clusters_90pct_power": 164,
+        "interpretation": "Planning approximation for a one-sample comparison with a fixed numeric reference under the observed ratio-influence variance; not a clean test against selected exploratory 0.13282 and not a guarantee."
+      },
+      {
+        "absolute_difference_from_fixed_reference": 0.03,
+        "clusters_80pct_power": 339,
+        "clusters_90pct_power": 453,
+        "interpretation": "Planning approximation for a one-sample comparison with a fixed numeric reference under the observed ratio-influence variance; not a clean test against selected exploratory 0.13282 and not a guarantee."
+      },
+      {
+        "absolute_difference_from_fixed_reference": 0.02,
+        "clusters_80pct_power": 762,
+        "clusters_90pct_power": 1019,
+        "interpretation": "Planning approximation for a one-sample comparison with a fixed numeric reference under the observed ratio-influence variance; not a clean test against selected exploratory 0.13282 and not a guarantee."
+      }
+    ],
+    "warning": "0.13282 is selected/exploratory and itself uncertain; a one-sample comparison to it is not an independent two-arm test and must not be preregistered as proof of degradation without accounting for selection and covariance."
+  },
+  "empirical_cluster_resampling_by_k": [
+    {
+      "n_clusters": 3,
+      "q025": 0.0,
+      "q975": 0.1648392008938371,
+      "central95_width": 0.1648392008938371,
+      "monte_carlo_sd": 0.04901604006592617,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 10,
+      "q025": 0.0014098881996485646,
+      "q975": 0.14838701217332625,
+      "central95_width": 0.14697712397367768,
+      "monte_carlo_sd": 0.052240942206547764,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 23,
+      "q025": 0.009760898363609544,
+      "q975": 0.13518079631156193,
+      "central95_width": 0.12541989794795239,
+      "monte_carlo_sd": 0.04276430734376759,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 40,
+      "q025": 0.012855612352882307,
+      "q975": 0.12554909142194173,
+      "central95_width": 0.11269347906905942,
+      "monte_carlo_sd": 0.03238720673948657,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 60,
+      "q025": 0.015406269679275093,
+      "q975": 0.1187781546865387,
+      "central95_width": 0.1033718850072636,
+      "monte_carlo_sd": 0.026047802024042513,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 80,
+      "q025": 0.017057000438310124,
+      "q975": 0.1159041696490127,
+      "central95_width": 0.09884716921070258,
+      "monte_carlo_sd": 0.023030758266915308,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 100,
+      "q025": 0.0358873435157589,
+      "q975": 0.11128079897993103,
+      "central95_width": 0.07539345546417212,
+      "monte_carlo_sd": 0.020119929709687172,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 120,
+      "q025": 0.03513570603421456,
+      "q975": 0.11106261550846888,
+      "central95_width": 0.07592690947425432,
+      "monte_carlo_sd": 0.018675699467010053,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 160,
+      "q025": 0.04704332317106667,
+      "q975": 0.10594955270823436,
+      "central95_width": 0.05890622953716769,
+      "monte_carlo_sd": 0.01563084470634226,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 200,
+      "q025": 0.05135334519123888,
+      "q975": 0.10554293215320108,
+      "central95_width": 0.0541895869619622,
+      "monte_carlo_sd": 0.01402438813636023,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    },
+    {
+      "n_clusters": 240,
+      "q025": 0.05441922360185745,
+      "q975": 0.10344477370470266,
+      "central95_width": 0.04902555010284521,
+      "monte_carlo_sd": 0.012579521592162315,
+      "note": "Resamples the 23 observed cluster count vectors with replacement to target K; assumes transportable empirical mixture and is not a guarantee for new regions."
+    }
+  ],
+  "phase_viii_geo_sensitivity": {
+    "primary_fold_seed_paired_comparisons": 30,
+    "mean_b_minus_e_iou": 0.03229626912936659,
+    "sd_b_minus_e_iou_fold_seed_rows": 0.07674279753317435,
+    "wins": 21,
+    "paired_power_rows": [
+      {
+        "paired_difference_iou": 0.02,
+        "independent_pairs_80pct_approx": 116,
+        "independent_pairs_90pct_approx": 155
+      },
+      {
+        "paired_difference_iou": 0.03,
+        "independent_pairs_80pct_approx": 52,
+        "independent_pairs_90pct_approx": 69
+      },
+      {
+        "paired_difference_iou": 0.0323,
+        "independent_pairs_80pct_approx": 45,
+        "independent_pairs_90pct_approx": 60
+      },
+      {
+        "paired_difference_iou": 0.05,
+        "independent_pairs_80pct_approx": 19,
+        "independent_pairs_90pct_approx": 25
+      }
+    ],
+    "critical_warning": "Fold x seed rows reuse the same dev cells/folds and are not independent confirmation clusters. The formula treats SD as if independent pairs and is therefore only a rough sensitivity analysis; a new paired model comparison must define independent clusters and estimate paired-cluster variance directly.",
+    "fold_mean_iou_reported_phase_viii": 0.068,
+    "same_item_lopo_paired_cluster_sensitivity": [
+      {
+        "seed": 42,
+        "n_clusters": 43,
+        "n_items_per_arm": 425,
+        "iou_b": 0.09475664983104508,
+        "iou_e": 0.08278065631096745,
+        "paired_difference_b_minus_e": 0.011975993520077624,
+        "variance_of_paired_cluster_influence": 0.009389297174324046,
+        "approximate_se_at_k": 0.014776865304931695,
+        "power_rows": [
+          {
+            "paired_difference_iou": 0.02,
+            "clusters_80pct_power": 185,
+            "clusters_90pct_power": 247
+          },
+          {
+            "paired_difference_iou": 0.03,
+            "clusters_80pct_power": 82,
+            "clusters_90pct_power": 110
+          },
+          {
+            "paired_difference_iou": 0.0323,
+            "clusters_80pct_power": 71,
+            "clusters_90pct_power": 95
+          },
+          {
+            "paired_difference_iou": 0.05,
+            "clusters_80pct_power": 30,
+            "clusters_90pct_power": 40
+          }
+        ],
+        "warning": "LOPO folds share development cells across runs and seeds; this is not an independent confirmation-cohort power estimate."
+      },
+      {
+        "seed": 17,
+        "n_clusters": 43,
+        "n_items_per_arm": 425,
+        "iou_b": 0.1122016952527235,
+        "iou_e": 0.06879531167710633,
+        "paired_difference_b_minus_e": 0.04340638357561717,
+        "variance_of_paired_cluster_influence": 0.028211428779627505,
+        "approximate_se_at_k": 0.025614053546073195,
+        "power_rows": [
+          {
+            "paired_difference_iou": 0.02,
+            "clusters_80pct_power": 554,
+            "clusters_90pct_power": 742
+          },
+          {
+            "paired_difference_iou": 0.03,
+            "clusters_80pct_power": 247,
+            "clusters_90pct_power": 330
+          },
+          {
+            "paired_difference_iou": 0.0323,
+            "clusters_80pct_power": 213,
+            "clusters_90pct_power": 285
+          },
+          {
+            "paired_difference_iou": 0.05,
+            "clusters_80pct_power": 89,
+            "clusters_90pct_power": 119
+          }
+        ],
+        "warning": "LOPO folds share development cells across runs and seeds; this is not an independent confirmation-cohort power estimate."
+      }
+    ]
+  },
+  "recommended_planning_ranges": {
+    "pilot_only": "10-20 clusters / roughly 12-30 units: workflow, QA and variance estimation; not national confirmation.",
+    "minimum_absolute_agreement": "70-90 evaluable clusters (about 80-135 units), with attrition and regional stratification; approximate national half-width 0.05 under stationary assumptions, not adequate for fine regional claims or 0.02-0.03 effects.",
+    "national_confirmatory": "110-150 clusters (about 125-225 units), stratified across all four coastal segments and major provinces; approximate half-width 0.04 and better regional coverage. Do not interpret as guaranteed power.",
+    "precision_or_moderate_effect": "200-250+ clusters for national half-width near 0.03; for four major segments each with approximate +/-0.05 precision, plan roughly 55-75 clusters per segment or 220-300 total. Detection of 0.02-0.03 effects still requires more clusters and a prespecified paired analysis.",
+    "rule": "Set K from the primary endpoint and minimum regional allocation before selection; recruit units to populate K, not date-items. Inflate for unusable/missing units using pilot attrition. No n guarantees power."
+  }
+}

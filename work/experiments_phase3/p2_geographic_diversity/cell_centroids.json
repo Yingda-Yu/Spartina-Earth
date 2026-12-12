@@ -1,0 +1,1145 @@
+{
+ "design": "cell centroids from 30 m label-support GeoTIFF headers (first *_30m.tif; pilot leg then Stage D), transformed to WGS84 lon/lat",
+ "n_cells": 227,
+ "cells": {
+  "CNA10K-R00218-C00056": {
+   "lon": 110.36189625694928,
+   "lat": 20.96236831947772
+  },
+  "CNA10K-R00223-C00045": {
+   "lon": 109.34015148125134,
+   "lat": 21.468308973154343
+  },
+  "CNA10K-R00223-C00046": {
+   "lon": 109.43543513254923,
+   "lat": 21.46435010067913
+  },
+  "CNA10K-R00224-C00041": {
+   "lon": 108.96294694284332,
+   "lat": 21.574812424470203
+  },
+  "CNA10K-R00224-C00042": {
+   "lon": 109.05829137209956,
+   "lat": 21.57121014679288
+  },
+  "CNA10K-R00224-C00043": {
+   "lon": 109.15363743476225,
+   "lat": 21.567417438179596
+  },
+  "CNA10K-R00224-C00047": {
+   "lon": 109.53501580366871,
+   "lat": 21.551426264624197
+  },
+  "CNA10K-R00224-C00048": {
+   "lon": 109.63035716022793,
+   "lat": 21.547223510458185
+  },
+  "CNA10K-R00224-C00050": {
+   "lon": 109.82103395873892,
+   "lat": 21.538518040276116
+  },
+  "CNA10K-R00225-C00047": {
+   "lon": 109.53945812959459,
+   "lat": 21.64278739580919
+  },
+  "CNA10K-R00225-C00048": {
+   "lon": 109.63486083388852,
+   "lat": 21.63844989617866
+  },
+  "CNA10K-R00228-C00078": {
+   "lon": 112.51469373556861,
+   "lat": 21.74432562928658
+  },
+  "CNA10K-R00229-C00077": {
+   "lon": 112.4263253833449,
+   "lat": 21.842122545923313
+  },
+  "CNA10K-R00251-C00121": {
+   "lon": 116.86117269076092,
+   "lat": 23.446676866691746
+  },
+  "CNA10K-R00263-C00131": {
+   "lon": 117.97921061406447,
+   "lat": 24.41215756427693
+  },
+  "CNA10K-R00269-C00138": {
+   "lon": 118.74299542950305,
+   "lat": 24.86467486171239
+  },
+  "CNA10K-R00285-C00145": {
+   "lon": 119.66076857870337,
+   "lat": 26.202075740751525
+  },
+  "CNA10K-R00289-C00144": {
+   "lon": 119.62032204750953,
+   "lat": 26.570982640607635
+  },
+  "CNA10K-R00290-C00144": {
+   "lon": 119.63515559002474,
+   "lat": 26.65990445047068
+  },
+  "CNA10K-R00291-C00148": {
+   "lon": 120.0493225566049,
+   "lat": 26.695244862317967
+  },
+  "CNA10K-R00292-C00146": {
+   "lon": 119.86473676651553,
+   "lat": 26.810956148826115
+  },
+  "CNA10K-R00292-C00147": {
+   "lon": 119.96483220849902,
+   "lat": 26.797526260927928
+  },
+  "CNA10K-R00292-C00148": {
+   "lon": 120.06466863454754,
+   "lat": 26.78406737931478
+  },
+  "CNA10K-R00310-C00156": {
+   "lon": 121.15725517887145,
+   "lat": 28.265269538162308
+  },
+  "CNA10K-R00320-C00158": {
+   "lon": 121.5302429436672,
+   "lat": 29.11775863635141
+  },
+  "CNA10K-R00321-C00158": {
+   "lon": 121.54750250647908,
+   "lat": 29.205797501846394
+  },
+  "CNA10K-R00321-C00159": {
+   "lon": 121.64998969918764,
+   "lat": 29.190897612594622
+  },
+  "CNA10K-R00325-C00160": {
+   "lon": 121.82244757730395,
+   "lat": 29.52796600444113
+  },
+  "CNA10K-R00333-C00153": {
+   "lon": 121.23795817991969,
+   "lat": 30.33461450311859
+  },
+  "CNA10K-R00333-C00154": {
+   "lon": 121.34179942472282,
+   "lat": 30.32000327952881
+  },
+  "CNA10K-R00339-C00155": {
+   "lon": 121.55041328129813,
+   "lat": 30.832293138859303
+  },
+  "CNA10K-R00339-C00157": {
+   "lon": 121.75922230154417,
+   "lat": 30.802522281624935
+  },
+  "CNA10K-R00341-C00158": {
+   "lon": 121.89959489179232,
+   "lat": 30.962948759507714
+  },
+  "CNA10K-R00342-C00158": {
+   "lon": 121.91760875322339,
+   "lat": 31.050528494159554
+  },
+  "CNA10K-R00344-C00158": {
+   "lon": 121.95372547891604,
+   "lat": 31.225949815048146
+  },
+  "CNA10K-R00348-C00155": {
+   "lon": 121.71021305142119,
+   "lat": 31.621319050731774
+  },
+  "CNA10K-R00348-C00156": {
+   "lon": 121.81556672681319,
+   "lat": 31.60637174322202
+  },
+  "CNA10K-R00348-C00157": {
+   "lon": 121.92088791413953,
+   "lat": 31.591471991922752
+  },
+  "CNA10K-R00356-C00151": {
+   "lon": 121.42910801835606,
+   "lat": 32.38115353053916
+  },
+  "CNA10K-R00357-C00147": {
+   "lon": 121.0203269375968,
+   "lat": 32.526507072095676
+  },
+  "CNA10K-R00358-C00147": {
+   "lon": 121.03774019589896,
+   "lat": 32.61417179923606
+  },
+  "CNA10K-R00361-C00146": {
+   "lon": 120.98291288295816,
+   "lat": 32.89115986688567
+  },
+  "CNA10K-R00362-C00145": {
+   "lon": 120.89295884525579,
+   "lat": 32.99288642540477
+  },
+  "CNA10K-R00363-C00145": {
+   "lon": 120.91047540464824,
+   "lat": 33.080428859998904
+  },
+  "CNA10K-R00366-C00143": {
+   "lon": 120.74685579293505,
+   "lat": 33.37122488120267
+  },
+  "CNA10K-R00367-C00142": {
+   "lon": 120.65611315373596,
+   "lat": 33.47274089877017
+  },
+  "CNA10K-R00368-C00142": {
+   "lon": 120.67329676175656,
+   "lat": 33.560301423031696
+  },
+  "CNA10K-R00383-C00127": {
+   "lon": 119.28272979313394,
+   "lat": 35.073615102607164
+  },
+  "CNA10K-R00396-C00133": {
+   "lon": 120.1657075040997,
+   "lat": 36.13311863097788
+  },
+  "CNA10K-R00402-C00138": {
+   "lon": 120.83208414051443,
+   "lat": 36.588747531697194
+  },
+  "CNA10K-R00402-C00139": {
+   "lon": 120.94445361466344,
+   "lat": 36.57451517565628
+  },
+  "CNA10K-R00405-C00126": {
+   "lon": 119.53059186955298,
+   "lat": 37.01269594529338
+  },
+  "CNA10K-R00405-C00143": {
+   "lon": 121.44978474598169,
+   "lat": 36.7790251234554
+  },
+  "CNA10K-R00405-C00144": {
+   "lon": 121.56217289034937,
+   "lat": 36.76421177026995
+  },
+  "CNA10K-R00406-C00127": {
+   "lon": 119.6606270276364,
+   "lat": 37.087170305247625
+  },
+  "CNA10K-R00408-C00120": {
+   "lon": 118.89845085333218,
+   "lat": 37.35112155939124
+  },
+  "CNA10K-R00408-C00121": {
+   "lon": 119.01225449325928,
+   "lat": 37.33869522433728
+  },
+  "CNA10K-R00417-C00109": {
+   "lon": 117.77708290674921,
+   "lat": 38.270420991970475
+  },
+  "CNA10K-R00418-C00109": {
+   "lon": 117.79209821115097,
+   "lat": 38.35818968537254
+  },
+  "CNA10K-R00419-C00108": {
+   "lon": 117.69140491803557,
+   "lat": 38.45723905986438
+  },
+  "CNA10K-R00422-C00107": {
+   "lon": 117.62000895755476,
+   "lat": 38.7317796053595
+  },
+  "CNA10K-R00423-C00107": {
+   "lon": 117.63476513616023,
+   "lat": 38.81956335810725
+  },
+  "CNA10K-R00425-C00108": {
+   "lon": 117.78118509050213,
+   "lat": 38.98385375056867
+  },
+  "CNA10K-R00426-C00108": {
+   "lon": 117.79637032356777,
+   "lat": 39.071609636470214
+  },
+  "CNA10K-R00426-C00112": {
+   "lon": 118.26250044871053,
+   "lat": 39.025323757055006
+  },
+  "CNA10K-R00426-C00113": {
+   "lon": 118.37905986032203,
+   "lat": 39.013461217312816
+  },
+  "CNA10K-R00427-C00108": {
+   "lon": 117.81142144820514,
+   "lat": 39.159363045212835
+  },
+  "CNA10K-R00427-C00109": {
+   "lon": 117.92811282754364,
+   "lat": 39.14794937785553
+  },
+  "CNA10K-R00427-C00111": {
+   "lon": 118.16154792166405,
+   "lat": 39.12477133874839
+  },
+  "CNA10K-R00428-C00107": {
+   "lon": 117.70963847462282,
+   "lat": 39.25842624325801
+  },
+  "CNA10K-R00222-C00050": {
+   "lon": 109.81179639621642,
+   "lat": 21.355925826486818
+  },
+  "CNA10K-R00222-C00051": {
+   "lon": 109.90701218383882,
+   "lat": 21.351423129693213
+  },
+  "CNA10K-R00224-C00040": {
+   "lon": 108.86745595394677,
+   "lat": 21.578493277981664
+  },
+  "CNA10K-R00225-C00040": {
+   "lon": 108.87118888705783,
+   "lat": 21.66970300203088
+  },
+  "CNA10K-R00235-C00083": {
+   "lon": 113.04549139149482,
+   "lat": 22.34491488717977
+  },
+  "CNA10K-R00236-C00083": {
+   "lon": 113.05323293651283,
+   "lat": 22.435839215278687
+  },
+  "CNA10K-R00240-C00087": {
+   "lon": 113.47014799553872,
+   "lat": 22.768274934803035
+  },
+  "CNA10K-R00241-C00087": {
+   "lon": 113.47821257701638,
+   "lat": 22.85887836457106
+  },
+  "CNA10K-R00257-C00126": {
+   "lon": 117.41738046952506,
+   "lat": 23.93122518532071
+  },
+  "CNA10K-R00257-C00127": {
+   "lon": 117.51432177431286,
+   "lat": 23.919957259197485
+  },
+  "CNA10K-R00257-C00128": {
+   "lon": 117.61153909024675,
+   "lat": 23.908491828246348
+  },
+  "CNA10K-R00258-C00129": {
+   "lon": 117.72102526017086,
+   "lat": 23.986865632629947
+  },
+  "CNA10K-R00258-C00130": {
+   "lon": 117.81827072091394,
+   "lat": 23.975268718602944
+  },
+  "CNA10K-R00263-C00129": {
+   "lon": 117.78407506779075,
+   "lat": 24.43564631536119
+  },
+  "CNA10K-R00263-C00130": {
+   "lon": 117.88165339240346,
+   "lat": 24.4240008791629
+  },
+  "CNA10K-R00264-C00130": {
+   "lon": 117.89441841170404,
+   "lat": 24.51360384268988
+  },
+  "CNA10K-R00264-C00135": {
+   "lon": 118.38248147345706,
+   "lat": 24.453981421229518
+  },
+  "CNA10K-R00265-C00134": {
+   "lon": 118.29814454866035,
+   "lat": 24.555641166700667
+  },
+  "CNA10K-R00266-C00135": {
+   "lon": 118.40904370834515,
+   "lat": 24.633068834454438
+  },
+  "CNA10K-R00267-C00135": {
+   "lon": 118.42220997914299,
+   "lat": 24.722609365067356
+  },
+  "CNA10K-R00269-C00137": {
+   "lon": 118.64503796417641,
+   "lat": 24.87702713688298
+  },
+  "CNA10K-R00270-C00137": {
+   "lon": 118.65855730274073,
+   "lat": 24.966532817362147
+  },
+  "CNA10K-R00273-C00141": {
+   "lon": 119.09262373538573,
+   "lat": 25.184349763529845
+  },
+  "CNA10K-R00274-C00141": {
+   "lon": 119.1066622586994,
+   "lat": 25.273652195895984
+  },
+  "CNA10K-R00276-C00142": {
+   "lon": 119.23360121244708,
+   "lat": 25.439402979026823
+  },
+  "CNA10K-R00277-C00142": {
+   "lon": 119.24778447319326,
+   "lat": 25.528544863673822
+  },
+  "CNA10K-R00283-C00144": {
+   "lon": 119.53207210757857,
+   "lat": 26.037225732084522
+  },
+  "CNA10K-R00283-C00145": {
+   "lon": 119.63127022889452,
+   "lat": 26.024081928123618
+  },
+  "CNA10K-R00284-C00144": {
+   "lon": 119.54673679866042,
+   "lat": 26.126307903667225
+  },
+  "CNA10K-R00284-C00145": {
+   "lon": 119.64600663470597,
+   "lat": 26.11314858878208
+  },
+  "CNA10K-R00288-C00144": {
+   "lon": 119.60552061537123,
+   "lat": 26.482191898900215
+  },
+  "CNA10K-R00288-C00145": {
+   "lon": 119.70523057371675,
+   "lat": 26.468967049232308
+  },
+  "CNA10K-R00288-C00146": {
+   "lon": 119.80475761543704,
+   "lat": 26.455541896010953
+  },
+  "CNA10K-R00289-C00143": {
+   "lon": 119.5206601661247,
+   "lat": 26.584152362747513
+  },
+  "CNA10K-R00289-C00146": {
+   "lon": 119.81970850878493,
+   "lat": 26.544435877041536
+  },
+  "CNA10K-R00290-C00143": {
+   "lon": 119.53526638048378,
+   "lat": 26.67295727157414
+  },
+  "CNA10K-R00290-C00145": {
+   "lon": 119.73501245593079,
+   "lat": 26.646647705316973
+  },
+  "CNA10K-R00290-C00146": {
+   "lon": 119.83468911901396,
+   "lat": 26.63332547074606
+  },
+  "CNA10K-R00290-C00147": {
+   "lon": 119.93433582026216,
+   "lat": 26.619935083137392
+  },
+  "CNA10K-R00291-C00143": {
+   "lon": 119.55005796776385,
+   "lat": 26.76202594661
+  },
+  "CNA10K-R00291-C00145": {
+   "lon": 119.749798570857,
+   "lat": 26.735552116345705
+  },
+  "CNA10K-R00291-C00146": {
+   "lon": 119.8498502460445,
+   "lat": 26.722207628136015
+  },
+  "CNA10K-R00291-C00147": {
+   "lon": 119.94957046595913,
+   "lat": 26.708800577791475
+  },
+  "CNA10K-R00306-C00154": {
+   "lon": 120.88873700803157,
+   "lat": 27.940589816445534
+  },
+  "CNA10K-R00306-C00155": {
+   "lon": 120.98990162704885,
+   "lat": 27.926402334638993
+  },
+  "CNA10K-R00306-C00156": {
+   "lon": 121.09074458262914,
+   "lat": 27.91186418823086
+  },
+  "CNA10K-R00307-C00155": {
+   "lon": 121.00626341446063,
+   "lat": 28.014626715301997
+  },
+  "CNA10K-R00308-C00155": {
+   "lon": 121.02264237400259,
+   "lat": 28.10312010760059
+  },
+  "CNA10K-R00309-C00156": {
+   "lon": 121.14059069943139,
+   "lat": 28.17705621703281
+  },
+  "CNA10K-R00315-C00157": {
+   "lon": 121.3427974952554,
+   "lat": 28.691892342789902
+  },
+  "CNA10K-R00315-C00158": {
+   "lon": 121.4446448399609,
+   "lat": 28.67712790107203
+  },
+  "CNA10K-R00318-C00158": {
+   "lon": 121.49580369017005,
+   "lat": 28.941538703206213
+  },
+  "CNA10K-R00318-C00159": {
+   "lon": 121.59818754028477,
+   "lat": 28.92667061343013
+  },
+  "CNA10K-R00318-C00160": {
+   "lon": 121.70023608479758,
+   "lat": 28.911856006483223
+  },
+  "CNA10K-R00319-C00158": {
+   "lon": 121.51301135597528,
+   "lat": 29.02958213282681
+  },
+  "CNA10K-R00319-C00159": {
+   "lon": 121.61532487957243,
+   "lat": 29.014837815924064
+  },
+  "CNA10K-R00320-C00157": {
+   "lon": 121.42797206798845,
+   "lat": 29.13243549883967
+  },
+  "CNA10K-R00320-C00159": {
+   "lon": 121.63264409275894,
+   "lat": 29.102868908434687
+  },
+  "CNA10K-R00320-C00160": {
+   "lon": 121.73501893738661,
+   "lat": 29.087899979959417
+  },
+  "CNA10K-R00320-C00162": {
+   "lon": 121.93953415312168,
+   "lat": 29.057723859509938
+  },
+  "CNA10K-R00321-C00160": {
+   "lon": 121.75245039355812,
+   "lat": 29.175918256716578
+  },
+  "CNA10K-R00321-C00161": {
+   "lon": 121.85473000123042,
+   "lat": 29.160858254649426
+  },
+  "CNA10K-R00322-C00158": {
+   "lon": 121.56479018697736,
+   "lat": 29.29369870514611
+  },
+  "CNA10K-R00322-C00160": {
+   "lon": 121.76990879218238,
+   "lat": 29.26393402443579
+  },
+  "CNA10K-R00323-C00157": {
+   "lon": 121.47941564302211,
+   "lat": 29.39657326371337
+  },
+  "CNA10K-R00323-C00160": {
+   "lon": 121.78739432626561,
+   "lat": 29.351947256254743
+  },
+  "CNA10K-R00324-C00157": {
+   "lon": 121.49651243973507,
+   "lat": 29.48461351406002
+  },
+  "CNA10K-R00324-C00158": {
+   "lon": 121.59944116847953,
+   "lat": 29.469764725711038
+  },
+  "CNA10K-R00325-C00158": {
+   "lon": 121.6166538084275,
+   "lat": 29.557657197481014
+  },
+  "CNA10K-R00325-C00159": {
+   "lon": 121.71964159489211,
+   "lat": 29.54285266852739
+  },
+  "CNA10K-R00326-C00160": {
+   "lon": 121.8401721343577,
+   "lat": 29.615837471854896
+  },
+  "CNA10K-R00326-C00161": {
+   "lon": 121.94288457443245,
+   "lat": 29.60072254162515
+  },
+  "CNA10K-R00330-C00158": {
+   "lon": 121.70420602887606,
+   "lat": 29.9973645102746
+  },
+  "CNA10K-R00331-C00157": {
+   "lon": 121.61818786635966,
+   "lat": 30.100166543898368
+  },
+  "CNA10K-R00331-C00159": {
+   "lon": 121.82526063553942,
+   "lat": 30.070238163352023
+  },
+  "CNA10K-R00332-C00156": {
+   "lon": 121.53199139147878,
+   "lat": 30.20276963365087
+  },
+  "CNA10K-R00333-C00151": {
+   "lon": 121.02988713554805,
+   "lat": 30.363445501980657
+  },
+  "CNA10K-R00333-C00152": {
+   "lon": 121.13409294986268,
+   "lat": 30.349006661243294
+  },
+  "CNA10K-R00333-C00155": {
+   "lon": 121.44561371751126,
+   "lat": 30.305308417685236
+  },
+  "CNA10K-R00334-C00153": {
+   "lon": 121.25512080246347,
+   "lat": 30.42240348256349
+  },
+  "CNA10K-R00337-C00153": {
+   "lon": 121.3067656245591,
+   "lat": 30.68602776970624
+  },
+  "CNA10K-R00338-C00153": {
+   "lon": 121.32403671668611,
+   "lat": 30.77380783277776
+  },
+  "CNA10K-R00339-C00154": {
+   "lon": 121.44588946039474,
+   "lat": 30.846914486602813
+  },
+  "CNA10K-R00339-C00156": {
+   "lon": 121.65491067961443,
+   "lat": 30.8174510894075
+  },
+  "CNA10K-R00340-C00157": {
+   "lon": 121.77723765281156,
+   "lat": 30.890256463559293
+  },
+  "CNA10K-R00340-C00158": {
+   "lon": 121.88161298391555,
+   "lat": 30.87523080699605
+  },
+  "CNA10K-R00340-C00159": {
+   "lon": 121.98595831831855,
+   "lat": 30.860120160614976
+  },
+  "CNA10K-R00341-C00159": {
+   "lon": 122.00419051902688,
+   "lat": 30.94782708799517
+  },
+  "CNA10K-R00342-C00159": {
+   "lon": 122.02214087743775,
+   "lat": 31.035393274170605
+  },
+  "CNA10K-R00343-C00157": {
+   "lon": 121.83083754656583,
+   "lat": 31.15330103986922
+  },
+  "CNA10K-R00344-C00156": {
+   "lon": 121.74387712285439,
+   "lat": 31.256008689051097
+  },
+  "CNA10K-R00345-C00156": {
+   "lon": 121.76163550803152,
+   "lat": 31.343602535366006
+  },
+  "CNA10K-R00345-C00157": {
+   "lon": 121.86682782361738,
+   "lat": 31.328605765350236
+  },
+  "CNA10K-R00345-C00158": {
+   "lon": 121.97167417206936,
+   "lat": 31.313519438644775
+  },
+  "CNA10K-R00346-C00153": {
+   "lon": 121.46400962042482,
+   "lat": 31.475702435062907
+  },
+  "CNA10K-R00346-C00154": {
+   "lon": 121.56907232261648,
+   "lat": 31.460952337517405
+  },
+  "CNA10K-R00346-C00157": {
+   "lon": 121.88471216153606,
+   "lat": 31.41618475207599
+  },
+  "CNA10K-R00347-C00151": {
+   "lon": 121.27050080869296,
+   "lat": 31.59257670702893
+  },
+  "CNA10K-R00347-C00152": {
+   "lon": 121.37603456401702,
+   "lat": 31.57799527671282
+  },
+  "CNA10K-R00347-C00153": {
+   "lon": 121.4815392601432,
+   "lat": 31.563325530381203
+  },
+  "CNA10K-R00348-C00150": {
+   "lon": 121.18252090348975,
+   "lat": 31.694727404515834
+  },
+  "CNA10K-R00348-C00151": {
+   "lon": 121.28818112234629,
+   "lat": 31.680223566676716
+  },
+  "CNA10K-R00348-C00152": {
+   "lon": 121.39365432552236,
+   "lat": 31.66562899773086
+  },
+  "CNA10K-R00349-C00150": {
+   "lon": 121.1998156814658,
+   "lat": 31.782378319050572
+  },
+  "CNA10K-R00349-C00152": {
+   "lon": 121.41130358693805,
+   "lat": 31.753260224008955
+  },
+  "CNA10K-R00349-C00154": {
+   "lon": 121.62251527303899,
+   "lat": 31.72378489922337
+  },
+  "CNA10K-R00349-C00155": {
+   "lon": 121.72799671688341,
+   "lat": 31.70891368522607
+  },
+  "CNA10K-R00349-C00156": {
+   "lon": 121.83360230021566,
+   "lat": 31.694226347510885
+  },
+  "CNA10K-R00350-C00150": {
+   "lon": 121.21729756848129,
+   "lat": 31.870029162494756
+  },
+  "CNA10K-R00350-C00151": {
+   "lon": 121.32315469611623,
+   "lat": 31.85550369836055
+  },
+  "CNA10K-R00350-C00152": {
+   "lon": 121.42882408445338,
+   "lat": 31.840886971057227
+  },
+  "CNA10K-R00350-C00157": {
+   "lon": 121.95734804363425,
+   "lat": 31.766748564243645
+  },
+  "CNA10K-R00351-C00156": {
+   "lon": 121.86977606434499,
+   "lat": 31.869250243881755
+  },
+  "CNA10K-R00352-C00155": {
+   "lon": 121.78216706087785,
+   "lat": 31.971686882884878
+  },
+  "CNA10K-R00353-C00152": {
+   "lon": 121.48204088730445,
+   "lat": 32.10375773534683
+  },
+  "CNA10K-R00353-C00154": {
+   "lon": 121.69420062510035,
+   "lat": 32.07419011964828
+  },
+  "CNA10K-R00353-C00155": {
+   "lon": 121.80023389423702,
+   "lat": 32.05927165554108
+  },
+  "CNA10K-R00354-C00152": {
+   "lon": 121.49984064213237,
+   "lat": 32.19137609911927
+  },
+  "CNA10K-R00356-C00149": {
+   "lon": 121.21616312071168,
+   "lat": 32.410248300868766
+  },
+  "CNA10K-R00357-C00148": {
+   "lon": 121.12697536624937,
+   "lat": 32.512177385212546
+  },
+  "CNA10K-R00357-C00149": {
+   "lon": 121.23375394261794,
+   "lat": 32.497758207989044
+  },
+  "CNA10K-R00358-C00146": {
+   "lon": 120.93080018135761,
+   "lat": 32.628417542707304
+  },
+  "CNA10K-R00359-C00145": {
+   "lon": 120.8412304781694,
+   "lat": 32.730121769940205
+  },
+  "CNA10K-R00359-C00146": {
+   "lon": 120.94814272715494,
+   "lat": 32.71595545021022
+  },
+  "CNA10K-R00361-C00145": {
+   "lon": 120.87563241142507,
+   "lat": 32.90534450442732
+  },
+  "CNA10K-R00362-C00144": {
+   "lon": 120.78570495717045,
+   "lat": 33.00699071893363
+  },
+  "CNA10K-R00363-C00144": {
+   "lon": 120.80279511811173,
+   "lat": 33.094538106836765
+  },
+  "CNA10K-R00364-C00144": {
+   "lon": 120.8202358279135,
+   "lat": 33.1820890519905
+  },
+  "CNA10K-R00365-C00143": {
+   "lon": 120.72978443619753,
+   "lat": 33.28367349255877
+  },
+  "CNA10K-R00365-C00144": {
+   "lon": 120.83738447273424,
+   "lat": 33.26963223067192
+  },
+  "CNA10K-R00370-C00140": {
+   "lon": 120.49100540635641,
+   "lat": 33.76311669999156
+  },
+  "CNA10K-R00370-C00141": {
+   "lon": 120.59939356089971,
+   "lat": 33.74931491298815
+  },
+  "CNA10K-R00371-C00139": {
+   "lon": 120.39937031545782,
+   "lat": 33.864402728203736
+  },
+  "CNA10K-R00371-C00140": {
+   "lon": 120.50806288890736,
+   "lat": 33.850556349591976
+  },
+  "CNA10K-R00372-C00139": {
+   "lon": 120.41650884827091,
+   "lat": 33.951853778339924
+  },
+  "CNA10K-R00376-C00136": {
+   "lon": 120.15694222249827,
+   "lat": 34.34285996359322
+  },
+  "CNA10K-R00376-C00137": {
+   "lon": 120.26627899609379,
+   "lat": 34.3292607519724
+  },
+  "CNA10K-R00380-C00127": {
+   "lon": 119.23495681403942,
+   "lat": 34.81081220843694
+  },
+  "CNA10K-R00381-C00126": {
+   "lon": 119.14065296043258,
+   "lat": 34.911092440349144
+  },
+  "CNA10K-R00381-C00127": {
+   "lon": 119.25095150150283,
+   "lat": 34.898415695576
+  },
+  "CNA10K-R00382-C00126": {
+   "lon": 119.1564090388326,
+   "lat": 34.99871291555109
+  },
+  "CNA10K-R00389-C00129": {
+   "lon": 119.60183916981683,
+   "lat": 35.57353904525004
+  },
+  "CNA10K-R00390-C00130": {
+   "lon": 119.72964352704442,
+   "lat": 35.648044234701636
+  },
+  "CNA10K-R00396-C00132": {
+   "lon": 120.05388698978534,
+   "lat": 36.14650481540224
+  },
+  "CNA10K-R00397-C00133": {
+   "lon": 120.1829116986522,
+   "lat": 36.22044891427214
+  },
+  "CNA10K-R00397-C00134": {
+   "lon": 120.29482430892867,
+   "lat": 36.20694576050776
+  },
+  "CNA10K-R00405-C00125": {
+   "lon": 119.41738536823273,
+   "lat": 37.02560149801192
+  },
+  "CNA10K-R00406-C00125": {
+   "lon": 119.43400761498985,
+   "lat": 37.11312932178515
+  },
+  "CNA10K-R00406-C00126": {
+   "lon": 119.5473397933426,
+   "lat": 37.10020330204071
+  },
+  "CNA10K-R00407-C00127": {
+   "lon": 119.67754527995086,
+   "lat": 37.17465177525817
+  },
+  "CNA10K-R00408-C00128": {
+   "lon": 119.80800728912146,
+   "lat": 37.24908083332197
+  },
+  "CNA10K-R00408-C00129": {
+   "lon": 119.92145964921893,
+   "lat": 37.235926220906464
+  },
+  "CNA10K-R00408-C00149": {
+   "lon": 122.18317680999174,
+   "lat": 36.95101533902345
+  },
+  "CNA10K-R00409-C00149": {
+   "lon": 122.20298923546032,
+   "lat": 37.0382270902944
+  },
+  "CNA10K-R00415-C00113": {
+   "lon": 118.20759353851378,
+   "lat": 38.048865374516176
+  },
+  "CNA10K-R00416-C00112": {
+   "lon": 118.10788917374991,
+   "lat": 38.148262196746984
+  },
+  "CNA10K-R00416-C00113": {
+   "lon": 118.22290143120398,
+   "lat": 38.13657666548541
+  }
+ },
+ "sources": {
+  "CNA10K-R00218-C00056": "work/spartinaset/pilot/labels/R00218-C00056/CM-SSM_2020_30m.tif",
+  "CNA10K-R00223-C00045": "work/spartinaset/pilot/labels/R00223-C00045/CM-SSM_2020_30m.tif",
+  "CNA10K-R00223-C00046": "work/spartinaset/pilot/labels/R00223-C00046/CM-SSM_2020_30m.tif",
+  "CNA10K-R00224-C00041": "work/spartinaset/pilot/labels/R00224-C00041/CM-SSM_2020_30m.tif",
+  "CNA10K-R00224-C00042": "work/spartinaset/pilot/labels/R00224-C00042/CM-SSM_2020_30m.tif",
+  "CNA10K-R00224-C00043": "work/spartinaset/pilot/labels/R00224-C00043/CM-SSM_2020_30m.tif",
+  "CNA10K-R00224-C00047": "work/spartinaset/pilot/labels/R00224-C00047/CM-SSM_2020_30m.tif",
+  "CNA10K-R00224-C00048": "work/spartinaset/pilot/labels/R00224-C00048/CM-SSM_2020_30m.tif",
+  "CNA10K-R00224-C00050": "work/spartinaset/pilot/labels/R00224-C00050/CM-SSM_2020_30m.tif",
+  "CNA10K-R00225-C00047": "work/spartinaset/pilot/labels/R00225-C00047/CM-SSM_2020_30m.tif",
+  "CNA10K-R00225-C00048": "work/spartinaset/pilot/labels/R00225-C00048/CM-SSM_2020_30m.tif",
+  "CNA10K-R00228-C00078": "work/spartinaset/pilot/labels/R00228-C00078/CM-SSM_2020_30m.tif",
+  "CNA10K-R00229-C00077": "work/spartinaset/pilot/labels/R00229-C00077/CM-SSM_2020_30m.tif",
+  "CNA10K-R00251-C00121": "work/spartinaset/pilot/labels/R00251-C00121/CM-SSM_2020_30m.tif",
+  "CNA10K-R00263-C00131": "work/spartinaset/pilot/labels/R00263-C00131/CM-SSM_2020_30m.tif",
+  "CNA10K-R00269-C00138": "work/spartinaset/pilot/labels/R00269-C00138/CM-SSM_2020_30m.tif",
+  "CNA10K-R00285-C00145": "work/spartinaset/pilot/labels/R00285-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00289-C00144": "work/spartinaset/pilot/labels/R00289-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00290-C00144": "work/spartinaset/pilot/labels/R00290-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00291-C00148": "work/spartinaset/pilot/labels/R00291-C00148/CM-SSM_2020_30m.tif",
+  "CNA10K-R00292-C00146": "work/spartinaset/pilot/labels/R00292-C00146/CM-SSM_2020_30m.tif",
+  "CNA10K-R00292-C00147": "work/spartinaset/pilot/labels/R00292-C00147/CM-SSM_2020_30m.tif",
+  "CNA10K-R00292-C00148": "work/spartinaset/pilot/labels/R00292-C00148/CM-SSM_2020_30m.tif",
+  "CNA10K-R00310-C00156": "work/spartinaset/pilot/labels/R00310-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00320-C00158": "work/spartinaset/pilot/labels/R00320-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00321-C00158": "work/spartinaset/pilot/labels/R00321-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00321-C00159": "work/spartinaset/pilot/labels/R00321-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00325-C00160": "work/spartinaset/pilot/labels/R00325-C00160/CM-SSM_2020_30m.tif",
+  "CNA10K-R00333-C00153": "work/spartinaset/pilot/labels/R00333-C00153/CM-SSM_2020_30m.tif",
+  "CNA10K-R00333-C00154": "work/spartinaset/pilot/labels/R00333-C00154/CM-SSM_2020_30m.tif",
+  "CNA10K-R00339-C00155": "work/spartinaset/pilot/labels/R00339-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00339-C00157": "work/spartinaset/pilot/labels/R00339-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00341-C00158": "work/spartinaset/pilot/labels/R00341-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00342-C00158": "work/spartinaset/pilot/labels/R00342-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00344-C00158": "work/spartinaset/pilot/labels/R00344-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00348-C00155": "work/spartinaset/pilot/labels/R00348-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00348-C00156": "work/spartinaset/pilot/labels/R00348-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00348-C00157": "work/spartinaset/pilot/labels/R00348-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00356-C00151": "work/spartinaset/pilot/labels/R00356-C00151/CM-SSM_2020_30m.tif",
+  "CNA10K-R00357-C00147": "work/spartinaset/pilot/labels/R00357-C00147/CM-SSM_2020_30m.tif",
+  "CNA10K-R00358-C00147": "work/spartinaset/pilot/labels/R00358-C00147/CM-SSM_2020_30m.tif",
+  "CNA10K-R00361-C00146": "work/spartinaset/pilot/labels/R00361-C00146/CM-SSM_2020_30m.tif",
+  "CNA10K-R00362-C00145": "work/spartinaset/pilot/labels/R00362-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00363-C00145": "work/spartinaset/pilot/labels/R00363-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00366-C00143": "work/spartinaset/pilot/labels/R00366-C00143/CM-SSM_2020_30m.tif",
+  "CNA10K-R00367-C00142": "work/spartinaset/pilot/labels/R00367-C00142/CM-SSM_2020_30m.tif",
+  "CNA10K-R00368-C00142": "work/spartinaset/pilot/labels/R00368-C00142/CM-SSM_2020_30m.tif",
+  "CNA10K-R00383-C00127": "work/spartinaset/pilot/labels/R00383-C00127/CM-SSM_2020_30m.tif",
+  "CNA10K-R00396-C00133": "work/spartinaset/pilot/labels/R00396-C00133/CM-SSM_2020_30m.tif",
+  "CNA10K-R00402-C00138": "work/spartinaset/pilot/labels/R00402-C00138/CM-SSM_2020_30m.tif",
+  "CNA10K-R00402-C00139": "work/spartinaset/pilot/labels/R00402-C00139/CM-SSM_2020_30m.tif",
+  "CNA10K-R00405-C00126": "work/spartinaset/pilot/labels/R00405-C00126/CM-SSM_2020_30m.tif",
+  "CNA10K-R00405-C00143": "work/spartinaset/pilot/labels/R00405-C00143/CM-SSM_2020_30m.tif",
+  "CNA10K-R00405-C00144": "work/spartinaset/pilot/labels/R00405-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00406-C00127": "work/spartinaset/pilot/labels/R00406-C00127/CM-SSM_2020_30m.tif",
+  "CNA10K-R00408-C00120": "work/spartinaset/pilot/labels/R00408-C00120/CM-SSM_2020_30m.tif",
+  "CNA10K-R00408-C00121": "work/spartinaset/pilot/labels/R00408-C00121/CM-SSM_2020_30m.tif",
+  "CNA10K-R00417-C00109": "work/spartinaset/pilot/labels/R00417-C00109/CM-SSM_2020_30m.tif",
+  "CNA10K-R00418-C00109": "work/spartinaset/pilot/labels/R00418-C00109/CM-SSM_2020_30m.tif",
+  "CNA10K-R00419-C00108": "work/spartinaset/pilot/labels/R00419-C00108/CM-SSM_2020_30m.tif",
+  "CNA10K-R00422-C00107": "work/spartinaset/pilot/labels/R00422-C00107/CM-SSM_2020_30m.tif",
+  "CNA10K-R00423-C00107": "work/spartinaset/pilot/labels/R00423-C00107/CM-SSM_2020_30m.tif",
+  "CNA10K-R00425-C00108": "work/spartinaset/pilot/labels/R00425-C00108/CM-SSM_2020_30m.tif",
+  "CNA10K-R00426-C00108": "work/spartinaset/pilot/labels/R00426-C00108/CM-SSM_2020_30m.tif",
+  "CNA10K-R00426-C00112": "work/spartinaset/pilot/labels/R00426-C00112/CM-SSM_2020_30m.tif",
+  "CNA10K-R00426-C00113": "work/spartinaset/pilot/labels/R00426-C00113/CM-SSM_2020_30m.tif",
+  "CNA10K-R00427-C00108": "work/spartinaset/pilot/labels/R00427-C00108/CM-SSM_2020_30m.tif",
+  "CNA10K-R00427-C00109": "work/spartinaset/pilot/labels/R00427-C00109/CM-SSM_2020_30m.tif",
+  "CNA10K-R00427-C00111": "work/spartinaset/pilot/labels/R00427-C00111/CM-SSM_2020_30m.tif",
+  "CNA10K-R00428-C00107": "work/spartinaset/pilot/labels/R00428-C00107/CM-SSM_2020_30m.tif",
+  "CNA10K-R00222-C00050": "work/spartinaset/stage_d/labels/R00222-C00050/CM-SSM_2020_30m.tif",
+  "CNA10K-R00222-C00051": "work/spartinaset/stage_d/labels/R00222-C00051/CM-SSM_2020_30m.tif",
+  "CNA10K-R00224-C00040": "work/spartinaset/stage_d/labels/R00224-C00040/CM-SSM_2020_30m.tif",
+  "CNA10K-R00225-C00040": "work/spartinaset/stage_d/labels/R00225-C00040/CM-SSM_2020_30m.tif",
+  "CNA10K-R00235-C00083": "work/spartinaset/stage_d/labels/R00235-C00083/CM-SSM_2020_30m.tif",
+  "CNA10K-R00236-C00083": "work/spartinaset/stage_d/labels/R00236-C00083/CM-SSM_2020_30m.tif",
+  "CNA10K-R00240-C00087": "work/spartinaset/stage_d/labels/R00240-C00087/CM-SSM_2020_30m.tif",
+  "CNA10K-R00241-C00087": "work/spartinaset/stage_d/labels/R00241-C00087/CM-SSM_2020_30m.tif",
+  "CNA10K-R00257-C00126": "work/spartinaset/stage_d/labels/R00257-C00126/CM-SSM_2020_30m.tif",
+  "CNA10K-R00257-C00127": "work/spartinaset/stage_d/labels/R00257-C00127/CM-SSM_2020_30m.tif",
+  "CNA10K-R00257-C00128": "work/spartinaset/stage_d/labels/R00257-C00128/CM-SSM_2020_30m.tif",
+  "CNA10K-R00258-C00129": "work/spartinaset/stage_d/labels/R00258-C00129/CM-SSM_2020_30m.tif",
+  "CNA10K-R00258-C00130": "work/spartinaset/stage_d/labels/R00258-C00130/CM-SSM_2020_30m.tif",
+  "CNA10K-R00263-C00129": "work/spartinaset/stage_d/labels/R00263-C00129/CM-SSM_2020_30m.tif",
+  "CNA10K-R00263-C00130": "work/spartinaset/stage_d/labels/R00263-C00130/CM-SSM_2020_30m.tif",
+  "CNA10K-R00264-C00130": "work/spartinaset/stage_d/labels/R00264-C00130/CM-SSM_2020_30m.tif",
+  "CNA10K-R00264-C00135": "work/spartinaset/stage_d/labels/R00264-C00135/CM-SSM_2020_30m.tif",
+  "CNA10K-R00265-C00134": "work/spartinaset/stage_d/labels/R00265-C00134/CM-SSM_2020_30m.tif",
+  "CNA10K-R00266-C00135": "work/spartinaset/stage_d/labels/R00266-C00135/CM-SSM_2020_30m.tif",
+  "CNA10K-R00267-C00135": "work/spartinaset/stage_d/labels/R00267-C00135/CM-SSM_2020_30m.tif",
+  "CNA10K-R00269-C00137": "work/spartinaset/stage_d/labels/R00269-C00137/CM-SSM_2020_30m.tif",
+  "CNA10K-R00270-C00137": "work/spartinaset/stage_d/labels/R00270-C00137/CM-SSM_2020_30m.tif",
+  "CNA10K-R00273-C00141": "work/spartinaset/stage_d/labels/R00273-C00141/CM-SSM_2020_30m.tif",
+  "CNA10K-R00274-C00141": "work/spartinaset/stage_d/labels/R00274-C00141/CM-SSM_2020_30m.tif",
+  "CNA10K-R00276-C00142": "work/spartinaset/stage_d/labels/R00276-C00142/CM-SSM_2020_30m.tif",
+  "CNA10K-R00277-C00142": "work/spartinaset/stage_d/labels/R00277-C00142/CM-SSM_2020_30m.tif",
+  "CNA10K-R00283-C00144": "work/spartinaset/stage_d/labels/R00283-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00283-C00145": "work/spartinaset/stage_d/labels/R00283-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00284-C00144": "work/spartinaset/stage_d/labels/R00284-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00284-C00145": "work/spartinaset/stage_d/labels/R00284-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00288-C00144": "work/spartinaset/stage_d/labels/R00288-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00288-C00145": "work/spartinaset/stage_d/labels/R00288-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00288-C00146": "work/spartinaset/stage_d/labels/R00288-C00146/CM-SSM_2020_30m.tif",
+  "CNA10K-R00289-C00143": "work/spartinaset/stage_d/labels/R00289-C00143/CM-SSM_2020_30m.tif",
+  "CNA10K-R00289-C00146": "work/spartinaset/stage_d/labels/R00289-C00146/CM-SSM_2020_30m.tif",
+  "CNA10K-R00290-C00143": "work/spartinaset/stage_d/labels/R00290-C00143/CM-SSM_2020_30m.tif",
+  "CNA10K-R00290-C00145": "work/spartinaset/stage_d/labels/R00290-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00290-C00146": "work/spartinaset/stage_d/labels/R00290-C00146/CM-SSM_2020_30m.tif",
+  "CNA10K-R00290-C00147": "work/spartinaset/stage_d/labels/R00290-C00147/CM-SSM_2020_30m.tif",
+  "CNA10K-R00291-C00143": "work/spartinaset/stage_d/labels/R00291-C00143/CM-SSM_2020_30m.tif",
+  "CNA10K-R00291-C00145": "work/spartinaset/stage_d/labels/R00291-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00291-C00146": "work/spartinaset/stage_d/labels/R00291-C00146/CM-SSM_2020_30m.tif",
+  "CNA10K-R00291-C00147": "work/spartinaset/stage_d/labels/R00291-C00147/CM-SSM_2020_30m.tif",
+  "CNA10K-R00306-C00154": "work/spartinaset/stage_d/labels/R00306-C00154/CM-SSM_2020_30m.tif",
+  "CNA10K-R00306-C00155": "work/spartinaset/stage_d/labels/R00306-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00306-C00156": "work/spartinaset/stage_d/labels/R00306-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00307-C00155": "work/spartinaset/stage_d/labels/R00307-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00308-C00155": "work/spartinaset/stage_d/labels/R00308-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00309-C00156": "work/spartinaset/stage_d/labels/R00309-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00315-C00157": "work/spartinaset/stage_d/labels/R00315-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00315-C00158": "work/spartinaset/stage_d/labels/R00315-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00318-C00158": "work/spartinaset/stage_d/labels/R00318-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00318-C00159": "work/spartinaset/stage_d/labels/R00318-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00318-C00160": "work/spartinaset/stage_d/labels/R00318-C00160/CM-SSM_2020_30m.tif",
+  "CNA10K-R00319-C00158": "work/spartinaset/stage_d/labels/R00319-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00319-C00159": "work/spartinaset/stage_d/labels/R00319-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00320-C00157": "work/spartinaset/stage_d/labels/R00320-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00320-C00159": "work/spartinaset/stage_d/labels/R00320-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00320-C00160": "work/spartinaset/stage_d/labels/R00320-C00160/CM-SSM_2020_30m.tif",
+  "CNA10K-R00320-C00162": "work/spartinaset/stage_d/labels/R00320-C00162/CM-SSM_2020_30m.tif",
+  "CNA10K-R00321-C00160": "work/spartinaset/stage_d/labels/R00321-C00160/CM-SSM_2020_30m.tif",
+  "CNA10K-R00321-C00161": "work/spartinaset/stage_d/labels/R00321-C00161/CM-SSM_2020_30m.tif",
+  "CNA10K-R00322-C00158": "work/spartinaset/stage_d/labels/R00322-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00322-C00160": "work/spartinaset/stage_d/labels/R00322-C00160/CM-SSM_2020_30m.tif",
+  "CNA10K-R00323-C00157": "work/spartinaset/stage_d/labels/R00323-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00323-C00160": "work/spartinaset/stage_d/labels/R00323-C00160/CM-SSM_2020_30m.tif",
+  "CNA10K-R00324-C00157": "work/spartinaset/stage_d/labels/R00324-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00324-C00158": "work/spartinaset/stage_d/labels/R00324-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00325-C00158": "work/spartinaset/stage_d/labels/R00325-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00325-C00159": "work/spartinaset/stage_d/labels/R00325-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00326-C00160": "work/spartinaset/stage_d/labels/R00326-C00160/CM-SSM_2020_30m.tif",
+  "CNA10K-R00326-C00161": "work/spartinaset/stage_d/labels/R00326-C00161/CM-SSM_2020_30m.tif",
+  "CNA10K-R00330-C00158": "work/spartinaset/stage_d/labels/R00330-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00331-C00157": "work/spartinaset/stage_d/labels/R00331-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00331-C00159": "work/spartinaset/stage_d/labels/R00331-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00332-C00156": "work/spartinaset/stage_d/labels/R00332-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00333-C00151": "work/spartinaset/stage_d/labels/R00333-C00151/CM-SSM_2020_30m.tif",
+  "CNA10K-R00333-C00152": "work/spartinaset/stage_d/labels/R00333-C00152/CM-SSM_2020_30m.tif",
+  "CNA10K-R00333-C00155": "work/spartinaset/stage_d/labels/R00333-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00334-C00153": "work/spartinaset/stage_d/labels/R00334-C00153/CM-SSM_2020_30m.tif",
+  "CNA10K-R00337-C00153": "work/spartinaset/stage_d/labels/R00337-C00153/CM-SSM_2020_30m.tif",
+  "CNA10K-R00338-C00153": "work/spartinaset/stage_d/labels/R00338-C00153/CM-SSM_2020_30m.tif",
+  "CNA10K-R00339-C00154": "work/spartinaset/stage_d/labels/R00339-C00154/CM-SSM_2020_30m.tif",
+  "CNA10K-R00339-C00156": "work/spartinaset/stage_d/labels/R00339-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00340-C00157": "work/spartinaset/stage_d/labels/R00340-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00340-C00158": "work/spartinaset/stage_d/labels/R00340-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00340-C00159": "work/spartinaset/stage_d/labels/R00340-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00341-C00159": "work/spartinaset/stage_d/labels/R00341-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00342-C00159": "work/spartinaset/stage_d/labels/R00342-C00159/CM-SSM_2020_30m.tif",
+  "CNA10K-R00343-C00157": "work/spartinaset/stage_d/labels/R00343-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00344-C00156": "work/spartinaset/stage_d/labels/R00344-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00345-C00156": "work/spartinaset/stage_d/labels/R00345-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00345-C00157": "work/spartinaset/stage_d/labels/R00345-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00345-C00158": "work/spartinaset/stage_d/labels/R00345-C00158/CM-SSM_2020_30m.tif",
+  "CNA10K-R00346-C00153": "work/spartinaset/stage_d/labels/R00346-C00153/CM-SSM_2020_30m.tif",
+  "CNA10K-R00346-C00154": "work/spartinaset/stage_d/labels/R00346-C00154/CM-SSM_2020_30m.tif",
+  "CNA10K-R00346-C00157": "work/spartinaset/stage_d/labels/R00346-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00347-C00151": "work/spartinaset/stage_d/labels/R00347-C00151/CM-SSM_2020_30m.tif",
+  "CNA10K-R00347-C00152": "work/spartinaset/stage_d/labels/R00347-C00152/CM-SSM_2020_30m.tif",
+  "CNA10K-R00347-C00153": "work/spartinaset/stage_d/labels/R00347-C00153/CM-SSM_2020_30m.tif",
+  "CNA10K-R00348-C00150": "work/spartinaset/stage_d/labels/R00348-C00150/CM-SSM_2020_30m.tif",
+  "CNA10K-R00348-C00151": "work/spartinaset/stage_d/labels/R00348-C00151/CM-SSM_2020_30m.tif",
+  "CNA10K-R00348-C00152": "work/spartinaset/stage_d/labels/R00348-C00152/CM-SSM_2020_30m.tif",
+  "CNA10K-R00349-C00150": "work/spartinaset/stage_d/labels/R00349-C00150/CM-SSM_2020_30m.tif",
+  "CNA10K-R00349-C00152": "work/spartinaset/stage_d/labels/R00349-C00152/CM-SSM_2020_30m.tif",
+  "CNA10K-R00349-C00154": "work/spartinaset/stage_d/labels/R00349-C00154/CM-SSM_2020_30m.tif",
+  "CNA10K-R00349-C00155": "work/spartinaset/stage_d/labels/R00349-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00349-C00156": "work/spartinaset/stage_d/labels/R00349-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00350-C00150": "work/spartinaset/stage_d/labels/R00350-C00150/CM-SSM_2020_30m.tif",
+  "CNA10K-R00350-C00151": "work/spartinaset/stage_d/labels/R00350-C00151/CM-SSM_2020_30m.tif",
+  "CNA10K-R00350-C00152": "work/spartinaset/stage_d/labels/R00350-C00152/CM-SSM_2020_30m.tif",
+  "CNA10K-R00350-C00157": "work/spartinaset/stage_d/labels/R00350-C00157/CM-SSM_2020_30m.tif",
+  "CNA10K-R00351-C00156": "work/spartinaset/stage_d/labels/R00351-C00156/CM-SSM_2020_30m.tif",
+  "CNA10K-R00352-C00155": "work/spartinaset/stage_d/labels/R00352-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00353-C00152": "work/spartinaset/stage_d/labels/R00353-C00152/CM-SSM_2020_30m.tif",
+  "CNA10K-R00353-C00154": "work/spartinaset/stage_d/labels/R00353-C00154/CM-SSM_2020_30m.tif",
+  "CNA10K-R00353-C00155": "work/spartinaset/stage_d/labels/R00353-C00155/CM-SSM_2020_30m.tif",
+  "CNA10K-R00354-C00152": "work/spartinaset/stage_d/labels/R00354-C00152/CM-SSM_2020_30m.tif",
+  "CNA10K-R00356-C00149": "work/spartinaset/stage_d/labels/R00356-C00149/CM-SSM_2020_30m.tif",
+  "CNA10K-R00357-C00148": "work/spartinaset/stage_d/labels/R00357-C00148/CM-SSM_2020_30m.tif",
+  "CNA10K-R00357-C00149": "work/spartinaset/stage_d/labels/R00357-C00149/CM-SSM_2020_30m.tif",
+  "CNA10K-R00358-C00146": "work/spartinaset/stage_d/labels/R00358-C00146/CM-SSM_2020_30m.tif",
+  "CNA10K-R00359-C00145": "work/spartinaset/stage_d/labels/R00359-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00359-C00146": "work/spartinaset/stage_d/labels/R00359-C00146/CM-SSM_2020_30m.tif",
+  "CNA10K-R00361-C00145": "work/spartinaset/stage_d/labels/R00361-C00145/CM-SSM_2020_30m.tif",
+  "CNA10K-R00362-C00144": "work/spartinaset/stage_d/labels/R00362-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00363-C00144": "work/spartinaset/stage_d/labels/R00363-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00364-C00144": "work/spartinaset/stage_d/labels/R00364-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00365-C00143": "work/spartinaset/stage_d/labels/R00365-C00143/CM-SSM_2020_30m.tif",
+  "CNA10K-R00365-C00144": "work/spartinaset/stage_d/labels/R00365-C00144/CM-SSM_2020_30m.tif",
+  "CNA10K-R00370-C00140": "work/spartinaset/stage_d/labels/R00370-C00140/CM-SSM_2020_30m.tif",
+  "CNA10K-R00370-C00141": "work/spartinaset/stage_d/labels/R00370-C00141/CM-SSM_2020_30m.tif",
+  "CNA10K-R00371-C00139": "work/spartinaset/stage_d/labels/R00371-C00139/CM-SSM_2020_30m.tif",
+  "CNA10K-R00371-C00140": "work/spartinaset/stage_d/labels/R00371-C00140/CM-SSM_2020_30m.tif",
+  "CNA10K-R00372-C00139": "work/spartinaset/stage_d/labels/R00372-C00139/CM-SSM_2020_30m.tif",
+  "CNA10K-R00376-C00136": "work/spartinaset/stage_d/labels/R00376-C00136/CM-SSM_2020_30m.tif",
+  "CNA10K-R00376-C00137": "work/spartinaset/stage_d/labels/R00376-C00137/CM-SSM_2020_30m.tif",
+  "CNA10K-R00380-C00127": "work/spartinaset/stage_d/labels/R00380-C00127/CM-SSM_2020_30m.tif",
+  "CNA10K-R00381-C00126": "work/spartinaset/stage_d/labels/R00381-C00126/CM-SSM_2020_30m.tif",
+  "CNA10K-R00381-C00127": "work/spartinaset/stage_d/labels/R00381-C00127/CM-SSM_2020_30m.tif",
+  "CNA10K-R00382-C00126": "work/spartinaset/stage_d/labels/R00382-C00126/CM-SSM_2020_30m.tif",
+  "CNA10K-R00389-C00129": "work/spartinaset/stage_d/labels/R00389-C00129/CM-SSM_2020_30m.tif",
+  "CNA10K-R00390-C00130": "work/spartinaset/stage_d/labels/R00390-C00130/CM-SSM_2020_30m.tif",
+  "CNA10K-R00396-C00132": "work/spartinaset/stage_d/labels/R00396-C00132/CM-SSM_2020_30m.tif",
+  "CNA10K-R00397-C00133": "work/spartinaset/stage_d/labels/R00397-C00133/CM-SSM_2020_30m.tif",
+  "CNA10K-R00397-C00134": "work/spartinaset/stage_d/labels/R00397-C00134/CM-SSM_2020_30m.tif",
+  "CNA10K-R00405-C00125": "work/spartinaset/stage_d/labels/R00405-C00125/CM-SSM_2020_30m.tif",
+  "CNA10K-R00406-C00125": "work/spartinaset/stage_d/labels/R00406-C00125/CM-SSM_2020_30m.tif",
+  "CNA10K-R00406-C00126": "work/spartinaset/stage_d/labels/R00406-C00126/CM-SSM_2020_30m.tif",
+  "CNA10K-R00407-C00127": "work/spartinaset/stage_d/labels/R00407-C00127/CM-SSM_2020_30m.tif",
+  "CNA10K-R00408-C00128": "work/spartinaset/stage_d/labels/R00408-C00128/CM-SSM_2020_30m.tif",
+  "CNA10K-R00408-C00129": "work/spartinaset/stage_d/labels/R00408-C00129/CM-SSM_2020_30m.tif",
+  "CNA10K-R00408-C00149": "work/spartinaset/stage_d/labels/R00408-C00149/CM-SSM_2020_30m.tif",
+  "CNA10K-R00409-C00149": "work/spartinaset/stage_d/labels/R00409-C00149/CM-SSM_2020_30m.tif",
+  "CNA10K-R00415-C00113": "work/spartinaset/stage_d/labels/R00415-C00113/CM-SSM_2020_30m.tif",
+  "CNA10K-R00416-C00112": "work/spartinaset/stage_d/labels/R00416-C00112/CM-SSM_2020_30m.tif",
+  "CNA10K-R00416-C00113": "work/spartinaset/stage_d/labels/R00416-C00113/CM-SSM_2020_30m.tif"
+ },
+ "generated_utc": "2026-12-07T20:36:33.365395+00:00",
+ "git_sha": "63f8388"
+}

@@ -1,0 +1,297 @@
+phase7 matrix: 25 runs | pending 21
+launched V7A_k100_s7 pid=1423876 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7A_k100_s7 gpu=1 wall=182.5s
+launched V7A_k100_s123 pid=1429020 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7A_k100_s123 gpu=1 wall=167.2s
+launched V7B_k100_s17 pid=1433216 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7B_k100_s17 gpu=1 wall=228.0s
+launched V7B_k100_s2026 pid=1439457 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7B_k100_s2026 gpu=1 wall=228.2s
+launched V7B_k100_s7 pid=1448949 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7B_k100_s7 gpu=1 wall=258.8s
+launched V7B_k100_s123 pid=1459015 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7B_k100_s123 gpu=1 wall=213.1s
+launched V7C_k100_s42 pid=1471625 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7C_k100_s42 gpu=1 wall=182.5s
+launched V7C_k100_s17 pid=1476971 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7C_k100_s17 gpu=1 wall=197.6s
+launched V7C_k100_s2026 pid=1482922 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7C_k100_s2026 gpu=1 wall=197.6s
+launched V7C_k100_s7 pid=1488197 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7C_k100_s7 gpu=1 wall=197.9s
+launched V7C_k100_s123 pid=1494905 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7C_k100_s123 gpu=1 wall=182.7s
+launched V7D_k100_s42 pid=1502062 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7D_k100_s42 gpu=1 wall=213.1s
+launched V7D_k100_s17 pid=1507386 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7D_k100_s17 gpu=1 wall=212.9s
+launched V7D_k100_s2026 pid=1512665 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7D_k100_s2026 gpu=1 wall=243.2s
+launched V7D_k100_s7 pid=1521976 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7D_k100_s7 gpu=1 wall=228.0s
+launched V7D_k100_s123 pid=1530531 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7D_k100_s123 gpu=1 wall=212.8s
+launched V7E_k100_s42 pid=1539118 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7E_k100_s42 gpu=1 wall=197.6s
+launched V7E_k100_s17 pid=1543785 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7E_k100_s17 gpu=1 wall=197.6s
+launched V7E_k100_s2026 pid=1578693 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7E_k100_s2026 gpu=1 wall=212.9s
+launched V7E_k100_s7 pid=1607707 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+no usable GPU (allowed ('1', '2', '3')) — sleeping 15.0s
+completed V7E_k100_s7 gpu=1 wall=197.6s
+launched V7E_k100_s123 pid=1628601 gpu_phys=1 (used=2331MiB foreign=0 mine=0)
+completed V7E_k100_s123 gpu=1 wall=180.0s
+runner loop ended: {'pending': 0, 'running': 0, 'completed': 25, 'failed': 0}

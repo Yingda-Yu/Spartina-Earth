@@ -1,0 +1,131 @@
+{
+ "stage": "phase5_P5_correctness_tests",
+ "generated_utc": "2026-12-07T22:56:44.149222+00:00",
+ "git_sha": "66c3d00",
+ "synthetic_obs_masks": {
+  "mask_a_equals_pos_a_or_shared": true,
+  "mask_b_equals_pos_b_or_shared": true,
+  "ya_1_exactly_on_pos_a": true,
+  "yb_1_exactly_on_pos_b": true,
+  "no_geo_only_pos_in_mask_a": true,
+  "no_cmsa_only_pos_in_mask_b": true,
+  "off_domain_targets_minus1": true,
+  "shared_targets_zero": true,
+  "diag_counts": {
+   "n_pos_a": 2,
+   "n_pos_b": 2,
+   "n_shared": 1,
+   "n_cmsa_only_pos": 1,
+   "n_geo_only_pos": 1
+  },
+  "diag_counts_match": true
+ },
+ "real_obs_masks": {
+  "n_units": 8,
+  "fails": [],
+  "all_invariants_hold": true,
+  "per_unit": [
+   {
+    "cell_id": "CNA10K-R00348-C00156",
+    "cohort_leg": "pilot83_dev",
+    "n_pos_a": 16679,
+    "n_pos_b": 6611,
+    "n_shared": 131369,
+    "n_neg_a_binary": 133143,
+    "n_neg_b_binary": 144659,
+    "n_cmsa_only_pos": 12036,
+    "n_geo_only_pos": 1759
+   },
+   {
+    "cell_id": "CNA10K-R00291-C00145",
+    "cohort_leg": "stage_d_dev",
+    "n_pos_a": 2657,
+    "n_pos_b": 3305,
+    "n_shared": 133964,
+    "n_neg_a_binary": 134365,
+    "n_neg_b_binary": 136561,
+    "n_cmsa_only_pos": 628,
+    "n_geo_only_pos": 395
+   },
+   {
+    "cell_id": "CNA10K-R00288-C00146",
+    "cohort_leg": "stage_d_dev",
+    "n_pos_a": 542,
+    "n_pos_b": 868,
+    "n_shared": 138979,
+    "n_neg_a_binary": 139111,
+    "n_neg_b_binary": 139367,
+    "n_cmsa_only_pos": 79,
+    "n_geo_only_pos": 119
+   },
+   {
+    "cell_id": "CNA10K-R00343-C00157",
+    "cohort_leg": "stage_d_dev",
+    "n_pos_a": 354,
+    "n_pos_b": 901,
+    "n_shared": 149845,
+    "n_neg_a_binary": 150672,
+    "n_neg_b_binary": 150389,
+    "n_cmsa_only_pos": 284,
+    "n_geo_only_pos": 821
+   },
+   {
+    "cell_id": "CNA10K-R00263-C00130",
+    "cohort_leg": "stage_d_dev",
+    "n_pos_a": 4708,
+    "n_pos_b": 4169,
+    "n_shared": 129167,
+    "n_neg_a_binary": 129442,
+    "n_neg_b_binary": 134587,
+    "n_cmsa_only_pos": 1438,
+    "n_geo_only_pos": 275
+   },
+   {
+    "cell_id": "CNA10K-R00415-C00113",
+    "cohort_leg": "stage_d_dev",
+    "n_pos_a": 30,
+    "n_pos_b": 0,
+    "n_shared": 138195,
+    "n_neg_a_binary": 138203,
+    "n_neg_b_binary": 138327,
+    "n_cmsa_only_pos": 30,
+    "n_geo_only_pos": 0
+   },
+   {
+    "cell_id": "CNA10K-R00283-C00145",
+    "cohort_leg": "stage_d_dev",
+    "n_pos_a": 1400,
+    "n_pos_b": 1832,
+    "n_shared": 136933,
+    "n_neg_a_binary": 137384,
+    "n_neg_b_binary": 138026,
+    "n_cmsa_only_pos": 396,
+    "n_geo_only_pos": 434
+   },
+   {
+    "cell_id": "CNA10K-R00218-C00056",
+    "cohort_leg": "pilot83_dev",
+    "n_pos_a": 477,
+    "n_pos_b": 413,
+    "n_shared": 123718,
+    "n_neg_a_binary": 123737,
+    "n_neg_b_binary": 124167,
+    "n_cmsa_only_pos": 157,
+    "n_geo_only_pos": 6
+   }
+  ]
+ },
+ "soft_fixed_point": {
+  "E_t": 0.02909037998720727,
+  "E_t2": 0.003330992430764588,
+  "p_numeric_argmin": 0.06904133533383347,
+  "p_formula": 0.06908322841369872,
+  "abs_err": 4.189307986525448e-05,
+  "pw_rec_synthetic": -40.99227072414575,
+  "p_at_pw_rec": 0.5000000000000003,
+  "pw_c3_recorded_stats": 103.95419422977884,
+  "pw_c3_in_expected_range": true,
+  "formula_verified": true
+ },
+ "all_pass": true
+}

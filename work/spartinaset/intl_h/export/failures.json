@@ -1,0 +1,37 @@
+{
+  "failures": [
+    {
+      "utc": "2026-12-07T11:40:35.251160+00:00",
+      "product_id": "IH_Z55S-R00542-C00050_S2_2024_L",
+      "cell_id": "IH10K-Z55S-R00542-C00050",
+      "sensor": "sentinel2",
+      "stage": "LAND_OR_VALIDATE",
+      "detail": "ProvenanceError: IH_Z55S-R00542-C00050_S2_2024_L: S2 SR must be 4x float32",
+      "superseded": true,
+      "superseded_utc": "2026-12-07T11:49:47.093529+00:00",
+      "superseded_by": "successful_reactivation_run"
+    },
+    {
+      "utc": "2026-12-07T11:41:33.764076+00:00",
+      "product_id": "IH_Z55S-R00542-C00050_S2_2024_M",
+      "cell_id": "IH10K-Z55S-R00542-C00050",
+      "sensor": "sentinel2",
+      "stage": "LAND_OR_VALIDATE",
+      "detail": "ProvenanceError: IH_Z55S-R00542-C00050_S2_2024_M: S2 SR must be 4x float32",
+      "superseded": true,
+      "superseded_utc": "2026-12-07T11:49:49.852303+00:00",
+      "superseded_by": "successful_reactivation_run"
+    },
+    {
+      "utc": "2026-12-07T11:42:20.520778+00:00",
+      "product_id": "IH_Z55S-R00572-C00039_S2_2021_M",
+      "cell_id": "IH10K-Z55S-R00572-C00039",
+      "sensor": "sentinel2",
+      "stage": "LAND_OR_VALIDATE",
+      "detail": "ProvenanceError: IH_Z55S-R00572-C00039_S2_2021_M: S2 SR must be 4x float32",
+      "superseded": true,
+      "superseded_utc": "2026-12-07T11:49:52.741504+00:00",
+      "superseded_by": "successful_reactivation_run"
+    }
+  ]
+}

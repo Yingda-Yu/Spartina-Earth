@@ -1,0 +1,17 @@
+/data/yingda/software/miniconda3/envs/spartina-earth/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.16) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+candidates: 12 cells ({'US_ATLANTIC_GULF': 4, 'UK_NW_EUROPE': 4, 'US_PACIFIC': 2, 'AUSTRALIA': 2}); rejects 5; checksum 978173c11014
+IH10K-Z18N-R00451-C00059 (US_ATLANTIC_GULF, year None): s2_eligible=0 paired_lte7=0
+IH10K-Z18N-R00449-C00059 (US_ATLANTIC_GULF, year None): s2_eligible=0 paired_lte7=0
+IH10K-Z17N-R00362-C00060 (US_ATLANTIC_GULF, year 2024): s2_eligible=3 paired_lte7=2
+IH10K-Z18N-R00419-C00046 (US_ATLANTIC_GULF, year 2024): s2_eligible=3 paired_lte7=3
+IH10K-Z31N-R00566-C00048 (UK_NW_EUROPE, year 2024): s2_eligible=3 paired_lte7=3
+IH10K-Z31N-R00569-C00052 (UK_NW_EUROPE, year 2024): s2_eligible=3 paired_lte7=3
+IH10K-Z31N-R00576-C00038 (UK_NW_EUROPE, year 2024): s2_eligible=3 paired_lte7=3
+IH10K-Z31N-R00588-C00062 (UK_NW_EUROPE, year 2024): s2_eligible=3 paired_lte7=3
+IH10K-Z11N-R00362-C00047 (US_PACIFIC, year 2024): s2_eligible=2 paired_lte7=2
+IH10K-Z11N-R00360-C00048 (US_PACIFIC, year 2024): s2_eligible=2 paired_lte7=2
+IH10K-Z55S-R00542-C00050 (AUSTRALIA, year 2024): s2_eligible=3 paired_lte7=3
+IH10K-Z55S-R00572-C00039 (AUSTRALIA, year 2021): s2_eligible=1 paired_lte7=1
+progress: 12/12 cells; rerun with --freeze to assemble the frozen plan
+exit=0

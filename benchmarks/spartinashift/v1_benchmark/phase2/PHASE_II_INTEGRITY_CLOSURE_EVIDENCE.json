@@ -1,0 +1,501 @@
+{
+ "generated_by": "phase3_integrity_checks.py",
+ "checks": {
+  "item2_43_vs_39": {
+   "n_integrity_rows": 43,
+   "n_unique_runs_independent_eval": 43,
+   "runs_not_independently_evaluated": [],
+   "n_test_rows_zero": [
+    "rf_both_CY_L8_GEODATA_2015to2020_s42_trackB_l8_cy2020"
+   ],
+   "explanations": {
+    "rf_both_CY_L8_GEODATA_2015to2020_s42_trackB_l8_cy2020": "test-year GEODATA support has no evaluable pixels on the 3 Phase I test cells -> test NOT_EVALUABLE (honest None); also no checkpoint (RF joblib model not retained for this run)",
+    "NOTE": "the remaining gap runs were evaluated but produced NOT_EVALUABLE val rows (Track D) \u2014 see explanation table in PHASE_II_INTEGRITY_CLOSURE.md"
+   }
+  },
+  "item3_4_26_manifests": {
+   "n_run_dirs_with_summary": 27,
+   "all_have_git_sha_and_timestamps": false,
+   "deep_runs_with_checkpoint": 9,
+   "failures": [
+    "FM01_anysat_s1_asc",
+    "FM01_anysat_s2_degraded"
+   ],
+   "detail": [
+    {
+     "run": "FM01_anysat",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": null,
+      "git_sha": "962b0dff826d0626a5fd3276a3d56d131117efce"
+     }
+    },
+    {
+     "run": "FM01_anysat_s1_asc",
+     "ok": {
+      "summary": true,
+      "missing_keys": [
+       "git_sha",
+       "generated_utc"
+      ],
+      "ckpt": null,
+      "n_history_epochs": null,
+      "git_sha": null
+     }
+    },
+    {
+     "run": "FM01_anysat_s2_degraded",
+     "ok": {
+      "summary": true,
+      "missing_keys": [
+       "git_sha",
+       "generated_utc"
+      ],
+      "ckpt": null,
+      "n_history_epochs": null,
+      "git_sha": null
+     }
+    },
+    {
+     "run": "P1A_loss_bce",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_loss_bce_dice",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_loss_bce_w",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_loss_dice",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_loss_focal",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_loss_tversky",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_model_deeplabv3plus",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_model_segformer_b0",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_sampling_balanced",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_sampling_hard_negative",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_sampling_positive_aware",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "P1A_sampling_uniform",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": 40,
+      "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271"
+     }
+    },
+    {
+     "run": "R00_oracle",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": null,
+      "git_sha": "9f4a179178aca1d21d3edbd6ef6e316f661ac369"
+     }
+    },
+    {
+     "run": "R01_single_obs_overfit",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "ab998cc63238e87281c9644c5b4e89f039c1d63ce83b20bf1dff7ae0724fae3a"
+      },
+      "n_history_epochs": 80,
+      "git_sha": "9f4a179178aca1d21d3edbd6ef6e316f661ac369"
+     }
+    },
+    {
+     "run": "R02_smallset_N16",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "c7d6f6007dd6c87ee7fb13b22656ec400036bfdbbf3689f31f609f7c4d29d043"
+      },
+      "n_history_epochs": 60,
+      "git_sha": "9f4a179178aca1d21d3edbd6ef6e316f661ac369"
+     }
+    },
+    {
+     "run": "R02_smallset_N4",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "29cf9d6e33c3ad4a7a66c9cc4287e0326d1935180c073e9d79485f75c3610b04"
+      },
+      "n_history_epochs": 60,
+      "git_sha": "9f4a179178aca1d21d3edbd6ef6e316f661ac369"
+     }
+    },
+    {
+     "run": "R02_smallset_N64",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "85f11f98d6066bc67a6878b15f687e7e5a248687c3e09e14361fe88ea64a3d71"
+      },
+      "n_history_epochs": 60,
+      "git_sha": "b3e896f7cce8c29baad2d33101153673d73816ea"
+     }
+    },
+    {
+     "run": "R03_single_cell",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "de97eba909cdd502ab7b26b7244f3346af40e26e213d33592d25dbeb8cb09a64"
+      },
+      "n_history_epochs": 80,
+      "git_sha": "bdc5adcdd4be91052c87e751b6f5487ad68154a8"
+     }
+    },
+    {
+     "run": "R04_multicell_k16",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "b0a6ca866e24931e5798b9cbb0eacfe3ed216d760144111be985dc14ce923eb9"
+      },
+      "n_history_epochs": 60,
+      "git_sha": "b3e896f7cce8c29baad2d33101153673d73816ea"
+     }
+    },
+    {
+     "run": "R04_multicell_k2",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "bcbc355d12fda6f26039e5ab33ead2de910554bac38d82cf3b2c6ea6a79165d6"
+      },
+      "n_history_epochs": 60,
+      "git_sha": "b3e896f7cce8c29baad2d33101153673d73816ea"
+     }
+    },
+    {
+     "run": "R04_multicell_k4",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "a4796da5b55071ce3d29e4e4d497371e4cbe085e7f09d629c776be88bd95eda8"
+      },
+      "n_history_epochs": 60,
+      "git_sha": "b3e896f7cce8c29baad2d33101153673d73816ea"
+     }
+    },
+    {
+     "run": "R04_multicell_k8",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": {
+       "bytes": 57426712,
+       "sha256_first1mb": "52aa25e33d4cb0ada8f6e6599d11e0bcf1b2a0894912498ef70f9a3ce9e7a456"
+      },
+      "n_history_epochs": 60,
+      "git_sha": "b3e896f7cce8c29baad2d33101153673d73816ea"
+     }
+    },
+    {
+     "run": "R05_phase1_positive_cell_rescore",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": null,
+      "git_sha": "b3e896f7cce8c29baad2d33101153673d73816ea"
+     }
+    },
+    {
+     "run": "R06_spectral_separability",
+     "ok": {
+      "summary": true,
+      "missing_keys": [],
+      "ckpt": null,
+      "n_history_epochs": null,
+      "git_sha": "9f4a179178aca1d21d3edbd6ef6e316f661ac369"
+     }
+    }
+   ]
+  },
+  "item6_controlled_learning_splits": {
+   "R00_obs_counts": {
+    "train": 61,
+    "validation": 5,
+    "test": 9
+   },
+   "R00_obs_pos_counts": {
+    "train": 21,
+    "validation": 3,
+    "test": 3
+   },
+   "R00_cell_overlap": {
+    "train_val": [],
+    "train_test": [],
+    "val_test": []
+   },
+   "R00_test_cells": [
+    "CNA10K-R00243-C00104",
+    "CNA10K-R00341-C00157",
+    "CNA10K-R00437-C00147"
+   ],
+   "R04": {
+    "k2": {
+     "train_cells": [
+      "CNA10K-R00292-C00145",
+      "CNA10K-R00406-C00143"
+     ],
+     "holdout_cells": [],
+     "overlap": []
+    },
+    "k4": {
+     "train_cells": [
+      "CNA10K-R00292-C00145",
+      "CNA10K-R00377-C00131",
+      "CNA10K-R00398-C00134",
+      "CNA10K-R00406-C00143"
+     ],
+     "holdout_cells": [],
+     "overlap": []
+    },
+    "k8": {
+     "train_cells": [
+      "CNA10K-R00268-C00137",
+      "CNA10K-R00292-C00145",
+      "CNA10K-R00320-C00161",
+      "CNA10K-R00329-C00159",
+      "CNA10K-R00374-C00138",
+      "CNA10K-R00377-C00131",
+      "CNA10K-R00398-C00134",
+      "CNA10K-R00406-C00143"
+     ],
+     "holdout_cells": [],
+     "overlap": []
+    }
+   },
+   "note": "cell-level disjointness is the required property; multiple tertile observations per cell share a cell_id"
+  },
+  "item7_0190_provenance": {
+   "source_run": "P1A_sampling_balanced",
+   "reported_0.190_value": 0.163860003837885,
+   "threshold_selected_on": "development validation only",
+   "val_cells_of_task_ID_S2_CMSA2020": [
+    "CNA10K-R00198-C00039",
+    "CNA10K-R00344-C00157"
+   ],
+   "phase1_test_cells_never_used_for_tuning": [
+    "CNA10K-R00243-C00104",
+    "CNA10K-R00341-C00157",
+    "CNA10K-R00437-C00147"
+   ],
+   "test_split_accessed_by_run": false,
+   "all_P1A_runs": {
+    "P1A_loss_bce": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.0,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_loss_bce_dice": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.040225159222326785,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_loss_bce_w": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.16623275163414017,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_loss_dice": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.083069341781063,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_loss_focal": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.0,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_loss_tversky": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.03512259774685222,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_model_deeplabv3plus": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.08237418190024824,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_model_segformer_b0": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.1417327205592186,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_sampling_balanced": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.163860003837885,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_sampling_hard_negative": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.12485028924343089,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_sampling_positive_aware": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.08722358789751043,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    },
+    "P1A_sampling_uniform": {
+     "threshold_selected_on": "development validation only",
+     "best_val_poscell_iou": 0.10559129379689565,
+     "task": "ID_S2_CMSA2020",
+     "git_sha": "53ef5cce0630661590be1e55b46db9ee5f22a271",
+     "dataset_checksum": "7a68f2d4c7423314",
+     "split_checksum": "8a5f233955d6dc8f"
+    }
+   }
+  }
+ }
+}

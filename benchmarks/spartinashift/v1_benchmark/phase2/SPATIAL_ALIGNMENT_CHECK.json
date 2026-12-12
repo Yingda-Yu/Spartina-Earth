@@ -1,0 +1,338 @@
+[
+ {
+  "product_id": "V02_R00292-C00145_S2_2020_E",
+  "native_crs": "EPSG:32650",
+  "native_shape": [
+   1114,
+   1126
+  ],
+  "label_crs": "EPSG:32650",
+  "label_shape": [
+   372,
+   376
+  ],
+  "grid_crs": "EPSG:32650",
+  "grid_shape": [
+   372,
+   376
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "train_pos"
+ },
+ {
+  "product_id": "V02_R00292-C00145_S2_2020_L",
+  "native_crs": "EPSG:32650",
+  "native_shape": [
+   1114,
+   1126
+  ],
+  "label_crs": "EPSG:32650",
+  "label_shape": [
+   372,
+   376
+  ],
+  "grid_crs": "EPSG:32650",
+  "grid_shape": [
+   372,
+   376
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "train_pos"
+ },
+ {
+  "product_id": "V02_R00292-C00145_S2_2020_M",
+  "native_crs": "EPSG:32650",
+  "native_shape": [
+   1114,
+   1126
+  ],
+  "label_crs": "EPSG:32650",
+  "label_shape": [
+   372,
+   376
+  ],
+  "grid_crs": "EPSG:32650",
+  "grid_shape": [
+   372,
+   376
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "train_pos"
+ },
+ {
+  "product_id": "V02_R00262-C00130_S2_2020_L",
+  "native_crs": "EPSG:32650",
+  "native_shape": [
+   1118,
+   1113
+  ],
+  "label_crs": "EPSG:32650",
+  "label_shape": [
+   374,
+   372
+  ],
+  "grid_crs": "EPSG:32650",
+  "grid_shape": [
+   374,
+   372
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "train_small"
+ },
+ {
+  "product_id": "V02_R00262-C00130_S2_2020_M",
+  "native_crs": "EPSG:32650",
+  "native_shape": [
+   1118,
+   1113
+  ],
+  "label_crs": "EPSG:32650",
+  "label_shape": [
+   374,
+   372
+  ],
+  "grid_crs": "EPSG:32650",
+  "grid_shape": [
+   374,
+   372
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "train_small"
+ },
+ {
+  "product_id": "V02_R00344-C00157_S2_2020_E",
+  "native_crs": "EPSG:32651",
+  "native_shape": [
+   1148,
+   1180
+  ],
+  "label_crs": "EPSG:32651",
+  "label_shape": [
+   383,
+   394
+  ],
+  "grid_crs": "EPSG:32651",
+  "grid_shape": [
+   383,
+   394
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "val_pos"
+ },
+ {
+  "product_id": "V02_R00344-C00157_S2_2020_L",
+  "native_crs": "EPSG:32651",
+  "native_shape": [
+   1148,
+   1180
+  ],
+  "label_crs": "EPSG:32651",
+  "label_shape": [
+   383,
+   394
+  ],
+  "grid_crs": "EPSG:32651",
+  "grid_shape": [
+   383,
+   394
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "val_pos"
+ },
+ {
+  "product_id": "V02_R00344-C00157_S2_2020_M",
+  "native_crs": "EPSG:32651",
+  "native_shape": [
+   1148,
+   1180
+  ],
+  "label_crs": "EPSG:32651",
+  "label_shape": [
+   383,
+   394
+  ],
+  "grid_crs": "EPSG:32651",
+  "grid_shape": [
+   383,
+   394
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "val_pos"
+ },
+ {
+  "product_id": "V02_R00198-C00039_S2_2020_E",
+  "native_crs": "EPSG:32649",
+  "native_shape": [
+   1072,
+   1029
+  ],
+  "label_crs": "EPSG:32649",
+  "label_shape": [
+   358,
+   343
+  ],
+  "grid_crs": "EPSG:32649",
+  "grid_shape": [
+   358,
+   343
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "val_zeropos"
+ },
+ {
+  "product_id": "V02_R00198-C00039_S2_2020_L",
+  "native_crs": "EPSG:32649",
+  "native_shape": [
+   1072,
+   1029
+  ],
+  "label_crs": "EPSG:32649",
+  "label_shape": [
+   358,
+   343
+  ],
+  "grid_crs": "EPSG:32649",
+  "grid_shape": [
+   358,
+   343
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "val_zeropos"
+ },
+ {
+  "product_id": "V02_R00437-C00147_S2_2020_E",
+  "native_crs": "EPSG:32651",
+  "native_shape": [
+   1145,
+   1185
+  ],
+  "label_crs": "EPSG:32651",
+  "label_shape": [
+   382,
+   396
+  ],
+  "grid_crs": "EPSG:32651",
+  "grid_shape": [
+   382,
+   396
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "test_40px"
+ },
+ {
+  "product_id": "V02_R00437-C00147_S2_2020_L",
+  "native_crs": "EPSG:32651",
+  "native_shape": [
+   1145,
+   1185
+  ],
+  "label_crs": "EPSG:32651",
+  "label_shape": [
+   382,
+   396
+  ],
+  "grid_crs": "EPSG:32651",
+  "grid_shape": [
+   382,
+   396
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "test_40px"
+ },
+ {
+  "product_id": "V02_R00437-C00147_S2_2020_M",
+  "native_crs": "EPSG:32651",
+  "native_shape": [
+   1145,
+   1185
+  ],
+  "label_crs": "EPSG:32651",
+  "label_shape": [
+   382,
+   396
+  ],
+  "grid_crs": "EPSG:32651",
+  "grid_shape": [
+   382,
+   396
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "test_40px"
+ },
+ {
+  "product_id": "V02_R00243-C00104_S2_2020_E",
+  "native_crs": "EPSG:32650",
+  "native_shape": [
+   1117,
+   1102
+  ],
+  "label_crs": "EPSG:32650",
+  "label_shape": [
+   373,
+   368
+  ],
+  "grid_crs": "EPSG:32650",
+  "grid_shape": [
+   373,
+   368
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "test_zeropos"
+ },
+ {
+  "product_id": "V02_R00243-C00104_S2_2020_L",
+  "native_crs": "EPSG:32650",
+  "native_shape": [
+   1117,
+   1102
+  ],
+  "label_crs": "EPSG:32650",
+  "label_shape": [
+   373,
+   368
+  ],
+  "grid_crs": "EPSG:32650",
+  "grid_shape": [
+   373,
+   368
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "test_zeropos"
+ },
+ {
+  "product_id": "V02_R00243-C00104_S2_2020_M",
+  "native_crs": "EPSG:32650",
+  "native_shape": [
+   1117,
+   1102
+  ],
+  "label_crs": "EPSG:32650",
+  "label_shape": [
+   373,
+   368
+  ],
+  "grid_crs": "EPSG:32650",
+  "grid_shape": [
+   373,
+   368
+  ],
+  "label_is_grid": true,
+  "native_to_grid_reproject_needed": false,
+  "role_tag": "test_zeropos"
+ }
+]

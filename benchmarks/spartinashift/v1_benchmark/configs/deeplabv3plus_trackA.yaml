@@ -1,0 +1,14 @@
+# E04 DeepLabV3+ — Track A in-domain (S2 -> CMSA 2020)
+run:
+  run_id: e04_deeplabv3plus_trackA
+data:
+  task: ID_S2_CMSA2020
+model:
+  type: deeplabv3plus
+training:
+  max_epochs: 60
+  batch_size: 4
+  lr: 0.0001
+  weight_decay: 0.0001
+evaluation:
+  threshold: 0.5

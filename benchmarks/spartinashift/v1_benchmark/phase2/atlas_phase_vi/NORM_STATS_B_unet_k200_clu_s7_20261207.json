@@ -1,0 +1,39 @@
+{
+ "stats": {
+  "B2": {
+   "mean": 0.07172971996540806,
+   "std": 0.037763768838523226,
+   "n": 59086894
+  },
+  "B3": {
+   "mean": 0.09731080712733395,
+   "std": 0.04022891741434318,
+   "n": 59336930
+  },
+  "B4": {
+   "mean": 0.09405045387519195,
+   "std": 0.05325582367687361,
+   "n": 59305686
+  },
+  "B8": {
+   "mean": 0.1555335320996609,
+   "std": 0.11832242782684751,
+   "n": 59114733
+  }
+ },
+ "provenance": {
+  "run_id": "B_unet_k200_clu_s7_20261207",
+  "selection": {
+   "mode": "clu",
+   "k": 200,
+   "seed": 7
+  },
+  "dataset_checksum_recomputed": "27b2af8e4fa5e43758af766ab7cdedc5ffe98545720a93446c11fd80d4927178",
+  "dataset_checksum_in_config": "27b2af8e4fa5e43758af766ab7cdedc5ffe98545720a93446c11fd80d4927178",
+  "dataset_checksum_match": true,
+  "n_items": 481,
+  "recipe": "compute_band_statistics over usable train items (run_phase5_b_scaling.deep_train convention)",
+  "n_usable_samples": 481,
+  "generated_utc": "2026-12-08T20:29:30.812453+00:00"
+ }
+}

@@ -1,0 +1,12 @@
+S3_permsar_s42: arm=S3_permsar domain=fusion in_ch=6 transform=permute_sar units=100 matched=98 excluded_no_s1=2 pairs=245 usable=245 skipped_empty=0
+eval_items=36 :: frozen 16-cell holdout same-tertile S2+S1 fusion pairs: 36 items on 16 cells (cells without pairs: [])
+ep0: loss=0.8830 best_val_iou=0.0019
+ep5: loss=0.7646 best_val_iou=0.0490
+ep10: loss=0.7229 best_val_iou=0.0054
+ep15: loss=0.6852 best_val_iou=0.0103
+ep20: loss=0.6506 best_val_iou=0.0000
+ep25: loss=0.5595 best_val_iou=0.0008
+ep30: loss=0.5497 best_val_iou=0.0003
+ep35: loss=0.5129 best_val_iou=0.0007
+ep39: loss=0.4890 best_val_iou=0.0006
+DONE S3_permsar_s42 thr: 0.4 holdout_iou: 0.008714534290110586 holdout_f1: 0.017278494547009766 wall=188.9s

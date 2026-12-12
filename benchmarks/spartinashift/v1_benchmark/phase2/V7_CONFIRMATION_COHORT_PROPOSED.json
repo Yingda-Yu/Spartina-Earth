@@ -1,0 +1,793 @@
+{
+ "artifact": "V7_CONFIRMATION_COHORT_PROPOSED",
+ "status": "PROPOSED_FROZEN (final freeze at protocol commit; labels never read; no inference permitted)",
+ "created_date": "2026-12-09",
+ "branch": "reboot/spartina-earth-m2-7-repair",
+ "protocol_doc": "benchmarks/spartinashift/v1_benchmark/phase2/V7_INDEPENDENT_CONFIRMATION_COHORT_PROTOCOL.md",
+ "verification_script": "scripts/benchmarks/spartinashift/verify_phase8_confirmation_cohort.py",
+ "metadata_only": true,
+ "construction": {
+  "universe": "datasets/spartinaset/SPARTINASET_CANDIDATE_REGISTRY.csv (V1 national scouting registry, 2,933 cells, recorded geodata2015/cmssm2020 pos_km2 scouting metadata, EXTERNAL_REFERENCE_ONLY)",
+  "geometry_source": "datasets/spartinaset/SPARTINASET_REGISTRY_V2.csv geometry_wkt_epsg4326",
+  "rule": "(1) exclude every protected-set cell; (2) keep cells with any_reference_positive=True (recorded scouting metadata); (3) drop any remaining cell within 2,000 m (EPSG:3857 polygon distance) of ANY protected cell - conservative cross-batch coupling identical to TRAINING_QUEUE_V3 queue_cluster_construction; (4) union-find 2,000 m coupling among remaining cells = independent ecological-site clusters; (5) every eligible cluster enters the cohort capped at 2 units per cluster (mirrors 26-unit cohort max cluster size 2); for clusters of >2 eligible cells the 2 chosen cells are drawn by numpy.random.default_rng(20261209).choice over the lexicographically sorted member list; (6) tertile cuts of scouting_pos_km2_max over the selected units, fixed here",
+  "seed": 20261209,
+  "no_sampling_discretion": "all eligible isolated clusters enter; no cluster is hand-picked or dropped"
+ },
+ "input_checksums_sha256": {
+  "datasets/spartinaset/SPARTINASET_CANDIDATE_REGISTRY.csv": "43846706a9ddf0140d837d8f885771c85184bb1f8bb256d89db1cab6d52c048c",
+  "datasets/spartinaset/SPARTINASET_REGISTRY_V2.csv": "74e1294d3e532c7452fc4accfcbc77e2d938ee83a7599df9259ef2752b0225cc",
+  "datasets/spartinaset/SPARTINASET_POOL_MANIFEST_V2.json": "07b23f3ca586942462f7dd2a159305be3be88cadf225663da1bdc4e987da4048",
+  "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json": "8d84f933da692078d77c671f033f5871a4188ad6598d9cc80148f5711b681d10",
+  "work/experiments_phase3/scaling_v2/holdout_freeze.json": "7d05984a325a321a226ca6bbf2e59d3a82b08e2dfb8674ec96e4005919712d3e",
+  "datasets/spartinaset/SPARTINASET_REGISTRY_V3.json": "0b430658c140cf5aa3a944a9592d7c5b82522adede3cb483683e3f9994aec0ed",
+  "benchmarks/spartinashift/v1_benchmark/BENCHMARK_V1_RESERVE_CELLS.txt": "b349a16cd2f236d83a12e1068dcbf88e491645411e52328032c7f9a29373b880",
+  "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_NEW_CANDIDATE_REGISTRY.csv": "a96a2ac704f8531286a7125fa6eb665d06be1971be1f390a464f4d3643cfcf2e",
+  "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_ANNOTATION_PROGRESS.csv": "6879823bb0486d6f30e19386df2451b6e472e4fd257eb7363523857951d9530d"
+ },
+ "internal_document_checksums": {
+  "TRAINING_QUEUE_V3.json": "e6e336f65baecde33d37f539d0fe1ea8ba7aa9c7d0c99a2d97f5bac2a559744b",
+  "SPARTINASET_REGISTRY_V3.json": "e351270e8ee8a3726d225bb6c7f412c9012b47c57d5c4748ca09039ae77bf3c9",
+  "holdout_freeze.json": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d"
+ },
+ "protected_sets": {
+  "dev_queue_227": {
+   "n": 227,
+   "source": "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json dev_queue"
+  },
+  "stage_d_eval_26": {
+   "n": 26,
+   "source": "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json stage_d_eval_excluded"
+  },
+  "holdout_16": {
+   "n": 16,
+   "source": "work/experiments_phase3/scaling_v2/holdout_freeze.json holdout_cells"
+  },
+  "holdout_val_1": {
+   "n": 1,
+   "source": "work/experiments_phase3/scaling_v2/holdout_freeze.json val_cells"
+  },
+  "p4_sealed_reserve_24": {
+   "n": 24,
+   "source": "benchmarks/spartinashift/v1_benchmark/BENCHMARK_V1_RESERVE_CELLS.txt"
+  },
+  "p5_gold_candidates_30": {
+   "n": 30,
+   "source": "datasets/spartinaset/SPARTINASET_POOL_MANIFEST_V2.json P5_GOLD_CANDIDATES (superset of the 15 promoted GOLD sites, which are also asserted individually)"
+  },
+  "p1_dev_training_24": {
+   "n": 24,
+   "source": "datasets/spartinaset/SPARTINASET_POOL_MANIFEST_V2.json P1_DEV_TRAINING"
+  },
+  "p2_dev_validation_2": {
+   "n": 2,
+   "source": "datasets/spartinaset/SPARTINASET_POOL_MANIFEST_V2.json P2_DEV_VALIDATION"
+  },
+  "p3_previously_evaluated_3": {
+   "n": 3,
+   "source": "datasets/spartinaset/SPARTINASET_POOL_MANIFEST_V2.json P3_PREVIOUSLY_EVALUATED_TEST"
+  },
+  "a1_removed_reserve_geography_2": {
+   "n": 2,
+   "source": "SPARTINASET_REGISTRY_V3.json unit_funnel.stage[1].removed_cells"
+  }
+ },
+ "gold_promoted_15_cells": [
+  "CNA10K-R00375-C00132",
+  "CNA10K-R00253-C00124",
+  "CNA10K-R00309-C00158",
+  "CNA10K-R00377-C00135",
+  "CNA10K-R00250-C00120",
+  "CNA10K-R00253-C00121",
+  "CNA10K-R00275-C00148",
+  "CNA10K-R00330-C00152",
+  "CNA10K-R00383-C00125",
+  "CNA10K-R00448-C00144",
+  "CNA10K-R00275-C00147",
+  "CNA10K-R00305-C00157",
+  "CNA10K-R00334-C00147",
+  "CNA10K-R00252-C00122",
+  "CNA10K-R00308-C00152"
+ ],
+ "gold_promoted_slots": [
+  "N2-10",
+  "N2-14",
+  "N2-15",
+  "N2-16",
+  "N2-2",
+  "N2-20",
+  "N2-23",
+  "N2-24",
+  "N2-25",
+  "N2-26",
+  "N2-29",
+  "N2-3",
+  "N2-30",
+  "N2-8",
+  "N2-9"
+ ],
+ "universe_ledger": {
+  "v1_registry_cells": 2933,
+  "protected_union_n": 351,
+  "free_cells": 2665,
+  "free_positive_scouted_cells": 196,
+  "dropped_within_2km_of_protected": 152,
+  "kept_cells": 44,
+  "eligible_clusters": 16
+ },
+ "cohort": {
+  "n_units": 25,
+  "n_clusters": 16,
+  "segments": {
+   "BOHAI_YELLOW_SEA": 4,
+   "EAST_CHINA_SEA": 18,
+   "SOUTH_CHINA_SEA": 3
+  },
+  "provinces": {
+   "Shandong": 4,
+   "Fujian": 3,
+   "Zhejiang": 15,
+   "Guangdong": 3
+  },
+  "tertile_cuts_scouting_pos_km2_max": [
+   0.0315,
+   0.2937
+  ],
+  "tertile_distribution": {
+   "1": 8,
+   "2": 9,
+   "3": 8
+  },
+  "clusters": [
+   {
+    "cluster_id": "CNA10K-R00391-C00132",
+    "n_eligible_cells": 1,
+    "eligible_cells": [
+     "CNA10K-R00391-C00132"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00391-C00132"
+    ],
+    "provinces": [
+     "Shandong"
+    ],
+    "coastal_segments": [
+     "BOHAI_YELLOW_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00410-C00151",
+    "n_eligible_cells": 1,
+    "eligible_cells": [
+     "CNA10K-R00410-C00151"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00410-C00151"
+    ],
+    "provinces": [
+     "Shandong"
+    ],
+    "coastal_segments": [
+     "BOHAI_YELLOW_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00413-C00121",
+    "n_eligible_cells": 4,
+    "eligible_cells": [
+     "CNA10K-R00413-C00121",
+     "CNA10K-R00413-C00122",
+     "CNA10K-R00414-C00121",
+     "CNA10K-R00415-C00120"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00413-C00121",
+     "CNA10K-R00414-C00121"
+    ],
+    "provinces": [
+     "Shandong"
+    ],
+    "coastal_segments": [
+     "BOHAI_YELLOW_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00271-C00139",
+    "n_eligible_cells": 1,
+    "eligible_cells": [
+     "CNA10K-R00271-C00139"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00271-C00139"
+    ],
+    "provinces": [
+     "Fujian"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00296-C00149",
+    "n_eligible_cells": 2,
+    "eligible_cells": [
+     "CNA10K-R00296-C00149",
+     "CNA10K-R00297-C00149"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00296-C00149",
+     "CNA10K-R00297-C00149"
+    ],
+    "provinces": [
+     "Fujian"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00299-C00152",
+    "n_eligible_cells": 5,
+    "eligible_cells": [
+     "CNA10K-R00299-C00152",
+     "CNA10K-R00300-C00152",
+     "CNA10K-R00301-C00152",
+     "CNA10K-R00301-C00153",
+     "CNA10K-R00302-C00152"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00300-C00152",
+     "CNA10K-R00301-C00153"
+    ],
+    "provinces": [
+     "Zhejiang"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00311-C00159",
+    "n_eligible_cells": 7,
+    "eligible_cells": [
+     "CNA10K-R00311-C00159",
+     "CNA10K-R00312-C00160",
+     "CNA10K-R00312-C00161",
+     "CNA10K-R00313-C00160",
+     "CNA10K-R00314-C00160",
+     "CNA10K-R00315-C00160",
+     "CNA10K-R00316-C00160"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00312-C00160",
+     "CNA10K-R00314-C00160"
+    ],
+    "provinces": [
+     "Zhejiang"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00323-C00162",
+    "n_eligible_cells": 1,
+    "eligible_cells": [
+     "CNA10K-R00323-C00162"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00323-C00162"
+    ],
+    "provinces": [
+     "Zhejiang"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00327-C00163",
+    "n_eligible_cells": 6,
+    "eligible_cells": [
+     "CNA10K-R00327-C00163",
+     "CNA10K-R00328-C00161",
+     "CNA10K-R00328-C00162",
+     "CNA10K-R00328-C00163",
+     "CNA10K-R00329-C00162",
+     "CNA10K-R00329-C00163"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00328-C00161",
+     "CNA10K-R00329-C00163"
+    ],
+    "provinces": [
+     "Zhejiang"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00331-C00149",
+    "n_eligible_cells": 3,
+    "eligible_cells": [
+     "CNA10K-R00331-C00149",
+     "CNA10K-R00331-C00150",
+     "CNA10K-R00332-C00149"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00331-C00149",
+     "CNA10K-R00331-C00150"
+    ],
+    "provinces": [
+     "Zhejiang"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00334-C00163",
+    "n_eligible_cells": 4,
+    "eligible_cells": [
+     "CNA10K-R00334-C00163",
+     "CNA10K-R00334-C00164",
+     "CNA10K-R00335-C00163",
+     "CNA10K-R00336-C00163"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00335-C00163",
+     "CNA10K-R00336-C00163"
+    ],
+    "provinces": [
+     "Zhejiang"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00335-C00150",
+    "n_eligible_cells": 3,
+    "eligible_cells": [
+     "CNA10K-R00335-C00150",
+     "CNA10K-R00335-C00151",
+     "CNA10K-R00336-C00151"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00335-C00150",
+     "CNA10K-R00336-C00151"
+    ],
+    "provinces": [
+     "Zhejiang"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00337-C00160",
+    "n_eligible_cells": 3,
+    "eligible_cells": [
+     "CNA10K-R00337-C00160",
+     "CNA10K-R00337-C00161",
+     "CNA10K-R00338-C00162"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00337-C00160",
+     "CNA10K-R00337-C00161"
+    ],
+    "provinces": [
+     "Zhejiang"
+    ],
+    "coastal_segments": [
+     "EAST_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00217-C00054",
+    "n_eligible_cells": 1,
+    "eligible_cells": [
+     "CNA10K-R00217-C00054"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00217-C00054"
+    ],
+    "provinces": [
+     "Guangdong"
+    ],
+    "coastal_segments": [
+     "SOUTH_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00220-C00058",
+    "n_eligible_cells": 1,
+    "eligible_cells": [
+     "CNA10K-R00220-C00058"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00220-C00058"
+    ],
+    "provinces": [
+     "Guangdong"
+    ],
+    "coastal_segments": [
+     "SOUTH_CHINA_SEA"
+    ]
+   },
+   {
+    "cluster_id": "CNA10K-R00236-C00089",
+    "n_eligible_cells": 1,
+    "eligible_cells": [
+     "CNA10K-R00236-C00089"
+    ],
+    "chosen_cells": [
+     "CNA10K-R00236-C00089"
+    ],
+    "provinces": [
+     "Guangdong"
+    ],
+    "coastal_segments": [
+     "SOUTH_CHINA_SEA"
+    ]
+   }
+  ],
+  "units": [
+   {
+    "cell_id": "CNA10K-R00391-C00132",
+    "cluster_id": "CNA10K-R00391-C00132",
+    "cluster_size_eligible": 1,
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA",
+    "center_lon": 119.968822,
+    "center_lat": 35.70909,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0225,
+    "min_distance_to_protected_km": 14.323,
+    "scouting_pos_km2_max": 0.0225,
+    "pos_tertile": 1
+   },
+   {
+    "cell_id": "CNA10K-R00410-C00151",
+    "cluster_id": "CNA10K-R00410-C00151",
+    "cluster_size_eligible": 1,
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA",
+    "center_lon": 122.448369,
+    "center_lat": 37.094608,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.1053,
+    "min_distance_to_protected_km": 11.026,
+    "scouting_pos_km2_max": 0.1053,
+    "pos_tertile": 2
+   },
+   {
+    "cell_id": "CNA10K-R00413-C00121",
+    "cluster_id": "CNA10K-R00413-C00121",
+    "cluster_size_eligible": 4,
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA",
+    "center_lon": 119.093575,
+    "center_lat": 37.776532,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 1.0314,
+    "min_distance_to_protected_km": 10.823,
+    "scouting_pos_km2_max": 1.0314,
+    "pos_tertile": 3
+   },
+   {
+    "cell_id": "CNA10K-R00414-C00121",
+    "cluster_id": "CNA10K-R00413-C00121",
+    "cluster_size_eligible": 4,
+    "province": "Shandong",
+    "coastal_segment": "BOHAI_YELLOW_SEA",
+    "center_lon": 119.10995,
+    "center_lat": 37.864104,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.45,
+    "min_distance_to_protected_km": 23.169,
+    "scouting_pos_km2_max": 0.45,
+    "pos_tertile": 3
+   },
+   {
+    "cell_id": "CNA10K-R00271-C00139",
+    "cluster_id": "CNA10K-R00271-C00139",
+    "cluster_size_eligible": 1,
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 118.868505,
+    "center_lat": 25.030998,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0153,
+    "min_distance_to_protected_km": 9.77,
+    "scouting_pos_km2_max": 0.0153,
+    "pos_tertile": 1
+   },
+   {
+    "cell_id": "CNA10K-R00296-C00149",
+    "cluster_id": "CNA10K-R00296-C00149",
+    "cluster_size_eligible": 2,
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 120.226294,
+    "center_lat": 27.125269,
+    "pos_km2_cmssm2020": 0.116868,
+    "pos_km2_geodata2015": 0.0,
+    "min_distance_to_protected_km": 9.881,
+    "scouting_pos_km2_max": 0.116868,
+    "pos_tertile": 2
+   },
+   {
+    "cell_id": "CNA10K-R00297-C00149",
+    "cluster_id": "CNA10K-R00296-C00149",
+    "cluster_size_eligible": 2,
+    "province": "Fujian",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 120.241808,
+    "center_lat": 27.21393,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0009,
+    "min_distance_to_protected_km": 11.093,
+    "scouting_pos_km2_max": 0.0009,
+    "pos_tertile": 1
+   },
+   {
+    "cell_id": "CNA10K-R00300-C00152",
+    "cluster_id": "CNA10K-R00299-C00152",
+    "cluster_size_eligible": 5,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 120.59036,
+    "center_lat": 27.438124,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0234,
+    "min_distance_to_protected_km": 20.878,
+    "scouting_pos_km2_max": 0.0234,
+    "pos_tertile": 1
+   },
+   {
+    "cell_id": "CNA10K-R00301-C00153",
+    "cluster_id": "CNA10K-R00299-C00152",
+    "cluster_size_eligible": 5,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 120.706941,
+    "center_lat": 27.512586,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0738,
+    "min_distance_to_protected_km": 20.897,
+    "scouting_pos_km2_max": 0.0738,
+    "pos_tertile": 2
+   },
+   {
+    "cell_id": "CNA10K-R00312-C00160",
+    "cluster_id": "CNA10K-R00311-C00159",
+    "cluster_size_eligible": 7,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 121.596811,
+    "center_lat": 28.383001,
+    "pos_km2_cmssm2020": 0.099096,
+    "pos_km2_geodata2015": 2.3715,
+    "min_distance_to_protected_km": 24.895,
+    "scouting_pos_km2_max": 2.3715,
+    "pos_tertile": 3
+   },
+   {
+    "cell_id": "CNA10K-R00314-C00160",
+    "cluster_id": "CNA10K-R00311-C00159",
+    "cluster_size_eligible": 7,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 121.631133,
+    "center_lat": 28.559356,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.2502,
+    "min_distance_to_protected_km": 9.986,
+    "scouting_pos_km2_max": 0.2502,
+    "pos_tertile": 2
+   },
+   {
+    "cell_id": "CNA10K-R00323-C00162",
+    "cluster_id": "CNA10K-R00323-C00162",
+    "cluster_size_eligible": 1,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 121.992491,
+    "center_lat": 29.321729,
+    "pos_km2_cmssm2020": 0.250762,
+    "pos_km2_geodata2015": 0.5454,
+    "min_distance_to_protected_km": 9.777,
+    "scouting_pos_km2_max": 0.5454,
+    "pos_tertile": 3
+   },
+   {
+    "cell_id": "CNA10K-R00328-C00161",
+    "cluster_id": "CNA10K-R00327-C00163",
+    "cluster_size_eligible": 6,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 121.978496,
+    "center_lat": 29.776474,
+    "pos_km2_cmssm2020": 0.195808,
+    "pos_km2_geodata2015": 1.3005,
+    "min_distance_to_protected_km": 9.809,
+    "scouting_pos_km2_max": 1.3005,
+    "pos_tertile": 3
+   },
+   {
+    "cell_id": "CNA10K-R00329-C00163",
+    "cluster_id": "CNA10K-R00327-C00163",
+    "cluster_size_eligible": 6,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 122.202636,
+    "center_lat": 29.833775,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0513,
+    "min_distance_to_protected_km": 12.913,
+    "scouting_pos_km2_max": 0.0513,
+    "pos_tertile": 2
+   },
+   {
+    "cell_id": "CNA10K-R00331-C00149",
+    "cluster_id": "CNA10K-R00331-C00149",
+    "cluster_size_eligible": 3,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 120.788591,
+    "center_lat": 30.215953,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.1062,
+    "min_distance_to_protected_km": 10.259,
+    "scouting_pos_km2_max": 0.1062,
+    "pos_tertile": 2
+   },
+   {
+    "cell_id": "CNA10K-R00331-C00150",
+    "cluster_id": "CNA10K-R00331-C00149",
+    "cluster_size_eligible": 3,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 120.892411,
+    "center_lat": 30.201798,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0963,
+    "min_distance_to_protected_km": 9.906,
+    "scouting_pos_km2_max": 0.0963,
+    "pos_tertile": 2
+   },
+   {
+    "cell_id": "CNA10K-R00335-C00163",
+    "cluster_id": "CNA10K-R00334-C00163",
+    "cluster_size_eligible": 4,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 122.31161,
+    "center_lat": 30.360408,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0144,
+    "min_distance_to_protected_km": 13.53,
+    "scouting_pos_km2_max": 0.0144,
+    "pos_tertile": 1
+   },
+   {
+    "cell_id": "CNA10K-R00336-C00163",
+    "cluster_id": "CNA10K-R00334-C00163",
+    "cluster_size_eligible": 4,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 122.329906,
+    "center_lat": 30.448118,
+    "pos_km2_cmssm2020": 0.022571,
+    "pos_km2_geodata2015": 0.405,
+    "min_distance_to_protected_km": 17.066,
+    "scouting_pos_km2_max": 0.405,
+    "pos_tertile": 3
+   },
+   {
+    "cell_id": "CNA10K-R00335-C00150",
+    "cluster_id": "CNA10K-R00335-C00150",
+    "cluster_size_eligible": 3,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 120.959732,
+    "center_lat": 30.553491,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.4284,
+    "min_distance_to_protected_km": 12.869,
+    "scouting_pos_km2_max": 0.4284,
+    "pos_tertile": 3
+   },
+   {
+    "cell_id": "CNA10K-R00336-C00151",
+    "cluster_id": "CNA10K-R00335-C00150",
+    "cluster_size_eligible": 3,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 121.080966,
+    "center_lat": 30.627062,
+    "pos_km2_cmssm2020": 0.086881,
+    "pos_km2_geodata2015": 0.0,
+    "min_distance_to_protected_km": 13.511,
+    "scouting_pos_km2_max": 0.086881,
+    "pos_tertile": 2
+   },
+   {
+    "cell_id": "CNA10K-R00337-C00160",
+    "cluster_id": "CNA10K-R00337-C00160",
+    "cluster_size_eligible": 3,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 122.036191,
+    "center_lat": 30.581835,
+    "pos_km2_cmssm2020": 0.077053,
+    "pos_km2_geodata2015": 0.3807,
+    "min_distance_to_protected_km": 24.278,
+    "scouting_pos_km2_max": 0.3807,
+    "pos_tertile": 3
+   },
+   {
+    "cell_id": "CNA10K-R00337-C00161",
+    "cluster_id": "CNA10K-R00337-C00160",
+    "cluster_size_eligible": 3,
+    "province": "Zhejiang",
+    "coastal_segment": "EAST_CHINA_SEA",
+    "center_lon": 122.140245,
+    "center_lat": 30.566586,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0261,
+    "min_distance_to_protected_km": 22.307,
+    "scouting_pos_km2_max": 0.0261,
+    "pos_tertile": 1
+   },
+   {
+    "cell_id": "CNA10K-R00217-C00054",
+    "cluster_id": "CNA10K-R00217-C00054",
+    "cluster_size_eligible": 1,
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA",
+    "center_lon": 110.167499,
+    "center_lat": 20.880609,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0225,
+    "min_distance_to_protected_km": 10.933,
+    "scouting_pos_km2_max": 0.0225,
+    "pos_tertile": 1
+   },
+   {
+    "cell_id": "CNA10K-R00220-C00058",
+    "cluster_id": "CNA10K-R00220-C00058",
+    "cluster_size_eligible": 1,
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA",
+    "center_lon": 110.56192,
+    "center_lat": 21.135066,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0207,
+    "min_distance_to_protected_km": 10.458,
+    "scouting_pos_km2_max": 0.0207,
+    "pos_tertile": 1
+   },
+   {
+    "cell_id": "CNA10K-R00236-C00089",
+    "cluster_id": "CNA10K-R00236-C00089",
+    "cluster_size_eligible": 1,
+    "province": "Guangdong",
+    "coastal_segment": "SOUTH_CHINA_SEA",
+    "center_lon": 113.62907,
+    "center_lat": 22.389936,
+    "pos_km2_cmssm2020": 0.0,
+    "pos_km2_geodata2015": 0.0342,
+    "min_distance_to_protected_km": 22.83,
+    "scouting_pos_km2_max": 0.0342,
+    "pos_tertile": 2
+   }
+  ]
+ },
+ "notes": [
+  "All 25 units are P6_UNLABELED_PRETRAIN_POOL members: the protocol REMOVES these 25 cells from any V7 self-supervised pretraining pool before pretraining begins (unlabeled-EO leakage guard).",
+  "No landed EO exists for any cohort unit (V1 sensor_availability = UNKNOWN_UNTIL_ACQUISITION_PLANNING); 2020-window Sentinel-2 acquisition is required and needs separate Owner approval within authorized cumulative budgets.",
+  "scouting pos_km2 columns are EXTERNAL_REFERENCE_ONLY recorded metadata (label_provenance: GEODATA-SPARTINA-2015 portal terms; CM-SSM-2020 EXTERNAL_REFERENCE_ONLY research comparison); never a training/evaluation label."
+ ]
+}

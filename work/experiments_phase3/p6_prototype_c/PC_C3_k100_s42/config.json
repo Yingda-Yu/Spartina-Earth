@@ -1,0 +1,558 @@
+{
+ "run_id": "PC_C3_k100_s42",
+ "stage": "phase6_prototype_c_high_res_representation",
+ "config": "C3",
+ "config_impl": "local convolutional refinement: smp.Unet(resnet18) applied to the 4x avg-pooled input (1/4-resolution logits), bilinear x4 upsample, then trainable full-resolution refinement convs (Conv(in+1,32)-ReLU-Conv(32,32)-ReLU-Conv(32,1)) on [image, coarse logits], scratch",
+ "k": 100,
+ "mode": "clu",
+ "mode_meaning": "cluster_stratified_random (main matrix)",
+ "seed": 42,
+ "sequencing": "PRE-REGISTERED: stage 1 = all configs x seed 42; stage 2 = 2 best by stage-1 pooled holdout IoU x seeds {17,2026,7,123}; no selection beyond this rule",
+ "task_convention": "ID_S2_CMSA2020 (FHS convention)",
+ "target_source": "CMSA_2020",
+ "inputs": {
+  "training_queue": {
+   "path": "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json",
+   "sha256": "e6e336f65baecde33d37f539d0fe1ea8ba7aa9c7d0c99a2d97f5bac2a559744b",
+   "n_units": 227
+  },
+  "holdout_freeze": {
+   "path": "work/experiments_phase3/scaling_v2/holdout_freeze.json",
+   "sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d",
+   "n_holdout_cells": 16
+  },
+  "stage_d_eval_units": "EXCLUDED (never read)",
+  "prithvi_weights": "work/external/foundation_weights/Prithvi_EO_V2_300M.pt (official, sha256 faab2c8b...; C1 only)"
+ },
+ "selection": {
+  "n_units": 100,
+  "units": [
+   {
+    "cell_id": "CNA10K-R00218-C00056",
+    "queue_cluster_id": "TQ3-R00218-C00056",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00222-C00050",
+    "queue_cluster_id": "TQ3-R00222-C00050",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00222-C00051",
+    "queue_cluster_id": "TQ3-R00222-C00050",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00040",
+    "queue_cluster_id": "TQ3-R00224-C00040",
+    "province": "Guangxi"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00042",
+    "queue_cluster_id": "TQ3-R00224-C00040",
+    "province": "Guangxi"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00043",
+    "queue_cluster_id": "TQ3-R00224-C00040",
+    "province": "Guangxi"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00048",
+    "queue_cluster_id": "TQ3-R00223-C00045",
+    "province": "Guangxi"
+   },
+   {
+    "cell_id": "CNA10K-R00224-C00050",
+    "queue_cluster_id": "TQ3-R00224-C00050",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00225-C00047",
+    "queue_cluster_id": "TQ3-R00223-C00045",
+    "province": "Guangxi"
+   },
+   {
+    "cell_id": "CNA10K-R00228-C00078",
+    "queue_cluster_id": "TQ3-R00228-C00078",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00229-C00077",
+    "queue_cluster_id": "TQ3-R00228-C00078",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00235-C00083",
+    "queue_cluster_id": "TQ3-R00235-C00083",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00236-C00083",
+    "queue_cluster_id": "TQ3-R00235-C00083",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00240-C00087",
+    "queue_cluster_id": "TQ3-R00240-C00087",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00241-C00087",
+    "queue_cluster_id": "TQ3-R00240-C00087",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00251-C00121",
+    "queue_cluster_id": "TQ3-R00251-C00121",
+    "province": "Guangdong"
+   },
+   {
+    "cell_id": "CNA10K-R00257-C00126",
+    "queue_cluster_id": "TQ3-R00257-C00126",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00257-C00127",
+    "queue_cluster_id": "TQ3-R00257-C00126",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00263-C00129",
+    "queue_cluster_id": "TQ3-R00263-C00129",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00263-C00131",
+    "queue_cluster_id": "TQ3-R00263-C00129",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00264-C00130",
+    "queue_cluster_id": "TQ3-R00263-C00129",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00265-C00134",
+    "queue_cluster_id": "TQ3-R00264-C00135",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00266-C00135",
+    "queue_cluster_id": "TQ3-R00264-C00135",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00269-C00137",
+    "queue_cluster_id": "TQ3-R00269-C00137",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00270-C00137",
+    "queue_cluster_id": "TQ3-R00269-C00137",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00273-C00141",
+    "queue_cluster_id": "TQ3-R00273-C00141",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00274-C00141",
+    "queue_cluster_id": "TQ3-R00273-C00141",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00276-C00142",
+    "queue_cluster_id": "TQ3-R00276-C00142",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00277-C00142",
+    "queue_cluster_id": "TQ3-R00276-C00142",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00283-C00144",
+    "queue_cluster_id": "TQ3-R00283-C00144",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00283-C00145",
+    "queue_cluster_id": "TQ3-R00283-C00144",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00284-C00145",
+    "queue_cluster_id": "TQ3-R00283-C00144",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00289-C00144",
+    "queue_cluster_id": "TQ3-R00288-C00144",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00291-C00146",
+    "queue_cluster_id": "TQ3-R00288-C00144",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00292-C00148",
+    "queue_cluster_id": "TQ3-R00288-C00144",
+    "province": "Fujian"
+   },
+   {
+    "cell_id": "CNA10K-R00307-C00155",
+    "queue_cluster_id": "TQ3-R00306-C00154",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00308-C00155",
+    "queue_cluster_id": "TQ3-R00306-C00154",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00309-C00156",
+    "queue_cluster_id": "TQ3-R00306-C00154",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00315-C00157",
+    "queue_cluster_id": "TQ3-R00315-C00157",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00315-C00158",
+    "queue_cluster_id": "TQ3-R00315-C00157",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00319-C00158",
+    "queue_cluster_id": "TQ3-R00318-C00158",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00321-C00160",
+    "queue_cluster_id": "TQ3-R00318-C00158",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00331-C00157",
+    "queue_cluster_id": "TQ3-R00330-C00158",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00333-C00152",
+    "queue_cluster_id": "TQ3-R00330-C00158",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00333-C00154",
+    "queue_cluster_id": "TQ3-R00330-C00158",
+    "province": "Zhejiang"
+   },
+   {
+    "cell_id": "CNA10K-R00340-C00158",
+    "queue_cluster_id": "TQ3-R00337-C00153",
+    "province": "Shanghai"
+   },
+   {
+    "cell_id": "CNA10K-R00341-C00159",
+    "queue_cluster_id": "TQ3-R00337-C00153",
+    "province": "Shanghai"
+   },
+   {
+    "cell_id": "CNA10K-R00343-C00157",
+    "queue_cluster_id": "TQ3-R00337-C00153",
+    "province": "Shanghai"
+   },
+   {
+    "cell_id": "CNA10K-R00346-C00154",
+    "queue_cluster_id": "TQ3-R00346-C00153",
+    "province": "Shanghai"
+   },
+   {
+    "cell_id": "CNA10K-R00347-C00151",
+    "queue_cluster_id": "TQ3-R00346-C00153",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00348-C00155",
+    "queue_cluster_id": "TQ3-R00348-C00155",
+    "province": "Shanghai"
+   },
+   {
+    "cell_id": "CNA10K-R00349-C00154",
+    "queue_cluster_id": "TQ3-R00348-C00155",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00349-C00155",
+    "queue_cluster_id": "TQ3-R00348-C00155",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00350-C00157",
+    "queue_cluster_id": "TQ3-R00350-C00157",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00351-C00156",
+    "queue_cluster_id": "TQ3-R00350-C00157",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00352-C00155",
+    "queue_cluster_id": "TQ3-R00350-C00157",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00353-C00152",
+    "queue_cluster_id": "TQ3-R00353-C00152",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00354-C00152",
+    "queue_cluster_id": "TQ3-R00353-C00152",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00356-C00151",
+    "queue_cluster_id": "TQ3-R00356-C00151",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00357-C00147",
+    "queue_cluster_id": "TQ3-R00356-C00149",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00357-C00149",
+    "queue_cluster_id": "TQ3-R00356-C00149",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00358-C00147",
+    "queue_cluster_id": "TQ3-R00356-C00149",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00364-C00144",
+    "queue_cluster_id": "TQ3-R00361-C00145",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00365-C00144",
+    "queue_cluster_id": "TQ3-R00361-C00145",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00368-C00142",
+    "queue_cluster_id": "TQ3-R00361-C00145",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00370-C00140",
+    "queue_cluster_id": "TQ3-R00370-C00140",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00370-C00141",
+    "queue_cluster_id": "TQ3-R00370-C00140",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00371-C00139",
+    "queue_cluster_id": "TQ3-R00370-C00140",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00376-C00136",
+    "queue_cluster_id": "TQ3-R00376-C00136",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00376-C00137",
+    "queue_cluster_id": "TQ3-R00376-C00136",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00380-C00127",
+    "queue_cluster_id": "TQ3-R00380-C00127",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00382-C00126",
+    "queue_cluster_id": "TQ3-R00380-C00127",
+    "province": "Jiangsu"
+   },
+   {
+    "cell_id": "CNA10K-R00383-C00127",
+    "queue_cluster_id": "TQ3-R00380-C00127",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00389-C00129",
+    "queue_cluster_id": "TQ3-R00389-C00129",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00390-C00130",
+    "queue_cluster_id": "TQ3-R00389-C00129",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00396-C00133",
+    "queue_cluster_id": "TQ3-R00396-C00132",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00397-C00134",
+    "queue_cluster_id": "TQ3-R00396-C00132",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00402-C00138",
+    "queue_cluster_id": "TQ3-R00402-C00138",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00402-C00139",
+    "queue_cluster_id": "TQ3-R00402-C00138",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00405-C00125",
+    "queue_cluster_id": "TQ3-R00405-C00125",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00405-C00143",
+    "queue_cluster_id": "TQ3-R00405-C00143",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00405-C00144",
+    "queue_cluster_id": "TQ3-R00405-C00143",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00120",
+    "queue_cluster_id": "TQ3-R00408-C00120",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00121",
+    "queue_cluster_id": "TQ3-R00408-C00120",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00128",
+    "queue_cluster_id": "TQ3-R00405-C00125",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00129",
+    "queue_cluster_id": "TQ3-R00405-C00125",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00408-C00149",
+    "queue_cluster_id": "TQ3-R00408-C00149",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00409-C00149",
+    "queue_cluster_id": "TQ3-R00408-C00149",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00415-C00113",
+    "queue_cluster_id": "TQ3-R00415-C00113",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00416-C00113",
+    "queue_cluster_id": "TQ3-R00415-C00113",
+    "province": "Shandong"
+   },
+   {
+    "cell_id": "CNA10K-R00417-C00109",
+    "queue_cluster_id": "TQ3-R00417-C00109",
+    "province": "Hebei"
+   },
+   {
+    "cell_id": "CNA10K-R00418-C00109",
+    "queue_cluster_id": "TQ3-R00417-C00109",
+    "province": "Hebei"
+   },
+   {
+    "cell_id": "CNA10K-R00419-C00108",
+    "queue_cluster_id": "TQ3-R00417-C00109",
+    "province": "Hebei"
+   },
+   {
+    "cell_id": "CNA10K-R00422-C00107",
+    "queue_cluster_id": "TQ3-R00422-C00107",
+    "province": "Tianjin"
+   },
+   {
+    "cell_id": "CNA10K-R00423-C00107",
+    "queue_cluster_id": "TQ3-R00422-C00107",
+    "province": "Tianjin"
+   },
+   {
+    "cell_id": "CNA10K-R00425-C00108",
+    "queue_cluster_id": "TQ3-R00425-C00108",
+    "province": "Tianjin"
+   },
+   {
+    "cell_id": "CNA10K-R00426-C00112",
+    "queue_cluster_id": "TQ3-R00426-C00112",
+    "province": "Hebei"
+   },
+   {
+    "cell_id": "CNA10K-R00426-C00113",
+    "queue_cluster_id": "TQ3-R00426-C00112",
+    "province": "Hebei"
+   },
+   {
+    "cell_id": "CNA10K-R00427-C00109",
+    "queue_cluster_id": "TQ3-R00425-C00108",
+    "province": "Tianjin"
+   },
+   {
+    "cell_id": "CNA10K-R00427-C00111",
+    "queue_cluster_id": "TQ3-R00426-C00112",
+    "province": "Hebei"
+   }
+  ]
+ },
+ "dataset_checksum": "d7c1473dd5412a86b2b7f24ff8ae5124f62eb3cd41f5f13a3927abfe3ad432e6",
+ "recipe": {
+  "max_epochs": 40,
+  "patience": 8,
+  "val_sweep_cadence": "every 5 epochs for C2-C5 (phase3_v2_baseline recipe); every epoch for C1 (P3 frozen-encoder recipe)",
+  "optimizer": "AdamW lr=1e-3 weight_decay=1e-4",
+  "loss": "bce_w (phase2_ablations.loss_value) with train-pool pos_weight; C4 adds deep supervision 0.5 @1/1 + 0.25 @1/2",
+  "threshold_sweep_val": "0.30-0.70 step 0.05 on P2 val items",
+  "normalization": "train-pool-only band statistics",
+  "balanced_sampling": "pos/neg observation pairs"
+ },
+ "small_patch_protocol": {
+  "geometry": "real holdout label components (8-connectivity), cached; NO synthetic patches",
+  "bins_ha": [
+   "0.0-0.1",
+   "0.1-0.5",
+   "0.5-1.0",
+   "1.0-5.0",
+   "5.0-inf"
+  ],
+  "obj_det_rule": ">= 50% of component pixels predicted at frozen threshold"
+ },
+ "git_commit": "27ccd89d0b5b74c9b4e922cbadfefa87475d1632",
+ "git_sha": "27ccd89",
+ "generated_utc": "2026-12-08T17:58:54.852434+00:00",
+ "python": "3.11.16"
+}

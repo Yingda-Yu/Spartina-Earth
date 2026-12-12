@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "deliverable": "Phase V workstream G1 deep-dive source log for M3 (Chongming north coast) and M4 (Jiuduansha NNR)",
+    "companion": "MANAGEMENT_INTERNATIONAL_REGISTRY.md — section 'G1 deep-dive addendum (2026-12-06, Phase V)'",
+    "access_date": "2026-12-06",
+    "status_legend": {
+      "200": "HTTP 200, content fetched",
+      "412": "HTTP 412 anti-bot to plain curl; content obtained via browser-like fetch / search snippet",
+      "000": "fetch failed (timeout/unreachable)",
+      "fetched": "full or substantial content retrieved and read",
+      "partial": "content retrieved but truncated",
+      "snippet_only": "not fetched; fact verified only via search-engine snippet of the page",
+      "binary_extracted": "PDF downloaded and text extracted locally (pymupdf)"
+    }
+  },
+  "m3_chongming_north_coast": [
+    {
+      "id": "M3-01",
+      "url": "https://lhsr.sh.gov.cn/cmsres/99/9917877760a34aa2910cf6fda7c0eff7/2e37dcf62e2c87ef7d7c517a857ab9e2.pdf",
+      "http_status": 200,
+      "fetched": "binary_extracted_via_webfetch_full_text",
+      "role": "PRIMARY: 沪绿容〔2024〕149号 批复 + 附件实施方案评估报告 (沪投咨评评函〔2024〕203号)",
+      "supports": [
+        "APPROVED清除面积4408 ha (刈割+围淹4231.03 / 翻耕深埋327.29 / 管袋覆盖遮荫225.33 / 挖根清除22.37)",
+        "建设单位崇明区林业站; 批复总投资63098.02万元",
+        "长江刀鲚水产种质资源保护区",
+        "修改后目标: 2025年底前全面完成除治约4408公顷, 清除率>95%",
+        "原方案本土植被恢复1350 ha/微地形88.88 ha/潮沟营造155 ha/围堰153.31 km 被移出本项目",
+        "施工总工期18个月, 施工期2024-07至2025-12 (修改稿); 初稿除治期2024-03至2025-06",
+        "围堰5级/顶高程4.90-5.25 m/充泥管袋+塑钢板桩; 秸秆填埋坑4m/填埋2m/覆土2m; 翻根0.5m; 施工便道36497 m",
+        "监测范围5309 ha, 施工前/中/后, 盐沼植被/水文地形/水体/底质/鸟类等"
+      ]
+    },
+    {
+      "id": "M3-02",
+      "url": "https://lhsr.sh.gov.cn/lhgl/20240415/5a1727a2-5de8-4749-955e-b03632c39968.html",
+      "http_status": 200,
+      "fetched": "snippet_and_page_metadata",
+      "role": "149号批复 HTML 公开页 (发布日期2024-04-15)",
+      "supports": ["批复发布元数据"]
+    },
+    {
+      "id": "M3-03",
+      "url": "https://shcm.gov.cn/govxxgk/qlhsrj/2024-09-11/6104535f-2e37-496d-aa0c-4fcec9e08de1.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "沪崇绿容〔2024〕81号 作业设计批复 (成文2024-08-28)",
+      "supports": [
+        "区域总面积约5309 ha, 实施范围4975.72 ha, 除治总面积约4408 ha",
+        "总投资估算63095.72万元 (工程费54278.89万)",
+        "新建临时围堰、刈割+围淹、刈割+翻耕深埋、刈割+管袋覆盖遮荫、刈割+挖根清除、跟踪监测、围堰拆除及滩面恢复"
+      ]
+    },
+    {
+      "id": "M3-04",
+      "url": "https://www.shcm.gov.cn/govxxgk/qlhsrj/2024-08-27/5fd0c014-106b-4d60-a931-c2f15052f6ed.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "沪崇绿容〔2024〕76号 一期项目经费请示 (成文2024-08-16)",
+      "supports": [
+        "M3实施范围4975.72 ha (74542亩), 2024-2025实施",
+        "独立相邻项目: 崇明岛北沿沙洲除治项目(一期) 85 ha = 刈割+挖根清除深埋78.3 ha + 抗米净(25%咪唑烟酸水剂)保护带6.7 ha",
+        "一期周期2024-11至2026-09; 经费997.70万元"
+      ]
+    },
+    {
+      "id": "M3-05",
+      "url": "https://www.shcm.gov.cn/xwzx/002001/20250902/71de760b-dcb4-46cb-b6c4-7d92c740f1a5.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "NEWS 2025-09-02 区领导调研北沿治理",
+      "supports": [
+        "REPORTED: 工程于2024年12月开工",
+        "REPORTED-PROGRESS: 围堰区域内除治总量完成80% (2025-09), 至2025年底逐步拆除围堰完成除治任务"
+      ]
+    },
+    {
+      "id": "M3-06",
+      "url": "https://www.shanghai.gov.cn/cmsres/fb/fbc719c493424312b73bf243165ceca4/51d74e50f59062af504e2fc4e8447363.pdf",
+      "http_status": 200,
+      "fetched": "binary_extracted_via_webfetch_full_text",
+      "role": "互花米草防治专项转移支付2024年度整体绩效自评报告",
+      "supports": [
+        "REPORTED: 崇明北沿项目2024年12月中旬开工 (用岛/用海/防洪/红线审批耗时, 2024年4408 ha目标未完成)",
+        "REPORTED: 九段沙完成44%除治面积, 施药面积3159 ha",
+        "除治率≥95%; 复发率≤5%; 图斑落地上图比例100%",
+        "补贴比例: 九段沙50%上限10亿, 崇明北沿90%上限7亿 (沪绿容〔2024〕93号); 2024年执行4.9亿 (各2.45亿)"
+      ]
+    },
+    {
+      "id": "M3-07",
+      "url": "https://lhsr.sh.gov.cn/cmsres/5a/5a567e5b134a46ad81b2b41617fbefaa/21cc3f074c6614dbd914ed23b95b0eca.pdf",
+      "http_status": 200,
+      "fetched": "binary_extracted_via_webfetch_full_text",
+      "role": "互花米草防治专项转移支付2025年度整体绩效自评报告 (入口页 https://lhsr.sh.gov.cn/bmjs/20260818/e9a97e9837b5409aaac3c02cb65ad24a.html, 200)",
+      "supports": [
+        "REPORTED-FINAL M3: 2025年构筑围堰堰体150公里, 淹水时长6个月, 完成崇明北沿4408公顷治理",
+        "REPORTED-FINAL M4: 九段沙治理7834公顷 (临时登陆点4个、临时基地3个、临时道路68.6 km)",
+        "合计灭除12242 ha (目标11569); 除治率≥95%; 自评100分",
+        "2025年执行1.0亿 (各0.5亿)"
+      ]
+    },
+    {
+      "id": "M3-08",
+      "url": "https://www.shexgrp.com/jyzx/001001/001001001/001001001003/20241016/8054324.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "一标 (C01) 中标结果公示 2024-10-16",
+      "supports": ["中标人 上海园林绿化建设有限公司+上海水务建设工程有限公司; 中标价11078.3207万元; 招标人崇明区林业站; 代理上海卓引"]
+    },
+    {
+      "id": "M3-09",
+      "url": "https://www.shexgrp.com/jyzx/001001/001001001/001001001003/20241016/8054300.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "二标 (C02) 中标结果公示 2024-10-16",
+      "supports": ["中标人 上海市水利工程集团有限公司+上海市园林工程有限公司; 中标价20406.5837万元"]
+    },
+    {
+      "id": "M3-10",
+      "url": "http://www.ccgp.gov.cn/cggg/dfgg/zbgg/202405/t20240521_22156186.htm",
+      "http_status": 200,
+      "fetched": "snippet_only",
+      "role": "财务监理服务中标(成交)结果公告 2024-05-21",
+      "supports": ["财务监理采购存在"]
+    },
+    {
+      "id": "M3-11",
+      "url": "https://www.shcm.gov.cn/govxxgk/qzfbgs/2026-03-12/07d4ada8-a271-4180-83b2-4e56df969e25.html",
+      "http_status": 200,
+      "fetched": "full_text_extracted_via_curl",
+      "role": "崇明区2026年政府工作报告 (2026-01-13)",
+      "supports": ["REPORTED: '北沿湿地互花米草综合防治工程基本完工' (2025年回顾); 2026年持续推进重点区域互花米草综合防治"]
+    },
+    {
+      "id": "M3-12",
+      "url": "https://www.shcm.gov.cn/govxxgk/qzfbgs/2026-06-29/93a690ea-a82a-41fe-8469-bf0d492b6675.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "沪崇府发〔2026〕31号 人大报告办理情况 (成文2026-05-25)",
+      "supports": ["REPORTED: 下一步拆除临时围堰恢复滩面; 卫星遥感+现场采样全维度监测体系动态防控复发"]
+    },
+    {
+      "id": "M3-13",
+      "url": "https://www.shcm.gov.cn/govxxgk/qzfbgs/2025-02-24/705b5ab2-645e-4288-97c1-740538f1b421.html",
+      "http_status": 200,
+      "fetched": "full_text_extracted_via_curl",
+      "role": "崇明区气候适应型城市建设试点实施方案 (沪崇府发〔2025〕2号)",
+      "supports": ["REPORTED-PLAN: 物理综合除治+微地形调整/生境营造生态修复; 清除率95%以上目标"]
+    },
+    {
+      "id": "M3-14",
+      "url": "https://www.shcm.gov.cn/shcm/549ccb16-151c-4755-b364-5922efef6db9/0e2454fd-4354-4201-a35f-33d81fd82081/%E9%99%84%E4%BB%B6%EF%BC%9A%E5%B4%87%E6%98%8E%E5%8C%97%E6%B2%BF%E6%B9%BF%E5%9C%B0%E4%BA%92%E8%8A%B1%E7%B1%B3%E8%8D%89%E7%BB%BC%E5%90%88%E9%98%B2%E6%B2%BB%E5%B7%A5%E7%A8%8B%E5%AE%9E%E6%96%BD%E6%96%B9%E6%A1%88%EF%BC%88%E9%80%81%E5%AE%A1%E7%A8%BF%EF%BC%89.pdf",
+      "http_status": 200,
+      "fetched": "binary_downloaded_but_no_text_layer",
+      "role": "崇明北沿实施方案(送审稿) PDF, 174页扫描件",
+      "supports": ["UNREACHABLE-TEXT: 无文本层 (pymupdf提取0字符); 仅可OCR"]
+    }
+  ],
+  "m4_jiuduansha": [
+    {
+      "id": "M4-01",
+      "url": "https://www.shanghai.gov.cn/gwk/search/content/549f4be5-3c47-46af-b3b0-40aa8b750496",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "沪绿容〔2024〕117号 批复 公文库HTML版 (印发/发布2024-04-02, 成文2024-03-26)",
+      "supports": [
+        "APPROVED: 清除面积7161 ha = 围淹约1562 (下沙高滩-潮上带) + 高效盖草能约3123 + 抗米净约2476",
+        "APPROVED-REPLANT: 中下沙集中连片区种植本土植物1508 ha",
+        "工程内容: 刈割+围淹、植保无人机及人工辅助药剂法、本地植被种植、临时工程、全过程跟踪监测",
+        "建设单位浦东新区生态环境局基建项目和资产管理事务中心; 竣工后管护九段沙管理事务中心",
+        "总投资112387.71万元 (工程费96863.85万)"
+      ]
+    },
+    {
+      "id": "M4-02",
+      "url": "https://lhsr.sh.gov.cn/cmsres/76/76bcb06bdc524b66b9f79b72ad267843/3e06d81950bafd056b8f201b23076fbb.pdf",
+      "http_status": 200,
+      "fetched": "snippet_and_partial",
+      "role": "117号批复 PDF 原文 (lhsr.sh.gov.cn)",
+      "supports": ["目标: 2024年底前清除约71.61 km²基本完成除治; 2025年底前巩固、清除率力争95% (via snippet, 与论证报告一致)"]
+    },
+    {
+      "id": "M4-03",
+      "url": "https://www.pudong.gov.cn/zwgk/14482.gkml_ywl_lhlygl/2024/187/328548.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "浦绿容〔2024〕134号 作业设计批复 (2024-06-20)",
+      "supports": [
+        "'清除面积合计7161公顷(具体以实际扩散面积为准)' — APPROVED口径的限定条款",
+        "项目法人为浦东新区生态环境局基建项目和资产管理事务中心",
+        "资金: 部分中央财政林业草原改革发展资金 + 剩余市级50%补贴/新区50%财力",
+        "附件: 作业设计评审会意见(专家名单附后)"
+      ]
+    },
+    {
+      "id": "M4-04",
+      "url": "https://www.shexgrp.com/jyzx/001001/001001001/001001001003/20240802/7986587.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "九段沙治理项目施工中标结果公示 2024-08-02 (报建编号2405PD0038, C01)",
+      "supports": ["REPORTED: 中标人 上海园林绿化建设有限公司; 中标价93888.3347万元; 招标代理上海宣宏"]
+    },
+    {
+      "id": "M4-05",
+      "url": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202404/t20240420_21875578.htm",
+      "http_status": 200,
+      "fetched": "snippet_only",
+      "role": "九段沙治理项目公开招标公告 2024-04-20",
+      "supports": ["招标时间线"]
+    },
+    {
+      "id": "M4-06",
+      "url": "https://www.pudong.gov.cn/zwgk/zwgk_zfxxgkml_atc_hyjy/2024/99/325617/17f86279c4f94aebbf469c703922892b.pdf",
+      "http_status": 200,
+      "fetched": "binary_extracted_full_text_pymupdf_117pp",
+      "role": "海域使用论证报告书(公示稿) 2024-04 — 分区/工艺/临时工程/本底调查/监测计划",
+      "supports": [
+        "COVERAGE: 中下沙互花米草分布比例~66%; 九段沙占全市互花米草约一半",
+        "三片四区 表2.2-1: 江亚南沙2.28/2.28; 上沙(行值截断, 差值≈1.51为推断); 中下沙 A 17.4/15.62, B 34.8/31.31, C 30.14/16.20, D 10.62/4.69 (km²)",
+        "围淹区=A区 (中下沙东侧, 高程4.3m以上高滩-潮上带); 围堰约58.4 km, 隔堤5.6 km, 单元≤1 km²",
+        "化学法: 中下沙4.3m以下潮间带及江亚南沙、上沙零星区; 高效盖草能31.23 km² + 抗米净24.76 km²",
+        "植保无人机施药 (江亚南沙/上沙); 无人机作业平台47个; 设备平台15个; 基地4处; 化学区临时路22.5+26.2 km",
+        "登陆点4处(3处用海, 平台顶高程6.0m) + 灯浮标4座; 用海10.7258 ha/期限2年; 登陆点计划施工2024年5-6月",
+        "本底调查: 自然资源部东海生态中心2023年11-12月 (水文泥沙地形/海洋生态/盐沼底质, 站位图8.1-1~3)",
+        "完工后监测计划: 洪枯季流速流向、完工1年后水下地形; 引用《九段沙湿地自然保护区生态监测报告》",
+        "保护区边界: 北以南导堤中线、南以南槽北线(3灯浮坐标)、东-6m线、西(江亚南沙)-5m线; 总面积约411.04 km²; 四沙洲",
+        "本地植被种植15 km²"
+      ]
+    },
+    {
+      "id": "M4-07",
+      "url": "https://www.pudong.gov.cn/008006039020/20260417/825111.html",
+      "http_status": 412,
+      "fetched": "partial_via_webfetch_plus_search_snippet",
+      "role": "浦东年鉴·生态环境 (2024年度, 发布2026-04-17)",
+      "supports": [
+        "REPORTED-PROGRESS: 九段沙完成年度药剂治理任务 3159.48 ha = 治理总面积44.12% (关键句经搜索快照验证)",
+        "REPORTED: 2024年九段沙开展地形地貌/水土环境/盐沼蓝碳/高等植物/大型底栖动物/eDNA/鸟类监测并汇编生态监测年报",
+        "2024年保护区巡查81次、无人机巡查46次等执法数据"
+      ]
+    },
+    {
+      "id": "M4-08",
+      "url": "https://www.mee.gov.cn/gkml/zj/jh/200910/t20091022_173569.htm",
+      "http_status": 200,
+      "fetched": "snippet_and_page_metadata",
+      "role": "生态环境部2009年九段沙NNR面积范围功能分区通知",
+      "supports": ["核心区21590 ha / 缓冲区8210 ha / 实验区12220 ha; 范围 E121°46′12″-122°15′03″, N31°03′02″-31°17′…"]
+    },
+    {
+      "id": "M4-09",
+      "url": "https://www.shanghai.gov.cn/newshanghai/xxgkfj/file3242.pdf",
+      "http_status": 200,
+      "fetched": "snippet_and_page_metadata",
+      "role": "上海市生态保护红线文件",
+      "supports": ["九段沙滨岸带生物多样性维护红线 (长江河口及海域面积2.14 km²条目)"]
+    },
+    {
+      "id": "M4-10",
+      "url": "https://swj.sh.gov.cn/cmsres/97/977592954cf94efc95146371f548a9d3/d198fc52894705e941912b8b4774bc96.pdf",
+      "http_status": 200,
+      "fetched": "snippet_only",
+      "role": "九段沙上沙基地基础设施提升工程无居民海岛开发利用项目论证报告(公示稿)",
+      "supports": ["保护区边界灯浮坐标 (1#/2#/3#灯浮), 未全文抓取"]
+    }
+  ],
+  "cross_event_and_monitoring": [
+    {
+      "id": "X-01",
+      "url": "https://lhsr.sh.gov.cn/gggs/20251205/94cbc572268d443c91666d38c3dbdc5f.html",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "'互花米草治理推进滞后'问题事项整改完成情况公示 2025-12-05 (市绿化市容局)",
+      "supports": ["REPORTED: 九段沙已完成治理整改任务并建立动态监测机制; '截至目前全市互花米草均已完成治理任务'"]
+    },
+    {
+      "id": "X-02",
+      "url": "https://lhsr.sh.gov.cn/lhgl/20261201/f002c5ba-5c9f-4e62-883a-e98ddaf3ed58.html",
+      "http_status": 200,
+      "fetched": "snippet_and_page_metadata",
+      "role": "关于进一步加强'十五五'期间互花米草防治工作的通知 2026-12-01",
+      "supports": ["崇明北沿/九段沙/南汇东滩列为重点监测区; '卫星遥感-无人机-地面巡护'天空地一体化监测体系"]
+    },
+    {
+      "id": "X-03",
+      "url": "https://lhsr.sh.gov.cn/cmsres/ec/ec8acc329dd3484ebbdae13e5600ec0e/e7518fc80e036bd5377daec46f231ccc.pdf",
+      "http_status": 200,
+      "fetched": "snippet_and_page_metadata",
+      "role": "上海市互花米草治理技术手册(第一版)",
+      "supports": ["巡查用无人机或优于2m卫星遥感影像核查除治效果; 治理前后分布图/调查监测统计表为项目附图附表要求"]
+    },
+    {
+      "id": "X-04",
+      "url": "https://www.shanghai.gov.cn/cmsres/71/71d59412c08a4ada85c56ef95ad4b053/ece1b68934df9fd9f58b733dd63559a3.pdf",
+      "http_status": 200,
+      "fetched": "binary_extracted_via_webfetch_full_text",
+      "role": "市对区专项转移支付整体绩效目标申报表(2025年度) 2025年互花米草防治专项补助",
+      "supports": ["APPROVED-TARGET: 九段沙≥7160 ha + 崇明北沿≥4408 ha 合计≥11568 ha; 清除率力争≥95%; 复发率<5%; 2025年度资金1.0亿"]
+    },
+    {
+      "id": "X-05",
+      "url": "https://www.ygxb.ac.cn/en/article/doi/10.11834/jrs.20254481",
+      "http_status": 200,
+      "fetched": "full",
+      "role": "QI Weichun, KE Yinghai et al., 遥感学报 29(11):3187-3201, 2025, DOI 10.11834/jrs.20254481",
+      "supports": [
+        "S2+L8时序方法: 未清除/物理/化学分类 OA 98.8%, Kappa 0.979; 物理清除日期MAE 3.91 d, 准确率93.67%",
+        "2022年上海互花米草1.52万 ha; 2023年上海清除率4.2% (M3/M4开工前基线)",
+        "研究区含上海; 方法可直接用于M3/M4治理后监测"
+      ]
+    },
+    {
+      "id": "X-06",
+      "url": "https://www.ceom.ou.edu/media/docs/upload/Zhang_Xi_2020_RSE_Spartina_ChongmingIsland.pdf",
+      "http_status": 0,
+      "fetched": "unreachable_timeout",
+      "role": "Zhang et al. 2020 (RSE) 崇明岛1995-2018互花米草扩张与清除 — UNREACHABLE",
+      "supports": ["仅快照级: 面积由1995年~4 ha增至~2067 ha (终止年份快照截断); 不作直接引用依据"]
+    },
+    {
+      "id": "X-07",
+      "url": "https://www.shanghai.gov.cn/nw12344/20230725/68dc0eef06f242caa87de07721606f66.html?siteId=1",
+      "http_status": 200,
+      "fetched": "snippet_and_page_metadata",
+      "role": "上海市互花米草防治专项行动实施方案(2023-2025年) 沪府办〔2023〕16号",
+      "supports": ["防治重点=崇明北沿/九段沙/南汇东滩; 2024年底前全面启动实施三个重点区域项目; 2025年底清除率力争95%"]
+    },
+    {
+      "id": "X-08",
+      "url": "http://env.people.com.cn/BIG5/n1/2025/0818/c1010-40544940.html",
+      "http_status": 200,
+      "fetched": "snippet_only",
+      "role": "人民网 2025-08-18 崇明东滩报道 (背景)",
+      "supports": ["崇明东滩(非本项目区)互花米草二次入侵已得到很好控制 (背景语境)"]
+    }
+  ],
+  "honest_negatives": [
+    "M3/M4 treatment-footprint vector polygons: NOT PUBLISHED. 除治落地上图100%完成但属政府内部系统, 无公开下载途径.",
+    "M3 实施方案(送审稿) PDF: 扫描件无文本层, 文本提取失败(需OCR).",
+    "ceom.ou.edu Zhang 2020 RSE PDF: curl超时(status 000).",
+    "浦东年鉴页对curl返回412反爬; 内容经WebFetch部分获取+搜索快照交叉验证.",
+    "M4环评公示文本未检索到 (已找到海域使用论证报告书+有限人为活动论证; 2024自评确认环评已办理).",
+    "九段沙2024《生态监测年报》: 存在性经浦东年鉴确认, 全文未公开检索到."
+  ]
+}

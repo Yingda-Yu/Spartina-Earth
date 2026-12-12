@@ -1,0 +1,7 @@
+{
+ "product": "BENCHMARK_V1_DATASET_CHECKSUM",
+ "split_manifest_sha256": "3f0f51a98f510f022c7edb5580725ff7cae04fc0189f2ac856519386c817c2ba",
+ "cell_geometry_sha256": "34b92d29cf1d5b0a735da76bfdc5a211cc57ef45d9af0cfd0bea4c25d2580c38",
+ "leakage_audit_exit_code": 0,
+ "leakage_audit_output": "leakage audit A1/A2/A3/A5 PASS (A4/A6/A7 recorded separately at freeze)"
+}

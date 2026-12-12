@@ -1,0 +1,1544 @@
+{
+ "product": "PHASE_IV_V3_CANDIDATE_SHORTLIST",
+ "generated_utc": "2026-12-04",
+ "status": "PROPOSAL_PREPARED_NOT_SUBMITTED \u2014 Owner approval required at A3 gate before any GEE task creation",
+ "basis": {
+  "scouting_source": "CM-SSM.shp (national sub-meter Spartina alterniflora 2020, EPSG:32650, 148,072 features, Zenodo DOI 10.5281/zenodo.16296823)",
+  "usage_policy_note": "CM-SSM_2020 is EXTERNAL_REFERENCE_ONLY for labels; here it is used ONLY as an acquisition-scouting prior (where to point sensors), never as a training label",
+  "registry": "SPARTINASET_REGISTRY_V2 sha 74e1294d...",
+  "excluded": "P1-P5,P7 pools; P4_SEALED_RESERVE never shortlisted",
+  "area_method": "exact UTM 50N intersection area (pyproj 4326->32650)"
+ },
+ "national_scan": {
+  "cells_scanned": 3153,
+  "positive_bearing_unassigned": 276,
+  "province_distribution_of_positives": {
+   "Zhejiang": 95,
+   "Fujian": 65,
+   "Jiangsu": 51,
+   "Shanghai": 23,
+   "Shandong": 21,
+   "Guangdong": 15,
+   "Guangxi": 4,
+   "Tianjin": 1,
+   "Hebei": 1
+  }
+ },
+ "ranking_rule": "score = 2*ln(1+pos_km2) + min_dist_eval_pool_km/20; province cap 40",
+ "n_shortlist": 185,
+ "shortlist_provinces": {
+  "Shanghai": 23,
+  "Jiangsu": 40,
+  "Zhejiang": 40,
+  "Fujian": 40,
+  "Shandong": 21,
+  "Guangdong": 15,
+  "Guangxi": 4,
+  "Tianjin": 1,
+  "Hebei": 1
+ },
+ "stage_d_budget": {
+  "proposal_ceiling": {
+   "units": 300,
+   "products": 2000,
+   "bytes_gb": 100
+  },
+  "pilot83_actuals": {
+   "per_product_mb": 13.19,
+   "per_cell_products": 5.17,
+   "per_cell_mb": 68.24
+  },
+  "shortlist_estimate": {
+   "units": 185,
+   "est_products": 957,
+   "est_gb": 12.63
+  },
+  "ceiling_utilization_pct": {
+   "products": 47.9,
+   "bytes": 12.6
+  },
+  "within_ceiling": true
+ },
+ "shortlist": [
+  {
+   "cell": "CNA10K-R00341-C00159",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 15.4137,
+   "min_dist_eval_km": 100000000.0,
+   "score": 10.5962
+  },
+  {
+   "cell": "CNA10K-R00368-C00141",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 9.5716,
+   "min_dist_eval_km": 100000000.0,
+   "score": 9.7163
+  },
+  {
+   "cell": "CNA10K-R00349-C00155",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 9.3597,
+   "min_dist_eval_km": 100000000.0,
+   "score": 9.6758
+  },
+  {
+   "cell": "CNA10K-R00359-C00146",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 8.8913,
+   "min_dist_eval_km": 100000000.0,
+   "score": 9.5833
+  },
+  {
+   "cell": "CNA10K-R00333-C00152",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 7.2312,
+   "min_dist_eval_km": 100000000.0,
+   "score": 9.2159
+  },
+  {
+   "cell": "CNA10K-R00349-C00154",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 6.0297,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.9003
+  },
+  {
+   "cell": "CNA10K-R00358-C00146",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 5.5511,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.7593
+  },
+  {
+   "cell": "CNA10K-R00279-C00144",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 5.333,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.6915
+  },
+  {
+   "cell": "CNA10K-R00349-C00150",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 5.3161,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.6862
+  },
+  {
+   "cell": "CNA10K-R00350-C00150",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 5.0245,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.5917
+  },
+  {
+   "cell": "CNA10K-R00334-C00153",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 4.8728,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.5407
+  },
+  {
+   "cell": "CNA10K-R00371-C00140",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 4.8665,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.5385
+  },
+  {
+   "cell": "CNA10K-R00348-C00151",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 4.7328,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.4924
+  },
+  {
+   "cell": "CNA10K-R00269-C00137",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 4.63,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.4562
+  },
+  {
+   "cell": "CNA10K-R00263-C00130",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 4.4667,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.3974
+  },
+  {
+   "cell": "CNA10K-R00323-C00160",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 3.8448,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.1558
+  },
+  {
+   "cell": "CNA10K-R00361-C00145",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 3.8165,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.1441
+  },
+  {
+   "cell": "CNA10K-R00380-C00127",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 3.7724,
+   "min_dist_eval_km": 100000000.0,
+   "score": 8.1257
+  },
+  {
+   "cell": "CNA10K-R00357-C00149",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 3.378,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.9532
+  },
+  {
+   "cell": "CNA10K-R00354-C00152",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 3.2533,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.8954
+  },
+  {
+   "cell": "CNA10K-R00365-C00143",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 3.1148,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.8292
+  },
+  {
+   "cell": "CNA10K-R00320-C00157",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 2.8622,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.7025
+  },
+  {
+   "cell": "CNA10K-R00321-C00160",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 2.83,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.6857
+  },
+  {
+   "cell": "CNA10K-R00283-C00145",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 2.4737,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.4904
+  },
+  {
+   "cell": "CNA10K-R00322-C00158",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 2.3951,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.4447
+  },
+  {
+   "cell": "CNA10K-R00257-C00126",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 2.3168,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.398
+  },
+  {
+   "cell": "CNA10K-R00322-C00160",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 2.3159,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.3975
+  },
+  {
+   "cell": "CNA10K-R00350-C00151",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 2.2468,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.3553
+  },
+  {
+   "cell": "CNA10K-R00365-C00144",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 2.2324,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.3464
+  },
+  {
+   "cell": "CNA10K-R00347-C00152",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 2.1505,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.2951
+  },
+  {
+   "cell": "CNA10K-R00318-C00159",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 2.0775,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.2482
+  },
+  {
+   "cell": "CNA10K-R00370-C00140",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 2.0672,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.2415
+  },
+  {
+   "cell": "CNA10K-R00291-C00147",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.9938,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.1931
+  },
+  {
+   "cell": "CNA10K-R00331-C00157",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.9785,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.1828
+  },
+  {
+   "cell": "CNA10K-R00258-C00129",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.9763,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.1814
+  },
+  {
+   "cell": "CNA10K-R00309-C00156",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.9639,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.173
+  },
+  {
+   "cell": "CNA10K-R00304-C00153",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.8668,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.1064
+  },
+  {
+   "cell": "CNA10K-R00307-C00155",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.851,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.0953
+  },
+  {
+   "cell": "CNA10K-R00291-C00145",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.8391,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.087
+  },
+  {
+   "cell": "CNA10K-R00325-C00159",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.83,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.0806
+  },
+  {
+   "cell": "CNA10K-R00325-C00158",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.8023,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.0609
+  },
+  {
+   "cell": "CNA10K-R00320-C00159",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.7606,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.0309
+  },
+  {
+   "cell": "CNA10K-R00270-C00137",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.755,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.0268
+  },
+  {
+   "cell": "CNA10K-R00319-C00158",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.7436,
+   "min_dist_eval_km": 100000000.0,
+   "score": 7.0185
+  },
+  {
+   "cell": "CNA10K-R00288-C00145",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.6943,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.9823
+  },
+  {
+   "cell": "CNA10K-R00363-C00144",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 1.6822,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.9733
+  },
+  {
+   "cell": "CNA10K-R00318-C00160",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.579,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.8948
+  },
+  {
+   "cell": "CNA10K-R00290-C00143",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.5035,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.8354
+  },
+  {
+   "cell": "CNA10K-R00306-C00156",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.3979,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.7492
+  },
+  {
+   "cell": "CNA10K-R00284-C00145",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.3499,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.7087
+  },
+  {
+   "cell": "CNA10K-R00324-C00158",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.3381,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.6987
+  },
+  {
+   "cell": "CNA10K-R00345-C00158",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 1.3133,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.6774
+  },
+  {
+   "cell": "CNA10K-R00323-C00157",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.2835,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.6514
+  },
+  {
+   "cell": "CNA10K-R00286-C00145",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.28,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.6484
+  },
+  {
+   "cell": "CNA10K-R00334-C00161",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.2689,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.6386
+  },
+  {
+   "cell": "CNA10K-R00291-C00146",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.187,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.5651
+  },
+  {
+   "cell": "CNA10K-R00352-C00155",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 1.1689,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.5484
+  },
+  {
+   "cell": "CNA10K-R00318-C00158",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.1519,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.5327
+  },
+  {
+   "cell": "CNA10K-R00290-C00147",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.0944,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.4785
+  },
+  {
+   "cell": "CNA10K-R00291-C00143",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.0774,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.4622
+  },
+  {
+   "cell": "CNA10K-R00396-C00132",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 1.0318,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.4178
+  },
+  {
+   "cell": "CNA10K-R00290-C00145",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 1.0155,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.4017
+  },
+  {
+   "cell": "CNA10K-R00320-C00160",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 1.0112,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.3975
+  },
+  {
+   "cell": "CNA10K-R00324-C00157",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.9828,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.369
+  },
+  {
+   "cell": "CNA10K-R00407-C00127",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.9801,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.3663
+  },
+  {
+   "cell": "CNA10K-R00345-C00156",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.9778,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.364
+  },
+  {
+   "cell": "CNA10K-R00265-C00134",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.9552,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.341
+  },
+  {
+   "cell": "CNA10K-R00266-C00135",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.8736,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.2557
+  },
+  {
+   "cell": "CNA10K-R00362-C00144",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.8443,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.2242
+  },
+  {
+   "cell": "CNA10K-R00267-C00135",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.8208,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.1986
+  },
+  {
+   "cell": "CNA10K-R00321-C00161",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.8143,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.1914
+  },
+  {
+   "cell": "CNA10K-R00350-C00152",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.7945,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.1695
+  },
+  {
+   "cell": "CNA10K-R00319-C00159",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.776,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.1487
+  },
+  {
+   "cell": "CNA10K-R00406-C00126",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.7623,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.1332
+  },
+  {
+   "cell": "CNA10K-R00331-C00159",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.7581,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.1285
+  },
+  {
+   "cell": "CNA10K-R00332-C00156",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.7542,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.124
+  },
+  {
+   "cell": "CNA10K-R00263-C00129",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.7522,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.1217
+  },
+  {
+   "cell": "CNA10K-R00405-C00125",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.7437,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.112
+  },
+  {
+   "cell": "CNA10K-R00289-C00143",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.7412,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.1091
+  },
+  {
+   "cell": "CNA10K-R00372-C00139",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.7006,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.062
+  },
+  {
+   "cell": "CNA10K-R00416-C00113",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.6884,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.0476
+  },
+  {
+   "cell": "CNA10K-R00315-C00158",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.6743,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.0308
+  },
+  {
+   "cell": "CNA10K-R00308-C00155",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.655,
+   "min_dist_eval_km": 100000000.0,
+   "score": 6.0076
+  },
+  {
+   "cell": "CNA10K-R00397-C00134",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.6479,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.999
+  },
+  {
+   "cell": "CNA10K-R00333-C00155",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.584,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.9199
+  },
+  {
+   "cell": "CNA10K-R00330-C00158",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.5822,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.9176
+  },
+  {
+   "cell": "CNA10K-R00264-C00135",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.5653,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8962
+  },
+  {
+   "cell": "CNA10K-R00293-C00148",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.5624,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8924
+  },
+  {
+   "cell": "CNA10K-R00258-C00130",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.5555,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8836
+  },
+  {
+   "cell": "CNA10K-R00326-C00160",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.5377,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8606
+  },
+  {
+   "cell": "CNA10K-R00333-C00151",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.5324,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8537
+  },
+  {
+   "cell": "CNA10K-R00339-C00156",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.5254,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8445
+  },
+  {
+   "cell": "CNA10K-R00326-C00161",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.524,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8427
+  },
+  {
+   "cell": "CNA10K-R00306-C00154",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.5203,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8378
+  },
+  {
+   "cell": "CNA10K-R00353-C00152",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.5175,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8341
+  },
+  {
+   "cell": "CNA10K-R00370-C00141",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.5082,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8218
+  },
+  {
+   "cell": "CNA10K-R00337-C00153",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.4973,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8073
+  },
+  {
+   "cell": "CNA10K-R00357-C00148",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.4959,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8055
+  },
+  {
+   "cell": "CNA10K-R00264-C00130",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4922,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.8005
+  },
+  {
+   "cell": "CNA10K-R00356-C00149",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.4878,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.7946
+  },
+  {
+   "cell": "CNA10K-R00288-C00146",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4803,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.7845
+  },
+  {
+   "cell": "CNA10K-R00289-C00146",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4782,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.7817
+  },
+  {
+   "cell": "CNA10K-R00332-C00147",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4682,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.7681
+  },
+  {
+   "cell": "CNA10K-R00306-C00155",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4586,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.755
+  },
+  {
+   "cell": "CNA10K-R00315-C00157",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4534,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.7478
+  },
+  {
+   "cell": "CNA10K-R00276-C00142",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4467,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.7386
+  },
+  {
+   "cell": "CNA10K-R00273-C00139",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4363,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.7241
+  },
+  {
+   "cell": "CNA10K-R00320-C00162",
+   "province": "Zhejiang",
+   "region": "East_China_Sea",
+   "pos_km2": 0.4325,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.7188
+  },
+  {
+   "cell": "CNA10K-R00349-C00156",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.4011,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.6745
+  },
+  {
+   "cell": "CNA10K-R00277-C00142",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.3934,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.6635
+  },
+  {
+   "cell": "CNA10K-R00290-C00146",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.38,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.6442
+  },
+  {
+   "cell": "CNA10K-R00274-C00141",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.3712,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.6314
+  },
+  {
+   "cell": "CNA10K-R00347-C00151",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.3305,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.5711
+  },
+  {
+   "cell": "CNA10K-R00338-C00153",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.3214,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.5574
+  },
+  {
+   "cell": "CNA10K-R00351-C00156",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.3071,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.5356
+  },
+  {
+   "cell": "CNA10K-R00288-C00144",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.2923,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.5128
+  },
+  {
+   "cell": "CNA10K-R00277-C00146",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.2921,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.5125
+  },
+  {
+   "cell": "CNA10K-R00283-C00144",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.2898,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.509
+  },
+  {
+   "cell": "CNA10K-R00346-C00153",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.2827,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.4979
+  },
+  {
+   "cell": "CNA10K-R00408-C00129",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.2823,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.4973
+  },
+  {
+   "cell": "CNA10K-R00240-C00087",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.2735,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.4835
+  },
+  {
+   "cell": "CNA10K-R00257-C00128",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.2688,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.4761
+  },
+  {
+   "cell": "CNA10K-R00257-C00127",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.2561,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.456
+  },
+  {
+   "cell": "CNA10K-R00273-C00141",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.2474,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.4421
+  },
+  {
+   "cell": "CNA10K-R00284-C00144",
+   "province": "Fujian",
+   "region": "East_China_Sea",
+   "pos_km2": 0.2441,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.4368
+  },
+  {
+   "cell": "CNA10K-R00381-C00126",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.2313,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.4161
+  },
+  {
+   "cell": "CNA10K-R00340-C00158",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.2257,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.407
+  },
+  {
+   "cell": "CNA10K-R00371-C00139",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.2173,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.3933
+  },
+  {
+   "cell": "CNA10K-R00353-C00154",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.212,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.3845
+  },
+  {
+   "cell": "CNA10K-R00348-C00150",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.1914,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.3503
+  },
+  {
+   "cell": "CNA10K-R00389-C00129",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.1909,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.3494
+  },
+  {
+   "cell": "CNA10K-R00229-C00078",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.1764,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.3249
+  },
+  {
+   "cell": "CNA10K-R00340-C00159",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.1714,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.3164
+  },
+  {
+   "cell": "CNA10K-R00390-C00130",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.1708,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.3154
+  },
+  {
+   "cell": "CNA10K-R00347-C00153",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.1617,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.2998
+  },
+  {
+   "cell": "CNA10K-R00230-C00077",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.1517,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.2825
+  },
+  {
+   "cell": "CNA10K-R00381-C00127",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.1465,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.2734
+  },
+  {
+   "cell": "CNA10K-R00406-C00144",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.1297,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.2439
+  },
+  {
+   "cell": "CNA10K-R00224-C00040",
+   "province": "Guangxi",
+   "region": "South_China_Sea",
+   "pos_km2": 0.1229,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.2318
+  },
+  {
+   "cell": "CNA10K-R00225-C00040",
+   "province": "Guangxi",
+   "region": "South_China_Sea",
+   "pos_km2": 0.1206,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.2277
+  },
+  {
+   "cell": "CNA10K-R00406-C00125",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.1184,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.2238
+  },
+  {
+   "cell": "CNA10K-R00226-C00070",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.1096,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.208
+  },
+  {
+   "cell": "CNA10K-R00382-C00126",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.1041,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1981
+  },
+  {
+   "cell": "CNA10K-R00222-C00050",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.1038,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1975
+  },
+  {
+   "cell": "CNA10K-R00227-C00072",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.1026,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1953
+  },
+  {
+   "cell": "CNA10K-R00364-C00144",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0957,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1828
+  },
+  {
+   "cell": "CNA10K-R00409-C00149",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0944,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1804
+  },
+  {
+   "cell": "CNA10K-R00236-C00083",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0907,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1736
+  },
+  {
+   "cell": "CNA10K-R00339-C00154",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0848,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1628
+  },
+  {
+   "cell": "CNA10K-R00416-C00112",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0819,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1574
+  },
+  {
+   "cell": "CNA10K-R00415-C00113",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0766,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1476
+  },
+  {
+   "cell": "CNA10K-R00223-C00044",
+   "province": "Guangxi",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0606,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1177
+  },
+  {
+   "cell": "CNA10K-R00350-C00157",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0594,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1154
+  },
+  {
+   "cell": "CNA10K-R00378-C00131",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0553,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.1077
+  },
+  {
+   "cell": "CNA10K-R00342-C00159",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.049,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0957
+  },
+  {
+   "cell": "CNA10K-R00376-C00136",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0489,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0955
+  },
+  {
+   "cell": "CNA10K-R00235-C00083",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0463,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0905
+  },
+  {
+   "cell": "CNA10K-R00231-C00081",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0452,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0884
+  },
+  {
+   "cell": "CNA10K-R00346-C00154",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0431,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0844
+  },
+  {
+   "cell": "CNA10K-R00409-C00120",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0416,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0815
+  },
+  {
+   "cell": "CNA10K-R00376-C00137",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0404,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0792
+  },
+  {
+   "cell": "CNA10K-R00346-C00157",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0399,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0782
+  },
+  {
+   "cell": "CNA10K-R00234-C00086",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0384,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0754
+  },
+  {
+   "cell": "CNA10K-R00426-C00107",
+   "province": "Tianjin",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0381,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0748
+  },
+  {
+   "cell": "CNA10K-R00408-C00149",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0324,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0638
+  },
+  {
+   "cell": "CNA10K-R00359-C00145",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.03,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0591
+  },
+  {
+   "cell": "CNA10K-R00348-C00152",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0271,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0535
+  },
+  {
+   "cell": "CNA10K-R00411-C00120",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0261,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0515
+  },
+  {
+   "cell": "CNA10K-R00230-C00080",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0259,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0511
+  },
+  {
+   "cell": "CNA10K-R00408-C00128",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0251,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0496
+  },
+  {
+   "cell": "CNA10K-R00241-C00087",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.022,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0435
+  },
+  {
+   "cell": "CNA10K-R00353-C00155",
+   "province": "Jiangsu",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0185,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0367
+  },
+  {
+   "cell": "CNA10K-R00218-C00057",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0084,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0167
+  },
+  {
+   "cell": "CNA10K-R00349-C00152",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0021,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0042
+  },
+  {
+   "cell": "CNA10K-R00397-C00133",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.0017,
+   "min_dist_eval_km": 100000000.0,
+   "score": 5.0034
+  },
+  {
+   "cell": "CNA10K-R00403-C00138",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 1.3212,
+   "min_dist_eval_km": 0.04,
+   "score": 1.6862
+  },
+  {
+   "cell": "CNA10K-R00345-C00157",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.8355,
+   "min_dist_eval_km": 0.0,
+   "score": 1.2146
+  },
+  {
+   "cell": "CNA10K-R00343-C00157",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.388,
+   "min_dist_eval_km": 0.0,
+   "score": 0.6557
+  },
+  {
+   "cell": "CNA10K-R00403-C00140",
+   "province": "Shandong",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.2469,
+   "min_dist_eval_km": 0.04,
+   "score": 0.4433
+  },
+  {
+   "cell": "CNA10K-R00344-C00156",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.1964,
+   "min_dist_eval_km": 0.0,
+   "score": 0.3586
+  },
+  {
+   "cell": "CNA10K-R00428-C00111",
+   "province": "Hebei",
+   "region": "Bohai_Sea",
+   "pos_km2": 0.1127,
+   "min_dist_eval_km": 0.07,
+   "score": 0.2171
+  },
+  {
+   "cell": "CNA10K-R00222-C00051",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0621,
+   "min_dist_eval_km": 0.0,
+   "score": 0.1205
+  },
+  {
+   "cell": "CNA10K-R00223-C00048",
+   "province": "Guangxi",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0575,
+   "min_dist_eval_km": 0.0,
+   "score": 0.1118
+  },
+  {
+   "cell": "CNA10K-R00340-C00157",
+   "province": "Shanghai",
+   "region": "Yellow_Sea",
+   "pos_km2": 0.0215,
+   "min_dist_eval_km": 0.0,
+   "score": 0.0425
+  },
+  {
+   "cell": "CNA10K-R00223-C00050",
+   "province": "Guangdong",
+   "region": "South_China_Sea",
+   "pos_km2": 0.0052,
+   "min_dist_eval_km": 0.0,
+   "score": 0.0104
+  }
+ ]
+}

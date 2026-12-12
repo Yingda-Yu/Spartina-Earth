@@ -1,0 +1,910 @@
+{
+ "product": "PILOT83_LABEL_DISAGREEMENT_V1",
+ "generated_utc": "2026-12-04",
+ "basis": "cell-level positive_area_km2 from frozen spartinaset_pilot83_label_supports_v1 (csv sha256 0fefc0bb...); CM-SSM 2020 two windows summed",
+ "n_cells": 83,
+ "n_sources": 10,
+ "sources": [
+  "cmsa-2017",
+  "cmsa-2018",
+  "cmsa-2019",
+  "cmsa-2020",
+  "cmsa-2021",
+  "cmssm-2020",
+  "geodata-1990",
+  "geodata-2000",
+  "geodata-2015",
+  "geodata-2020"
+ ],
+ "source_totals_km2": {
+  "cmssm-2020": 742.02,
+  "cmsa-2021": 372.21,
+  "cmsa-2020": 361.59,
+  "cmsa-2019": 345.33,
+  "geodata-2015": 345.29,
+  "cmsa-2018": 336.95,
+  "cmsa-2017": 331.39,
+  "geodata-2020": 295.37,
+  "geodata-2000": 120.43,
+  "geodata-1990": 13.33
+ },
+ "source_positive_cells": {
+  "geodata-2015": 79,
+  "cmssm-2020": 78,
+  "cmsa-2020": 76,
+  "geodata-2020": 76,
+  "cmsa-2017": 75,
+  "cmsa-2021": 75,
+  "cmsa-2018": 74,
+  "cmsa-2019": 72,
+  "geodata-2000": 44,
+  "geodata-1990": 24
+ },
+ "cells_by_n_positive_sources": {
+  "0": 2,
+  "1": 1,
+  "2": 1,
+  "4": 1,
+  "5": 2,
+  "6": 3,
+  "7": 5,
+  "8": 28,
+  "9": 21,
+  "10": 19
+ },
+ "pairwise": {
+  "cmsa-2017|cmsa-2018": {
+   "binary_agreement": 0.9157,
+   "pearson_km2": 0.9766,
+   "mean_abs_delta_km2": 0.6326,
+   "max_abs_delta_km2": 7.7964
+  },
+  "cmsa-2017|cmsa-2019": {
+   "binary_agreement": 0.9398,
+   "pearson_km2": 0.9701,
+   "mean_abs_delta_km2": 0.7943,
+   "max_abs_delta_km2": 8.3126
+  },
+  "cmsa-2017|cmsa-2020": {
+   "binary_agreement": 0.9398,
+   "pearson_km2": 0.9612,
+   "mean_abs_delta_km2": 0.8993,
+   "max_abs_delta_km2": 10.2209
+  },
+  "cmsa-2017|cmsa-2021": {
+   "binary_agreement": 0.9759,
+   "pearson_km2": 0.9404,
+   "mean_abs_delta_km2": 1.055,
+   "max_abs_delta_km2": 15.3623
+  },
+  "cmsa-2017|cmssm-2020": {
+   "binary_agreement": 0.9639,
+   "pearson_km2": 0.9154,
+   "mean_abs_delta_km2": 5.1587,
+   "max_abs_delta_km2": 75.108
+  },
+  "cmsa-2017|geodata-1990": {
+   "binary_agreement": 0.3133,
+   "pearson_km2": -0.1295,
+   "mean_abs_delta_km2": 4.002,
+   "max_abs_delta_km2": 34.885
+  },
+  "cmsa-2017|geodata-2000": {
+   "binary_agreement": 0.5542,
+   "pearson_km2": 0.4702,
+   "mean_abs_delta_km2": 3.0765,
+   "max_abs_delta_km2": 34.4224
+  },
+  "cmsa-2017|geodata-2015": {
+   "binary_agreement": 0.9277,
+   "pearson_km2": 0.9731,
+   "mean_abs_delta_km2": 0.814,
+   "max_abs_delta_km2": 7.4963
+  },
+  "cmsa-2017|geodata-2020": {
+   "binary_agreement": 0.8675,
+   "pearson_km2": 0.9643,
+   "mean_abs_delta_km2": 0.9974,
+   "max_abs_delta_km2": 9.9701
+  },
+  "cmsa-2018|cmsa-2019": {
+   "binary_agreement": 0.9759,
+   "pearson_km2": 0.994,
+   "mean_abs_delta_km2": 0.424,
+   "max_abs_delta_km2": 2.3569
+  },
+  "cmsa-2018|cmsa-2020": {
+   "binary_agreement": 0.9759,
+   "pearson_km2": 0.9879,
+   "mean_abs_delta_km2": 0.6114,
+   "max_abs_delta_km2": 4.0632
+  },
+  "cmsa-2018|cmsa-2021": {
+   "binary_agreement": 0.9398,
+   "pearson_km2": 0.9729,
+   "mean_abs_delta_km2": 0.891,
+   "max_abs_delta_km2": 7.5659
+  },
+  "cmsa-2018|cmssm-2020": {
+   "binary_agreement": 0.9518,
+   "pearson_km2": 0.9474,
+   "mean_abs_delta_km2": 5.0702,
+   "max_abs_delta_km2": 75.5052
+  },
+  "cmsa-2018|geodata-1990": {
+   "binary_agreement": 0.3494,
+   "pearson_km2": -0.0864,
+   "mean_abs_delta_km2": 4.009,
+   "max_abs_delta_km2": 34.4878
+  },
+  "cmsa-2018|geodata-2000": {
+   "binary_agreement": 0.5663,
+   "pearson_km2": 0.4655,
+   "mean_abs_delta_km2": 2.9942,
+   "max_abs_delta_km2": 34.0252
+  },
+  "cmsa-2018|geodata-2015": {
+   "binary_agreement": 0.9157,
+   "pearson_km2": 0.9681,
+   "mean_abs_delta_km2": 0.9328,
+   "max_abs_delta_km2": 7.5231
+  },
+  "cmsa-2018|geodata-2020": {
+   "binary_agreement": 0.9036,
+   "pearson_km2": 0.9477,
+   "mean_abs_delta_km2": 1.2348,
+   "max_abs_delta_km2": 7.8249
+  },
+  "cmsa-2019|cmsa-2020": {
+   "binary_agreement": 0.9518,
+   "pearson_km2": 0.996,
+   "mean_abs_delta_km2": 0.3458,
+   "max_abs_delta_km2": 2.5205
+  },
+  "cmsa-2019|cmsa-2021": {
+   "binary_agreement": 0.9639,
+   "pearson_km2": 0.9864,
+   "mean_abs_delta_km2": 0.5943,
+   "max_abs_delta_km2": 7.0497
+  },
+  "cmsa-2019|cmssm-2020": {
+   "binary_agreement": 0.9277,
+   "pearson_km2": 0.9512,
+   "mean_abs_delta_km2": 5.0046,
+   "max_abs_delta_km2": 74.9484
+  },
+  "cmsa-2019|geodata-1990": {
+   "binary_agreement": 0.3253,
+   "pearson_km2": -0.0606,
+   "mean_abs_delta_km2": 4.1127,
+   "max_abs_delta_km2": 35.0445
+  },
+  "cmsa-2019|geodata-2000": {
+   "binary_agreement": 0.5422,
+   "pearson_km2": 0.469,
+   "mean_abs_delta_km2": 3.0812,
+   "max_abs_delta_km2": 34.5819
+  },
+  "cmsa-2019|geodata-2015": {
+   "binary_agreement": 0.8916,
+   "pearson_km2": 0.9601,
+   "mean_abs_delta_km2": 1.1002,
+   "max_abs_delta_km2": 7.5231
+  },
+  "cmsa-2019|geodata-2020": {
+   "binary_agreement": 0.8795,
+   "pearson_km2": 0.9457,
+   "mean_abs_delta_km2": 1.1992,
+   "max_abs_delta_km2": 8.3222
+  },
+  "cmsa-2020|cmsa-2021": {
+   "binary_agreement": 0.9639,
+   "pearson_km2": 0.9928,
+   "mean_abs_delta_km2": 0.4656,
+   "max_abs_delta_km2": 5.1414
+  },
+  "cmsa-2020|cmssm-2020": {
+   "binary_agreement": 0.9759,
+   "pearson_km2": 0.9486,
+   "mean_abs_delta_km2": 4.8271,
+   "max_abs_delta_km2": 75.8335
+  },
+  "cmsa-2020|geodata-1990": {
+   "binary_agreement": 0.3253,
+   "pearson_km2": -0.057,
+   "mean_abs_delta_km2": 4.3017,
+   "max_abs_delta_km2": 34.1594
+  },
+  "cmsa-2020|geodata-2000": {
+   "binary_agreement": 0.5422,
+   "pearson_km2": 0.4686,
+   "mean_abs_delta_km2": 3.1799,
+   "max_abs_delta_km2": 33.6968
+  },
+  "cmsa-2020|geodata-2015": {
+   "binary_agreement": 0.9398,
+   "pearson_km2": 0.9539,
+   "mean_abs_delta_km2": 1.1908,
+   "max_abs_delta_km2": 7.5619
+  },
+  "cmsa-2020|geodata-2020": {
+   "binary_agreement": 0.8795,
+   "pearson_km2": 0.9371,
+   "mean_abs_delta_km2": 1.3223,
+   "max_abs_delta_km2": 10.8028
+  },
+  "cmsa-2021|cmssm-2020": {
+   "binary_agreement": 0.9639,
+   "pearson_km2": 0.9402,
+   "mean_abs_delta_km2": 4.7502,
+   "max_abs_delta_km2": 74.8011
+  },
+  "cmsa-2021|geodata-1990": {
+   "binary_agreement": 0.2892,
+   "pearson_km2": -0.0446,
+   "mean_abs_delta_km2": 4.4451,
+   "max_abs_delta_km2": 35.1919
+  },
+  "cmsa-2021|geodata-2000": {
+   "binary_agreement": 0.5301,
+   "pearson_km2": 0.4501,
+   "mean_abs_delta_km2": 3.3112,
+   "max_abs_delta_km2": 34.7293
+  },
+  "cmsa-2021|geodata-2015": {
+   "binary_agreement": 0.9277,
+   "pearson_km2": 0.9344,
+   "mean_abs_delta_km2": 1.4413,
+   "max_abs_delta_km2": 10.1761
+  },
+  "cmsa-2021|geodata-2020": {
+   "binary_agreement": 0.8675,
+   "pearson_km2": 0.9221,
+   "mean_abs_delta_km2": 1.432,
+   "max_abs_delta_km2": 14.7256
+  },
+  "cmssm-2020|geodata-1990": {
+   "binary_agreement": 0.3253,
+   "pearson_km2": -0.058,
+   "mean_abs_delta_km2": 8.8608,
+   "max_abs_delta_km2": 109.993
+  },
+  "cmssm-2020|geodata-2000": {
+   "binary_agreement": 0.5663,
+   "pearson_km2": 0.2961,
+   "mean_abs_delta_km2": 7.7734,
+   "max_abs_delta_km2": 109.5304
+  },
+  "cmssm-2020|geodata-2015": {
+   "binary_agreement": 0.9639,
+   "pearson_km2": 0.8988,
+   "mean_abs_delta_km2": 5.1631,
+   "max_abs_delta_km2": 80.7079
+  },
+  "cmssm-2020|geodata-2020": {
+   "binary_agreement": 0.9036,
+   "pearson_km2": 0.8924,
+   "mean_abs_delta_km2": 5.67,
+   "max_abs_delta_km2": 78.3256
+  },
+  "geodata-1990|geodata-2000": {
+   "binary_agreement": 0.7349,
+   "pearson_km2": 0.1899,
+   "mean_abs_delta_km2": 1.3856,
+   "max_abs_delta_km2": 14.5413
+  },
+  "geodata-1990|geodata-2015": {
+   "binary_agreement": 0.3373,
+   "pearson_km2": -0.0949,
+   "mean_abs_delta_km2": 4.0751,
+   "max_abs_delta_km2": 29.2851
+  },
+  "geodata-1990|geodata-2020": {
+   "binary_agreement": 0.3735,
+   "pearson_km2": -0.1083,
+   "mean_abs_delta_km2": 3.5445,
+   "max_abs_delta_km2": 31.6674
+  },
+  "geodata-2000|geodata-2015": {
+   "binary_agreement": 0.5783,
+   "pearson_km2": 0.55,
+   "mean_abs_delta_km2": 3.0621,
+   "max_abs_delta_km2": 28.8225
+  },
+  "geodata-2000|geodata-2020": {
+   "binary_agreement": 0.6145,
+   "pearson_km2": 0.4599,
+   "mean_abs_delta_km2": 2.6548,
+   "max_abs_delta_km2": 31.2048
+  },
+  "geodata-2015|geodata-2020": {
+   "binary_agreement": 0.9398,
+   "pearson_km2": 0.9286,
+   "mean_abs_delta_km2": 1.2954,
+   "max_abs_delta_km2": 12.843
+  }
+ },
+ "per_cell": {
+  "CNA10K-R00218-C00056": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.0682,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.0301,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00223-C00045": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.6523,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.5963,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00223-C00046": {
+   "n_sources_positive": 7,
+   "area_max_km2": 1.7001,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.9314,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00223-C00047": {
+   "n_sources_positive": 7,
+   "area_max_km2": 0.749,
+   "area_min_km2": 0.0,
+   "cv_km2": 3.7586,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00224-C00041": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.827,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.9421,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00224-C00042": {
+   "n_sources_positive": 8,
+   "area_max_km2": 3.7058,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.2674,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00224-C00043": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.458,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.9823,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00224-C00047": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.8991,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.6012,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00224-C00048": {
+   "n_sources_positive": 9,
+   "area_max_km2": 6.0892,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.7965,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00224-C00050": {
+   "n_sources_positive": 6,
+   "area_max_km2": 0.0875,
+   "area_min_km2": 0.0,
+   "cv_km2": 5.6343,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00225-C00047": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.8306,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.7992,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00225-C00048": {
+   "n_sources_positive": 9,
+   "area_max_km2": 2.7945,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.1031,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00228-C00077": {
+   "n_sources_positive": 10,
+   "area_max_km2": 0.2133,
+   "area_min_km2": 0.0081,
+   "cv_km2": 1.7395,
+   "max_over_min_ratio": 26.33
+  },
+  "CNA10K-R00228-C00078": {
+   "n_sources_positive": 10,
+   "area_max_km2": 0.7195,
+   "area_min_km2": 0.1746,
+   "cv_km2": 1.3783,
+   "max_over_min_ratio": 4.12
+  },
+  "CNA10K-R00229-C00077": {
+   "n_sources_positive": 10,
+   "area_max_km2": 0.828,
+   "area_min_km2": 0.2332,
+   "cv_km2": 1.2586,
+   "max_over_min_ratio": 3.55
+  },
+  "CNA10K-R00230-C00081": {
+   "n_sources_positive": 9,
+   "area_max_km2": 0.6658,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.0547,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00232-C00086": {
+   "n_sources_positive": 10,
+   "area_max_km2": 0.7281,
+   "area_min_km2": 0.0037,
+   "cv_km2": 4.3055,
+   "max_over_min_ratio": 194.17
+  },
+  "CNA10K-R00232-C00087": {
+   "n_sources_positive": 9,
+   "area_max_km2": 1.3068,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.6206,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00251-C00121": {
+   "n_sources_positive": 8,
+   "area_max_km2": 0.4869,
+   "area_min_km2": 0.0,
+   "cv_km2": 3.1202,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00252-C00121": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.8153,
+   "area_min_km2": 0.0,
+   "cv_km2": 4.7093,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00263-C00131": {
+   "n_sources_positive": 9,
+   "area_max_km2": 1.9421,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.8179,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00269-C00138": {
+   "n_sources_positive": 10,
+   "area_max_km2": 4.2813,
+   "area_min_km2": 0.0009,
+   "cv_km2": 1.931,
+   "max_over_min_ratio": 4757.03
+  },
+  "CNA10K-R00285-C00145": {
+   "n_sources_positive": 10,
+   "area_max_km2": 3.3029,
+   "area_min_km2": 0.0117,
+   "cv_km2": 1.5913,
+   "max_over_min_ratio": 282.3
+  },
+  "CNA10K-R00287-C00145": {
+   "n_sources_positive": 10,
+   "area_max_km2": 8.8984,
+   "area_min_km2": 0.1611,
+   "cv_km2": 1.2992,
+   "max_over_min_ratio": 55.24
+  },
+  "CNA10K-R00289-C00144": {
+   "n_sources_positive": 10,
+   "area_max_km2": 5.8649,
+   "area_min_km2": 0.171,
+   "cv_km2": 1.5794,
+   "max_over_min_ratio": 34.3
+  },
+  "CNA10K-R00290-C00144": {
+   "n_sources_positive": 10,
+   "area_max_km2": 8.9334,
+   "area_min_km2": 0.5157,
+   "cv_km2": 1.4355,
+   "max_over_min_ratio": 17.32
+  },
+  "CNA10K-R00291-C00148": {
+   "n_sources_positive": 10,
+   "area_max_km2": 4.6986,
+   "area_min_km2": 1.2132,
+   "cv_km2": 0.9136,
+   "max_over_min_ratio": 3.87
+  },
+  "CNA10K-R00292-C00146": {
+   "n_sources_positive": 9,
+   "area_max_km2": 4.171,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.5759,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00292-C00147": {
+   "n_sources_positive": 10,
+   "area_max_km2": 4.4425,
+   "area_min_km2": 0.3861,
+   "cv_km2": 1.2037,
+   "max_over_min_ratio": 11.51
+  },
+  "CNA10K-R00292-C00148": {
+   "n_sources_positive": 10,
+   "area_max_km2": 12.7,
+   "area_min_km2": 0.9936,
+   "cv_km2": 1.2637,
+   "max_over_min_ratio": 12.78
+  },
+  "CNA10K-R00310-C00156": {
+   "n_sources_positive": 9,
+   "area_max_km2": 18.416,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.0944,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00310-C00157": {
+   "n_sources_positive": 9,
+   "area_max_km2": 6.0082,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.2424,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00320-C00158": {
+   "n_sources_positive": 10,
+   "area_max_km2": 14.2048,
+   "area_min_km2": 0.0081,
+   "cv_km2": 1.9768,
+   "max_over_min_ratio": 1753.67
+  },
+  "CNA10K-R00321-C00158": {
+   "n_sources_positive": 9,
+   "area_max_km2": 35.9326,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.8837,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00321-C00159": {
+   "n_sources_positive": 9,
+   "area_max_km2": 12.4961,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.8243,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00324-C00160": {
+   "n_sources_positive": 8,
+   "area_max_km2": 4.8907,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.2657,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00325-C00160": {
+   "n_sources_positive": 8,
+   "area_max_km2": 14.9758,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.9916,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00333-C00153": {
+   "n_sources_positive": 9,
+   "area_max_km2": 26.3851,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.2369,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00333-C00154": {
+   "n_sources_positive": 9,
+   "area_max_km2": 5.0094,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.8266,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00338-C00154": {
+   "n_sources_positive": 7,
+   "area_max_km2": 1.5287,
+   "area_min_km2": 0.0,
+   "cv_km2": 3.9547,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00339-C00155": {
+   "n_sources_positive": 7,
+   "area_max_km2": 2.8143,
+   "area_min_km2": 0.0,
+   "cv_km2": 4.1706,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00339-C00157": {
+   "n_sources_positive": 6,
+   "area_max_km2": 1.1403,
+   "area_min_km2": 0.0,
+   "cv_km2": 4.0322,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00341-C00158": {
+   "n_sources_positive": 10,
+   "area_max_km2": 15.2297,
+   "area_min_km2": 0.3898,
+   "cv_km2": 2.7986,
+   "max_over_min_ratio": 39.07
+  },
+  "CNA10K-R00342-C00158": {
+   "n_sources_positive": 10,
+   "area_max_km2": 8.552,
+   "area_min_km2": 0.693,
+   "cv_km2": 2.0618,
+   "max_over_min_ratio": 12.34
+  },
+  "CNA10K-R00343-C00158": {
+   "n_sources_positive": 8,
+   "area_max_km2": 32.4366,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.9993,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00344-C00158": {
+   "n_sources_positive": 9,
+   "area_max_km2": 109.993,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.6048,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00348-C00155": {
+   "n_sources_positive": 8,
+   "area_max_km2": 68.5095,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.2011,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00348-C00156": {
+   "n_sources_positive": 9,
+   "area_max_km2": 41.3435,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.7783,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00348-C00157": {
+   "n_sources_positive": 6,
+   "area_max_km2": 7.5231,
+   "area_min_km2": 0.0,
+   "cv_km2": 4.304,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00356-C00151": {
+   "n_sources_positive": 9,
+   "area_max_km2": 9.2339,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.8523,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00357-C00147": {
+   "n_sources_positive": 8,
+   "area_max_km2": 6.5381,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.7513,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00358-C00147": {
+   "n_sources_positive": 8,
+   "area_max_km2": 24.7913,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.7844,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00361-C00146": {
+   "n_sources_positive": 8,
+   "area_max_km2": 11.9011,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.8146,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00362-C00145": {
+   "n_sources_positive": 10,
+   "area_max_km2": 31.1447,
+   "area_min_km2": 0.1935,
+   "cv_km2": 1.8139,
+   "max_over_min_ratio": 160.95
+  },
+  "CNA10K-R00363-C00145": {
+   "n_sources_positive": 9,
+   "area_max_km2": 33.6202,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.9852,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00366-C00143": {
+   "n_sources_positive": 10,
+   "area_max_km2": 11.2383,
+   "area_min_km2": 0.0738,
+   "cv_km2": 1.6715,
+   "max_over_min_ratio": 152.28
+  },
+  "CNA10K-R00367-C00142": {
+   "n_sources_positive": 9,
+   "area_max_km2": 22.4468,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.1116,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00368-C00142": {
+   "n_sources_positive": 9,
+   "area_max_km2": 49.5795,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.5154,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00369-C00141": {
+   "n_sources_positive": 9,
+   "area_max_km2": 14.7046,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.4026,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00383-C00127": {
+   "n_sources_positive": 8,
+   "area_max_km2": 8.6025,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.1634,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00396-C00133": {
+   "n_sources_positive": 10,
+   "area_max_km2": 4.3616,
+   "area_min_km2": 0.0099,
+   "cv_km2": 2.176,
+   "max_over_min_ratio": 440.56
+  },
+  "CNA10K-R00402-C00138": {
+   "n_sources_positive": 8,
+   "area_max_km2": 5.1541,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.3543,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00402-C00139": {
+   "n_sources_positive": 8,
+   "area_max_km2": 2.2911,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.5874,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00405-C00126": {
+   "n_sources_positive": 7,
+   "area_max_km2": 0.5251,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.7796,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00405-C00143": {
+   "n_sources_positive": 8,
+   "area_max_km2": 2.9008,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.407,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00405-C00144": {
+   "n_sources_positive": 8,
+   "area_max_km2": 0.4454,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.8656,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00406-C00127": {
+   "n_sources_positive": 8,
+   "area_max_km2": 3.1433,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.3345,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00408-C00120": {
+   "n_sources_positive": 9,
+   "area_max_km2": 2.7016,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.9291,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00408-C00121": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.4474,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.3872,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00417-C00109": {
+   "n_sources_positive": 1,
+   "area_max_km2": 0.0378,
+   "area_min_km2": 0.0,
+   "cv_km2": 9.4868,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00418-C00109": {
+   "n_sources_positive": 8,
+   "area_max_km2": 0.4041,
+   "area_min_km2": 0.0,
+   "cv_km2": 4.0618,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00419-C00108": {
+   "n_sources_positive": 9,
+   "area_max_km2": 0.0382,
+   "area_min_km2": 0.0,
+   "cv_km2": 1.7152,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00421-C00107": {
+   "n_sources_positive": 10,
+   "area_max_km2": 1.8614,
+   "area_min_km2": 0.0081,
+   "cv_km2": 1.5678,
+   "max_over_min_ratio": 229.8
+  },
+  "CNA10K-R00422-C00107": {
+   "n_sources_positive": 8,
+   "area_max_km2": 0.7312,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.0218,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00423-C00107": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.006,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.6171,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00425-C00108": {
+   "n_sources_positive": 4,
+   "area_max_km2": 0.6129,
+   "area_min_km2": 0.0,
+   "cv_km2": 6.4212,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00426-C00108": {
+   "n_sources_positive": 8,
+   "area_max_km2": 1.5687,
+   "area_min_km2": 0.0,
+   "cv_km2": 3.0037,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00426-C00112": {
+   "n_sources_positive": 2,
+   "area_max_km2": 0.0999,
+   "area_min_km2": 0.0,
+   "cv_km2": 7.2812,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00426-C00113": {
+   "n_sources_positive": 0,
+   "area_max_km2": 0.0,
+   "area_min_km2": 0.0,
+   "cv_km2": null,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00427-C00108": {
+   "n_sources_positive": 5,
+   "area_max_km2": 0.2187,
+   "area_min_km2": 0.0,
+   "cv_km2": 5.1301,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00427-C00109": {
+   "n_sources_positive": 5,
+   "area_max_km2": 0.2043,
+   "area_min_km2": 0.0,
+   "cv_km2": 5.0373,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00427-C00111": {
+   "n_sources_positive": 8,
+   "area_max_km2": 0.502,
+   "area_min_km2": 0.0,
+   "cv_km2": 2.6974,
+   "max_over_min_ratio": null
+  },
+  "CNA10K-R00428-C00107": {
+   "n_sources_positive": 0,
+   "area_max_km2": 0.0,
+   "area_min_km2": 0.0,
+   "cv_km2": null,
+   "max_over_min_ratio": null
+  }
+ }
+}

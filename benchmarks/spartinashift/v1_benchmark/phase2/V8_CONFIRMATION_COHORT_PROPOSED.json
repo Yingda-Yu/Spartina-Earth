@@ -1,0 +1,136 @@
+{
+  "artifact": "V8_CONFIRMATION_COHORT_PROPOSED",
+  "schema": "spartina.v8_confirmation_cohort.proposed.v1",
+  "generated_utc": "2026-12-12T22:01:53Z",
+  "base_head": "2582d87b5ac1c948ef329a176ab1000b56004511",
+  "branch": "reboot/spartina-earth-m2-7-repair",
+  "status": "NOT_FEASIBLE",
+  "overall_audit_status": "NO_ELIGIBLE_UNIVERSE",
+  "metadata_only": true,
+  "labels_read": false,
+  "label_rasters_opened": false,
+  "arrays_read": false,
+  "inference_performed": false,
+  "confirmation_evaluation_executed": false,
+  "owner_approval_granted": false,
+  "proposed_membership": [],
+  "proposed_clusters": [],
+  "design_A_reference_product_agreement": {
+    "status": "NO_ELIGIBLE_UNIVERSE",
+    "measurement": "CMSA-family/reference-product agreement only; explicitly not species truth",
+    "membership": []
+  },
+  "design_B_species_confirmed_ecological": {
+    "status": "DESIGN_ONLY_DATA_BOUND",
+    "membership": [],
+    "reason": "Requires new GOLD-grade field/expert labels, independent ancestry and a feasible spatial-cluster universe; current candidate packages are not GOLD."
+  },
+  "rejected_residual_not_promoted": {
+    "unit_ids": [
+      "CNA10K-R00217-C00054",
+      "CNA10K-R00220-C00058",
+      "CNA10K-R00236-C00089"
+    ],
+    "n_units": 3,
+    "n_clusters": 3,
+    "decision": "REJECTED_AS_SUFFICIENT_STANDALONE_NATIONAL_CONFIRMATION_COHORT; preserved only as possible future pilot material",
+    "reasons": [
+      "3 clusters / 3 units",
+      "all Guangdong / SOUTH_CHINA_SEA",
+      "all overlap the unconsumed v1 proposal",
+      "inadequate national geography and power"
+    ],
+    "not_a_v8_proposal": true
+  },
+  "universe_ledger": {
+    "v1_registry_cells": 2933,
+    "registry_v2_geometry_cells_used": 3319,
+    "original_protected_union": 351,
+    "original_protected_ids_present_in_scout_2933": 268,
+    "original_protected_ids_outside_scout_registry": 83,
+    "free_cells_within_scout_2933": 2665,
+    "free_cells_using_only_protected_present_in_scout": 2665,
+    "positive_free_cells": 196,
+    "historical_union_including_protected": 399,
+    "historical_outside_original_protected": 48,
+    "graph_nodes_with_geometry": 574,
+    "graph_components": 71,
+    "seeded_components": 56,
+    "positive_free_excluded_by_transitive_component": 191,
+    "positive_free_component_clean": 5,
+    "component_clean_dropped_by_original_2km_distance": 2,
+    "historical_purity_eligible_cells": 3,
+    "historical_purity_eligible_clusters": 3,
+    "maximum_units_under_2_per_cluster": 3,
+    "v1_selected_units": 25,
+    "v2_selected_units": 3,
+    "v1_full_eligible_universe": 44,
+    "v8_new_after_excluding_all_prior_proposals_and_v1_eligible": 0,
+    "all_registry_bridge_graph_positive_free_excluded": 196,
+    "all_registry_bridge_graph_clean": 0,
+    "all_registry_bridge_graph_eligible_before_original_distance_gate": 0
+  },
+  "exclusion_accounting_path": "benchmarks/spartinashift/v1_benchmark/phase2/V8_UNIVERSE_EXCLUSION_ACCOUNTING.csv",
+  "exclusion_accounting_sha256": "d1ea44f14b3ecd0b3f30131b40e5d0a559e9cbd0f42aa310e1500a1bae47b66a",
+  "required_new_geography_or_tradeoff": {
+    "within_current_2933_registry_candidate_regions": [],
+    "preferred_option": "Acquire and register genuinely new, previously unsurveyed coastal geography outside the current 2,933-cell scouting universe (or newly documented components not connected at 2 km to any historical/protected seed), then obtain independent EO and GOLD-grade labels. Required scale is in V8_CONFIRMATION_POWER_ANALYSIS.md; no specific new cell IDs can be invented from the empty eligible set.",
+    "regional_priority_from_observed_gaps": [
+      "Yellow Sea / Jiangsu and Bohai-Yellow Sea / Shandong-Hebei-Tianjin-Liaoning coverage",
+      "Guangxi and South China Sea coverage beyond the three Guangdong residual singleton clusters",
+      "East China Sea / Zhejiang-Fujian coverage and all four major segments with adequate independent cluster counts"
+    ],
+    "zero_eligible_provinces_with_positive_scouting_metadata": [
+      "Fujian",
+      "Guangxi",
+      "Hebei",
+      "Jiangsu",
+      "Shandong",
+      "Shanghai",
+      "Tianjin",
+      "Zhejiang"
+    ],
+    "owner_tradeoffs_not_assumed": [
+      "Explicitly accept the three v2 cells as a small pilot only, not a national confirmation cohort; this does not satisfy V8 newness and cannot be silently promoted.",
+      "Open the sealed Reserve as a separate one-shot instrument only by written Owner decision, with its reserve status changed, a new power/geography/ancestry audit and one-shot ledger; V8 does not read or propose its labels.",
+      "Approve a documented relaxation of v1-proposal newness and/or 2 km/lineage rules only if scientifically defensible. No such relaxation was applied here; reducing thresholds to manufacture a cohort is prohibited."
+    ]
+  },
+  "preservation": {
+    "v1_artifact_sha256": "2c2e22b8af331c4447e82d5f86ab69cb6a7a9e93059ea0886a5d56000fc38c5d",
+    "v1_protocol_sha256": "7fd02537e322e4105be72f916bf9b7b65032b578670f64f3c52d81d277682e35",
+    "v1_final_verdict": "FAIL",
+    "v2_artifact_sha256": "347606135ae692077d987f36c10c6f90f9e75e700a75eaeb710756b85747c2b6",
+    "v2_verification_sha256": "d1c08a3d89325191e7661519a369a1cf275c1030020a24d56537cce7b38e1009",
+    "prior_rejection_reasons_preserved": true,
+    "prior_artifacts_modified": false
+  },
+  "input_checksums_sha256": {
+    "datasets/spartinaset/SPARTINASET_CANDIDATE_REGISTRY.csv": "43846706a9ddf0140d837d8f885771c85184bb1f8bb256d89db1cab6d52c048c",
+    "datasets/spartinaset/SPARTINASET_REGISTRY_V2.csv": "74e1294d3e532c7452fc4accfcbc77e2d938ee83a7599df9259ef2752b0225cc",
+    "datasets/spartinaset/SPARTINASET_POOL_MANIFEST_V2.json": "07b23f3ca586942462f7dd2a159305be3be88cadf225663da1bdc4e987da4048",
+    "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json": "8d84f933da692078d77c671f033f5871a4188ad6598d9cc80148f5711b681d10",
+    "work/experiments_phase3/scaling_v2/holdout_freeze.json": "7d05984a325a321a226ca6bbf2e59d3a82b08e2dfb8674ec96e4005919712d3e",
+    "datasets/spartinaset/SPARTINASET_REGISTRY_V3.json": "0b430658c140cf5aa3a944a9592d7c5b82522adede3cb483683e3f9994aec0ed",
+    "benchmarks/spartinashift/v1_benchmark/BENCHMARK_V1_RESERVE_CELLS.txt": "b349a16cd2f236d83a12e1068dcbf88e491645411e52328032c7f9a29373b880",
+    "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_NEW_CANDIDATE_REGISTRY.csv": "a96a2ac704f8531286a7125fa6eb665d06be1971be1f390a464f4d3643cfcf2e",
+    "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_ANNOTATION_PROGRESS.csv": "6879823bb0486d6f30e19386df2451b6e472e4fd257eb7363523857951d9530d",
+    "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_PROPOSED.json": "2c2e22b8af331c4447e82d5f86ab69cb6a7a9e93059ea0886a5d56000fc38c5d",
+    "benchmarks/spartinashift/v1_benchmark/phase2/V7_INDEPENDENT_CONFIRMATION_COHORT_PROTOCOL.md": "7fd02537e322e4105be72f916bf9b7b65032b578670f64f3c52d81d277682e35",
+    "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_FINAL_VERIFICATION.json": "abe14aed9f860193a276184852479b1333735a5937f9522f6e04bf9ec2c00f0d",
+    "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_V2_PROPOSED.json": "347606135ae692077d987f36c10c6f90f9e75e700a75eaeb710756b85747c2b6",
+    "benchmarks/spartinashift/v1_benchmark/phase2/V7_CONFIRMATION_COHORT_V2_VERIFICATION.json": "d1c08a3d89325191e7661519a369a1cf275c1030020a24d56537cce7b38e1009",
+    "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_EVALUATION_RESULTS.json": "3c43ec56334c0c07a647a4e77856e51a17bc159afda10cedcbe5942bb83af146",
+    "work/experiments_phase3/phase6_confirmatory_eval/RESULTS.csv": "450e3dcb676270e2c6d183ddd9d5b023f5a9831b9e14993e7ec5c337e2c4271e",
+    "benchmarks/spartinashift/v1_benchmark/phase2/V7_GEOGRAPHIC_GENERALIZATION_RESULTS.csv": "7d24c3bd157355dcc42eafe5ffe2260a203e973d4da125ffed9e6379adc97c3b",
+    "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_EVALUATION_PREREGISTRATION.md": "4e2b25f49c492f291a33034d5d25694423de60479f74455c6a1848dc77d540b4",
+    "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_EVALUATION_FINAL_REPORT.md": "90b18bdc3eb16b4e04a34e532d167906af5cfb7070ea7869cba2290fca024bd3",
+    "benchmarks/spartinashift/v1_benchmark/phase2/PHASE_VIII_FINAL_SCIENTIFIC_REPORT.md": "d70361a3f53afe1e62c2786b861337d79c3a8da1cde198cb2878fa9057ae81ec",
+    "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_COHORT_CONSUMPTION_LEDGER.json": "c749d957b5e510ee2c20183bef362c01711c23f29843ae770a66a465c91cd49b",
+    "datasets/spartinaset/LABEL_SOURCE_REGISTRY.csv": "51094f62a45ec7d90927cf64406e3cb6ea620252e1b7ff1217fc50ad2c703778",
+    "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_REVIEW_STATUS.csv": "e70f9d9e4a5c109f3cad2e55f4ea9df54a3542479bbac8620da9ce0e78b2b0ed",
+    "scripts/benchmarks/spartinashift/verify_phase8_confirmation_cohort.py": "d634dda594442be9f9108a4773825d6dfffc00ece3f21255351a81d7bb8ee85b",
+    "scripts/benchmarks/spartinashift/build_phase8_confirmation_cohort_v2.py": "7343bf7b71d379f4f38360c403e80f4c65874df5b250c2bf9cadfabbc593cda7",
+    "scripts/benchmarks/spartinashift/build_phase9_v8_independence_and_power.py": "bc4adb7a332aa7e4ea4414da1ea977fe176876a43cb9225380843def7c9c7a77"
+  }
+}

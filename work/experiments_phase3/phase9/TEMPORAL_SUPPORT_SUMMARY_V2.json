@@ -1,0 +1,44 @@
+{
+ "product": "TEMPORAL_SUPPORT_SUMMARY_V2",
+ "generated_utc": "2026-12-12T21:12:00.239184+00:00",
+ "inputs": {
+  "benchmarks/spartinashift/v1_benchmark/phase2/TEMPORAL_PROVENANCE_EXTENSION_V1.csv": "38db4b4138b8177709a03c3727152056c70e9a3f7424f593eda1498ad2d3d378",
+  "work/spartinaset/stage_d/derived/TRAINING_QUEUE_V3.json": "8d84f933da692078d77c671f033f5871a4188ad6598d9cc80148f5711b681d10",
+  "work/experiments_phase3/scaling_v2/holdout_freeze.json": "7d05984a325a321a226ca6bbf2e59d3a82b08e2dfb8674ec96e4005919712d3e"
+ },
+ "n_cell_years": 374,
+ "years": {
+  "2020": 305,
+  "2021": 54,
+  "2024": 12,
+  "2025": 3
+ },
+ "roles": {
+  "OUTSIDE_DEV_QUEUE": 133,
+  "pilot83_dev": 73,
+  "dev_val": 27,
+  "EXPLORATORY_HOLDOUT16": 19,
+  "dev_train": 120,
+  "P2_VAL": 2
+ },
+ "label_time_classes": {
+  "REFERENCE_2020_VINTAGE": 305,
+  "NO_MATCHED_SPECIES_LABEL_TIME": 69
+ },
+ "multi_observation_supervision": {
+  "SAME_LABEL_TIME_MULTI_OBSERVATION": 256,
+  "EO_ONLY_NO_SUPERVISION": 69,
+  "SAME_LABEL_TIME_SINGLE_OBSERVATION": 49
+ },
+ "n_2020_cell_years_with_2plus_s2": 256,
+ "n_2020_cell_years_with_3_s2": 200,
+ "s2_span_days_median_2020_multi": 40.0,
+ "interpretation": {
+  "METADATA_FEASIBLE": "Same-year 1-3 optical/S1 observations and recovered dates exist for many cells.",
+  "VALID_TEMPORAL_SUPERVISION": "Only the single 2020 reference-label vintage is available; multiple 2020 EO dates are repeat observations of the SAME label construct, not multi-year labels.",
+  "EO_ONLY_YEARS": "2021/2024/2025 have no matched species-label time in this pipeline; they may support phenological feature research only where a defensible label-validity assumption is stated.",
+  "IRREGULAR_TEMPORAL_ENCODING": "Feasible over within-2020 observation dates with the shared reference target; cross-year supervision is DATA_BOUND.",
+  "VALID_OBSERVATION_MASKS": "Not established by this metadata audit; must be checked from actual QA/validity rasters before training."
+ },
+ "protected_sets": "Metadata only; no label rasters opened, no inference."
+}

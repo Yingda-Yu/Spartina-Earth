@@ -1,0 +1,224 @@
+{
+  "product": "H_INTERNATIONAL_ACQUISITION_QA",
+  "workstream": "Phase V H international OOD acquisition",
+  "mode": "FINAL",
+  "started_utc": "2026-12-07T12:01:05.172771+00:00",
+  "finished_utc": "2026-12-07T12:03:44.069459+00:00",
+  "verdict": "QA_PASS",
+  "issues": [],
+  "checks": {
+    "plan": {
+      "document_checksum": "3457199aa5837a02e159b38c6922d1a49aae4c3a5bea0754e1490cfacb0de814",
+      "counts": {
+        "cells": 12,
+        "cells_with_eligible_year": 10,
+        "cells_all_years_rejected": 2,
+        "s2_products": 26,
+        "s1_products": 25,
+        "products_total": 51,
+        "est_tasks": 77
+      },
+      "owner_authorization": "Phase V workstream H addendum 2026-12-07: international OOD acquisition submission authorized after Stage D (813/813 QA_PASS) and G2 (20/20) campaign completion; no GEE sessions running; batch capped to the frozen H plan (S3-anchored international cells, presence-only semantics, I1 DATA_BOUND)"
+    },
+    "index_reconciliation": {
+      "n_scope": 51,
+      "n_landed": 51,
+      "n_failures_open": 0,
+      "landed_bytes": 518124754
+    },
+    "products": {
+      "n": 51,
+      "n_clean": 51,
+      "n_with_errors": 0,
+      "bytes": 518124754
+    },
+    "provenance": {
+      "event_selection_keys_complete": true,
+      "namespace_isolated_and_naming_ok": true
+    },
+    "caps": {
+      "batch_products": 51,
+      "batch_units": 10,
+      "batch_bytes": 518124754,
+      "cumulative_products": "1298/2000",
+      "cumulative_units": "198/300",
+      "cumulative_bytes_gb": "16.31/100",
+      "within_caps": true
+    },
+    "drive_rotation": {
+      "ledger_present": false,
+      "rows": 0,
+      "violations": []
+    },
+    "retry_lineage": {
+      "task_store_present": true,
+      "n_requests": 77,
+      "n_products_with_tasks": 51,
+      "n_multi_task_products": 26,
+      "products_without_tasks": []
+    },
+    "drive_recheck": {
+      "enabled": true,
+      "n_checked": 51,
+      "n_mismatches": 0,
+      "mismatches": []
+    },
+    "evaluation_semantics": {
+      "species_truth": "PRESENCE-ONLY S3 occurrence points; labels are never pixel or segmentation labels; generic marsh is NEVER species truth (H3 HARD-3)",
+      "i1_status": "DATA_BOUND (no S1/S2 species-level segmentation labels exist internationally; unchanged)",
+      "batch_support": [
+        "I2 occurrence-detection support",
+        "I3 environmental-characterization support"
+      ],
+      "model_use": "detection evaluation only (point-in-polygon recall style); outputs over these cells must NEVER be evaluated as segmentation truth",
+      "namespace": "INTERNATIONAL_OOD_EVAL, fully disjoint from STAGE_D/spartinaset/spartinashift China namespace (H3 HARD-4)",
+      "grid_convention": {
+        "cells": "per-region UTM 10 km cells (H3 grid_convention international_adaptation; OQ-7 resolved per cell by the cell's own UTM zone), lattice anchored at projected (0,0); edges multiples of 10 km",
+        "id_grammar": "IH10K-Z{zone:02d}{N|S}-R{row:05d}-C{col:05d}",
+        "export_grid": "covering_grid 10 m lattice over the exact cell bounds -> export grid equals the cell exactly (1000x1000 px) for S2 and S1",
+        "h3_30m_eval_grid": "eval-time normalization only (origin snapped to 30 m multiples); 10 m products aggregate DOWN to it; no upsampling (H3 HARD-5)"
+      },
+      "au_caveat": "AU cells may show GBIF 'S. alterniflorus' records; H1/H3 record S. alterniflora absent from Australia (misidentification risk) and AU keeps negative-control semantics",
+      "us_pacific_oq4": "C-CAP generic class 18 stays excluded (H3 OQ-4); US Pacific cells serve I2 only, with the S. foliosa vs invasive hybrid confounder recorded",
+      "cells": [
+        {
+          "cell_id": "IH10K-Z11N-R00360-C00048",
+          "region": "US_PACIFIC",
+          "species_counts": {
+            "Spartina foliosa": 78
+          },
+          "native_or_invasive": "mixed (S. foliosa native; S. alterniflora x foliosa hybrid invasive)",
+          "evidence_grade": "S3",
+          "s3_points": 78
+        },
+        {
+          "cell_id": "IH10K-Z11N-R00362-C00047",
+          "region": "US_PACIFIC",
+          "species_counts": {
+            "Spartina foliosa": 86
+          },
+          "native_or_invasive": "mixed (S. foliosa native; S. alterniflora x foliosa hybrid invasive)",
+          "evidence_grade": "S3",
+          "s3_points": 86
+        },
+        {
+          "cell_id": "IH10K-Z17N-R00362-C00060",
+          "region": "US_ATLANTIC_GULF",
+          "species_counts": {
+            "Spartina alterniflora": 42
+          },
+          "native_or_invasive": "native",
+          "evidence_grade": "S3",
+          "s3_points": 42
+        },
+        {
+          "cell_id": "IH10K-Z18N-R00419-C00046",
+          "region": "US_ATLANTIC_GULF",
+          "species_counts": {
+            "Spartina alterniflora": 35
+          },
+          "native_or_invasive": "native",
+          "evidence_grade": "S3",
+          "s3_points": 35
+        },
+        {
+          "cell_id": "IH10K-Z18N-R00449-C00059",
+          "region": "US_ATLANTIC_GULF",
+          "species_counts": {
+            "Spartina alterniflora": 56
+          },
+          "native_or_invasive": "native",
+          "evidence_grade": "S3",
+          "s3_points": 56
+        },
+        {
+          "cell_id": "IH10K-Z18N-R00451-C00059",
+          "region": "US_ATLANTIC_GULF",
+          "species_counts": {
+            "Spartina alterniflora": 92
+          },
+          "native_or_invasive": "native",
+          "evidence_grade": "S3",
+          "s3_points": 92
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00566-C00048",
+          "region": "UK_NW_EUROPE",
+          "species_counts": {
+            "Spartina x townsendii (sterile hybrid)": 1577,
+            "Spartina anglica": 321,
+            "Spartina maritima": 1
+          },
+          "native_or_invasive": "introduced",
+          "evidence_grade": "S3",
+          "s3_points": 1899
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00569-C00052",
+          "region": "UK_NW_EUROPE",
+          "species_counts": {
+            "Spartina x townsendii (sterile hybrid)": 1001,
+            "Spartina anglica": 335,
+            "Spartina maritima": 3
+          },
+          "native_or_invasive": "introduced",
+          "evidence_grade": "S3",
+          "s3_points": 1339
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00576-C00038",
+          "region": "UK_NW_EUROPE",
+          "species_counts": {
+            "Spartina anglica": 192,
+            "Spartina maritima": 157
+          },
+          "native_or_invasive": "introduced",
+          "evidence_grade": "S3",
+          "s3_points": 349
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00588-C00062",
+          "region": "UK_NW_EUROPE",
+          "species_counts": {
+            "Spartina anglica": 339
+          },
+          "native_or_invasive": "introduced",
+          "evidence_grade": "S3",
+          "s3_points": 339
+        },
+        {
+          "cell_id": "IH10K-Z55S-R00542-C00050",
+          "region": "AUSTRALIA",
+          "species_counts": {
+            "Spartina anglica": 40
+          },
+          "native_or_invasive": "introduced",
+          "evidence_grade": "S3",
+          "s3_points": 40
+        },
+        {
+          "cell_id": "IH10K-Z55S-R00572-C00039",
+          "region": "AUSTRALIA",
+          "species_counts": {
+            "Spartina x townsendii (sterile hybrid)": 5,
+            "Spartina anglica": 14
+          },
+          "native_or_invasive": "introduced",
+          "evidence_grade": "S3",
+          "s3_points": 19
+        }
+      ]
+    }
+  },
+  "gates": {
+    "plan_checksum": true,
+    "scope_reconciliation": true,
+    "per_manifest_gates": true,
+    "provenance_namespace": true,
+    "caps_within_phase_v": true,
+    "drive_rotation_clean": true
+  },
+  "issue_tag": "ihr1",
+  "plan_checksum": "3457199aa5837a02e159b38c6922d1a49aae4c3a5bea0754e1490cfacb0de814",
+  "overall_pass": true
+}

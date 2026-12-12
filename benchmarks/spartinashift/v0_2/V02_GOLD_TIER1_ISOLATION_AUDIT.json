@@ -1,0 +1,61 @@
+{
+ "product": "V02_GOLD_TIER1_ISOLATION_AUDIT",
+ "selection_rule": "T1-a/b SOURCE_DISAGREEMENT_POSITIVE (ZJ/FJ); T1-c BOUNDARY_SITE (SD/JS); T1-d SMALL_PATCHES; registry metadata only (GOLDSET_EXECUTION_PLAN \u00a71)",
+ "sites": [
+  {
+   "slot": "T1-1",
+   "cell_id": "CNA10K-R00262-C00130",
+   "province": "Fujian",
+   "candidate_types": "SOURCE_DISAGREEMENT_POSITIVE",
+   "center_lon": 117.868858,
+   "center_lat": 24.334251,
+   "split_role": "train",
+   "in_reserve_sealed": false,
+   "isolation_verdict": "CONFLICT_WITH_DEV_SPLIT",
+   "permission_status": "UNVERIFIED_PENDING_OWNER",
+   "evidence_status": "NOT_COLLECTED"
+  },
+  {
+   "slot": "T1-2",
+   "cell_id": "CNA10K-R00304-C00154",
+   "province": "Zhejiang",
+   "candidate_types": "SOURCE_DISAGREEMENT_POSITIVE|SMALL_FRAGMENTED_PATCH",
+   "center_lon": 120.856159,
+   "center_lat": 27.763836,
+   "split_role": "train",
+   "in_reserve_sealed": false,
+   "isolation_verdict": "CONFLICT_WITH_DEV_SPLIT",
+   "permission_status": "UNVERIFIED_PENDING_OWNER",
+   "evidence_status": "NOT_COLLECTED"
+  },
+  {
+   "slot": "T1-3",
+   "cell_id": "CNA10K-R00406-C00143",
+   "province": "Shandong",
+   "candidate_types": "BOUNDARY_SITE",
+   "center_lon": 121.468628,
+   "center_lat": 36.866207,
+   "split_role": "train",
+   "in_reserve_sealed": false,
+   "isolation_verdict": "CONFLICT_WITH_DEV_SPLIT",
+   "permission_status": "UNVERIFIED_PENDING_OWNER",
+   "evidence_status": "NOT_COLLECTED"
+  },
+  {
+   "slot": "T1-4",
+   "cell_id": "CNA10K-R00198-C00039",
+   "province": "Hainan",
+   "candidate_types": "SOURCE_BACKGROUND",
+   "center_lon": 108.680082,
+   "center_lat": 19.197576,
+   "split_role": "validation",
+   "in_reserve_sealed": false,
+   "isolation_verdict": "CONFLICT_WITH_DEV_SPLIT",
+   "permission_status": "UNVERIFIED_PENDING_OWNER",
+   "evidence_status": "NOT_COLLECTED"
+  }
+ ],
+ "gold_count_before": 0,
+ "gold_count_after": 0,
+ "note": "no imagery acquired; no contact made; permission gate remains BLOCKED (30/30 UNVERIFIED_PENDING_OWNER)"
+}

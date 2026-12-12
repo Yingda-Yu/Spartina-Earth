@@ -1,0 +1,129 @@
+{
+  "site_id": "GOLD-PKG-N2-24",
+  "status": "CANDIDATE_NOT_GOLD",
+  "status_note": "Documentary evidence only. NOT a GOLD label. Promotion requires imagery landing, dual annotation, named reviewers, adjudication and license verification (see GOLD_PHASE_VI_ACQUISITION_REPORT.md sections 2.1/4). GOLD count remains 0.",
+  "generated_utc": "2026-12-08",
+  "generated_by": "Phase VI protocol agent (repo-internal records only; nothing fabricated)",
+  "site": {
+    "slot": "N2-24",
+    "cell_id": "CNA10K-R00330-C00152",
+    "center_lon": 121.082993,
+    "center_lat": 30.08527,
+    "nearest_locality": "South shore of Hangzhou Bay, Cixi/Yuyao, Ningbo, Zhejiang",
+    "nearest_locality_cn": "\u6d59\u6c5f\u7701\u5b81\u6ce2\u6148\u6eaa\u2014\u4f59\u59da\u676d\u5dde\u6e7e\u5357\u5cb8",
+    "candidate_type": "BACKGROUND_PRIOR_SITE",
+    "admin_class": "MAINLAND_CHINA",
+    "isolation": {
+      "dist_to_nearest_panel_footprint_m": 65233,
+      "rule_km": 4.9,
+      "verdict": "INDEPENDENT_GEOMETRY_CONFIRMED",
+      "recomputed_min_distance_km": 9.867,
+      "source": "GOLD_INDEPENDENCE_AUDIT.md (Phase III, recomputed)"
+    }
+  },
+  "eo_products": {
+    "planned_sensor": "sentinel2",
+    "planned_year": 2020,
+    "window": "autumn DOY 260-320 (frozen protocol)",
+    "grid": "CNA10K cell 30 m analysis grid, 10 m aggregated DOWN, never upsampled",
+    "landed_status": "NOT_LANDED (requires Owner approval; no new authorization class per GOLD_ACQUISITION_FEASIBILITY.md section 1)"
+  },
+  "label_raster_spec": {
+    "format": "GOLD_ANNOTATIONS/<slot>.geojson polygon labels -> 30 m rasterized support at freeze",
+    "classes": ["SPARTINA", "NON_SPARTINA", "UNCERTAIN", "NON_EVALUABLE"],
+    "mmu_px": 16,
+    "boundary_rule": "1-px buffer marked LOW_CONFIDENCE, not excluded",
+    "crs": "cell UTM zone (EPSG:32651 for this longitude, confirm at export)",
+    "annotated": false
+  },
+  "evidence": {
+    "evidence_class": "PEER_REVIEWED",
+    "evidence_count": 3,
+    "claim_direction": "PRESENCE",
+    "spartina_claim": "Peer-reviewed Cixi study area (30.02-30.24N, 121.02-121.42E) contains the cell; Hangzhou Bay Spartina invasion well documented",
+    "strongest_source_url": "https://www.hjkx.ac.cn/hjkx/ch/html/20230531.htm",
+    "strongest_source_year": 2023,
+    "search_date": "2026-11-30",
+    "registry_row": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_EVIDENCE_REGISTRY.csv slot N2-24",
+    "evidence_pack": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_SITE_EVIDENCE_PACKS/N2-24.md"
+  },
+  "provenance_chain": [
+    "SPARTINASET_REGISTRY_V3.json (cell grid geometry, isolation metadata)",
+    "GOLD_NEW_CANDIDATE_REGISTRY.csv (slot registration, NEW_CANDIDATE_PENDING_EVIDENCE)",
+    "GOLD_INDEPENDENCE_AUDIT.md (isolation recomputation)",
+    "GOLD_SITE_EVIDENCE_PACKS/N2-24.md (documentary evidence pack)",
+    "GOLD_REVIEW_STATUS.csv (append-only stages; SITE_REGISTERED/EVIDENCE_SEARCHED/EVIDENCE_FINAL rows exist; no annotation rows)"
+  ],
+  "reviewer_fields": {
+    "annotator_a": "UNKNOWN (no human reviewer engaged)",
+    "annotator_b": "UNKNOWN (no human reviewer engaged)",
+    "adjudicator": "UNKNOWN (no human reviewer engaged)",
+    "annotation_date": "UNKNOWN",
+    "protocol_version": "GOLD_ANNOTATION_WORKFLOW.md (Phase III) pending pinning to a campaign version",
+    "inter_annotator_agreement": "UNKNOWN (not yet produced)"
+  },
+  "license_block": {
+    "documentary_source": "peer-reviewed environmental-science journal (hjkx.ac.cn); redistribution/derivation terms TODO_VERIFY (license NOT confirmed)",
+    "imagery_planned": "Copernicus Sentinel-2 (free/open; acknowledgement required; KNOWN-POLICY per DATA_LICENSE.md)",
+    "annotation_output": "original work of the project; label release terms decided at freeze",
+    "permission_level": "internal-only until per-source verification completes"
+  },
+  "open_questions": [
+    "Cell containment: the study-area bbox (30.02-30.24N, 121.02-121.42E) contains the cell center (30.0853N, 121.0830E); the reviewer must confirm the Spartina stands specifically intersect the CELL, not merely the bbox.",
+    "This slot is registered BACKGROUND_PRIOR_SITE with murray_intertidal_30km=False (aquaculture/terrestrial context); annotation must therefore include NON_SPARTINA coverage of the confuser space, per the candidate typology.",
+    "Journal license for reproducing site-identifying figures in the evidence pack: TODO_VERIFY"
+  ],
+  "phase_vii_annotation_evidence_checklist": {
+    "checklist_version": "PHASE_VII_8_ELEMENT_V1 (2026-12-09)",
+    "audit_note": "Phase VII audit of this Phase VI package against the 8-element annotation-evidence checklist: elements 1-4 were PARTIAL (imagery planned but no explicit scene-ID/acquisition-date fields; species evidence present but no explicit species-scope/on-image-decision-rule field; no explicit observation-date field; geometry implied but no explicit accuracy block), elements 5-8 were MISSING (no labeling-instruction template; reviewer slots not explicitly empty; no adjudication slot; no agreement-computation fields). Gaps are FILLED below WITHOUT inventing expert review: reviewer/adjudicator/agreement slots remain explicitly EMPTY/pending.",
+    "element_1_original_imagery_reference": {
+      "imagery_source": "Copernicus Sentinel-2 L1C/L2A (free/open; planned)",
+      "planned_year": 2020,
+      "planned_window": "autumn DOY 260-320 (frozen protocol)",
+      "scene_ids": "MISSING (imagery NOT_LANDED; requires Owner approval)",
+      "acquisition_dates": "MISSING (verified from landed scene metadata only)"
+    },
+    "element_2_species_identification_evidence": {
+      "type": "Documentary PEER_REVIEWED, S. alterniflora-specific: peer-reviewed Cixi study area (30.02-30.24N, 121.02-121.42E) containing the cell + documented Hangzhou Bay S. alterniflora invasion + procurement/管护 record",
+      "species_scope": "Spartina alterniflora-specific (互花米草); generic saltmarsh habitat is NEVER a species label (S5 rule, GLOBAL_SPECIES_EVIDENCE_REGISTRY)",
+      "documentary_chain": "evidence block + GOLD_SITE_EVIDENCE_PACKS/N2-24.md",
+      "on_image_decision_rule": "MISSING (written S. alterniflora on-image decision rule to be pinned per campaign before annotation)"
+    },
+    "element_3_observation_date": "MISSING (to be verified from landed scene metadata; no undated evidence enters GoldSet)",
+    "element_4_spatial_geometry_and_accuracy": {
+      "geometry_format": "CNA10K grid cell_id + WGS84 center point; cell footprint = 10 km x 10 km CNA10K grid cell",
+      "center_lon": 121.082993,
+      "center_lat": 30.08527,
+      "crs_site_coords": "EPSG:4326",
+      "crs_label_export": "EPSG:32651 (UTM 51N; confirm at export)",
+      "polygon_note": "authoritative cell polygon not stored per-cell in repo for candidate cells; export from national grid definition at annotation time; label polygons to GOLD_ANNOTATIONS/N2-24.geojson",
+      "accuracy": "30 m analysis grid; MMU 16 px (~144 m2); 1-px boundary buffer LOW_CONFIDENCE; isolation rule >=4.9 km (recomputed min 9.867 km; this cell >=20.3 km to Reserve, 71.303 km to panel)"
+    },
+    "element_5_labeling_instructions": {
+      "template": "Per GOLD_ANNOTATION_WORKFLOW.md (Phase III) sections 3-4, pending campaign pinning. Classes SPARTINA / NON_SPARTINA / UNCERTAIN / NON_EVALUABLE; polygon labels, MMU 16 px (~144 m2) at 30 m analysis grid; 1-px boundary buffer marked LOW_CONFIDENCE, never excluded; UNCERTAIN/NON_EVALUABLE kept first-class (never silently 0). Annotators see ONLY dated imagery + documentary evidence pack (never model predictions, GEODATA/CMSA/CM-SSM labels, dev-split labels, Reserve data, or performance numbers). Annotator B labels independently without seeing annotator A's output. Output GOLD_ANNOTATIONS/N2-24.geojson + sha256 per file + appended GOLD_REVIEW_STATUS.csv rows.",
+      "status": "TEMPLATE_PREPARED (awaiting campaign pinning + imagery)"
+    },
+    "element_6_double_review_fields": {
+      "annotator_a": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "annotator_b": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "annotation_date_a": "",
+      "annotation_date_b": "",
+      "engagement_status": "no human reviewers engaged; identities must never be fabricated"
+    },
+    "element_7_adjudication_fields": {
+      "adjudicator": "EMPTY_PENDING_EXPERT_ENGAGEMENT",
+      "adjudication_date": "",
+      "adjudication_decision": "",
+      "engagement_status": "third-expert adjudicator slot reserved; identities must never be fabricated"
+    },
+    "element_8_reviewer_agreement_computation": {
+      "metric": "polygon IoU per class (annotator A vs B) + point-level class confusion; reported as a dataset statistic, never a threshold for hiding disagreement",
+      "annotator_a_output_path": "",
+      "annotator_b_output_path": "",
+      "agreement_iou_spartina": "",
+      "agreement_point_confusion": "",
+      "disagreement_route": "residual disagreements -> third-expert adjudication (dated, named adjudicator)",
+      "status": "PENDING_ANNOTATION"
+    }
+  }
+}

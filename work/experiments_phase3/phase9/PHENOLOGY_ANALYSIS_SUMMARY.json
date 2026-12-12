@@ -1,0 +1,204 @@
+{
+ "generated_utc": "2026-12-12T21:15:18.138159+00:00",
+ "scope": "DEV QUEUE ONLY; holdout16/val excluded; SILVER 2020 labels; association not causation or species-specific proof",
+ "n_cells": 18,
+ "n_records": 198,
+ "cells": [
+  {
+   "cell_id": "CNA10K-R00418-C00109",
+   "region": "BOHAI_YELLOW_SEA",
+   "n_items": 3,
+   "n_pixels": 3021,
+   "n_pos": 21
+  },
+  {
+   "cell_id": "CNA10K-R00408-C00149",
+   "region": "BOHAI_YELLOW_SEA",
+   "n_items": 3,
+   "n_pixels": 3035,
+   "n_pos": 35
+  },
+  {
+   "cell_id": "CNA10K-R00405-C00144",
+   "region": "BOHAI_YELLOW_SEA",
+   "n_items": 3,
+   "n_pixels": 3223,
+   "n_pos": 223
+  },
+  {
+   "cell_id": "CNA10K-R00408-C00121",
+   "region": "BOHAI_YELLOW_SEA",
+   "n_items": 3,
+   "n_pixels": 4041,
+   "n_pos": 1041
+  },
+  {
+   "cell_id": "CNA10K-R00405-C00126",
+   "region": "BOHAI_YELLOW_SEA",
+   "n_items": 3,
+   "n_pixels": 3192,
+   "n_pos": 192
+  },
+  {
+   "cell_id": "CNA10K-R00333-C00152",
+   "region": "EAST_CHINA_SEA",
+   "n_items": 3,
+   "n_pixels": 6000,
+   "n_pos": 3000
+  },
+  {
+   "cell_id": "CNA10K-R00331-C00157",
+   "region": "EAST_CHINA_SEA",
+   "n_items": 3,
+   "n_pixels": 3980,
+   "n_pos": 980
+  },
+  {
+   "cell_id": "CNA10K-R00310-C00156",
+   "region": "EAST_CHINA_SEA",
+   "n_items": 2,
+   "n_pixels": 4670,
+   "n_pos": 1670
+  },
+  {
+   "cell_id": "CNA10K-R00270-C00137",
+   "region": "EAST_CHINA_SEA",
+   "n_items": 2,
+   "n_pixels": 3107,
+   "n_pos": 107
+  },
+  {
+   "cell_id": "CNA10K-R00263-C00130",
+   "region": "EAST_CHINA_SEA",
+   "n_items": 2,
+   "n_pixels": 6000,
+   "n_pos": 3000
+  },
+  {
+   "cell_id": "CNA10K-R00291-C00146",
+   "region": "EAST_CHINA_SEA",
+   "n_items": 3,
+   "n_pixels": 3167,
+   "n_pos": 167
+  },
+  {
+   "cell_id": "CNA10K-R00235-C00083",
+   "region": "SOUTH_CHINA_SEA",
+   "n_items": 2,
+   "n_pixels": 3036,
+   "n_pos": 36
+  },
+  {
+   "cell_id": "CNA10K-R00228-C00078",
+   "region": "SOUTH_CHINA_SEA",
+   "n_items": 2,
+   "n_pixels": 3204,
+   "n_pos": 204
+  },
+  {
+   "cell_id": "CNA10K-R00224-C00048",
+   "region": "SOUTH_CHINA_SEA",
+   "n_items": 3,
+   "n_pixels": 5180,
+   "n_pos": 2180
+  },
+  {
+   "cell_id": "CNA10K-R00229-C00077",
+   "region": "SOUTH_CHINA_SEA",
+   "n_items": 2,
+   "n_pixels": 3128,
+   "n_pos": 128
+  },
+  {
+   "cell_id": "CNA10K-R00337-C00153",
+   "region": "YELLOW_SEA",
+   "n_items": 3,
+   "n_pixels": 3047,
+   "n_pos": 47
+  },
+  {
+   "cell_id": "CNA10K-R00376-C00137",
+   "region": "YELLOW_SEA",
+   "n_items": 3,
+   "n_pixels": 3027,
+   "n_pos": 27
+  },
+  {
+   "cell_id": "CNA10K-R00358-C00146",
+   "region": "YELLOW_SEA",
+   "n_items": 3,
+   "n_pixels": 6000,
+   "n_pos": 3000
+  }
+ ],
+ "mean_auc_by_feature_tertile": {
+  "EVI@E": {
+   "mean_auc": 0.7379333333333333,
+   "sd": 0.260402026788494,
+   "n_cells": 12
+  },
+  "EVI@L": {
+   "mean_auc": 0.7823388888888888,
+   "sd": 0.23090746616794092,
+   "n_cells": 18
+  },
+  "EVI@M": {
+   "mean_auc": 0.7520222222222223,
+   "sd": 0.24347123388276298,
+   "n_cells": 18
+  },
+  "EVI_AMPLITUDE@E-M-L": {
+   "mean_auc": 0.5798388888888888,
+   "sd": 0.17430517981367205,
+   "n_cells": 18
+  },
+  "NDVI@E": {
+   "mean_auc": 0.7466,
+   "sd": 0.25034164988404684,
+   "n_cells": 12
+  },
+  "NDVI@L": {
+   "mean_auc": 0.7914111111111111,
+   "sd": 0.22051551945608647,
+   "n_cells": 18
+  },
+  "NDVI@M": {
+   "mean_auc": 0.7499888888888888,
+   "sd": 0.2494667265474917,
+   "n_cells": 18
+  },
+  "NDVI_AMPLITUDE@E-M-L": {
+   "mean_auc": 0.3999111111111111,
+   "sd": 0.2068941218457426,
+   "n_cells": 18
+  },
+  "NDWI@E": {
+   "mean_auc": 0.269625,
+   "sd": 0.24911393017720496,
+   "n_cells": 12
+  },
+  "NDWI@L": {
+   "mean_auc": 0.22702222222222224,
+   "sd": 0.22190311338148244,
+   "n_cells": 18
+  },
+  "NDWI@M": {
+   "mean_auc": 0.2524666666666667,
+   "sd": 0.23778458038036582,
+   "n_cells": 18
+  },
+  "NDWI_AMPLITUDE@E-M-L": {
+   "mean_auc": 0.41775555555555555,
+   "sd": 0.22692826135690797,
+   "n_cells": 18
+  }
+ },
+ "limitations": [
+  "B2/B3/B4/B8 only: no red-edge bands on this S2 product leg.",
+  "E/M/L are ~40-day apart 2020 composites, not dense phenology.",
+  "Same 2020 label construct for all dates; no temporal label series.",
+  "Reference labels and environmental conditions are region-confounded.",
+  "No tidal stage, water-level or cloud mask covariates in this audit.",
+  "AUC describes class separation, not segmentation benefit."
+ ]
+}

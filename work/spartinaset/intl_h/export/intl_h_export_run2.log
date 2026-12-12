@@ -1,0 +1,13 @@
+[intl_h] scope: 51 products / 77 GEE tasks across 10 cells {'sentinel2': 26, 'sentinel1': 25}; est 0.65 GB
+[intl_h] caps OK: products 1298/2000, units 198/300, est cumulative bytes 16.48/100 GB
+/data/yingda/software/miniconda3/envs/spartina-earth/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.16) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+  warnings.warn(message, FutureWarning)
+[intl_h] Drive free 3.89 GB; need >= 1.85 GB (est + margin)
+[pilot19] IH_Z55S-R00542-C00050_S2_2024_L submitted 2 task(s)
+[pilot19] IH_Z55S-R00542-C00050_S2_2024_M submitted 2 task(s)
+[pilot19] IH_Z55S-R00572-C00039_S2_2021_M submitted 2 task(s)
+[pilot19] IH_Z55S-R00542-C00050_S2_2024_L LANDED: 2 file(s), 12.8 MB
+[pilot19] IH_Z55S-R00542-C00050_S2_2024_M LANDED: 2 file(s), 13.0 MB
+[pilot19] IH_Z55S-R00572-C00039_S2_2021_M LANDED: 2 file(s), 12.3 MB
+[intl_h] landed=51 open_failures=0 bytes=518124754
+exit=0

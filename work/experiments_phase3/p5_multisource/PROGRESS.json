@@ -1,0 +1,82 @@
+{
+ "stage": "phase5_P5_multisource",
+ "created_utc": "2026-12-07T22:57:30.801307+00:00",
+ "host": "GuanchaoTong",
+ "gpu_policy": {
+  "allowed": [
+   1,
+   2
+  ],
+  "forbidden": [
+   0,
+   7
+  ],
+  "avoid": [
+   3
+  ],
+  "max_used_mib": 4096,
+  "max_total_concurrent_all_agents": 2,
+  "wait_poll_sec": 900,
+  "wait_max_sec": 14400
+ },
+ "quarantined": [
+  {
+   "run_id": "MS_A3obshead_k100_s42_20261208",
+   "moved_to": "MS_A3obshead_k100_s42_20261208.incomplete-20261208T004840Z",
+   "utc": "2026-12-08T00:48:40.497216+00:00"
+  },
+  {
+   "run_id": "MS_A3obshead_k100_s17_20261208",
+   "moved_to": "MS_A3obshead_k100_s17_20261208.incomplete-20261208T011105Z",
+   "utc": "2026-12-08T01:11:05.127805+00:00"
+  }
+ ],
+ "runs": {
+  "MS_A3obshead_k100_s17_20261208": {
+   "status": "completed",
+   "arm": "A3",
+   "seed": 17,
+   "run_id": "MS_A3obshead_k100_s17_20261208",
+   "started_utc": "2026-12-08T01:11:05.232646+00:00",
+   "pid": 3066516,
+   "gpu": 1,
+   "ended_utc": "2026-12-08T01:14:05.584624+00:00",
+   "exit_code": 0,
+   "wall_sec": 180.4,
+   "error": null
+  },
+  "MS_A3obshead_k100_s42_20261208": {
+   "status": "completed",
+   "arm": "A3",
+   "seed": 42,
+   "run_id": "MS_A3obshead_k100_s42_20261208",
+   "started_utc": "2026-12-08T00:48:40.608280+00:00",
+   "pid": 2998106,
+   "gpu": 1,
+   "error": null,
+   "ended_utc": "2026-12-08T00:51:40.921897+00:00",
+   "exit_code": 0,
+   "wall_sec": 180.3
+  },
+  "MS_A4pwsoft_k100_s42_20261208": {
+   "status": "completed",
+   "arm": "A4",
+   "seed": 42,
+   "run_id": "MS_A4pwsoft_k100_s42_20261208",
+   "started_utc": "2026-12-08T01:14:05.690277+00:00",
+   "pid": 3080272,
+   "gpu": 1,
+   "error": null,
+   "ended_utc": "2026-12-08T01:16:49.835405+00:00",
+   "exit_code": 0,
+   "wall_sec": 164.1
+  }
+ },
+ "counts": {
+  "completed": 3,
+  "failed": 0,
+  "running": 0,
+  "pending": 0
+ },
+ "updated_utc": "2026-12-08T01:16:49.835835+00:00"
+}

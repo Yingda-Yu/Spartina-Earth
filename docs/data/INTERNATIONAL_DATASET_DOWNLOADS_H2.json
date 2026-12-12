@@ -1,0 +1,374 @@
+{
+  "product": "INTERNATIONAL_DATASET_DOWNLOADS_H2",
+  "generated_utc": "2026-12-05T18:10:00Z",
+  "source_catalog": "docs/data/INTERNATIONAL_SALTMARSH_DATASETS_H1.json",
+  "purpose": "Actual download attempt (Phase V workstream H2) of the international salt-marsh / tidal-marsh datasets catalogued in H1. Raw files are stored under work/external/international/<dataset_short_name>/ (NOT git-tracked); this manifest is the git-tracked record.",
+  "storage_rule": "Each dataset kept under 2 GB; uncompressed-in-archive datasets (Worthington 9.96 GB expanded) are stored as the original zip. McOwen GeoJSON pages were gzip-compressed to stay under the storage cap.",
+  "datasets": [
+    {
+      "h1_name": "Global tidal marshes 2020 (Worthington et al. 2024)",
+      "short_name": "worthington_2020",
+      "status": "DOWNLOADED",
+      "region": "Global 60N-60S, 10 m raster (Sentinel-1/2 RF)",
+      "license": "CC-BY 4.0 (Zenodo record 10.5281/zenodo.8420753)",
+      "access_method": "Zenodo REST API (https://zenodo.org/api/records/8420753), direct file download with resume loop",
+      "download_urls": [
+        "https://zenodo.org/api/records/8420753/files/tidal_marsh_v2_6.zip/content",
+        "https://zenodo.org/api/records/8420753/files/TidalMarsh_Exports.<ext>/content"
+      ],
+      "downloaded_utc": "2026-12-05T18:02:00Z (zip transfer 17:12-18:02Z)",
+      "local_paths": [
+        "work/external/international/worthington_2020/tidal_marsh_v2_6.zip",
+        "work/external/international/worthington_2020/TidalMarsh_Exports.shp",
+        "work/external/international/worthington_2020/TidalMarsh_Exports.shx",
+        "work/external/international/worthington_2020/TidalMarsh_Exports.dbf",
+        "work/external/international/worthington_2020/TidalMarsh_Exports.prj",
+        "work/external/international/worthington_2020/TidalMarsh_Exports.cpg",
+        "work/external/international/worthington_2020/TidalMarsh_Exports.shp.xml"
+      ],
+      "files": [
+        {
+          "path": "work/external/international/worthington_2020/tidal_marsh_v2_6.zip",
+          "size_bytes": 201567459,
+          "sha256": "931ca7c24c2f683993cadec6a5f8372de87ba3fb8b07a7900e4f41c1873612e8",
+          "md5_publisher": "1bab179f7506b3525d2e9a2c28e27001 (verified match)",
+          "note": "154 x 10-degree 10 m GeoTIFF tiles, 9959475915 B uncompressed - kept zipped"
+        },
+        {
+          "path": "work/external/international/worthington_2020/TidalMarsh_Exports.shp",
+          "size_bytes": 21044,
+          "sha256": "4fa43104891d3b76f9c931a0ca3df7fa79294ec4bd87febc40e6494bc805b55a",
+          "md5_publisher": "0528baa7c663aee64d2f86e0471cd883 (verified match)"
+        },
+        {
+          "path": "work/external/international/worthington_2020/TidalMarsh_Exports.shx",
+          "size_bytes": 1332,
+          "sha256": "33b85ce4d9d5dd3b0e838a4123ea141da2abc0d51252c2c472b6ec7cc1f0c2f3",
+          "md5_publisher": "df991e183154567f9dd2a1cb08b0cd82 (verified match)"
+        },
+        {
+          "path": "work/external/international/worthington_2020/TidalMarsh_Exports.dbf",
+          "size_bytes": 12540,
+          "sha256": "a6f9803776203680947fe6fc5f1eb22269ae35003c8662af16c5d6f2e565be4e",
+          "md5_publisher": "6796f108da9098b48417947719d1e738 (verified match)"
+        },
+        {
+          "path": "work/external/international/worthington_2020/TidalMarsh_Exports.prj",
+          "size_bytes": 144,
+          "sha256": "c69b41ee32e7bda0958c84e843bb5dc34c29130c356129f66448a1ed2364ceb7",
+          "md5_publisher": "770edf0b1e8912c4dfe2b5d3a79d8eba (verified match)"
+        },
+        {
+          "path": "work/external/international/worthington_2020/TidalMarsh_Exports.cpg",
+          "size_bytes": 5,
+          "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+          "md5_publisher": "ae3b3df9970b49b6523e608759bc957d (verified match)"
+        },
+        {
+          "path": "work/external/international/worthington_2020/TidalMarsh_Exports.shp.xml",
+          "size_bytes": 1219,
+          "sha256": "2be8f2c58968763ef046134e941f8ad5372c88a073c473ef881d0a8968e90ab4",
+          "md5_publisher": "68a394428854c9ccfde861861af4692b (verified match)"
+        }
+      ],
+      "verification": "zip size matches publisher exactly (201567459 B); MD5 matches Zenodo checksum; unzip listing OK (155 entries); all 6 tile-index files byte-size and MD5 match publisher",
+      "notes": "Top-priority #1 acquired in full. Zenodo throttled to ~100-200 KB/s with intermittent 403 'unusual traffic' - recovered via curl -C - resume loop; transient 403 also hit the small index files, resolved with 20 s delays. Total stored 192 MB (archive), 9.96 GB when expanded."
+    },
+    {
+      "h1_name": "NOAA C-CAP Regional Land Cover (Coastal Change Analysis Program)",
+      "short_name": "noaa_ccap_30m",
+      "status": "DOWNLOADED",
+      "region": "CONUS coastal counties, 30 m raster, 2 epochs (1996, 2016) of the multi-epoch series",
+      "license": "Public domain (US Government, NOAA Office for Coastal Management)",
+      "access_method": "Direct HTTP from NOAA htdata bulk-download directory",
+      "download_urls": [
+        "https://chs.coast.noaa.gov/htdata/raster1/landcover/bulkdownload/30m_lc/conus_2016_ccap_landcover_20200311.tif",
+        "https://chs.coast.noaa.gov/htdata/raster1/landcover/bulkdownload/30m_lc/conus_1996_ccap_landcover_20200311.tif",
+        "https://chs.coast.noaa.gov/htdata/raster1/landcover/bulkdownload/30m_lc/CCAP_Parent_2016.xml"
+      ],
+      "downloaded_utc": "2026-12-05T17:14:00Z (2016), 2026-12-05T17:21:00Z (1996)",
+      "local_paths": [
+        "work/external/international/noaa_ccap_30m/conus_2016_ccap_landcover_20200311.tif",
+        "work/external/international/noaa_ccap_30m/conus_1996_ccap_landcover_20200311.tif",
+        "work/external/international/noaa_ccap_30m/CCAP_Parent_2016.xml"
+      ],
+      "files": [
+        {
+          "path": "work/external/international/noaa_ccap_30m/conus_2016_ccap_landcover_20200311.tif",
+          "size_bytes": 422267604,
+          "sha256": "5a90e1bfbaf944eeab934abf08a1fcde4f75c81f766af80f001d7c65644afe4f",
+          "note": "GeoTIFF magic II*\\x00 verified; Estuarine Emergent Wetland = saltmarsh class; 30 m"
+        },
+        {
+          "path": "work/external/international/noaa_ccap_30m/conus_1996_ccap_landcover_20200311.tif",
+          "size_bytes": 421702120,
+          "sha256": "13249d66cad5b2979558d69eec4c769678c91494f48d760c45d4b915a21b7ad9",
+          "note": "GeoTIFF magic II*\\x00 verified; earliest CONUS epoch on the bulk server"
+        },
+        {
+          "path": "work/external/international/noaa_ccap_30m/CCAP_Parent_2016.xml",
+          "size_bytes": 23411,
+          "sha256": "8c41af02d731f72b2caad83b89055a7fd98269267cab555ca1b89cda5628bbcc",
+          "note": "FGDC metadata for the 2016 epoch"
+        }
+      ],
+      "verification": "Both GeoTIFFs byte-size match server Content-Length exactly (1996 briefly truncated during an interrupted transfer and a stray 416-body append; restored to exact 421702120 B and re-verified via TIFF magic + tail bytes)",
+      "notes": "Top-priority #2 acquired. CONUS mosaics (~422 MB each, 2 epochs, 844 MB total) instead of regional tiles - stays under the 2 GB cap while covering Atlantic+Gulf+Pacific coasts. 2021 regional epoch exists under separate NOAA product pages, not on the bulk 30m_lc directory."
+    },
+    {
+      "h1_name": "ORNL DAAC Salt Marsh Extent & Aboveground Biomass CONUS 2020 (Salt_Marsh_Biomass_CONUS_2348)",
+      "short_name": "ornl_saltmarsh_conus_2020",
+      "status": "FAILED_AUTH",
+      "region": "CONUS coastal watersheds, 10 m, 2020",
+      "license": "NASA Earth science data open license (free; cite Campbell & Fatoyinbo 2024 / ORNL DAAC 2348)",
+      "access_method": "Attempted anonymous HTTPS: ORNL public file listing (data.ornldaac.earthdata.nasa.gov/public/ornldaac/2348/) returns 404 'Data Not Available'; data files require NASA Earthdata Login (https://urs.earthdata.nasa.gov) registration + DAAC authorization",
+      "download_urls": [
+        "https://daac.ornl.gov/CMS/guides/Salt_Marsh_Biomass_CONUS.html (redirects to public guide PDF)"
+      ],
+      "downloaded_utc": "2026-12-05T17:12:00Z",
+      "local_paths": [
+        "work/external/international/ornl_saltmarsh_conus_2020/Salt_Marsh_Biomass_CONUS_guide.pdf"
+      ],
+      "files": [
+        {
+          "path": "work/external/international/ornl_saltmarsh_conus_2020/Salt_Marsh_Biomass_CONUS_guide.pdf",
+          "size_bytes": 1567240,
+          "sha256": "63cce94bede43a82624155827926247fd461467254a2a80fa44b184f99b2c61e",
+          "note": "Dataset user guide (metadata); %PDF magic verified"
+        }
+      ],
+      "verification": "Guide PDF verified (PDF magic, 1.57 MB); rasters NOT downloaded",
+      "notes": "Top-priority #3: data rasters require NASA Earthdata Login account registration (free) - not attempted per task rules (no bypassing auth). Status FAILED_AUTH applies to the gridded extent/AGB rasters; the public documentation PDF was retrieved so the dataset is catalogued. To acquire later: register an Earthdata account, approve ORNL DAAC app, then re-download via https://data.ornldaac.earthdata.nasa.gov/protect/... or S3 COGs with .netrc token."
+    },
+    {
+      "h1_name": "Global Distribution of Saltmarsh (McOwen et al. 2017)",
+      "short_name": "mcowen_saltmarsh_2017",
+      "status": "DOWNLOADED",
+      "region": "Global polygon inventory (v6.1), 2469 mapped polygons",
+      "license": "CC-BY-NC 4.0 per current UNEP-WCMC portal item (H1 catalog said CC BY-NC 3.0; the live ArcGIS item page states Attribution-NonCommercial 4.0) - non-commercial caveat stands",
+      "access_method": "Old data.unep-wcmc.org portal is gone (redirects to Ocean+ Habitats SPA). Retrieved via the UNEP-WCMC ArcGIS FeatureServer REST API (paged GeoJSON queries) after locating the portal item id from the Ocean+ Habitats page",
+      "download_urls": [
+        "https://data-gis.unep-wcmc.org/server/rest/services/HabitatsAndBiotopes/Global_Distribution_of_Saltmarshes/FeatureServer/0/query?where=1%3D1&outFields=objectid,layer_name,iso3,sub_loc,name,orig_name&returnGeometry=true&resultOffset={0|1000|2000}&resultRecordCount=1000&f=geojson",
+        "https://habitats.oceanplus.org/downloads/global_statistics.zip"
+      ],
+      "downloaded_utc": "2026-12-05T17:30:00Z - 17:33:00Z",
+      "local_paths": [
+        "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset0.geojson.gz",
+        "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset1000.geojson.gz",
+        "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset2000.geojson.gz",
+        "work/external/international/mcowen_saltmarsh_2017/arcgis_portal_item.json",
+        "work/external/international/mcowen_saltmarsh_2017/oceanplus_global_statistics.zip"
+      ],
+      "files": [
+        {
+          "path": "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset0.geojson.gz",
+          "size_bytes": 302066341,
+          "sha256": "baa375b5ce3ee7e32fc2c4f928f291c65ab45f9d832258df9124e6e96d86d521",
+          "note": "features 1-1000 (1000 features), gzip -t OK"
+        },
+        {
+          "path": "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset1000.geojson.gz",
+          "size_bytes": 345423051,
+          "sha256": "81d8c29f6b1661a5b28740e5ab9d2e4ba656bf6d71c78a935181a01cb9ebbf8e",
+          "note": "features 1001-2000 (1000 features), gzip -t OK"
+        },
+        {
+          "path": "work/external/international/mcowen_saltmarsh_2017/saltmarsh_polygons_offset2000.geojson.gz",
+          "size_bytes": 122904648,
+          "sha256": "19cf96e8899ea554e581500e72e7b84b7c7c8ce5e4836ea63786c55d6ee44874",
+          "note": "features 2001-2469 (469 features), gzip -t OK"
+        },
+        {
+          "path": "work/external/international/mcowen_saltmarsh_2017/arcgis_portal_item.json",
+          "size_bytes": 3571,
+          "sha256": "62d2dde07d0fb4534d1c45e9871f93444b48227af97a4c25880975e51c44c706",
+          "note": "Portal item metadata incl. citation (Mcowen et al. 2017, BDJ 5:e11764) + Data DOI 10.34892/07vk-ws51"
+        },
+        {
+          "path": "work/external/international/mcowen_saltmarsh_2017/oceanplus_global_statistics.zip",
+          "size_bytes": 20660,
+          "sha256": "0f95a5a9f426476525082beaefedd05cf88461a68328714bdfe67faa07d184e7",
+          "note": "Global habitat statistics tables from Ocean+ Habitats"
+        }
+      ],
+      "verification": "Feature counts 1000+1000+469 = 2469 exactly match server returnCountOnly query; all three gz pass gzip -t; JSON tails well-formed (FeatureCollection closure)",
+      "notes": "Full-feature download (no regional subsetting needed). Raw GeoJSON was ~2.11 GB (over the 2 GB cap) due to server coordinate precision, so pages were gzip-compressed to 770 MB stored. Attribute selection limited to core fields (id/country/name) - no species fields exist in this layer anyway."
+    },
+    {
+      "h1_name": "DEA Coastal Ecosystems (Geoscience Australia) - saltmarsh class",
+      "short_name": "dea_coastal_ecosystems",
+      "status": "DOWNLOADED",
+      "region": "Australia continental coastal zone, 10 m, 2021 annual",
+      "license": "CC-BY 4.0 (DOI 10.26186/150770)",
+      "access_method": "DEA Explorer STAC API (asset hrefs point to s3://dea-public-data/derivative/...); downloaded via dea-public-data.s3.amazonaws.com HTTPS endpoint. Note: explorer.dea.ga.gov.au intermittently 403s bot traffic; correct product id is ga_s2_coastalecosystems_cyear_3_v1",
+      "download_urls": [
+        "https://dea-public-data.s3.amazonaws.com/derivative/ga_s2_coastalecosystems_cyear_3_v1/AU/2021--P1Y/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_classification.tif",
+        "https://dea-public-data.s3.amazonaws.com/derivative/ga_s2_coastalecosystems_cyear_3_v1/AU/2021--P1Y/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_saltmarsh-prob.tif",
+        "https://explorer.dea.ga.gov.au/stac/search?collection=ga_s2_coastalecosystems_cyear_3_v1&limit=1"
+      ],
+      "downloaded_utc": "2026-12-05T17:21:00Z - 17:32:00Z",
+      "local_paths": [
+        "work/external/international/dea_coastal_ecosystems/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_classification.tif",
+        "work/external/international/dea_coastal_ecosystems/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_saltmarsh-prob.tif",
+        "work/external/international/dea_coastal_ecosystems/stac_item_sample.json"
+      ],
+      "files": [
+        {
+          "path": "work/external/international/dea_coastal_ecosystems/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_classification.tif",
+          "size_bytes": 105271367,
+          "sha256": "875059ace61949f9672571ffde60c55c043992766faed3567ad057466a07e2ff",
+          "note": "class 4 = saltmarsh; BigTIFF (II+) magic verified"
+        },
+        {
+          "path": "work/external/international/dea_coastal_ecosystems/ga_s2_coastalecosystems_cyear_3_v1-0-0_AU_2021--P1Y_final_saltmarsh-prob.tif",
+          "size_bytes": 643225938,
+          "sha256": "86f2f71a4d032fed8e91fa73e466e9f88b98cd8260936429f4d0159a3da36005",
+          "note": "saltmarsh probability band; BigTIFF (II+) magic verified"
+        },
+        {
+          "path": "work/external/international/dea_coastal_ecosystems/stac_item_sample.json",
+          "size_bytes": 9420,
+          "sha256": "9182cc4b965e6799d6b3862ebb0851fb9df8453be85486ea341ada6f7f99175a",
+          "note": "STAC item with full asset list (all 7 bands + QA)"
+        }
+      ],
+      "verification": "Both rasters byte-size match S3 Content-Length exactly; TIFF magics verified",
+      "notes": "OOD negative-control dataset (Australia has no Spartina). Classification + saltmarsh-prob (748 MB total, 2021 epoch) acquired; 2022 epoch skipped to stay under budget."
+    },
+    {
+      "h1_name": "USGS Conceptual Marsh Units - South Atlantic Bight salt marshes",
+      "short_name": "usgs_cmu_sab",
+      "status": "METADATA_ONLY",
+      "region": "US South Atlantic Bight (NC/SC/GA/FL) polygons",
+      "license": "Public domain (US Government)",
+      "access_method": "FAQ page fetched from cmgds.marine.usgs.gov; ScienceBase item 6a3983c61ba49b4f9d9e14cd identified, but www.sciencebase.gov serves a Cloudflare JS challenge ('Just a moment...', HTTP 403) to this client for both catalog JSON and file/get endpoints",
+      "download_urls": [
+        "https://cmgds.marine.usgs.gov/catalog/whcmsc/SB_data_release/DR_P18UFMA4/CMU_SAB.faq.html",
+        "https://www.sciencebase.gov/catalog/item/6a3983c61ba49b4f9d9e14cd (blocked)"
+      ],
+      "downloaded_utc": "2026-12-05T17:36:00Z",
+      "local_paths": [
+        "work/external/international/usgs_cmu_sab/CMU_SAB_faq.html"
+      ],
+      "files": [
+        {
+          "path": "work/external/international/usgs_cmu_sab/CMU_SAB_faq.html",
+          "size_bytes": 50001,
+          "sha256": "c7968dee5ca77ffb57a812ef0f4b8e4e8093f9f03354e91215969b9fa4a54498",
+          "note": "FAQ page with ScienceBase item links"
+        }
+      ],
+      "verification": "FAQ HTML saved (50 KB); data files NOT downloaded",
+      "notes": "ScienceBase blocks scripted clients with a Cloudflare browser challenge - no honest non-interactive route found. If needed later: manual browser download from https://www.sciencebase.gov/catalog/item/6a3983c61ba49b4f9d9e14cd"
+    },
+    {
+      "h1_name": "UK / England Saltmarsh Analysis-Ready Data - NCEA Saltmarsh Extent & Zonation (Environment Agency)",
+      "short_name": "uk_ncea_saltmarsh",
+      "status": "UNREACHABLE",
+      "region": "England coastal saltmarsh polygons",
+      "license": "Open Government Licence v3 (OGL) - attribution: (c) Environment Agency",
+      "access_method": "Attempted https://environment.data.gov.uk/dataset/1786c0a7-5ace-457d-bcc9-ef114269e18f - returns HTTP 429 'You are making too many requests' on every attempt (4 tries over ~25 min, incl. varied UAs)",
+      "download_urls": [
+        "https://environment.data.gov.uk/dataset/1786c0a7-5ace-457d-bcc9-ef114269e18f"
+      ],
+      "downloaded_utc": null,
+      "local_paths": [],
+      "files": [],
+      "verification": "None - no bytes received (HTTP 429 only)",
+      "notes": "Host rate-limits this network egress IP (shared infra), not a registration problem. Retry later from a different IP or via the OGL WFS endpoint https://environment.data.gov.uk/spatialdata/... when throttling clears."
+    },
+    {
+      "h1_name": "Copernicus Coastal Zones Land Cover/Land Use 2018 (EEA)",
+      "short_name": "copernicus_cz_2018",
+      "status": "UNREACHABLE",
+      "region": "EEA38+UK coastal buffer, VHR-derived polygons",
+      "license": "Free/open (Copernicus/EEA; registration on land.copernicus.eu required for download)",
+      "access_method": "Attempted https://land.copernicus.eu/pan-european/biophysical-parameters/coastal-zones/copy_of_coastal-zones-land-cover-land-use-2018 - HTTP 503",
+      "download_urls": [
+        "https://land.copernicus.eu/pan-european/biophysical-parameters/coastal-zones/copy_of_coastal-zones-land-cover-land-use-2018"
+      ],
+      "downloaded_utc": null,
+      "local_paths": [],
+      "files": [],
+      "verification": "None - host returned 503",
+      "notes": "Site unreachable (503) from this network during the window AND the product requires account registration per H1 survey. Would be FAILED_AUTH even if reachable. Low eval priority (polygon-only, GB-scale)."
+    },
+    {
+      "h1_name": "SW Atlantic salt marshes - Isacch et al. reference data (South America)",
+      "short_name": "isacch_sw_atlantic",
+      "status": "METADATA_ONLY",
+      "region": "SW Atlantic (S Brazil -> Rio de la Plata -> Argentine Patagonia)",
+      "license": "N/A (journal-based compilation; no public dataset exists)",
+      "access_method": "No public downloadable dataset - confirmed by H1 survey; South America coverage is provided inside Worthington 2020 raster (acquired) and McOwen 2017 polygons (acquired)",
+      "download_urls": [],
+      "downloaded_utc": null,
+      "local_paths": [],
+      "files": [],
+      "verification": "Not applicable",
+      "notes": "Evaluation for South America should run through the acquired Worthington 2020 mask (which includes SA) plus published area figures (~218,964 ha; 95% Argentina; Bortolus 2015, Isacch 2006). Nothing to download."
+    },
+    {
+      "h1_name": "New Zealand - LCDB v5.0 estuarine saltmarsh class + NRC Wetlands: Saltmarsh (Northland)",
+      "short_name": "nz_lcdb_v5",
+      "status": "FAILED_AUTH",
+      "region": "New Zealand, 1:50k polygons (LCDB class 44 Estuarine: Saltmarsh)",
+      "license": "Open Licence (Manaaki Whenua Landcare Research; free with attribution)",
+      "access_method": "lris.scinfo.org.nz (Koordinates platform) serves layer metadata publicly but bulk export requires a free Koordinates account/API key; catalogue.data.govt.nz is additionally behind a bot-protection JS challenge",
+      "download_urls": [
+        "https://lris.scinfo.org.nz/layer/104400-lcdb-v50-land-cover-database-version-50/export/ (requires login)",
+        "https://catalogue.data.govt.nz/api/3/action/package_show?id=lcdb-wetlands-with-wetland-classes (bot-blocked)"
+      ],
+      "downloaded_utc": null,
+      "local_paths": [],
+      "files": [],
+      "verification": "None - export endpoint 200 but serves a login-gated page; no data bytes",
+      "notes": "Free-account registration would unlock it - not attempted per task rules. OOD negative-control value is partially covered by DEA (Australia) already acquired."
+    },
+    {
+      "h1_name": "USFWS National Wetlands Inventory (NWI) - estuarine intertidal emergent wetlands",
+      "short_name": "usfws_nwi",
+      "status": "UNREACHABLE",
+      "region": "CONUS incl. Atlantic & Gulf coasts, E2EM polygons",
+      "license": "Public domain (US Government)",
+      "access_method": "Attempted https://documentcloud.fws.gov/Wetlands/V2/StateGeodatabase/<ST>_Wetlands.zip - DNS does not resolve from this network (getent fails); https://www.fws.gov/program/national-wetlands-inventory/download-state-wetlands-data returns Akamai HTTP 403",
+      "download_urls": [
+        "https://documentcloud.fws.gov/Wetlands/V2/StateGeodatabase/DE_Wetlands.zip",
+        "https://www.fws.gov/program/national-wetlands-inventory/download-state-wetlands-data"
+      ],
+      "downloaded_utc": null,
+      "local_paths": [],
+      "files": [],
+      "verification": "None - no bytes received",
+      "notes": "documentcloud.fws.gov is DNS-unreachable from this egress (likely geo/network restriction), and the FWS portal blocks scripted clients. E2EM evaluation reference can be substituted by NOAA C-CAP Estuarine Emergent Wetland (acquired) and ORNL CONUS 2020 (pending Earthdata auth)."
+    }
+  ],
+  "summary": {
+    "DOWNLOADED": [
+      "worthington_2020",
+      "noaa_ccap_30m",
+      "mcowen_saltmarsh_2017",
+      "dea_coastal_ecosystems"
+    ],
+    "FAILED_AUTH": [
+      "ornl_saltmarsh_conus_2020 (rasters; guide PDF retrieved)",
+      "nz_lcdb_v5"
+    ],
+    "METADATA_ONLY": [
+      "usgs_cmu_sab",
+      "isacch_sw_atlantic (no public dataset exists)"
+    ],
+    "UNREACHABLE": [
+      "uk_ncea_saltmarsh",
+      "copernicus_cz_2018",
+      "usfws_nwi"
+    ],
+    "total_stored_bytes": 2566139115,
+    "top3_outcome": "Worthington 2020: full download verified (CC-BY 4.0). NOAA C-CAP: 2 CONUS epochs downloaded. ORNL CONUS 2020: FAILED_AUTH (Earthdata registration required; guide PDF retrieved)."
+  },
+  "access_notes_for_future_runs": [
+    "Zenodo: throttles heavily (~150 KB/s) and intermittently 403s with 'unusual traffic'; use curl -C - resume loops and 20 s spacing between small-file requests.",
+    "NOAA chs.coast.noaa.gov and AWS S3 us-east-1 were fast (>3 MB/s); DEA assets live in dea-public-data bucket reachable via the global S3 endpoint even though ap-southeast-2 endpoint and knowledge.dea.ga.gov.au explorer pages are flaky/bot-blocked.",
+    "ScienceBase and www.fws.gov use Cloudflare/Akamai bot walls; data.dea.ga.gov.au website endpoint ignores S3 list params.",
+    "environment.data.gov.uk 429s are per-egress-IP and persistent."
+  ]
+}

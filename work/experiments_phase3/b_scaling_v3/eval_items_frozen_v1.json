@@ -1,0 +1,264 @@
+{
+ "design": "P2-B eval provenance via phase3_fixed_holdout_scaling (FHS) code path \u2014 positive-bearing S2 CMSA_2020 products; identical holdout/val as Phase IV",
+ "holdout_freeze_sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d",
+ "holdout_freeze_file": "work/experiments_phase3/scaling_v2/holdout_freeze.json",
+ "generated_utc": "2026-12-07T09:07:13.696660+00:00",
+ "git_sha": "65b5300",
+ "holdout_cells": [
+  "CNA10K-R00223-C00047",
+  "CNA10K-R00228-C00077",
+  "CNA10K-R00230-C00081",
+  "CNA10K-R00232-C00086",
+  "CNA10K-R00232-C00087",
+  "CNA10K-R00252-C00121",
+  "CNA10K-R00287-C00145",
+  "CNA10K-R00310-C00157",
+  "CNA10K-R00320-C00161",
+  "CNA10K-R00324-C00160",
+  "CNA10K-R00338-C00154",
+  "CNA10K-R00343-C00158",
+  "CNA10K-R00369-C00141",
+  "CNA10K-R00374-C00138",
+  "CNA10K-R00377-C00131",
+  "CNA10K-R00421-C00107"
+ ],
+ "val_items": [
+  {
+   "cell_id": "CNA10K-R00344-C00157",
+   "product_id": "V02_R00344-C00157_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "Shanghai"
+  },
+  {
+   "cell_id": "CNA10K-R00344-C00157",
+   "product_id": "V02_R00344-C00157_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "Shanghai"
+  },
+  {
+   "cell_id": "CNA10K-R00344-C00157",
+   "product_id": "V02_R00344-C00157_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "Shanghai"
+  }
+ ],
+ "holdout_items": [
+  {
+   "cell_id": "CNA10K-R00223-C00047",
+   "product_id": "P83_R00223-C00047_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00223-C00047",
+   "product_id": "P83_R00223-C00047_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00223-C00047",
+   "product_id": "P83_R00223-C00047_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00228-C00077",
+   "product_id": "P83_R00228-C00077_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00228-C00077",
+   "product_id": "P83_R00228-C00077_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00230-C00081",
+   "product_id": "P83_R00230-C00081_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00230-C00081",
+   "product_id": "P83_R00230-C00081_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00232-C00086",
+   "product_id": "P83_R00232-C00086_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00232-C00086",
+   "product_id": "P83_R00232-C00086_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00232-C00087",
+   "product_id": "P83_R00232-C00087_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00232-C00087",
+   "product_id": "P83_R00232-C00087_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00252-C00121",
+   "product_id": "P83_R00252-C00121_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "South_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00287-C00145",
+   "product_id": "P83_R00287-C00145_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "East_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00287-C00145",
+   "product_id": "P83_R00287-C00145_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "East_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00287-C00145",
+   "product_id": "P83_R00287-C00145_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "East_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00310-C00157",
+   "product_id": "P83_R00310-C00157_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "East_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00310-C00157",
+   "product_id": "P83_R00310-C00157_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "East_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00320-C00161",
+   "product_id": "V02_R00320-C00161_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "Zhejiang"
+  },
+  {
+   "cell_id": "CNA10K-R00324-C00160",
+   "product_id": "P83_R00324-C00160_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "East_China_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00338-C00154",
+   "product_id": "P83_R00338-C00154_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "Yellow_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00338-C00154",
+   "product_id": "P83_R00338-C00154_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "Yellow_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00338-C00154",
+   "product_id": "P83_R00338-C00154_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "Yellow_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00343-C00158",
+   "product_id": "P83_R00343-C00158_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "Yellow_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00343-C00158",
+   "product_id": "P83_R00343-C00158_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "Yellow_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00369-C00141",
+   "product_id": "P83_R00369-C00141_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "Yellow_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00369-C00141",
+   "product_id": "P83_R00369-C00141_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "Yellow_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00369-C00141",
+   "product_id": "P83_R00369-C00141_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "Yellow_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00374-C00138",
+   "product_id": "V02_R00374-C00138_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "Jiangsu"
+  },
+  {
+   "cell_id": "CNA10K-R00374-C00138",
+   "product_id": "V02_R00374-C00138_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "Jiangsu"
+  },
+  {
+   "cell_id": "CNA10K-R00374-C00138",
+   "product_id": "V02_R00374-C00138_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "Jiangsu"
+  },
+  {
+   "cell_id": "CNA10K-R00377-C00131",
+   "product_id": "V02_R00377-C00131_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "Jiangsu"
+  },
+  {
+   "cell_id": "CNA10K-R00377-C00131",
+   "product_id": "V02_R00377-C00131_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "Jiangsu"
+  },
+  {
+   "cell_id": "CNA10K-R00377-C00131",
+   "product_id": "V02_R00377-C00131_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "Jiangsu"
+  },
+  {
+   "cell_id": "CNA10K-R00421-C00107",
+   "product_id": "P83_R00421-C00107_S2_2020_E",
+   "source_key": "CMSA_2020",
+   "region": "Bohai_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00421-C00107",
+   "product_id": "P83_R00421-C00107_S2_2020_L",
+   "source_key": "CMSA_2020",
+   "region": "Bohai_Sea"
+  },
+  {
+   "cell_id": "CNA10K-R00421-C00107",
+   "product_id": "P83_R00421-C00107_S2_2020_M",
+   "source_key": "CMSA_2020",
+   "region": "Bohai_Sea"
+  }
+ ],
+ "provenance_sha256": "a640755ab801537a31b46a413773d0ac22caf21eef569cdd020654b241a1a757"
+}

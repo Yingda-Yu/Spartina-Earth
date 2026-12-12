@@ -1,0 +1,11 @@
+MS_A3obshead_k100_s17_20261208: units=100 items=240 usable=240 skipped_empty=0
+ep0: loss=0.4970 best_val_iou=0.0019
+ep5: loss=0.1853 best_val_iou=0.0075
+ep10: loss=0.0816 best_val_iou=0.0000
+ep15: loss=0.0655 best_val_iou=0.0000
+ep20: loss=0.0573 best_val_iou=0.0000
+ep25: loss=0.0373 best_val_iou=0.0000
+ep30: loss=0.0229 best_val_iou=0.0000
+ep35: loss=0.0203 best_val_iou=0.0000
+ep39: loss=0.0219 best_val_iou=0.0000
+DONE MS_A3obshead_k100_s17_20261208 val_iou: 0.007451822502254952 thr: 0.7 holdout_iou: 0.00854913529093857 holdout_f1: 0.016953334233879205 wall=140.2s

@@ -1,0 +1,737 @@
+{
+ "run_id": "TMP_TM5A_s42",
+ "status": "OK",
+ "stage": "phase8_temporal_modality",
+ "arm": "TM5A",
+ "arm_description": "T5A multi-observation seasonal late fusion (inference-level, CPU-only): mean of a holdout cell's 1-3 per-season pair probability rasters from the T0 checkpoint's exported predictions, scored on the union availability domain at the source-frozen threshold",
+ "architecture": "C5_LightHybridNet (T0 ckpt, inference-level late fusion)",
+ "input_domain": "stack-latefusion",
+ "source_run_id": "V7B_k100_s42",
+ "source_val_thr_frozen": 0.65,
+ "seed": 42,
+ "k": 100,
+ "mode": "clu",
+ "n_eval_items": 16,
+ "n_eval_cells": 16,
+ "eval_flag": "exploratory; seasonal late fusion of T0 exported probabilities; union availability domain (identical pixel domain to T5B); source frozen threshold reused (no refitting)",
+ "confirmatory_ledger_gate": {
+  "status": "CONSUMED_CONFIRMATORY",
+  "n_protected_units": 26,
+  "ledger_sha256": "c749d957b5e510ee2c20183bef362c01711c23f29843ae770a66a465c91cd49b",
+  "checked_utc": "2026-12-10T10:46:06.355143+00:00"
+ },
+ "freeze_sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d",
+ "holdout": {
+  "thr_frozen": {
+   "threshold": 0.65,
+   "n_cells": 16,
+   "n_products": 16,
+   "pooled": {
+    "iou": 0.06922702965483714,
+    "f1": 0.12948986087114667,
+    "precision": 0.7858719646799117,
+    "recall": 0.07055792290159549,
+    "tp": 2136,
+    "fp": 582,
+    "fn": 28137
+   },
+   "per_cell": [
+    {
+     "cell_id": "CNA10K-R00223-C00047",
+     "product_id": "STACK|CNA10K-R00223-C00047",
+     "tp": 0,
+     "fp": 0,
+     "fn": 185,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00228-C00077",
+     "product_id": "STACK|CNA10K-R00228-C00077",
+     "tp": 0,
+     "fp": 0,
+     "fn": 73,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00230-C00081",
+     "product_id": "STACK|CNA10K-R00230-C00081",
+     "tp": 70,
+     "fp": 48,
+     "fn": 59,
+     "iou": 0.3954802259887006,
+     "f1": 0.5668016194331984,
+     "precision": 0.5932203389830508,
+     "recall": 0.5426356589147286
+    },
+    {
+     "cell_id": "CNA10K-R00232-C00086",
+     "product_id": "STACK|CNA10K-R00232-C00086",
+     "tp": 0,
+     "fp": 25,
+     "fn": 30,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00232-C00087",
+     "product_id": "STACK|CNA10K-R00232-C00087",
+     "tp": 32,
+     "fp": 47,
+     "fn": 253,
+     "iou": 0.0963855421686747,
+     "f1": 0.17582417582417584,
+     "precision": 0.4050632911392405,
+     "recall": 0.11228070175438597
+    },
+    {
+     "cell_id": "CNA10K-R00252-C00121",
+     "product_id": "STACK|CNA10K-R00252-C00121",
+     "tp": 14,
+     "fp": 106,
+     "fn": 124,
+     "iou": 0.05737704918032787,
+     "f1": 0.10852713178294573,
+     "precision": 0.11666666666666667,
+     "recall": 0.10144927536231885
+    },
+    {
+     "cell_id": "CNA10K-R00287-C00145",
+     "product_id": "STACK|CNA10K-R00287-C00145",
+     "tp": 0,
+     "fp": 0,
+     "fn": 3767,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00310-C00157",
+     "product_id": "STACK|CNA10K-R00310-C00157",
+     "tp": 3,
+     "fp": 0,
+     "fn": 637,
+     "iou": 0.0046875,
+     "f1": 0.00933125972006221,
+     "precision": 1.0,
+     "recall": 0.0046875
+    },
+    {
+     "cell_id": "CNA10K-R00320-C00161",
+     "product_id": "STACK|CNA10K-R00320-C00161",
+     "tp": 0,
+     "fp": 0,
+     "fn": 434,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00324-C00160",
+     "product_id": "STACK|CNA10K-R00324-C00160",
+     "tp": 121,
+     "fp": 67,
+     "fn": 51,
+     "iou": 0.5062761506276151,
+     "f1": 0.6722222222222223,
+     "precision": 0.6436170212765957,
+     "recall": 0.7034883720930233
+    },
+    {
+     "cell_id": "CNA10K-R00338-C00154",
+     "product_id": "STACK|CNA10K-R00338-C00154",
+     "tp": 0,
+     "fp": 0,
+     "fn": 116,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00343-C00158",
+     "product_id": "STACK|CNA10K-R00343-C00158",
+     "tp": 1886,
+     "fp": 12,
+     "fn": 12964,
+     "iou": 0.12690082088547974,
+     "f1": 0.22522092190112253,
+     "precision": 0.9936775553213909,
+     "recall": 0.127003367003367
+    },
+    {
+     "cell_id": "CNA10K-R00369-C00141",
+     "product_id": "STACK|CNA10K-R00369-C00141",
+     "tp": 0,
+     "fp": 0,
+     "fn": 7576,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00374-C00138",
+     "product_id": "STACK|CNA10K-R00374-C00138",
+     "tp": 0,
+     "fp": 0,
+     "fn": 36,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00377-C00131",
+     "product_id": "STACK|CNA10K-R00377-C00131",
+     "tp": 10,
+     "fp": 277,
+     "fn": 916,
+     "iou": 0.00831255195344971,
+     "f1": 0.016488046166529265,
+     "precision": 0.03484320557491289,
+     "recall": 0.01079913606911447
+    },
+    {
+     "cell_id": "CNA10K-R00421-C00107",
+     "product_id": "STACK|CNA10K-R00421-C00107",
+     "tp": 0,
+     "fp": 0,
+     "fn": 916,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    }
+   ]
+  },
+  "thr05": {
+   "threshold": 0.5,
+   "n_cells": 16,
+   "n_products": 16,
+   "pooled": {
+    "iou": 0.17943187795896898,
+    "f1": 0.30426831987868513,
+    "precision": 0.46825451300706983,
+    "recall": 0.2253493211772867,
+    "tp": 6822,
+    "fp": 7747,
+    "fn": 23451
+   },
+   "per_cell": [
+    {
+     "cell_id": "CNA10K-R00223-C00047",
+     "product_id": "STACK|CNA10K-R00223-C00047",
+     "tp": 0,
+     "fp": 9,
+     "fn": 185,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00228-C00077",
+     "product_id": "STACK|CNA10K-R00228-C00077",
+     "tp": 10,
+     "fp": 32,
+     "fn": 63,
+     "iou": 0.09523809523809523,
+     "f1": 0.17391304347826086,
+     "precision": 0.23809523809523808,
+     "recall": 0.136986301369863
+    },
+    {
+     "cell_id": "CNA10K-R00230-C00081",
+     "product_id": "STACK|CNA10K-R00230-C00081",
+     "tp": 91,
+     "fp": 415,
+     "fn": 38,
+     "iou": 0.16727941176470587,
+     "f1": 0.2866141732283465,
+     "precision": 0.17984189723320157,
+     "recall": 0.7054263565891473
+    },
+    {
+     "cell_id": "CNA10K-R00232-C00086",
+     "product_id": "STACK|CNA10K-R00232-C00086",
+     "tp": 3,
+     "fp": 528,
+     "fn": 27,
+     "iou": 0.005376344086021506,
+     "f1": 0.0106951871657754,
+     "precision": 0.005649717514124294,
+     "recall": 0.1
+    },
+    {
+     "cell_id": "CNA10K-R00232-C00087",
+     "product_id": "STACK|CNA10K-R00232-C00087",
+     "tp": 92,
+     "fp": 819,
+     "fn": 193,
+     "iou": 0.08333333333333333,
+     "f1": 0.15384615384615385,
+     "precision": 0.10098792535675083,
+     "recall": 0.32280701754385965
+    },
+    {
+     "cell_id": "CNA10K-R00252-C00121",
+     "product_id": "STACK|CNA10K-R00252-C00121",
+     "tp": 103,
+     "fp": 1053,
+     "fn": 35,
+     "iou": 0.08648194794290512,
+     "f1": 0.15919629057187018,
+     "precision": 0.08910034602076125,
+     "recall": 0.7463768115942029
+    },
+    {
+     "cell_id": "CNA10K-R00287-C00145",
+     "product_id": "STACK|CNA10K-R00287-C00145",
+     "tp": 0,
+     "fp": 0,
+     "fn": 3767,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00310-C00157",
+     "product_id": "STACK|CNA10K-R00310-C00157",
+     "tp": 69,
+     "fp": 167,
+     "fn": 571,
+     "iou": 0.08550185873605948,
+     "f1": 0.15753424657534246,
+     "precision": 0.2923728813559322,
+     "recall": 0.1078125
+    },
+    {
+     "cell_id": "CNA10K-R00320-C00161",
+     "product_id": "STACK|CNA10K-R00320-C00161",
+     "tp": 0,
+     "fp": 0,
+     "fn": 434,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00324-C00160",
+     "product_id": "STACK|CNA10K-R00324-C00160",
+     "tp": 156,
+     "fp": 296,
+     "fn": 16,
+     "iou": 0.3333333333333333,
+     "f1": 0.5,
+     "precision": 0.34513274336283184,
+     "recall": 0.9069767441860465
+    },
+    {
+     "cell_id": "CNA10K-R00338-C00154",
+     "product_id": "STACK|CNA10K-R00338-C00154",
+     "tp": 0,
+     "fp": 14,
+     "fn": 116,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00343-C00158",
+     "product_id": "STACK|CNA10K-R00343-C00158",
+     "tp": 5481,
+     "fp": 521,
+     "fn": 9369,
+     "iou": 0.35658057380781993,
+     "f1": 0.5257049683483599,
+     "precision": 0.913195601466178,
+     "recall": 0.3690909090909091
+    },
+    {
+     "cell_id": "CNA10K-R00369-C00141",
+     "product_id": "STACK|CNA10K-R00369-C00141",
+     "tp": 506,
+     "fp": 304,
+     "fn": 7070,
+     "iou": 0.06421319796954315,
+     "f1": 0.12067731934176007,
+     "precision": 0.6246913580246913,
+     "recall": 0.06678986272439282
+    },
+    {
+     "cell_id": "CNA10K-R00374-C00138",
+     "product_id": "STACK|CNA10K-R00374-C00138",
+     "tp": 0,
+     "fp": 38,
+     "fn": 36,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "cell_id": "CNA10K-R00377-C00131",
+     "product_id": "STACK|CNA10K-R00377-C00131",
+     "tp": 310,
+     "fp": 3369,
+     "fn": 616,
+     "iou": 0.07217694994179279,
+     "f1": 0.13463626492942454,
+     "precision": 0.08426202772492525,
+     "recall": 0.3347732181425486
+    },
+    {
+     "cell_id": "CNA10K-R00421-C00107",
+     "product_id": "STACK|CNA10K-R00421-C00107",
+     "tp": 1,
+     "fp": 182,
+     "fn": 915,
+     "iou": 0.0009107468123861566,
+     "f1": 0.0018198362147406734,
+     "precision": 0.00546448087431694,
+     "recall": 0.001091703056768559
+    }
+   ]
+  }
+ },
+ "holdout_single_late": {
+  "thr_frozen": {
+   "threshold": 0.65,
+   "n_products": 16,
+   "pooled": {
+    "iou": 0.13942186316586722,
+    "f1": 0.24472386860909545,
+    "precision": 0.7574147094119664,
+    "recall": 0.14593862517755096,
+    "tp": 4418,
+    "fp": 1415,
+    "fn": 25855
+   },
+   "per_cell": [
+    {
+     "tp": 0,
+     "fp": 4,
+     "fn": 185,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "tp": 0,
+     "fp": 1,
+     "fn": 73,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "tp": 81,
+     "fp": 41,
+     "fn": 48,
+     "iou": 0.4764705882352941,
+     "f1": 0.6454183266932271,
+     "precision": 0.6639344262295082,
+     "recall": 0.627906976744186
+    },
+    {
+     "tp": 12,
+     "fp": 187,
+     "fn": 18,
+     "iou": 0.055299539170506916,
+     "f1": 0.10480349344978165,
+     "precision": 0.06030150753768844,
+     "recall": 0.4
+    },
+    {
+     "tp": 37,
+     "fp": 92,
+     "fn": 248,
+     "iou": 0.09814323607427056,
+     "f1": 0.178743961352657,
+     "precision": 0.2868217054263566,
+     "recall": 0.12982456140350876
+    },
+    {
+     "tp": 14,
+     "fp": 106,
+     "fn": 124,
+     "iou": 0.05737704918032787,
+     "f1": 0.10852713178294573,
+     "precision": 0.11666666666666667,
+     "recall": 0.10144927536231885
+    },
+    {
+     "tp": 0,
+     "fp": 0,
+     "fn": 3767,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "tp": 28,
+     "fp": 4,
+     "fn": 612,
+     "iou": 0.043478260869565216,
+     "f1": 0.08333333333333333,
+     "precision": 0.875,
+     "recall": 0.04375
+    },
+    {
+     "tp": 0,
+     "fp": 0,
+     "fn": 434,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "tp": 121,
+     "fp": 67,
+     "fn": 51,
+     "iou": 0.5062761506276151,
+     "f1": 0.6722222222222223,
+     "precision": 0.6436170212765957,
+     "recall": 0.7034883720930233
+    },
+    {
+     "tp": 0,
+     "fp": 10,
+     "fn": 116,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "tp": 3385,
+     "fp": 317,
+     "fn": 11465,
+     "iou": 0.2231819080899321,
+     "f1": 0.36492022423458387,
+     "precision": 0.9143706104808211,
+     "recall": 0.22794612794612795
+    },
+    {
+     "tp": 86,
+     "fp": 284,
+     "fn": 7490,
+     "iou": 0.01094147582697201,
+     "f1": 0.021646111250943872,
+     "precision": 0.23243243243243245,
+     "recall": 0.011351636747624076
+    },
+    {
+     "tp": 0,
+     "fp": 0,
+     "fn": 36,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "tp": 50,
+     "fp": 244,
+     "fn": 876,
+     "iou": 0.042735042735042736,
+     "f1": 0.08196721311475409,
+     "precision": 0.17006802721088435,
+     "recall": 0.05399568034557235
+    },
+    {
+     "tp": 604,
+     "fp": 58,
+     "fn": 312,
+     "iou": 0.6201232032854209,
+     "f1": 0.7655259822560203,
+     "precision": 0.9123867069486404,
+     "recall": 0.6593886462882096
+    }
+   ]
+  },
+  "thr05": {
+   "threshold": 0.5,
+   "n_products": 16,
+   "pooled": {
+    "iou": 0.16359651977695328,
+    "f1": 0.2811911465811408,
+    "precision": 0.32282925158417536,
+    "recall": 0.24906682522379678,
+    "tp": 7540,
+    "fp": 15816,
+    "fn": 22733
+   },
+   "per_cell": [
+    {
+     "tp": 0,
+     "fp": 18,
+     "fn": 185,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "tp": 20,
+     "fp": 111,
+     "fn": 53,
+     "iou": 0.10869565217391304,
+     "f1": 0.19607843137254902,
+     "precision": 0.15267175572519084,
+     "recall": 0.273972602739726
+    },
+    {
+     "tp": 104,
+     "fp": 746,
+     "fn": 25,
+     "iou": 0.11885714285714286,
+     "f1": 0.212461695607763,
+     "precision": 0.1223529411764706,
+     "recall": 0.8062015503875969
+    },
+    {
+     "tp": 23,
+     "fp": 1706,
+     "fn": 7,
+     "iou": 0.013248847926267281,
+     "f1": 0.026151222285389426,
+     "precision": 0.013302486986697512,
+     "recall": 0.7666666666666667
+    },
+    {
+     "tp": 121,
+     "fp": 1142,
+     "fn": 164,
+     "iou": 0.08479327259985985,
+     "f1": 0.15633074935400518,
+     "precision": 0.0958036421219319,
+     "recall": 0.4245614035087719
+    },
+    {
+     "tp": 103,
+     "fp": 1053,
+     "fn": 35,
+     "iou": 0.08648194794290512,
+     "f1": 0.15919629057187018,
+     "precision": 0.08910034602076125,
+     "recall": 0.7463768115942029
+    },
+    {
+     "tp": 0,
+     "fp": 87,
+     "fn": 3767,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "tp": 238,
+     "fp": 356,
+     "fn": 402,
+     "iou": 0.2389558232931727,
+     "f1": 0.3857374392220421,
+     "precision": 0.4006734006734007,
+     "recall": 0.371875
+    },
+    {
+     "tp": 0,
+     "fp": 0,
+     "fn": 434,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": null,
+     "recall": 0.0
+    },
+    {
+     "tp": 156,
+     "fp": 296,
+     "fn": 16,
+     "iou": 0.3333333333333333,
+     "f1": 0.5,
+     "precision": 0.34513274336283184,
+     "recall": 0.9069767441860465
+    },
+    {
+     "tp": 0,
+     "fp": 596,
+     "fn": 116,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "tp": 4741,
+     "fp": 3120,
+     "fn": 10109,
+     "iou": 0.26382860322760154,
+     "f1": 0.41750693496543523,
+     "precision": 0.6031039307976085,
+     "recall": 0.31925925925925924
+    },
+    {
+     "tp": 1050,
+     "fp": 2546,
+     "fn": 6526,
+     "iou": 0.1037344398340249,
+     "f1": 0.18796992481203006,
+     "precision": 0.29199110122358174,
+     "recall": 0.13859556494192185
+    },
+    {
+     "tp": 0,
+     "fp": 37,
+     "fn": 36,
+     "iou": 0.0,
+     "f1": 0.0,
+     "precision": 0.0,
+     "recall": 0.0
+    },
+    {
+     "tp": 243,
+     "fp": 3224,
+     "fn": 683,
+     "iou": 0.05855421686746988,
+     "f1": 0.11063054860004552,
+     "precision": 0.07008941447937699,
+     "recall": 0.26241900647948163
+    },
+    {
+     "tp": 741,
+     "fp": 778,
+     "fn": 175,
+     "iou": 0.4374262101534829,
+     "f1": 0.6086242299794661,
+     "precision": 0.4878209348255431,
+     "recall": 0.8089519650655022
+    }
+   ]
+  }
+ },
+ "single_season_rule": "LATE, else MID, else EARLY (fixed pre-declared precedence); same union availability domain as the late fusion",
+ "ppf_thr_frozen": 0.001362,
+ "ppf_thr05": 0.007302,
+ "device": "cpu",
+ "wall_sec": null,
+ "git_sha": "edeec2e",
+ "generated_utc": "2026-12-10T10:46:19.139425+00:00"
+}

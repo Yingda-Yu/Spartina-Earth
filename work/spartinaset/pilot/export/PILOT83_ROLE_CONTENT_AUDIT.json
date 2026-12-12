@@ -1,0 +1,8 @@
+{
+ "audit": "pilot83 role-vs-content band-count check",
+ "files_checked": 828,
+ "mismatches": 0,
+ "detail": [],
+ "audited_utc": "2026-12-07",
+ "trigger": "H drive name-fuzziness incident class"
+}

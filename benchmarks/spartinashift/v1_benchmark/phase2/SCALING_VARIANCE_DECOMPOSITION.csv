@@ -1,0 +1,11 @@
+metric,source,df,ss,ms,pct_total,F_vs_residual,p_F
+iou_thr_frozen,model,3,0.00975569,0.0032519,6.02901,3.33137,0.0221354
+iou_thr_frozen,k_training_units,6,0.0106136,0.00176893,6.55919,1.81216,0.102971
+iou_thr_frozen,model_x_k,18,0.032115,0.00178417,19.8471,1.82777,0.0300977
+iou_thr_frozen,residual_seed_within_cell,112,0.109328,0.000976144,67.5647,,
+iou_thr_frozen,total,139,0.161812,,100,,
+iou_thr05,model,3,0.0232522,0.00775073,14.7882,9.03482,2.08148e-05
+iou_thr05,k_training_units,6,0.00811285,0.00135214,5.15969,1.57615,0.160582
+iou_thr05,model_x_k,18,0.029826,0.001657,18.969,1.93152,0.0199065
+iou_thr05,residual_seed_within_cell,112,0.0960818,0.000857873,61.1071,,
+iou_thr05,total,139,0.157235,,100,,

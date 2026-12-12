@@ -1,0 +1,41 @@
+{
+ "product": "V0_2_2_READINESS_DECISION",
+ "generated_utc": "2026-11-28T14:33:02.408107+00:00",
+ "protocol_version": "0.2.2",
+ "protocol_status_at_evaluation": "EFFECTIVE (owner approval recorded in V022_PROTOCOL_CHECKSUM.json)",
+ "verdict_rule_source": "V0_2_1_FINAL_READINESS_DECISION.json (frozen Issue #21 rule, unchanged)",
+ "geodata_temporal_gate": {
+  "measured": {
+   "positive_cells_both_years": 15,
+   "regions": 5,
+   "background_cells_both_years": 12
+  },
+  "thresholds": {
+   "positive_cells_both_years": 12,
+   "regions": 3,
+   "background_cells_both_years": 12
+  },
+  "thresholds_met": {
+   "positive_cells_both_years": true,
+   "regions": true,
+   "background_cells_both_years": true
+  },
+  "robustness_note": "even excluding R00372-C00139 entirely (cell of the single QA-failed product): positives 14 >= 12; background 12 >= 12"
+ },
+ "export_qa": {
+  "v0_2_1_batch_verdict": "QA_FAIL_SYSTEMATIC_STOP",
+  "v0_2_2_reclassification_evidence": "V022_REGRESSION_TESTS/V022_REGRESSION_RESULTS.json (exactly 1 product -> HONEST_REJECTION_ZERO_QA_VALID_SURFACE_PIXELS)",
+  "v0_2_2_batch_verdict": "QA_PASS_WITH_HONEST_SOURCE_REJECTIONS",
+  "honest_rejections": [
+   "V021_R00372-C00139_L8_2015_E"
+  ]
+ },
+ "verdict": "READY_FOR_SPARTINASHIFT_V0_2_2_PROTOCOL",
+ "verdict_semantics": "frozen Issue #21 rule evaluated under EFFECTIVE v0.2.2: batch verdict QA_PASS_WITH_HONEST_SOURCE_REJECTIONS (single honest rejection, excluded from all denominators) and all three GEODATA gate thresholds met on the QA-clean accepted denominator. This authorises benchmark dataset freeze and smoke tests; training runs still require the split freeze to complete first. No accuracy claim.",
+ "evidence_checksums": {
+  "repair_qa_report": "bd807f000b02f8637802a537f14265413607a3d4aef81cd65cb5808f83f430ce",
+  "regression_results": "206095e3d0a60b031bd5d1863cdf021d0387489938aa1de7a44ba86c96eef158",
+  "prior_readiness_decision": "3101782c3d58fc324a5a637ba465a4f0735e7692809460b985abeb3f40873f19"
+ },
+ "regression_assertions_all_pass": true
+}

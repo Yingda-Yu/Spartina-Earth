@@ -1,0 +1,56 @@
+{
+ "stage": "phase5_P5_collapse_mechanism_verification",
+ "inputs": {
+  "C2_soft_s42_summary": "work/experiments_phase3/c2_supervision/C2_soft_s42/summary.json",
+  "C3_SOFT_RESCORE_SUMMARY": "benchmarks/spartinashift/v1_benchmark/phase2/C3_SOFT_RESCORE_SUMMARY.json"
+ },
+ "recorded_pool_stats": {
+  "E_t": 0.029183579608798027,
+  "E_t2_over_E_t": 0.65,
+  "E_t2": 0.018969326745718718,
+  "pw_c2": 31.2670426773678,
+  "n_soft_px": 21058795,
+  "binary_pos_prior_train": 0.030991374387755805,
+  "pct_soft_ge_0.5": 0.02847114984282201
+ },
+ "verification": {
+  "fixed_point_p_star_pw31.267": 0.32035724192165926,
+  "matches_C3_p_star_approx_0.32": true,
+  "pw_for_p_star_0.5": 108.55281490537556,
+  "fixed_point_at_pw_rec": 0.4999999999999999,
+  "pw_rec_vs_C3_estimate_104": {
+   "pw_rec": 108.55281490537556,
+   "c3_estimate": 104,
+   "note": "pw=104 corresponds to E[t^2]/E[t]=0.6567 on the C3 pool; formula identical, pool-exact E[t^2] was never recorded"
+  },
+  "interpretation": {
+   "frozen_grid": [
+    0.3,
+    0.7
+   ],
+   "p_star_inside_frozen_grid": true,
+   "mechanism": "the pooled weighted-BCE optimum drives predicted probability mass to p* ~= 0.32, the TOP of the useful operating range: thresholds >= 0.30-0.35 sit AT/ABOVE the calibration point, so the frozen grid cannot separate positives; the model behaves like a near-constant p ~= p* map (holdout pos prior ~1.25% << p*), yielding huge FP and IoU <= 0.012 at every frozen threshold",
+   "why_recalibration_is_the_minimal_fix": "moving pw so p* enters the interior of the frozen grid (p* = 0.5) restores threshold separability WITHOUT touching the soft target definition, loss family, or schedule \u2014 the single-difference retrain C3 authorised"
+  }
+ },
+ "C3_rescore_best_thr_per_seed": {
+  "C3_rescore_C2_soft_s42_20261206": {
+   "best_thr": 0.1,
+   "best_iou": 0.01618973819671224,
+   "best_ppf": 0.014450837344871553,
+   "frozen_thr_iou": 0.01175270749356515
+  },
+  "C3_rescore_C2_soft_s17_20261206": {
+   "best_thr": 0.05,
+   "best_iou": 0.013655627060116152,
+   "best_ppf": 0.04438894504090668,
+   "frozen_thr_iou": 0.006878026452094727
+  },
+  "C3_rescore_C2_soft_s2026_20261206": {
+   "best_thr": 0.1,
+   "best_iou": 0.009050999439566599,
+   "best_ppf": 0.013930051173114903,
+   "frozen_thr_iou": 0.008232601546529198
+  }
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "run_id": "V8_ROUTING_s17",
+ "status": "OK",
+ "seed": 17,
+ "generated_utc": "2026-12-12T22:12:41.630059+00:00",
+ "wall_sec": 194.6,
+ "git_sha": "6b7e1e0",
+ "smoke_checks": {
+  "n_items": 36,
+  "n_cells": 16,
+  "mask_checks": 108,
+  "count_reconciliations": 1512,
+  "grid_checks": 900,
+  "full_B_source_counts": {
+   "actual": [
+    23860,
+    97890,
+    27249
+   ],
+   "accepted": [
+    23860,
+    97890,
+    27249
+   ],
+   "PASS": true
+  },
+  "source_count_identities": {
+   "B": {
+    "actual": [
+     23860,
+     97890,
+     27249
+    ],
+    "accepted": [
+     23860,
+     97890,
+     27249
+    ],
+    "PASS": true
+   },
+   "T1": {
+    "actual": [
+     10222,
+     7171,
+     40887
+    ],
+    "accepted": [
+     10222,
+     7171,
+     40887
+    ],
+    "PASS": true
+   },
+   "A": {
+    "actual": [
+     17836,
+     150660,
+     33273
+    ],
+    "accepted": [
+     17836,
+     150660,
+     33273
+    ],
+    "PASS": true
+   },
+   "R3": {
+    "actual": [
+     26606,
+     188306,
+     24503
+    ],
+    "accepted": [
+     26606,
+     188306,
+     24503
+    ],
+    "PASS": true
+   }
+  },
+  "PASS": true,
+  "smoke_requested": false,
+  "n_item_condition_policy_rows": 1620,
+  "regions": {
+   "South_China_Sea": 12,
+   "East_China_Sea": 6,
+   "Zhejiang": 1,
+   "Yellow_Sea": 8,
+   "Jiangsu": 6,
+   "Bohai_Sea": 3
+  },
+  "temporal_strata": {
+   "3_4D": 14,
+   "GE5D": 5,
+   "LE2D": 17
+  },
+  "r3_items": 36
+ },
+ "sources": {
+  "B": {
+   "run_id": "V7B_k100_s17",
+   "run_dir": "work/experiments_phase3/phase7_runs/V7B_k100_s17",
+   "ckpt_sha256": "aa57caafc4c490273b1e3f4e328a1e59d6e8f65dc30c97348847c5949d2f6194",
+   "ckpt_bytes": 9948598,
+   "metrics_sha256": "616bbef4acff8842f8c6ae8f35a17d656bbef9c0030c6c992f00586b5a4cce2e",
+   "config_sha256": "c07a6f5ada970c0ede44d6f428f83d821b477522697e9944ad2e15f6790c8fdc",
+   "threshold": 0.3,
+   "threshold_provenance": "V7B_k100_s17/metrics.json:val_thr_frozen (source validation; never refit by V8)",
+   "source_git_sha": "cb55756",
+   "source_status": "OK"
+  },
+  "A": {
+   "run_id": "V7A_k100_s17",
+   "run_dir": "work/experiments_phase3/phase7_runs/V7A_k100_s17",
+   "ckpt_sha256": "c95751f2c385511afd032b92855af86c6e1295f51f87bcf96e670bcd8926091f",
+   "ckpt_bytes": 9946294,
+   "metrics_sha256": "874194f159de987517343bae09cf1455e45f0388dfad5999ee2f070fd06e10f6",
+   "config_sha256": "2341bbd88887269a688e569ba9995e575df9450514b46e1eff2b9ad4ed6bf731",
+   "threshold": 0.35,
+   "threshold_provenance": "V7A_k100_s17/metrics.json:val_thr_frozen (source validation; never refit by V8)",
+   "source_git_sha": "cb55756",
+   "source_status": "OK"
+  },
+  "T1": {
+   "run_id": "TMP_TM1_s17",
+   "run_dir": "work/experiments_phase3/phase8_runs/TMP_TM1_s17",
+   "ckpt_sha256": "d9326cc028982ad1992ac1695eb4413c89d1326eeb5778a4261d7e9ba9dc92de",
+   "ckpt_bytes": 9949046,
+   "metrics_sha256": "0b2259be028afaf8b0ed45ec0c0fba41e2ace27349e0d7952b6e6738e8efd06f",
+   "config_sha256": "663030eefb3974d524f161398639d748a90820da414ccb73c7ee309680d66ca0",
+   "threshold": 0.6,
+   "threshold_provenance": "TMP_TM1_s17/metrics.json:val_thr_frozen (source validation; never refit by V8)",
+   "source_git_sha": "edeec2e",
+   "source_status": "OK"
+  },
+  "R3": {
+   "run_id": "R3_native4ch_a4_s17",
+   "run_dir": "work/experiments_phase3/phase8_runs/R3_native4ch_a4_s17",
+   "ckpt_sha256": "b4481085c06f855438600169c024e19ab6dbc0c1d741ca5a34f400c130a2d1a3",
+   "ckpt_bytes": 9946294,
+   "metrics_sha256": "3bf120439ccb9a9c7c03279d4ab5e63343464301234c4dad55a2f3a7e72ebc63",
+   "config_sha256": "e1e959dd7c2122c16ec34c2e89b4fbe12fce1b4021fd8307b867b7d4ace71a61",
+   "threshold": 0.3,
+   "threshold_provenance": "R3_native4ch_a4_s17/metrics.json:val_thr_frozen (source validation; never refit by V8)",
+   "source_git_sha": "c3e6953",
+   "source_status": "OK"
+  }
+ },
+ "normalization": {
+  "B": {
+   "provenance": "recomputed by exact source path because source run did not persist normalization_stats.json; ds.compute_band_statistics over the original matched training pool only; item and pos/neg counts verified against source metrics.json",
+   "n_train_items": 237,
+   "n_train_pos_px": 424729,
+   "n_train_neg_px": 29030521,
+   "sha256": "72ab0f3210c14ad5376281a91d68def25edf55f5caaea22c7e8ecf732ddb77ba",
+   "n_skipped_empty": 0
+  },
+  "A": {
+   "provenance": "recomputed by exact source path because source run did not persist normalization_stats.json; ds.compute_band_statistics over the original matched training pool only; item and pos/neg counts verified against source metrics.json",
+   "n_train_items": 237,
+   "n_train_pos_px": 424729,
+   "n_train_neg_px": 29041028,
+   "sha256": "9829c11c600eda7fd105f5ca516a2308cafa6ffd8dfb0e03a532974339f80af6",
+   "n_skipped_empty": 0
+  }
+ },
+ "n_aggregate_rows": 450,
+ "n_item_rows": 1620,
+ "r3_aggregation_gap_px": 0
+}

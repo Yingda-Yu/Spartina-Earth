@@ -1,0 +1,111 @@
+{
+ "product": "PHASE_VIII_FINAL_ACCEPTANCE_AUDIT",
+ "generated_utc": "2026-12-10T15:16:36.675361+00:00",
+ "verdict": "PASS",
+ "n_checks": 16,
+ "checks": [
+  {
+   "check": "required_deliverables",
+   "status": "PASS",
+   "detail": {
+    "missing": [],
+    "n": 12
+   }
+  },
+  {
+   "check": "registry_schema_unique",
+   "status": "PASS",
+   "detail": {
+    "rows": 67
+   }
+  },
+  {
+   "check": "registry_no_pending",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "check": "scheduler_queue_terminal",
+   "status": "PASS",
+   "detail": {
+    "SUCCEEDED": 31
+   }
+  },
+  {
+   "check": "recovery_tests",
+   "status": "PASS",
+   "detail": {
+    "passed": 11,
+    "failed": 0
+   }
+  },
+  {
+   "check": "confirmatory_consumed",
+   "status": "PASS",
+   "detail": {
+    "iou": 0.08189559798826689
+   }
+  },
+  {
+   "check": "cohort_v1_blocked_preserved",
+   "status": "PASS",
+   "detail": {
+    "verdict": "FAIL"
+   }
+  },
+  {
+   "check": "cohort_v2_insufficient_recorded",
+   "status": "PASS",
+   "detail": {
+    "n_units": 3
+   }
+  },
+  {
+   "check": "pr22_open_unmerged",
+   "status": "PASS",
+   "detail": {
+    "mergedAt": null,
+    "state": "OPEN"
+   }
+  },
+  {
+   "check": "report_contains:0.08190",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "check": "report_contains:0.00970\u20130.13470",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "check": "report_contains:0.183049",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "check": "report_contains:UNKNOWN_BOUNDED",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "check": "report_contains:LOSS_CONFIRMED",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "check": "report_contains:GOLD=0",
+   "status": "PASS",
+   "detail": {}
+  },
+  {
+   "check": "report_contains:INSUFFICIENT_ELIGIBLE_UNIVERSE",
+   "status": "PASS",
+   "detail": {}
+  }
+ ],
+ "notes": [
+  "Audit verifies file presence, registry structure, queue terminal state and reported statuses; it does not re-run every scientific analysis (independent recomputations are cited in the final report).",
+  "Pre-existing untracked atlas PNG/figure assets and runtime PROGRESS logs are not deleted; they are preserved workspace artifacts."
+ ]
+}

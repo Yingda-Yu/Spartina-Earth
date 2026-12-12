@@ -1,0 +1,129 @@
+{
+  "product": "PHASE_IV_VERIFIED_BASELINE",
+  "generated_utc": "2026-12-04",
+  "auditor": "Phase IV P0 independent integrity audit (fresh reads)",
+  "git": {
+    "head": "df10ddc53e751e5acdf8df8e21e6cdf45f6a66af",
+    "branch": "reboot/spartina-earth-m2-7-repair",
+    "pr_22_state": "OPEN",
+    "pr_22_merged": false
+  },
+  "verdict": "PASS",
+  "export": {
+    "index_path": "work/spartinaset/pilot/export/pilot83_export_index.json",
+    "index_sha256": "6299a80624d0ead15160220f1ed386ee5edef5c4a60ce5eab24151e601288e73",
+    "n_scope": 414,
+    "n_landed": 414,
+    "n_failures_open": 0,
+    "qa_gate_pass_all": true,
+    "landed_bytes": 5459596800,
+    "hard_cap_bytes": 107374182400,
+    "unique_cells_with_products": 80,
+    "sensors": { "sentinel1": 207, "sentinel2": 207 },
+    "files_manifest_referenced": 828,
+    "files_missing": 0,
+    "files_size_mismatch": 0,
+    "grid_verified_all_true": true,
+    "prior_doc_file_count_claim": 821,
+    "prior_doc_file_count_correct": false,
+    "file_count_note": "414 products x 2 files: 207 sr + 207 vvvh + 207 valid + 207 dualpol_valid_v2 = 828; prior docs said 821 (clerical miscount, no data impact)"
+  },
+  "gee_tasks": {
+    "n_tasks": 621,
+    "states": { "COMPLETED": 621 },
+    "n_with_historical_error_records": 18,
+    "error_records_explained_by": "Google Drive quota incident 2026-12-03 (documented); no open failures"
+  },
+  "sha256_spotcheck": { "seed": 20261204, "products_sampled": 12, "files_checked": 24, "pass": 24, "fail": 0 },
+  "registry_v2": {
+    "path": "datasets/spartinaset/SPARTINASET_REGISTRY_V2.csv",
+    "sha256": "74e1294d3e532c7452fc4accfcbc77e2d938ee83a7599df9259ef2752b0225cc",
+    "n_rows": 3319,
+    "pilot_rows_pass_grid_aligned": 83,
+    "pilot_provinces_n": 12
+  },
+  "registry_v1_frozen": {
+    "SPARTINASET_REGISTRY.csv_sha_head": "f49de5a66264",
+    "SPARTINASET_POOL_MANIFEST.json_sha_head": "b7b5d0a21ded",
+    "SPARTINASET_LEAKAGE_AUDIT.json_sha_head": "40f99f6a8117",
+    "SPARTINASET_REGISTRY_CHECKSUM.json_sha_head": "bc40972ee591",
+    "untouched": true
+  },
+  "label_supports_v1": {
+    "path": "datasets/spartinaset/spartinaset_pilot83_label_supports_v1.csv",
+    "sha256": "0fefc0bb49a29d574e766579c320f1e4815d6b30493c2eb1c6d79f03f7b8290b",
+    "n_rows": 913,
+    "n_cells": 83,
+    "n_source_rows_per_cell": 11,
+    "n_distinct_sources": 10,
+    "license_field": "SEE_LABEL_SOURCE_REGISTRY"
+  },
+  "scaling_universe_reconciliation": {
+    "pilot_cells_total": 83,
+    "excluded_no_landed_products": [
+      "CNA10K-R00292-C00147",
+      "CNA10K-R00363-C00145",
+      "CNA10K-R00406-C00127"
+    ],
+    "excluded_zero_cmsa2020_positivity": [
+      "CNA10K-R00339-C00157",
+      "CNA10K-R00348-C00157",
+      "CNA10K-R00417-C00109",
+      "CNA10K-R00425-C00108",
+      "CNA10K-R00426-C00112",
+      "CNA10K-R00426-C00113",
+      "CNA10K-R00428-C00107"
+    ],
+    "universe_pilot_leg": 73,
+    "universe_panel_leg": 9,
+    "universe_total": 82,
+    "eligibility_semantics": "cell-level: positive_area_km2 > 0 in CMSA-2020 source window overlapping the cell",
+    "strict_in_cell_recount": 71,
+    "two_cell_semantic_difference": {
+      "CNA10K-R00338-C00154": { "window_pos_km2": 0.1391, "pure_positive_px": 116 },
+      "CNA10K-R00427-C00109": { "window_pos_km2": 0.0195, "pure_positive_px": 10 }
+    },
+    "holdout_cells": 16,
+    "holdout_composition": { "pilot": 13, "panel": 3 }
+  },
+  "holdout_freeze": {
+    "path": "work/experiments_phase3/scaling_v2/holdout_freeze.json",
+    "git_commit": "fd0f677",
+    "freeze_seed": 2026,
+    "freeze_sha256": "0a064242f1562381906566414ce0c725c3ce6a740bdf95038f8904765eb4773d"
+  },
+  "scaling_v2_results": {
+    "path": "benchmarks/spartinashift/v1_benchmark/phase2/DATASET_SCALING_V2_RESULTS.csv",
+    "n_rows": 14,
+    "status_counts": { "OK": 12, "DATA_BOUND_NOT_RUN": 2 },
+    "mean_holdout_iou_by_k": { "5": 0.0534, "10": 0.123, "20": 0.0853, "50": 0.1174 },
+    "matches_published_table": true
+  },
+  "v2_baseline_matrix": {
+    "runs_dir": "work/experiments_phase3/v2_baseline",
+    "n_runs_complete": 12,
+    "variant_mean_holdout_iou": {
+      "bce_w": 0.12,
+      "tversky": 0.155,
+      "dualhead": 0.167,
+      "dualhead_tversky": 0.143
+    },
+    "best_single_run": { "run": "V2S_tversky_s17", "holdout_iou": 0.2765 },
+    "matches_published_table": true
+  },
+  "reserve": {
+    "n_reserve_cells": 24,
+    "overlap_with_pilot": [],
+    "reserve_rows_dev_eligible_in_registry_v2": 0
+  },
+  "working_tree_repairs": [
+    "phase2/CLASS_IMBALANCE_ANALYSIS.md: committed V2-baseline section (42 lines) found deleted in working tree by an action outside this audit; restored from HEAD df10ddc prior to audit commit"
+  ],
+  "honest_caveats": [
+    "holdout reuse across Phase III/IV selection => exploratory development evidence only",
+    "3 seeds; seed spread up to 4.6x dominates all variant effects",
+    "k>=100 DATA_BOUND_NOT_RUN; no causal scaling claim",
+    "QA gates are v0.2 driver QA; no independent label-based validation of landed bytes beyond physical audit",
+    "high CKA != representation sufficiency (Phase III caveat stands)"
+  ]
+}

@@ -1,0 +1,11 @@
+PC_C2_k100_s42: units=100 items=249 usable=249 skipped_empty=0
+ep0: loss=0.9122 best_val_iou=0.0000
+ep5: loss=0.2878 best_val_iou=0.0929
+ep10: loss=0.1807 best_val_iou=0.0013
+ep15: loss=0.1297 best_val_iou=0.0000
+ep20: loss=0.0656 best_val_iou=0.0000
+ep25: loss=0.0740 best_val_iou=0.0106
+ep30: loss=0.0405 best_val_iou=0.0000
+ep35: loss=0.0354 best_val_iou=0.0000
+ep39: loss=0.0309 best_val_iou=0.0000
+DONE PC_C2_k100_s42 val_iou: 0.09293146580526516 thr: 0.7 holdout_iou: 0.009892414131607725 min_detectable_ha: 0.0 wall=128.7s

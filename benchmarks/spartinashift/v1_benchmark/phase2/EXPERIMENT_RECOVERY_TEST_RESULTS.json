@@ -1,0 +1,101 @@
+{
+ "product": "EXPERIMENT_RECOVERY_TEST_RESULTS",
+ "generated_utc": "2026-12-10T14:12:09.781117+00:00",
+ "pytest": "pytest tests/unit/test_experiment_scheduler.py -q",
+ "tests": [
+  {
+   "name": "test_duplicate_scheduler_launch_refused",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.003,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_persistent_queue_survives_restart_and_artifact_reconcile",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.003,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_stale_claim_dead_process_requeues_and_preserves_partial",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.003,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_pid_identity_mismatch_not_treated_as_original",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.003,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_completed_training_failed_eval_goes_eval_pending",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.003,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_gpu_contention_never_launches_over_threshold",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.107,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_interrupted_training_retried_and_succeeds",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.212,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_fair_round_robin_across_workstreams",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.27,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_scheduler_crash_new_instance_takes_over",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.108,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_agent_timeout_detached_daemon_continues",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.105,
+   "status": "PASSED",
+   "detail": null
+  },
+  {
+   "name": "test_ledger_append_only_across_transitions",
+   "classname": "tests.unit.test_experiment_scheduler",
+   "time_sec": 0.106,
+   "status": "PASSED",
+   "detail": null
+  }
+ ],
+ "total": 11,
+ "passed": 11,
+ "failed": 0,
+ "scenario_coverage": {
+  "test_scheduler_crash_new_instance_takes_over": "PASSED",
+  "test_duplicate_scheduler_launch_refused": "PASSED",
+  "test_stale_claim_dead_process_requeues_and_preserves_partial": "PASSED",
+  "test_interrupted_training_retried_and_succeeds": "PASSED",
+  "test_completed_training_failed_eval_goes_eval_pending": "PASSED",
+  "test_gpu_contention_never_launches_over_threshold": "PASSED",
+  "test_agent_timeout_detached_daemon_continues": "PASSED",
+  "test_pid_identity_mismatch_not_treated_as_original": "PASSED",
+  "test_fair_round_robin_across_workstreams": "PASSED",
+  "test_persistent_queue_survives_restart_and_artifact_reconcile": "PASSED",
+  "test_ledger_append_only_across_transitions": "PASSED"
+ },
+ "notes": "Tests use temp queue roots and trivial child processes; no physical GPU, dataset, or protected cohort is touched. GPU free-memory probing is monkeypatched deterministically. Real-daemon validation on Phase VIII jobs is recorded separately in the reliability report."
+}

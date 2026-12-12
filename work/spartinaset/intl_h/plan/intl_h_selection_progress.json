@@ -1,0 +1,2941 @@
+{
+  "product": "SPARTINASET_INTL_H_SELECTION_PROGRESS",
+  "cells": {
+    "IH10K-Z18N-R00451-C00059": {
+      "cell_id": "IH10K-Z18N-R00451-C00059",
+      "region": "US_ATLANTIC_GULF",
+      "acquisition_year": null,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 11,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_SCENE",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2023,
+          "n_candidates": 8,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2022,
+          "n_candidates": 10,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2021,
+          "n_candidates": 8,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2020,
+          "n_candidates": 7,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        }
+      ],
+      "s2_slots": [],
+      "pairings": []
+    },
+    "IH10K-Z18N-R00449-C00059": {
+      "cell_id": "IH10K-Z18N-R00449-C00059",
+      "region": "US_ATLANTIC_GULF",
+      "acquisition_year": null,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 9,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_SCENE",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2023,
+          "n_candidates": 8,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2022,
+          "n_candidates": 8,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2021,
+          "n_candidates": 7,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2020,
+          "n_candidates": 7,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        }
+      ],
+      "s2_slots": [],
+      "pairings": []
+    },
+    "IH10K-Z17N-R00362-C00060": {
+      "cell_id": "IH10K-Z17N-R00362-C00060",
+      "region": "US_ATLANTIC_GULF",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 5,
+          "n_eligible_slots": 3,
+          "slot_statuses": [
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z17N-R00362-C00060",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-3502226ccc04ebcf",
+          "event_utc": "2024-09-29T16:14:15Z",
+          "doy": 273,
+          "cloud_fraction": 0.09537178,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-3502226ccc04ebcf",
+              "doy": 273,
+              "cloud_fraction": 0.09537178,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20240929T160051_20240929T160935_T17SNS|20240929T160051_20240929T160935_T17SPS",
+          "product_ids_source": "S2A_MSIL2A_20240929T160051_N0511_R097_T17SNS_20240929T214148|S2A_MSIL2A_20240929T160051_N0511_R097_T17SPS_20240929T214148",
+          "mgrs_tiles": "17SNS|17SPS",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2A"
+        },
+        {
+          "cell_id": "IH10K-Z17N-R00362-C00060",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-8c58950a1f869645",
+          "event_utc": "2024-10-24T16:14:13Z",
+          "doy": 298,
+          "cloud_fraction": 6.367e-05,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-8c58950a1f869645",
+              "doy": 298,
+              "cloud_fraction": 6.367e-05,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241024T160239_20241024T160509_T17SNS|20241024T160239_20241024T160509_T17SPS",
+          "product_ids_source": "S2B_MSIL2A_20241024T160239_N0511_R097_T17SNS_20241024T213906|S2B_MSIL2A_20241024T160239_N0511_R097_T17SPS_20241024T213906",
+          "mgrs_tiles": "17SNS|17SPS",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z17N-R00362-C00060",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-37cacf3410955547",
+          "event_utc": "2024-11-13T16:14:08Z",
+          "doy": 318,
+          "cloud_fraction": 0.18521961999999997,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-37cacf3410955547",
+              "doy": 318,
+              "cloud_fraction": 0.18521961999999997,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241113T160429_20241113T160532_T17SNS|20241113T160429_20241113T160532_T17SPS",
+          "product_ids_source": "S2B_MSIL2A_20241113T160429_N0511_R097_T17SNS_20241114T075919|S2B_MSIL2A_20241113T160429_N0511_R097_T17SPS_20241114T075919",
+          "mgrs_tiles": "17SNS|17SPS",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z17N-R00362-C00060",
+          "year": 2024,
+          "tertile": "EARLY",
+          "s2_event_id": "EVT-S2-3502226ccc04ebcf",
+          "s2_event_utc": "2024-09-29T16:14:15Z",
+          "s2_doy": 273,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240928T232155_20240928T232220_055872_06D434_7C88",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240928T232155_20240928T232220_055872_06D434_7C88",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240928T232155_20240928T232220_055872_06D434_7C88",
+                  "doy": 272,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20240928T232155_20240928T232220_055872_06D434_7C88",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20240928T232155_20240928T232220_055872_06D434_7C88",
+          "s1_event_utc": "2024-09-28T23:21:55Z",
+          "s1_doy": 272,
+          "gap_days": 1,
+          "pass": "ASC",
+          "relative_orbit": 150,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z17N-R00362-C00060",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-8c58950a1f869645",
+          "s2_event_utc": "2024-10-24T16:14:13Z",
+          "s2_doy": 298,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "SENSITIVITY_TIER_LTE14D_ONLY",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241103T232155_20241103T232220_056397_06E8F4_9E33",
+              "gap_days": 10,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "SENSITIVITY_LTE14D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241103T232155_20241103T232220_056397_06E8F4_9E33",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241103T232155_20241103T232220_056397_06E8F4_9E33",
+                  "doy": 308,
+                  "gap_days": 10,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            }
+          ],
+          "status": "SENSITIVITY_TIER_LTE14D_ONLY",
+          "pair_token": "",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241103T232155_20241103T232220_056397_06E8F4_9E33",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241103T232155_20241103T232220_056397_06E8F4_9E33",
+          "s1_event_utc": "2024-11-03T23:21:55Z",
+          "s1_doy": 308,
+          "gap_days": 10,
+          "pass": "ASC",
+          "relative_orbit": 150,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "best_primary_window_gap_days": null
+        },
+        {
+          "cell_id": "IH10K-Z17N-R00362-C00060",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-37cacf3410955547",
+          "s2_event_utc": "2024-11-13T16:14:08Z",
+          "s2_doy": 318,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241115T232155_20241115T232220_056572_06EFED_F20B",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241115T232155_20241115T232220_056572_06EFED_F20B",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241115T232155_20241115T232220_056572_06EFED_F20B",
+                  "doy": 320,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241115T232155_20241115T232220_056572_06EFED_F20B",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241115T232155_20241115T232220_056572_06EFED_F20B",
+          "s1_event_utc": "2024-11-15T23:21:55Z",
+          "s1_doy": 320,
+          "gap_days": 2,
+          "pass": "ASC",
+          "relative_orbit": 150,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z18N-R00419-C00046": {
+      "cell_id": "IH10K-Z18N-R00419-C00046",
+      "region": "US_ATLANTIC_GULF",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 13,
+          "n_eligible_slots": 3,
+          "slot_statuses": [
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z18N-R00419-C00046",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-afcbd1f7505e4102",
+          "event_utc": "2024-09-28T15:52:52Z",
+          "doy": 272,
+          "cloud_fraction": 0.23344845,
+          "actual_observed_fraction": 0.977991,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-afcbd1f7505e4102",
+              "doy": 272,
+              "cloud_fraction": 0.23344845,
+              "actual_observed_fraction": 0.977991,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20240928T153929_20240928T154210_T18SVG|20240928T153929_20240928T154210_T18SVH",
+          "product_ids_source": "S2B_MSIL2A_20240928T153929_N0511_R011_T18SVG_20240928T210734|S2B_MSIL2A_20240928T153929_N0511_R011_T18SVH_20240928T210734",
+          "mgrs_tiles": "18SVG|18SVH",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z18N-R00419-C00046",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-171085e0cd63c86f",
+          "event_utc": "2024-10-21T16:02:49Z",
+          "doy": 295,
+          "cloud_fraction": 4.756e-05,
+          "actual_observed_fraction": 0.978,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-171085e0cd63c86f",
+              "doy": 295,
+              "cloud_fraction": 4.756e-05,
+              "actual_observed_fraction": 0.978,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241021T155219_20241021T155603_T18SVG|20241021T155219_20241021T155603_T18SVH",
+          "product_ids_source": "S2B_MSIL2A_20241021T155219_N0511_R054_T18SVG_20241021T202707|S2B_MSIL2A_20241021T155219_N0511_R054_T18SVH_20241021T202707",
+          "mgrs_tiles": "18SVG|18SVH",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z18N-R00419-C00046",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-9e5d949aab1f2c55",
+          "event_utc": "2024-10-31T16:02:48Z",
+          "doy": 305,
+          "cloud_fraction": 5.7749999999999994e-05,
+          "actual_observed_fraction": 0.978,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-9e5d949aab1f2c55",
+              "doy": 305,
+              "cloud_fraction": 5.7749999999999994e-05,
+              "actual_observed_fraction": 0.978,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241031T155319_20241031T155727_T18SVG|20241031T155319_20241031T155727_T18SVH",
+          "product_ids_source": "S2B_MSIL2A_20241031T155319_N0511_R054_T18SVG_20241031T195146|S2B_MSIL2A_20241031T155319_N0511_R054_T18SVH_20241031T195146",
+          "mgrs_tiles": "18SVG|18SVH",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z18N-R00419-C00046",
+          "year": 2024,
+          "tertile": "EARLY",
+          "s2_event_id": "EVT-S2-afcbd1f7505e4102",
+          "s2_event_utc": "2024-09-28T15:52:52Z",
+          "s2_doy": 272,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240925T225841_20240925T225906_055828_06D27E_E88D",
+              "gap_days": 3,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240925T225841_20240925T225906_055828_06D27E_E88D",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240925T225841_20240925T225906_055828_06D27E_E88D",
+                  "doy": 269,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20240925T225841_20240925T225906_055828_06D27E_E88D",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20240925T225841_20240925T225906_055828_06D27E_E88D",
+          "s1_event_utc": "2024-09-25T22:58:41Z",
+          "s1_doy": 269,
+          "gap_days": 3,
+          "pass": "ASC",
+          "relative_orbit": 106,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z18N-R00419-C00046",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-171085e0cd63c86f",
+          "s2_event_utc": "2024-10-21T16:02:49Z",
+          "s2_doy": 295,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241019T225842_20241019T225907_056178_06E050_6916",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241019T225842_20241019T225907_056178_06E050_6916",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241019T225842_20241019T225907_056178_06E050_6916",
+                  "doy": 293,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241019T225842_20241019T225907_056178_06E050_6916",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241019T225842_20241019T225907_056178_06E050_6916",
+          "s1_event_utc": "2024-10-19T22:58:42Z",
+          "s1_doy": 293,
+          "gap_days": 2,
+          "pass": "ASC",
+          "relative_orbit": 106,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z18N-R00419-C00046",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-9e5d949aab1f2c55",
+          "s2_event_utc": "2024-10-31T16:02:48Z",
+          "s2_doy": 305,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241031T225842_20241031T225907_056353_06E743_535D",
+              "gap_days": 0,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 0,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241031T225842_20241031T225907_056353_06E743_535D",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241031T225842_20241031T225907_056353_06E743_535D",
+                  "doy": 305,
+                  "gap_days": 0,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "SAME_DAY_GAP0",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241031T225842_20241031T225907_056353_06E743_535D",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241031T225842_20241031T225907_056353_06E743_535D",
+          "s1_event_utc": "2024-10-31T22:58:42Z",
+          "s1_doy": 305,
+          "gap_days": 0,
+          "pass": "ASC",
+          "relative_orbit": 106,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z31N-R00566-C00048": {
+      "cell_id": "IH10K-Z31N-R00566-C00048",
+      "region": "UK_NW_EUROPE",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 5,
+          "n_eligible_slots": 3,
+          "slot_statuses": [
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z31N-R00566-C00048",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-6066be59c6672baa",
+          "event_utc": "2024-09-19T11:06:57Z",
+          "doy": 263,
+          "cloud_fraction": 5.053e-05,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-6066be59c6672baa",
+              "doy": 263,
+              "cloud_fraction": 5.053e-05,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20240919T105731_20240919T110558_T31UDS",
+          "product_ids_source": "S2A_MSIL2A_20240919T105731_N0511_R094_T31UDS_20240919T171547",
+          "mgrs_tiles": "31UDS",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2A"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00566-C00048",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-2185c4402d0fc542",
+          "event_utc": "2024-10-24T11:06:57Z",
+          "doy": 298,
+          "cloud_fraction": 0.00014841,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-2185c4402d0fc542",
+              "doy": 298,
+              "cloud_fraction": 0.00014841,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241024T110039_20241024T110033_T31UDS",
+          "product_ids_source": "S2B_MSIL2A_20241024T110039_N0511_R094_T31UDS_20241024T133810",
+          "mgrs_tiles": "31UDS",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00566-C00048",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-a6fd6c434bfd474d",
+          "event_utc": "2024-10-31T10:56:59Z",
+          "doy": 305,
+          "cloud_fraction": 0.06308897,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-a6fd6c434bfd474d",
+              "doy": 305,
+              "cloud_fraction": 0.06308897,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241031T105109_20241031T105108_T31UDS",
+          "product_ids_source": "S2B_MSIL2A_20241031T105109_N0511_R051_T31UDS_20241031T120922",
+          "mgrs_tiles": "31UDS",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2B"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z31N-R00566-C00048",
+          "year": 2024,
+          "tertile": "EARLY",
+          "s2_event_id": "EVT-S2-6066be59c6672baa",
+          "s2_event_utc": "2024-09-19T11:06:57Z",
+          "s2_doy": 263,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240917T173335_20240917T173400_055708_06CDB8_7DC5",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240917T173335_20240917T173400_055708_06CDB8_7DC5",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240917T173335_20240917T173400_055708_06CDB8_7DC5",
+                  "doy": 261,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240919T060721_20240919T060746_055730_06CE99_872A",
+              "gap_days": 0,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 0,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240919T060721_20240919T060746_055730_06CE99_872A",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240919T060721_20240919T060746_055730_06CE99_872A",
+                  "doy": 263,
+                  "gap_days": 0,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "SAME_DAY_GAP0",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20240919T060721_20240919T060746_055730_06CE99_872A",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20240919T060721_20240919T060746_055730_06CE99_872A",
+          "s1_event_utc": "2024-09-19T06:07:21Z",
+          "s1_doy": 263,
+          "gap_days": 0,
+          "pass": "DESC",
+          "relative_orbit": 8,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00566-C00048",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-2185c4402d0fc542",
+          "s2_event_utc": "2024-10-24T11:06:57Z",
+          "s2_doy": 298,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+                  "doy": 297,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241025T060721_20241025T060746_056255_06E360_FF74",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241025T060721_20241025T060746_056255_06E360_FF74",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241025T060721_20241025T060746_056255_06E360_FF74",
+                  "doy": 299,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+          "s1_event_utc": "2024-10-23T17:33:35Z",
+          "s1_doy": 297,
+          "gap_days": 1,
+          "pass": "ASC",
+          "relative_orbit": 161,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00566-C00048",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-a6fd6c434bfd474d",
+          "s2_event_utc": "2024-10-31T10:56:59Z",
+          "s2_doy": 305,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+              "gap_days": 3,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+                  "doy": 302,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241101T055912_20241101T055937_056357_06E766_E19C",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241101T055912_20241101T055937_056357_06E766_E19C",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241101T055912_20241101T055937_056357_06E766_E19C",
+                  "doy": 306,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241101T055912_20241101T055937_056357_06E766_E19C",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241101T055912_20241101T055937_056357_06E766_E19C",
+          "s1_event_utc": "2024-11-01T05:59:12Z",
+          "s1_doy": 306,
+          "gap_days": 1,
+          "pass": "DESC",
+          "relative_orbit": 110,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z31N-R00569-C00052": {
+      "cell_id": "IH10K-Z31N-R00569-C00052",
+      "region": "UK_NW_EUROPE",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 5,
+          "n_eligible_slots": 3,
+          "slot_statuses": [
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z31N-R00569-C00052",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-6066be59c6672baa",
+          "event_utc": "2024-09-19T11:06:52Z",
+          "doy": 263,
+          "cloud_fraction": 0.02318562,
+          "actual_observed_fraction": 0.978,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-6066be59c6672baa",
+              "doy": 263,
+              "cloud_fraction": 0.02318562,
+              "actual_observed_fraction": 0.978,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20240919T105731_20240919T110558_T31UES|20240919T105731_20240919T110558_T31UET",
+          "product_ids_source": "S2A_MSIL2A_20240919T105731_N0511_R094_T31UES_20240919T171547|S2A_MSIL2A_20240919T105731_N0511_R094_T31UET_20240919T171547",
+          "mgrs_tiles": "31UES|31UET",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2A"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00569-C00052",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-2185c4402d0fc542",
+          "event_utc": "2024-10-24T11:06:52Z",
+          "doy": 298,
+          "cloud_fraction": 0.00033211,
+          "actual_observed_fraction": 0.978,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-2185c4402d0fc542",
+              "doy": 298,
+              "cloud_fraction": 0.00033211,
+              "actual_observed_fraction": 0.978,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241024T110039_20241024T110033_T31UES|20241024T110039_20241024T110033_T31UET",
+          "product_ids_source": "S2B_MSIL2A_20241024T110039_N0511_R094_T31UES_20241024T133810|S2B_MSIL2A_20241024T110039_N0511_R094_T31UET_20241024T133810",
+          "mgrs_tiles": "31UES|31UET",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00569-C00052",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-ccf3634939ea95d0",
+          "event_utc": "2024-10-26T10:56:56Z",
+          "doy": 300,
+          "cloud_fraction": 0.23666558,
+          "actual_observed_fraction": 0.977996,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-ccf3634939ea95d0",
+              "doy": 300,
+              "cloud_fraction": 0.23666558,
+              "actual_observed_fraction": 0.977996,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241026T105131_20241026T105409_T31UES|20241026T105131_20241026T105409_T31UET",
+          "product_ids_source": "S2A_MSIL2A_20241026T105131_N0511_R051_T31UES_20241026T150453|S2A_MSIL2A_20241026T105131_N0511_R051_T31UET_20241026T150453",
+          "mgrs_tiles": "31UES|31UET",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2A"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z31N-R00569-C00052",
+          "year": 2024,
+          "tertile": "EARLY",
+          "s2_event_id": "EVT-S2-6066be59c6672baa",
+          "s2_event_utc": "2024-09-19T11:06:52Z",
+          "s2_doy": 263,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240917T173335_20240917T173400_055708_06CDB8_7DC5",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240917T173335_20240917T173400_055708_06CDB8_7DC5",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240917T173335_20240917T173400_055708_06CDB8_7DC5",
+                  "doy": 261,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+              "gap_days": 0,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 0,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+                  "doy": 263,
+                  "gap_days": 0,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "SAME_DAY_GAP0",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+          "s1_event_utc": "2024-09-19T06:06:56Z",
+          "s1_doy": 263,
+          "gap_days": 0,
+          "pass": "DESC",
+          "relative_orbit": 8,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00569-C00052",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-2185c4402d0fc542",
+          "s2_event_utc": "2024-10-24T11:06:52Z",
+          "s2_doy": 298,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+                  "doy": 297,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+                  "doy": 299,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241023T173335_20241023T173400_056233_06E277_E8F7",
+          "s1_event_utc": "2024-10-23T17:33:35Z",
+          "s1_doy": 297,
+          "gap_days": 1,
+          "pass": "ASC",
+          "relative_orbit": 161,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00569-C00052",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-ccf3634939ea95d0",
+          "s2_event_utc": "2024-10-26T10:56:56Z",
+          "s2_doy": 300,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+                  "doy": 302,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+                  "doy": 299,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+          "s1_event_utc": "2024-10-25T06:06:56Z",
+          "s1_doy": 299,
+          "gap_days": 1,
+          "pass": "DESC",
+          "relative_orbit": 8,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z31N-R00576-C00038": {
+      "cell_id": "IH10K-Z31N-R00576-C00038",
+      "region": "UK_NW_EUROPE",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 6,
+          "n_eligible_slots": 3,
+          "slot_statuses": [
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z31N-R00576-C00038",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-6066be59c6672baa",
+          "event_utc": "2024-09-19T11:06:48Z",
+          "doy": 263,
+          "cloud_fraction": 0.15808743,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-6066be59c6672baa",
+              "doy": 263,
+              "cloud_fraction": 0.15808743,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20240919T105731_20240919T110558_T30UYC|20240919T105731_20240919T110558_T31UCT",
+          "product_ids_source": "S2A_MSIL2A_20240919T105731_N0511_R094_T30UYC_20240919T171547|S2A_MSIL2A_20240919T105731_N0511_R094_T31UCT_20240919T171547",
+          "mgrs_tiles": "30UYC|31UCT",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2A"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00576-C00038",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-2185c4402d0fc542",
+          "event_utc": "2024-10-24T11:06:48Z",
+          "doy": 298,
+          "cloud_fraction": 0.01378085,
+          "actual_observed_fraction": 0.999999,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-2185c4402d0fc542",
+              "doy": 298,
+              "cloud_fraction": 0.01378085,
+              "actual_observed_fraction": 0.999999,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241024T110039_20241024T110033_T30UYC|20241024T110039_20241024T110033_T31UCT",
+          "product_ids_source": "S2B_MSIL2A_20241024T110039_N0511_R094_T30UYC_20241024T133810|S2B_MSIL2A_20241024T110039_N0511_R094_T31UCT_20241024T133810",
+          "mgrs_tiles": "30UYC|31UCT",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00576-C00038",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-142101a31ff6d4d2",
+          "event_utc": "2024-10-27T11:16:45Z",
+          "doy": 301,
+          "cloud_fraction": 0.01319356,
+          "actual_observed_fraction": 0.999999,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-142101a31ff6d4d2",
+              "doy": 301,
+              "cloud_fraction": 0.01319356,
+              "actual_observed_fraction": 0.999999,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241027T111059_20241027T111055_T30UYC|20241027T111059_20241027T111055_T31UCT",
+          "product_ids_source": "S2B_MSIL2A_20241027T111059_N0511_R137_T30UYC_20241027T124259|S2B_MSIL2A_20241027T111059_N0511_R137_T31UCT_20241027T124259",
+          "mgrs_tiles": "30UYC|31UCT",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z31N-R00576-C00038",
+          "year": 2024,
+          "tertile": "EARLY",
+          "s2_event_id": "EVT-S2-6066be59c6672baa",
+          "s2_event_utc": "2024-09-19T11:06:48Z",
+          "s2_doy": 263,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240922T174142_20240922T174207_055781_06D09B_0C18",
+              "gap_days": 3,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240922T174142_20240922T174207_055781_06D09B_0C18",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240922T174142_20240922T174207_055781_06D09B_0C18",
+                  "doy": 266,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+              "gap_days": 0,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 0,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+                  "doy": 263,
+                  "gap_days": 0,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "SAME_DAY_GAP0",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20240919T060656_20240919T060721_055730_06CE99_49DD",
+          "s1_event_utc": "2024-09-19T06:06:56Z",
+          "s1_doy": 263,
+          "gap_days": 0,
+          "pass": "DESC",
+          "relative_orbit": 8,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00576-C00038",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-2185c4402d0fc542",
+          "s2_event_utc": "2024-10-24T11:06:48Z",
+          "s2_doy": 298,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241021T175010_20241021T175035_056204_06E157_30E7",
+              "gap_days": 3,
+              "actual_observed_fraction": 0.964487,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 0.964487,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241021T175010_20241021T175035_056204_06E157_30E7",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241021T175010_20241021T175035_056204_06E157_30E7",
+                  "doy": 295,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 0.964487,
+                  "s1_floor_check_fraction": 0.964487,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+                  "doy": 299,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+          "s1_event_utc": "2024-10-25T06:06:56Z",
+          "s1_doy": 299,
+          "gap_days": 1,
+          "pass": "DESC",
+          "relative_orbit": 8,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00576-C00038",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-142101a31ff6d4d2",
+          "s2_event_utc": "2024-10-27T11:16:45Z",
+          "s2_doy": 301,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+                  "doy": 302,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241025T060656_20241025T060721_056255_06E360_9891",
+                  "doy": 299,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241028T174142_20241028T174207_056306_06E564_4969",
+          "s1_event_utc": "2024-10-28T17:41:42Z",
+          "s1_doy": 302,
+          "gap_days": 1,
+          "pass": "ASC",
+          "relative_orbit": 59,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z31N-R00588-C00062": {
+      "cell_id": "IH10K-Z31N-R00588-C00062",
+      "region": "UK_NW_EUROPE",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 4,
+          "n_eligible_slots": 3,
+          "slot_statuses": [
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z31N-R00588-C00062",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-f4ce10f41b612ca6",
+          "event_utc": "2024-09-21T10:56:19Z",
+          "doy": 265,
+          "cloud_fraction": 0.055214549999999994,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-f4ce10f41b612ca6",
+              "doy": 265,
+              "cloud_fraction": 0.055214549999999994,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20240921T104629_20240921T105424_T31UFU",
+          "product_ids_source": "S2B_MSIL2A_20240921T104629_N0511_R051_T31UFU_20240921T135519",
+          "mgrs_tiles": "31UFU",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00588-C00062",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-65a19d11ccf9fe91",
+          "event_utc": "2024-10-11T10:56:20Z",
+          "doy": 285,
+          "cloud_fraction": 0.19068553000000002,
+          "actual_observed_fraction": 0.999999,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-65a19d11ccf9fe91",
+              "doy": 285,
+              "cloud_fraction": 0.19068553000000002,
+              "actual_observed_fraction": 0.999999,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241011T104859_20241011T104900_T31UFU",
+          "product_ids_source": "S2B_MSIL2A_20241011T104859_N0511_R051_T31UFU_20241011T133022",
+          "mgrs_tiles": "31UFU",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00588-C00062",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-99bb2565190f227e",
+          "event_utc": "2024-11-05T10:56:19Z",
+          "doy": 310,
+          "cloud_fraction": 0.11946707,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-99bb2565190f227e",
+              "doy": 310,
+              "cloud_fraction": 0.11946707,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241105T105231_20241105T105438_T31UFU",
+          "product_ids_source": "S2A_MSIL2A_20241105T105231_N0511_R051_T31UFU_20241105T150152",
+          "mgrs_tiles": "31UFU",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2A"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z31N-R00588-C00062",
+          "year": 2024,
+          "tertile": "EARLY",
+          "s2_event_id": "EVT-S2-f4ce10f41b612ca6",
+          "s2_event_utc": "2024-09-21T10:56:19Z",
+          "s2_doy": 265,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240924T172554_20240924T172619_055810_06D1C0_960E",
+              "gap_days": 3,
+              "actual_observed_fraction": 0.953228,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 0.045855,
+              "n_evaluated": 2,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240924T172529_20240924T172554_055810_06D1C0_6AC1",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240924T172529_20240924T172554_055810_06D1C0_6AC1",
+                  "doy": 268,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 0.045855,
+                  "s1_floor_check_fraction": 0.045855,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                },
+                {
+                  "rank": 2,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240924T172554_20240924T172619_055810_06D1C0_960E",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240924T172554_20240924T172619_055810_06D1C0_960E",
+                  "doy": 268,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 0.953228,
+                  "s1_floor_check_fraction": 0.953228,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240921T055012_20240921T055037_055759_06CFB9_81CA",
+              "gap_days": 0,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 0,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240921T055012_20240921T055037_055759_06CFB9_81CA",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240921T055012_20240921T055037_055759_06CFB9_81CA",
+                  "doy": 265,
+                  "gap_days": 0,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "SAME_DAY_GAP0",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20240921T055012_20240921T055037_055759_06CFB9_81CA",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20240921T055012_20240921T055037_055759_06CFB9_81CA",
+          "s1_event_utc": "2024-09-21T05:50:12Z",
+          "s1_doy": 265,
+          "gap_days": 0,
+          "pass": "DESC",
+          "relative_orbit": 37,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00588-C00062",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-65a19d11ccf9fe91",
+          "s2_event_utc": "2024-10-11T10:56:20Z",
+          "s2_doy": 285,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241011T173400_20241011T173425_056058_06DB8A_DBE9",
+              "gap_days": 0,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 0,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241011T173400_20241011T173425_056058_06DB8A_DBE9",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241011T173400_20241011T173425_056058_06DB8A_DBE9",
+                  "doy": 285,
+                  "gap_days": 0,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241008T055822_20241008T055847_056007_06D989_2FFC",
+              "gap_days": 3,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241008T055822_20241008T055847_056007_06D989_2FFC",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241008T055822_20241008T055847_056007_06D989_2FFC",
+                  "doy": 282,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "SAME_DAY_GAP0",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241011T173400_20241011T173425_056058_06DB8A_DBE9",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241011T173400_20241011T173425_056058_06DB8A_DBE9",
+          "s1_event_utc": "2024-10-11T17:34:00Z",
+          "s1_doy": 285,
+          "gap_days": 0,
+          "pass": "ASC",
+          "relative_orbit": 161,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z31N-R00588-C00062",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-99bb2565190f227e",
+          "s2_event_utc": "2024-11-05T10:56:19Z",
+          "s2_doy": 310,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241104T173400_20241104T173425_056408_06E96B_AB51",
+              "gap_days": 1,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241104T173400_20241104T173425_056408_06E96B_AB51",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241104T173400_20241104T173425_056408_06E96B_AB51",
+                  "doy": 309,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241108T055012_20241108T055037_056459_06EB6C_02A5",
+              "gap_days": 3,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241108T055012_20241108T055037_056459_06EB6C_02A5",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241108T055012_20241108T055037_056459_06EB6C_02A5",
+                  "doy": 313,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241104T173400_20241104T173425_056408_06E96B_AB51",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241104T173400_20241104T173425_056408_06E96B_AB51",
+          "s1_event_utc": "2024-11-04T17:34:00Z",
+          "s1_doy": 309,
+          "gap_days": 1,
+          "pass": "ASC",
+          "relative_orbit": 161,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z11N-R00362-C00047": {
+      "cell_id": "IH10K-Z11N-R00362-C00047",
+      "region": "US_PACIFIC",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 10,
+          "n_eligible_slots": 2,
+          "slot_statuses": [
+            "NO_SCENE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z11N-R00362-C00047",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "NO_SCENE",
+          "event_id": "",
+          "event_utc": "",
+          "doy": null,
+          "cloud_fraction": null,
+          "actual_observed_fraction": null,
+          "evidence_source": "",
+          "n_candidates_evaluated": 0,
+          "evaluated": []
+        },
+        {
+          "cell_id": "IH10K-Z11N-R00362-C00047",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-9c48ff76c6199843",
+          "event_utc": "2024-10-21T18:35:17Z",
+          "doy": 295,
+          "cloud_fraction": 0.01604247,
+          "actual_observed_fraction": 0.99981,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-9c48ff76c6199843",
+              "doy": 295,
+              "cloud_fraction": 0.01604247,
+              "actual_observed_fraction": 0.99981,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241021T182411_20241021T182939_T11SMS",
+          "product_ids_source": "S2A_MSIL2A_20241021T182411_N0511_R127_T11SMS_20241021T220715",
+          "mgrs_tiles": "11SMS",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2A"
+        },
+        {
+          "cell_id": "IH10K-Z11N-R00362-C00047",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-78a09eabfc83c47f",
+          "event_utc": "2024-10-31T18:35:17Z",
+          "doy": 305,
+          "cloud_fraction": 5.791e-05,
+          "actual_observed_fraction": 0.99988,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-78a09eabfc83c47f",
+              "doy": 305,
+              "cloud_fraction": 5.791e-05,
+              "actual_observed_fraction": 0.99988,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241031T182511_20241031T183316_T11SMS",
+          "product_ids_source": "S2A_MSIL2A_20241031T182511_N0511_R127_T11SMS_20241031T213750",
+          "mgrs_tiles": "11SMS",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2A"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z11N-R00362-C00047",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-9c48ff76c6199843",
+          "s2_event_utc": "2024-10-21T18:35:17Z",
+          "s2_doy": 295,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241017T015017_20241017T015046_056136_06DE9F_4EAA",
+              "gap_days": 4,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 4,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241017T015017_20241017T015046_056136_06DE9F_4EAA",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241017T015017_20241017T015046_056136_06DE9F_4EAA",
+                  "doy": 291,
+                  "gap_days": 4,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+              "gap_days": 3,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+                  "doy": 298,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+          "s1_event_utc": "2024-10-24T13:44:56Z",
+          "s1_doy": 298,
+          "gap_days": 3,
+          "pass": "DESC",
+          "relative_orbit": 173,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z11N-R00362-C00047",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-78a09eabfc83c47f",
+          "s2_event_utc": "2024-10-31T18:35:17Z",
+          "s2_doy": 305,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241029T015017_20241029T015046_056311_06E595_EEAE",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241029T015017_20241029T015046_056311_06E595_EEAE",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241029T015017_20241029T015046_056311_06E595_EEAE",
+                  "doy": 303,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241105T134456_20241105T134521_056420_06E9E3_3EBC",
+              "gap_days": 5,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 0.473033,
+              "n_evaluated": 3,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241029T135254_20241029T135319_056318_06E5E2_BC3C",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241029T135254_20241029T135319_056318_06E5E2_BC3C",
+                  "doy": 303,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 0.473033,
+                  "s1_floor_check_fraction": 0.473033,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                },
+                {
+                  "rank": 2,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241029T135319_20241029T135344_056318_06E5E2_52F5",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241029T135319_20241029T135344_056318_06E5E2_52F5",
+                  "doy": 303,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 0.525748,
+                  "s1_floor_check_fraction": 0.525748,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                },
+                {
+                  "rank": 3,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241105T134456_20241105T134521_056420_06E9E3_3EBC",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241105T134456_20241105T134521_056420_06E9E3_3EBC",
+                  "doy": 310,
+                  "gap_days": 5,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241029T015017_20241029T015046_056311_06E595_EEAE",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241029T015017_20241029T015046_056311_06E595_EEAE",
+          "s1_event_utc": "2024-10-29T01:50:17Z",
+          "s1_doy": 303,
+          "gap_days": 2,
+          "pass": "ASC",
+          "relative_orbit": 64,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z11N-R00360-C00048": {
+      "cell_id": "IH10K-Z11N-R00360-C00048",
+      "region": "US_PACIFIC",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 9,
+          "n_eligible_slots": 2,
+          "slot_statuses": [
+            "NO_SCENE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z11N-R00360-C00048",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "NO_SCENE",
+          "event_id": "",
+          "event_utc": "",
+          "doy": null,
+          "cloud_fraction": null,
+          "actual_observed_fraction": null,
+          "evidence_source": "",
+          "n_candidates_evaluated": 0,
+          "evaluated": []
+        },
+        {
+          "cell_id": "IH10K-Z11N-R00360-C00048",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-9c48ff76c6199843",
+          "event_utc": "2024-10-21T18:35:31Z",
+          "doy": 295,
+          "cloud_fraction": 0.02013763,
+          "actual_observed_fraction": 0.999869,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-9c48ff76c6199843",
+              "doy": 295,
+              "cloud_fraction": 0.02013763,
+              "actual_observed_fraction": 0.999869,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241021T182411_20241021T182939_T11SMR|20241021T182411_20241021T182939_T11SMS",
+          "product_ids_source": "S2A_MSIL2A_20241021T182411_N0511_R127_T11SMR_20241021T220715|S2A_MSIL2A_20241021T182411_N0511_R127_T11SMS_20241021T220715",
+          "mgrs_tiles": "11SMR|11SMS",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2A"
+        },
+        {
+          "cell_id": "IH10K-Z11N-R00360-C00048",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-134d86d69f055206",
+          "event_utc": "2024-11-10T18:35:30Z",
+          "doy": 315,
+          "cloud_fraction": 6.803e-05,
+          "actual_observed_fraction": 0.999909,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-134d86d69f055206",
+              "doy": 315,
+              "cloud_fraction": 6.803e-05,
+              "actual_observed_fraction": 0.999909,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241110T182601_20241110T182604_T11SMR|20241110T182601_20241110T182604_T11SMS",
+          "product_ids_source": "S2A_MSIL2A_20241110T182601_N0511_R127_T11SMR_20241110T222649|S2A_MSIL2A_20241110T182601_N0511_R127_T11SMS_20241110T222649",
+          "mgrs_tiles": "11SMR|11SMS",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2A"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z11N-R00360-C00048",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-9c48ff76c6199843",
+          "s2_event_utc": "2024-10-21T18:35:31Z",
+          "s2_doy": 295,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241017T015017_20241017T015046_056136_06DE9F_4EAA",
+              "gap_days": 4,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 4,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241017T015017_20241017T015046_056136_06DE9F_4EAA",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241017T015017_20241017T015046_056136_06DE9F_4EAA",
+                  "doy": 291,
+                  "gap_days": 4,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+              "gap_days": 3,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 3,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+                  "doy": 298,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241024T134456_20241024T134521_056245_06E2F3_544C",
+          "s1_event_utc": "2024-10-24T13:44:56Z",
+          "s1_doy": 298,
+          "gap_days": 3,
+          "pass": "DESC",
+          "relative_orbit": 173,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z11N-R00360-C00048",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-134d86d69f055206",
+          "s2_event_utc": "2024-11-10T18:35:30Z",
+          "s2_doy": 315,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241110T015016_20241110T015045_056486_06EC81_800D",
+              "gap_days": 0,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 0,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241110T015016_20241110T015045_056486_06EC81_800D",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241110T015016_20241110T015045_056486_06EC81_800D",
+                  "doy": 315,
+                  "gap_days": 0,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241110T135319_20241110T135344_056493_06ECD4_BBBF",
+              "gap_days": 0,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 0,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241110T135319_20241110T135344_056493_06ECD4_BBBF",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241110T135319_20241110T135344_056493_06ECD4_BBBF",
+                  "doy": 315,
+                  "gap_days": 0,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "SAME_DAY_GAP0",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241110T015016_20241110T015045_056486_06EC81_800D",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241110T015016_20241110T015045_056486_06EC81_800D",
+          "s1_event_utc": "2024-11-10T01:50:16Z",
+          "s1_doy": 315,
+          "gap_days": 0,
+          "pass": "ASC",
+          "relative_orbit": 64,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z55S-R00542-C00050": {
+      "cell_id": "IH10K-Z55S-R00542-C00050",
+      "region": "AUSTRALIA",
+      "acquisition_year": 2024,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 6,
+          "n_eligible_slots": 3,
+          "slot_statuses": [
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE",
+            "V02_ELIGIBLE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z55S-R00542-C00050",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-aaa3c0d385e3c193",
+          "event_utc": "2024-09-30T00:08:21Z",
+          "doy": 274,
+          "cloud_fraction": 0.20010106,
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-aaa3c0d385e3c193",
+              "doy": 274,
+              "cloud_fraction": 0.20010106,
+              "actual_observed_fraction": 1.0,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20240930T000219_20240930T000222_T55GDQ|20240930T000219_20240930T000222_T55GEQ",
+          "product_ids_source": "S2B_MSIL2A_20240930T000219_N0511_R030_T55GDQ_20240930T013226|S2B_MSIL2A_20240930T000219_N0511_R030_T55GEQ_20240930T013226",
+          "mgrs_tiles": "55GDQ|55GEQ",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2B"
+        },
+        {
+          "cell_id": "IH10K-Z55S-R00542-C00050",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-7ec493b55f59cf7d",
+          "event_utc": "2024-10-25T00:08:20Z",
+          "doy": 299,
+          "cloud_fraction": 0.18774712000000002,
+          "actual_observed_fraction": 0.999995,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-7ec493b55f59cf7d",
+              "doy": 299,
+              "cloud_fraction": 0.18774712000000002,
+              "actual_observed_fraction": 0.999995,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241025T000221_20241025T000221_T55GDQ|20241025T000221_20241025T000221_T55GEQ",
+          "product_ids_source": "S2A_MSIL2A_20241025T000221_N0511_R030_T55GDQ_20241025T022850|S2A_MSIL2A_20241025T000221_N0511_R030_T55GEQ_20241025T022850",
+          "mgrs_tiles": "55GDQ|55GEQ",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2A"
+        },
+        {
+          "cell_id": "IH10K-Z55S-R00542-C00050",
+          "year": 2024,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-046d9e7fb1cc2552",
+          "event_utc": "2024-11-07T00:18:12Z",
+          "doy": 312,
+          "cloud_fraction": 0.08324914,
+          "actual_observed_fraction": 0.999929,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-046d9e7fb1cc2552",
+              "doy": 312,
+              "cloud_fraction": 0.08324914,
+              "actual_observed_fraction": 0.999929,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20241107T001111_20241107T001627_T55GDQ|20241107T001111_20241107T001627_T55GEQ",
+          "product_ids_source": "S2A_MSIL2A_20241107T001111_N0511_R073_T55GDQ_20241107T022248|S2A_MSIL2A_20241107T001111_N0511_R073_T55GEQ_20241107T022248",
+          "mgrs_tiles": "55GDQ|55GEQ",
+          "member_scene_count": 2,
+          "platform": "Sentinel-2A"
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z55S-R00542-C00050",
+          "year": 2024,
+          "tertile": "EARLY",
+          "s2_event_id": "EVT-S2-aaa3c0d385e3c193",
+          "s2_event_utc": "2024-09-30T00:08:21Z",
+          "s2_doy": 274,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20240928T191816_20240928T191841_055869_06D41C_4871",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20240928T191816_20240928T191841_055869_06D41C_4871",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20240928T191816_20240928T191841_055869_06D41C_4871",
+                  "doy": 272,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20240928T191816_20240928T191841_055869_06D41C_4871",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20240928T191816_20240928T191841_055869_06D41C_4871",
+          "s1_event_utc": "2024-09-28T19:18:16Z",
+          "s1_doy": 272,
+          "gap_days": 2,
+          "pass": "DESC",
+          "relative_orbit": 147,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z55S-R00542-C00050",
+          "year": 2024,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-7ec493b55f59cf7d",
+          "s2_event_utc": "2024-10-25T00:08:20Z",
+          "s2_doy": 299,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241022T191816_20241022T191841_056219_06E1EB_FB46",
+              "gap_days": 3,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 0.598952,
+              "n_evaluated": 2,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241027T192609_20241027T192634_056292_06E4D9_B2A3",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241027T192609_20241027T192634_056292_06E4D9_B2A3",
+                  "doy": 301,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 0.598952,
+                  "s1_floor_check_fraction": 0.598952,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                },
+                {
+                  "rank": 2,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241022T191816_20241022T191841_056219_06E1EB_FB46",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241022T191816_20241022T191841_056219_06E1EB_FB46",
+                  "doy": 296,
+                  "gap_days": 3,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241022T191816_20241022T191841_056219_06E1EB_FB46",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241022T191816_20241022T191841_056219_06E1EB_FB46",
+          "s1_event_utc": "2024-10-22T19:18:16Z",
+          "s1_doy": 296,
+          "gap_days": 3,
+          "pass": "DESC",
+          "relative_orbit": 147,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        },
+        {
+          "cell_id": "IH10K-Z55S-R00542-C00050",
+          "year": 2024,
+          "tertile": "LATE",
+          "s2_event_id": "EVT-S2-046d9e7fb1cc2552",
+          "s2_event_utc": "2024-11-07T00:18:12Z",
+          "s2_doy": 312,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "NO_SCENE",
+              "s1_event_id": "",
+              "gap_days": null,
+              "actual_observed_fraction": null,
+              "nearest_primary_gap_days": null,
+              "nearest_primary_fraction": null,
+              "n_evaluated": 0,
+              "evaluated": []
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20241103T191816_20241103T191841_056394_06E8DC_BB37",
+              "gap_days": 4,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 1,
+              "nearest_primary_fraction": 0.594428,
+              "n_evaluated": 2,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241108T192609_20241108T192634_056467_06EBC4_102C",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241108T192609_20241108T192634_056467_06EBC4_102C",
+                  "doy": 313,
+                  "gap_days": 1,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 0.594428,
+                  "s1_floor_check_fraction": 0.594428,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                },
+                {
+                  "rank": 2,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20241103T191816_20241103T191841_056394_06E8DC_BB37",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20241103T191816_20241103T191841_056394_06E8DC_BB37",
+                  "doy": 308,
+                  "gap_days": 4,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20241103T191816_20241103T191841_056394_06E8DC_BB37",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20241103T191816_20241103T191841_056394_06E8DC_BB37",
+          "s1_event_utc": "2024-11-03T19:18:16Z",
+          "s1_doy": 308,
+          "gap_days": 4,
+          "pass": "DESC",
+          "relative_orbit": 147,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    },
+    "IH10K-Z55S-R00572-C00039": {
+      "cell_id": "IH10K-Z55S-R00572-C00039",
+      "region": "AUSTRALIA",
+      "acquisition_year": 2021,
+      "year_ledger": [
+        {
+          "year": 2024,
+          "n_candidates": 3,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2023,
+          "n_candidates": 5,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK"
+          ]
+        },
+        {
+          "year": 2022,
+          "n_candidates": 1,
+          "n_eligible_slots": 0,
+          "slot_statuses": [
+            "NO_SCENE",
+            "NO_ELIGIBLE_EVENT_ACTUAL_MASK",
+            "NO_SCENE"
+          ]
+        },
+        {
+          "year": 2021,
+          "n_candidates": 2,
+          "n_eligible_slots": 1,
+          "slot_statuses": [
+            "NO_SCENE",
+            "V02_ELIGIBLE",
+            "NO_SCENE"
+          ]
+        }
+      ],
+      "s2_slots": [
+        {
+          "cell_id": "IH10K-Z55S-R00572-C00039",
+          "year": 2021,
+          "sensor": "sentinel2",
+          "tertile": "EARLY",
+          "status": "NO_SCENE",
+          "event_id": "",
+          "event_utc": "",
+          "doy": null,
+          "cloud_fraction": null,
+          "actual_observed_fraction": null,
+          "evidence_source": "",
+          "n_candidates_evaluated": 0,
+          "evaluated": []
+        },
+        {
+          "cell_id": "IH10K-Z55S-R00572-C00039",
+          "year": 2021,
+          "sensor": "sentinel2",
+          "tertile": "MID",
+          "status": "V02_ELIGIBLE",
+          "event_id": "EVT-S2-7ded0743fde14f9b",
+          "event_utc": "2021-10-14T00:17:42Z",
+          "doy": 287,
+          "cloud_fraction": 0.00555702,
+          "actual_observed_fraction": 0.999982,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID",
+          "n_candidates_evaluated": 1,
+          "evaluated": [
+            {
+              "rank": 1,
+              "event_id": "EVT-S2-7ded0743fde14f9b",
+              "doy": 287,
+              "cloud_fraction": 0.00555702,
+              "actual_observed_fraction": 0.999982,
+              "evidence_source": "LIVE_GEE_EXPORT_GRID"
+            }
+          ],
+          "scene_ids": "20211014T001111_20211014T001114_T55HCT",
+          "product_ids_source": "S2A_MSIL2A_20211014T001111_N0500_R073_T55HCT_20230626T102757",
+          "mgrs_tiles": "55HCT",
+          "member_scene_count": 1,
+          "platform": "Sentinel-2A"
+        },
+        {
+          "cell_id": "IH10K-Z55S-R00572-C00039",
+          "year": 2021,
+          "sensor": "sentinel2",
+          "tertile": "LATE",
+          "status": "NO_SCENE",
+          "event_id": "",
+          "event_utc": "",
+          "doy": null,
+          "cloud_fraction": null,
+          "actual_observed_fraction": null,
+          "evidence_source": "",
+          "n_candidates_evaluated": 0,
+          "evaluated": []
+        }
+      ],
+      "pairings": [
+        {
+          "cell_id": "IH10K-Z55S-R00572-C00039",
+          "year": 2021,
+          "tertile": "MID",
+          "s2_event_id": "EVT-S2-7ded0743fde14f9b",
+          "s2_event_utc": "2021-10-14T00:17:42Z",
+          "s2_doy": 287,
+          "pass_scans": [
+            {
+              "pass": "ASC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1B_IW_GRDH_1SDV_20211019T091016_20211019T091041_029202_037C30_5C76",
+              "gap_days": 5,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 5,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1B_IW_GRDH_1SDV_20211019T091016_20211019T091041_029202_037C30_5C76",
+                  "scene_id": "S1B_IW_GRDH_1SDV_20211019T091016_20211019T091041_029202_037C30_5C76",
+                  "doy": 292,
+                  "gap_days": 5,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            },
+            {
+              "pass": "DESC",
+              "status": "PAIRED_PRIMARY_LTE7D",
+              "s1_event_id": "S1A_IW_GRDH_1SDV_20211012T193335_20211012T193400_040090_04BF41_05C4",
+              "gap_days": 2,
+              "actual_observed_fraction": 1.0,
+              "nearest_primary_gap_days": 2,
+              "nearest_primary_fraction": 1.0,
+              "n_evaluated": 1,
+              "evaluated": [
+                {
+                  "rank": 1,
+                  "window": "PRIMARY_LTE7D",
+                  "event_id": "S1A_IW_GRDH_1SDV_20211012T193335_20211012T193400_040090_04BF41_05C4",
+                  "scene_id": "S1A_IW_GRDH_1SDV_20211012T193335_20211012T193400_040090_04BF41_05C4",
+                  "doy": 285,
+                  "gap_days": 2,
+                  "outside_autumn_window": false,
+                  "actual_observed_fraction": 1.0,
+                  "s1_floor_check_fraction": 1.0,
+                  "evidence_source": "LIVE_GEE_EXPORT_GRID"
+                }
+              ]
+            }
+          ],
+          "status": "PAIRED_PRIMARY_LTE7D",
+          "pair_token": "NEAR_SYNCHRONOUS_GTE1D_LTE7D",
+          "s1_event_id": "S1A_IW_GRDH_1SDV_20211012T193335_20211012T193400_040090_04BF41_05C4",
+          "s1_scene_id": "S1A_IW_GRDH_1SDV_20211012T193335_20211012T193400_040090_04BF41_05C4",
+          "s1_event_utc": "2021-10-12T19:33:35Z",
+          "s1_doy": 285,
+          "gap_days": 2,
+          "pass": "DESC",
+          "relative_orbit": 118,
+          "platform": "A",
+          "actual_observed_fraction": 1.0,
+          "evidence_source": "LIVE_GEE_EXPORT_GRID"
+        }
+      ]
+    }
+  }
+}

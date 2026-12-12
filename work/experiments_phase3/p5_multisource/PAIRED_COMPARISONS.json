@@ -1,0 +1,233 @@
+{
+ "stage": "phase5_P5_paired_comparisons",
+ "generated_utc": "2026-12-08T01:22:44.937538+00:00",
+ "comparisons": {
+  "A3_vs_A1": {
+   "a": "A3",
+   "b": "A1",
+   "seeds": [
+    42,
+    17
+   ],
+   "pairs": [
+    {
+     "seed": 42,
+     "metric": "iou",
+     "A3": 0.017449442061651353,
+     "A1": 0.08923181206774204,
+     "delta": -0.0717823700060907
+    },
+    {
+     "seed": 17,
+     "metric": "iou",
+     "A3": 0.00854913529093857,
+     "A1": 0.0487911876781197,
+     "delta": -0.04024205238718113
+    },
+    {
+     "seed": 42,
+     "metric": "f1",
+     "A3": 0.03430036194485232,
+     "A1": 0.16384356585830692,
+     "delta": -0.12954320391345459
+    },
+    {
+     "seed": 17,
+     "metric": "f1",
+     "A3": 0.016953334233879205,
+     "A1": 0.09304271098260601,
+     "delta": -0.0760893767487268
+    }
+   ],
+   "iou": {
+    "deltas": [
+     -0.0717823700060907,
+     -0.04024205238718113
+    ],
+    "mean_delta": -0.05601221119663591,
+    "bootstrap_ci95_percentile": [
+     -0.0717823700060907,
+     -0.04024205238718113
+    ],
+    "bootstrap_note": "n_seeds=2 \u2014 percentile interval is degenerate at this n; reported as-is",
+    "wilcoxon_exact": {
+     "w_plus": 0.0,
+     "p_two_sided_exact": 0.5,
+     "n_nonzero": 2,
+     "note": "exact enumeration over all 2^n sign assignments"
+    }
+   },
+   "f1": {
+    "deltas": [
+     -0.12954320391345459,
+     -0.0760893767487268
+    ],
+    "mean_delta": -0.10281629033109069,
+    "bootstrap_ci95_percentile": [
+     -0.12954320391345459,
+     -0.0760893767487268
+    ],
+    "bootstrap_note": "n_seeds=2 \u2014 percentile interval is degenerate at this n; reported as-is",
+    "wilcoxon_exact": {
+     "w_plus": 0.0,
+     "p_two_sided_exact": 0.5,
+     "n_nonzero": 2,
+     "note": "exact enumeration over all 2^n sign assignments"
+    }
+   }
+  },
+  "A3_vs_A2": {
+   "a": "A3",
+   "b": "A2",
+   "seeds": [
+    42,
+    17
+   ],
+   "pairs": [
+    {
+     "seed": 42,
+     "metric": "iou",
+     "A3": 0.017449442061651353,
+     "A2": 0.00729986211371563,
+     "delta": 0.010149579947935724
+    },
+    {
+     "seed": 17,
+     "metric": "iou",
+     "A3": 0.00854913529093857,
+     "A2": 0.0354698332854722,
+     "delta": -0.02692069799453363
+    },
+    {
+     "seed": 42,
+     "metric": "f1",
+     "A3": 0.03430036194485232,
+     "A2": 0.014493920605523793,
+     "delta": 0.01980644133932853
+    },
+    {
+     "seed": 17,
+     "metric": "f1",
+     "A3": 0.016953334233879205,
+     "A2": 0.06850964102532844,
+     "delta": -0.051556306791449236
+    }
+   ],
+   "iou": {
+    "deltas": [
+     0.010149579947935724,
+     -0.02692069799453363
+    ],
+    "mean_delta": -0.008385559023298954,
+    "bootstrap_ci95_percentile": [
+     -0.02692069799453363,
+     0.010149579947935724
+    ],
+    "bootstrap_note": "n_seeds=2 \u2014 percentile interval is degenerate at this n; reported as-is",
+    "wilcoxon_exact": {
+     "w_plus": 1.0,
+     "p_two_sided_exact": 1.0,
+     "n_nonzero": 2,
+     "note": "exact enumeration over all 2^n sign assignments"
+    }
+   },
+   "f1": {
+    "deltas": [
+     0.01980644133932853,
+     -0.051556306791449236
+    ],
+    "mean_delta": -0.015874932726060352,
+    "bootstrap_ci95_percentile": [
+     -0.051556306791449236,
+     0.01980644133932853
+    ],
+    "bootstrap_note": "n_seeds=2 \u2014 percentile interval is degenerate at this n; reported as-is",
+    "wilcoxon_exact": {
+     "w_plus": 1.0,
+     "p_two_sided_exact": 1.0,
+     "n_nonzero": 2,
+     "note": "exact enumeration over all 2^n sign assignments"
+    }
+   }
+  }
+ },
+ "descriptive": {
+  "A1": {
+   "runs": {
+    "17": {
+     "iou": 0.0487911876781197,
+     "f1": 0.09304271098260601,
+     "mean_per_cell_iou": 0.04369218912629105,
+     "thr": 0.3,
+     "run_id": "B_unet_k100_clu_s17_20261207"
+    },
+    "42": {
+     "iou": 0.08923181206774204,
+     "f1": 0.16384356585830692,
+     "mean_per_cell_iou": 0.052078827541388796,
+     "thr": 0.7,
+     "run_id": "B_unet_k100_clu_s42_20261207"
+    }
+   },
+   "mean_iou": 0.06901149987293087,
+   "seed_spread_iou": 0.04044062438962234,
+   "n_seeds": 2
+  },
+  "A2": {
+   "runs": {
+    "17": {
+     "iou": 0.0354698332854722,
+     "f1": 0.06850964102532844,
+     "mean_per_cell_iou": 0.022471693395715565,
+     "thr": 0.3,
+     "run_id": "B_dualhead_k100_clu_s17_20261207"
+    },
+    "42": {
+     "iou": 0.00729986211371563,
+     "f1": 0.014493920605523793,
+     "mean_per_cell_iou": 0.003939113145511923,
+     "thr": 0.3,
+     "run_id": "B_dualhead_k100_clu_s42_20261207"
+    }
+   },
+   "mean_iou": 0.021384847699593916,
+   "seed_spread_iou": 0.02816997117175657,
+   "n_seeds": 2
+  },
+  "A3": {
+   "runs": {
+    "17": {
+     "iou": 0.00854913529093857,
+     "f1": 0.016953334233879205,
+     "mean_per_cell_iou": 0.008093987139790548,
+     "thr": 0.7,
+     "run_id": "MS_A3obshead_k100_s17_20261208"
+    },
+    "42": {
+     "iou": 0.017449442061651353,
+     "f1": 0.03430036194485232,
+     "mean_per_cell_iou": 0.012226141422805072,
+     "thr": 0.45,
+     "run_id": "MS_A3obshead_k100_s42_20261208"
+    }
+   },
+   "mean_iou": 0.012999288676294962,
+   "seed_spread_iou": 0.008900306770712784,
+   "n_seeds": 2
+  },
+  "A4": {
+   "runs": {
+    "42": {
+     "iou": 0.11616914824525533,
+     "f1": 0.2081568880987016,
+     "mean_per_cell_iou": 0.06782219589922477,
+     "thr": 0.3,
+     "run_id": "MS_A4pwsoft_k100_s42_20261208"
+    }
+   },
+   "mean_iou": 0.11616914824525533,
+   "seed_spread_iou": null,
+   "n_seeds": 1
+  }
+ }
+}

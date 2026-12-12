@@ -1,0 +1,13 @@
+variant,seed,holdout_iou,val_iou,thr_frozen,run_dir,holdout_iou_thr05,status
+C2_dualhead,42,0.29718790196009015,0.10977230943959963,0.7,work/experiments_phase3/c2_supervision/C2_dualhead_s42,0.2576188960664734,OK
+C2_dualhead,17,0.22477507930729626,0.13929578291289635,0.4,work/experiments_phase3/c2_supervision/C2_dualhead_s17,0.23327605956471936,OK
+C2_dualhead,2026,0.11631819588460147,0.08480853400920829,0.3,work/experiments_phase3/c2_supervision/C2_dualhead_s2026,0.12948594096851107,OK
+C2_conf_weight,42,0.05676412315848717,0.07944652835262357,0.45,work/experiments_phase3/c2_supervision/C2_conf_weight_s42,0.05510558723377185,OK
+C2_conf_weight,17,0.06303920638155858,0.047005718674513274,0.3,work/experiments_phase3/c2_supervision/C2_conf_weight_s17,0.06155264427482058,OK
+C2_conf_weight,2026,0.03879410873977018,0.09402316968264024,0.5,work/experiments_phase3/c2_supervision/C2_conf_weight_s2026,0.03879410873977018,OK
+C2_disagree_mask,42,0.02999350800126997,0.0714322405996419,0.35,work/experiments_phase3/c2_supervision/C2_disagree_mask_s42,0.03133689087802062,OK
+C2_disagree_mask,17,0.056789324853902576,0.058645635659922424,0.3,work/experiments_phase3/c2_supervision/C2_disagree_mask_s17,0.07195924135885401,OK
+C2_disagree_mask,2026,0.12920614725282084,0.04668297928517112,0.3,work/experiments_phase3/c2_supervision/C2_disagree_mask_s2026,0.14367348961689053,OK
+C2_soft,42,0.004767397154940407,0.050480637593080746,0.65,work/experiments_phase3/c2_supervision/C2_soft_s42,0.007082859756604663,OK
+C2_soft,17,0.006878026452094727,0.017831415190700344,0.3,work/experiments_phase3/c2_supervision/C2_soft_s17,0.004123037667449784,OK
+C2_soft,2026,0.006349735748370876,0.054938437325617324,0.55,work/experiments_phase3/c2_supervision/C2_soft_s2026,0.006788147520769241,OK

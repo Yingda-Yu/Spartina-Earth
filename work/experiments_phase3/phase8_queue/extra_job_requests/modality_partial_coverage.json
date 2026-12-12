@@ -1,0 +1,14 @@
+{
+  "request_id": "modality_partial_sar_coverage_minimal",
+  "priority": "P2_OPTIONAL",
+  "status": "NOT_ENQUEUED_PENDING_ORCHESTRATOR",
+  "reason": "Deployment decision cannot characterize partial spatial SAR coverage from existing artifacts; all-missing and all-available are measured.",
+  "workstream": "modality",
+  "run_id": "TMP_TM6_PARTIAL_SAR_s42",
+  "seed": 42,
+  "gpu_required": true,
+  "estimated_runs": 3,
+  "design": "Using the EXISTING T0/V7B checkpoint (no retraining), mask SAR within random spatial blocks to 25/50/75% valid coverage at inference on the same 36 holdout items; zero invalid blocks after normalization exactly as T3. Compare full-SAR and all-missing T3. One seed; no architecture change.",
+  "acceptance": "Only if run_phase8_temporal_modality.py gains a documented partial-coverage inference mode; do NOT fork a model or train a router. Ledger gates unchanged.",
+  "scientific_limit": "Exploratory holdout, SILVER labels; no operational calibration or geographic robustness claim."
+}

@@ -1,0 +1,2 @@
+run_id,task,git_sha,n_obs_with_features,probe_val_poscell_iou,probe_val_pr_auc,seg_val_poscell_iou,seg_val_thr,seg_val_iou_selected
+FM02C_prithvi_ID_L8_GEODATA2015,ID_L8_GEODATA2015,8e60629,44,0.0,0.009935293240377875,0.0010422785918823368,0.3,0.0038020865632632374

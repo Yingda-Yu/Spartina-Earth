@@ -1,0 +1,73 @@
+{
+  "ledger_version": 1,
+  "product": "CONFIRMATORY_COHORT_CONSUMPTION_LEDGER",
+  "cohort": {
+    "definition": "SPARTINASET_REGISTRY_V3.json eligibility.eval_eligibility / dev_eval_role == stage_d_eval",
+    "n_units": 26,
+    "preregistration": "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_EVALUATION_PREREGISTRATION.md",
+    "preregistration_sha256": "recorded inside RESULTS.json (sha256_file at execution)"
+  },
+  "status": "CONSUMED_CONFIRMATORY",
+  "consumed_at_utc": "2026-12-09T10:11:32Z",
+  "consumed_by": "scripts/benchmarks/spartinashift/run_phase6_confirmatory_eval.py --execute (SPARTINA_CONFIRMATORY_APPROVED=1, Owner-approved in the Phase VIII directive)",
+  "execution_attempts": [
+    {
+      "attempt": 1,
+      "date_utc": "2026-12-09",
+      "outcome": "ABORTED_IMPLEMENTATION_ERROR",
+      "detail": "Crashed at preprocessing (KeyError 'B2': reproduce_train_pool_stats wraps per-band stats under 'band_stats'; apply_normalization expects the bare per-band dict) BEFORE any inference, aggregation, or metric. No file written (RESULTS_DIR did not exist). Gate was legitimately open (Owner-approved).",
+      "fix": "Line 460: pass stats['band_stats']. Frozen preprocessing SEMANTICS unchanged; documented inline in the script.",
+      "results_persisted": false
+    },
+    {
+      "attempt": 2,
+      "date_utc": "2026-12-09",
+      "outcome": "ABORTED_IMPLEMENTATION_ERROR",
+      "detail": "All 62/62 item inferences completed on CPU (deterministic: torch.manual_seed(7), eval mode), then crashed in cluster_bootstrap (KeyError 'tp': per-item rows carry threshold-suffixed keys tp_<tag>) BEFORE any aggregation or write. No file written (RESULTS_DIR still absent).",
+      "fix": "cluster_bootstrap gained a suffix parameter; gated calls pass f'_{tag}'. Frozen bootstrap semantics (10k resamples, seed 20261208, cluster-level) unchanged; documented inline in the script.",
+      "results_persisted": false
+    },
+    {
+      "attempt": 3,
+      "date_utc": "2026-12-09T10:11:32Z",
+      "outcome": "COMPLETED",
+      "verdict": "CONFIRMATION_EXECUTED",
+      "detail": "Full preregistered evaluation: 26 units registered, 25 usable, 1 missing (CNA10K-R00227-C00072, MISSING_NO_2020_EO), 0 exclusions, 62/62 items evaluated. Inference is deterministic and identical across attempts 2 and 3 (same frozen checkpoint, CPU, fixed seed); attempts 1-2 persisted no numbers and no confirmatory metric was observed before attempt 3.",
+      "results_persisted": true
+    }
+  ],
+  "results": {
+    "path": "work/experiments_phase3/phase6_confirmatory_eval/RESULTS.json",
+    "sha256": "3c43ec56334c0c07a647a4e77856e51a17bc159afda10cedcbe5942bb83af146",
+    "copies": [
+      "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_EVALUATION_RESULTS.json",
+      "benchmarks/spartinashift/v1_benchmark/phase2/CONFIRMATORY_EVALUATION_FINAL_REPORT.md"
+    ],
+    "one_shot_guard": "run_phase6_confirmatory_eval.py refuses --execute whenever RESULTS.json exists"
+  },
+  "headline_result": {
+    "pooled_iou_at_frozen_thr_0.40": 0.08189559798826689,
+    "cluster_bootstrap_ci95_iou": [0.009702951948641294, 0.13470129366556244],
+    "n_clusters": 23,
+    "exploratory_holdout_iou_of_same_checkpoint": 0.13282
+  },
+  "future_use_policy": {
+    "status": "CONSUMED_CONFIRMATORY",
+    "prohibited": [
+      "any further label reading for model selection or comparison",
+      "V7/V8 model selection, threshold tuning or calibration on these units",
+      "use as a second independent confirmation cohort",
+      "any preliminary inference beyond what is already recorded in RESULTS.json"
+    ],
+    "allowed": [
+      "reading RESULTS.json / RESULTS.csv / LABEL_ACCESS_AUDIT.json as published evidence",
+      "descriptive re-analysis of the already-recorded metrics"
+    ],
+    "enforcement": "Every future evaluation/selection script MUST assert cohort status CONSUMED_CONFIRMATORY (via this ledger) and refuse label access to these 26 units. The 25-unit PROPOSED_FROZEN Phase VIII cohort (V7_INDEPENDENT_CONFIRMATION_COHORT_PROTOCOL.md) is the designated successor confirmation cohort."
+  },
+  "label_access_audit": {
+    "n_raster_opens_total": 2073,
+    "confirmation_label_opens_gated": 124,
+    "note": "confirmation-unit label rasters opened ONLY inside the gated path (audit hook hard-fails otherwise)"
+  }
+}
