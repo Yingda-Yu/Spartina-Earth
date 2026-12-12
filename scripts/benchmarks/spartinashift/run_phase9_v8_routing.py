@@ -940,7 +940,7 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
             aggregates = aggregate_rows(item_rows)
             write_result_csv(d / "routing_results.csv", aggregates)
             curves = selective_curves(item_rows)
-            write_curve_csv(d / "risk_coverage.csv", curves)
+            write_dict_rows(d / "risk_coverage.csv", curves)
             manifest = {
                 "run_id": d.name, "status": "OK", "seed": seed,
                 "generated_utc": utcnow(), "started_utc": t_start.isoformat(),
@@ -989,10 +989,14 @@ def run_seed(seed: int, smoke: bool, device: str) -> dict:
             guard.restore()
     except Exception:
         if not d.is_dir():
+            # Another process (or a prior preservation step) moved it; never
+            # create a fresh directory just to write a failure marker.
             print("FAILED; run dir already absent, nothing to preserve:", d,
                   file=sys.stderr, flush=True)
             raise
-        (d / "FAILURE.json").write_text(json.dumps({
+        failure = d / "FAILURE.json"
+        failure.parent.mkdir(parents=True, exist_ok=True)
+        failure.write_text(json.dumps({
             "failed_utc": utcnow(), "seed": seed,
             "traceback": traceback.format_exc()}, indent=1))
         preserve = d.with_name(d.name + ".interrupted-" +
@@ -1160,6 +1164,22 @@ def write_item_csv(path: Path, rows: list[dict], private=False):
     fields = ["seed", "condition", "domain", "policy", "cell_id", "product_id",
               "region", "temporal_stratum", "offset_days"]
     fields += [c for c in CSV_FIELDS if c not in excluded and c not in fields]
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+
+
+def write_curve_csv(path: Path, rows: list[dict]):
+    if not rows:
+        path.write_text("")
+        return
+    fields: list[str] = []
+    for r in rows:
+        for k in r:
+            if k not in fields:
+                fields.append(k)
     with open(path, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
