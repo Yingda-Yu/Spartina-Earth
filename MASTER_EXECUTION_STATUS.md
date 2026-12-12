@@ -1,6 +1,59 @@
 # MASTER_EXECUTION_STATUS — RESEARCH EXECUTION
 
-## PHASE VIII — SCIENTIFIC WORKSTREAMS COMPLETE; FINAL ACCEPTANCE AUDIT IN PROGRESS (2026-12-10T15:15Z)
+## PHASE IX — EXECUTION IN PROGRESS (baseline accepted 2026-12-12T21:06Z)
+
+PR #22 OPEN/unmerged; Phase VIII HEAD `517009b` verified and pushed at
+baseline. Phase IX baseline acceptance:
+`PHASE_IX_BASELINE_ACCEPTANCE.md`. All Phase VIII limitations carried
+forward (GOLD=0, no V7 mean/scaling superiority, native fusion negative,
+missing-SAR collapse, weak geography, UNKNOWN_BOUNDED confirmation exposure,
+R4 attempt-1 loss unresolved globally, successor cohort blocked).
+
+### Completed in Phase IX so far (actual artifacts)
+
+- **Temporal C1** `TEMPORAL_SUPPORT_REGISTRY_V2.csv`: 374 S1/S2 cell-years;
+  305 in 2020 (256 with ≥2 S2, 200 with 3), 54/12/3 in 2021/2024/2025 with
+  NO matched species-label time. Multiple EO dates share ONE 2020 label
+  construct — not a multi-year label series.
+- **Phenology C2** `SPARTINA_PHENOLOGY_ANALYSIS.md`: 18 dev cells / 198
+  records; NDVI AUC E/M/L 0.747/0.750/0.791, but amplitude AUC 0.400 and
+  worse than best single date in 14/18 cells. No seasonal-amplitude increment
+  demonstrated; generic greenness is not species evidence. Red-edge bands
+  absent from this S2 leg.
+- **Geographic mechanism** `SOUTH_CHINA_FAILURE_ANALYSIS.md` + tidy CSV:
+  LOPO positive-item rank corr 0.85 but all-fold 0.286; training-unit count
+  −0.667 within LOPO; S1−S2 offset ~−0.07; label-source mix collinear with
+  province; threshold gains small. Associations, not causes.
+  `REGIONAL_ADAPTATION_DECISION.md`: no 93-run repeat; deterministic QA
+  failsafe; few-shot mixed; region balancing untested; deconfound labels.
+- **C3 data layer** `phase9_temporal_stack.py`: T1 mean/max/min+count (19ch
+  fusion) and T2 fixed E/M/L pool + slot masks; grid-mismatch rejection;
+  synthetic tests pass. No temporal training launched because the source
+  training loop reloads single-date holdout items; any trainable C3 arm
+  needs a validated multi-observation adapter and ≥5 seeds.
+- **Atlas governance** `ATLAS_PHASE_IX_SCIENTIFIC_LIMITATIONS.md` + honest
+  artifact manifest builder (absent layers marked NOT_PRODUCED; no new
+  inference or EO budget).
+
+### In progress (background workstreams; do not quote until final)
+
+China A1/A2 evidence (real GBIF/Dryad downloads observed; registry/report
+pending); international A3 (US/Europe/Oceania sources being fetched); new
+confirmation-cohort feasibility/power; F5/F7 guard + tests; bounded V8
+routing/partial-SAR implementation. Their outputs are not accepted until
+committed and checked.
+
+### Resource status
+
+Phase VIII unified queue terminal 31/31; Phase IX GPU jobs must use the
+unified scheduler with a single detached daemon. GPU 0 prohibited, physical
+1–3, ≥4096 MiB free, ≤3 concurrent, foreign jobs untouched. Baseline free:
+GPU1 ~24 GiB, GPU2/3 ~4.7 GiB. No large-scale pretraining, no purchases, no
+Reserve/consumed-cohort access.
+
+---
+
+## PHASE VIII — SCIENTIFIC WORKSTREAMS COMPLETE; FINAL ACCEPTANCE AUDIT PASS 16/16
 
 PR #22 OPEN — never merged. Branch `reboot/spartina-earth-m2-7-repair`.
 Head moves as final synthesis/audit commits land; use `git log -1`.
