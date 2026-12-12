@@ -1,0 +1,111 @@
+{
+ "product": "ATLAS_PHASE_IX_PREDICTION_MANIFEST",
+ "generated_utc": "2026-12-12T21:31:31.910085+00:00",
+ "repository": "Yingda-Yu/Spartina-Earth",
+ "branch": "reboot/spartina-earth-m2-7-repair",
+ "semantics": "This manifest catalogs artifacts, NOT verified species area. Prediction layers are model outputs; evidence layers retain their actual grade; abstained/unobserved footprints must remain visible.",
+ "gold_confirmed_species_sites": 0,
+ "routing_result_rows": 0,
+ "layers": [
+  {
+   "layer": "scientific_limitations",
+   "kind": "governance",
+   "status": "PRESENT",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/ATLAS_PHASE_IX_SCIENTIFIC_LIMITATIONS.md",
+   "sha256": "bb9027f1b22f842568b8d22b955d0586dd010a3bcb1d5dfd622087827465b25b",
+   "note": ""
+  },
+  {
+   "layer": "ecological_evidence_registry",
+   "kind": "species_evidence",
+   "status": "NOT_PRODUCED",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/INDEPENDENT_ECOLOGICAL_EVIDENCE_REGISTRY.csv",
+   "sha256": null,
+   "note": "GOLD remains 0 unless registry rows pass acceptance"
+  },
+  {
+   "layer": "china_evidence_registry",
+   "kind": "species_evidence",
+   "status": "NOT_PRODUCED",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/INDEPENDENT_ECOLOGICAL_EVIDENCE_REGISTRY_CHINA.csv",
+   "sha256": null,
+   "note": ""
+  },
+  {
+   "layer": "international_evidence_registry",
+   "kind": "species_evidence",
+   "status": "NOT_PRODUCED",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/INDEPENDENT_ECOLOGICAL_EVIDENCE_REGISTRY_INTERNATIONAL_PHASE_IX.csv",
+   "sha256": null,
+   "note": ""
+  },
+  {
+   "layer": "gold_progress",
+   "kind": "review_status",
+   "status": "NOT_PRODUCED",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/GOLD_PHASE_IX_PROGRESS.csv",
+   "sha256": null,
+   "note": ""
+  },
+  {
+   "layer": "routing_results",
+   "kind": "model_routing",
+   "status": "NOT_PRODUCED",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/V8_ROUTING_RESULTS.csv",
+   "sha256": null,
+   "note": "per-seed condition/policy/region coverage and confusion counts"
+  },
+  {
+   "layer": "partial_sar",
+   "kind": "modality_qa",
+   "status": "NOT_PRODUCED",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/V8_PARTIAL_SAR_REPORT.md",
+   "sha256": null,
+   "note": ""
+  },
+  {
+   "layer": "selective_prediction",
+   "kind": "abstention",
+   "status": "NOT_PRODUCED",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/V8_SELECTIVE_PREDICTION_REPORT.md",
+   "sha256": null,
+   "note": ""
+  },
+  {
+   "layer": "phenology",
+   "kind": "temporal_context",
+   "status": "PRESENT",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/SPARTINA_PHENOLOGY_ANALYSIS.md",
+   "sha256": "8115ff2ab2aaa7abc85511763e9c188771e433188cafa639020c53a0d25be1a4",
+   "note": ""
+  },
+  {
+   "layer": "geo_mechanism",
+   "kind": "uncertainty_context",
+   "status": "PRESENT",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/SOUTH_CHINA_FAILURE_ANALYSIS.md",
+   "sha256": "414b78b6f981f52f8795975bea1fb5c5a0d2da61762711a220d77a10543f185e",
+   "note": ""
+  },
+  {
+   "layer": "phase8_atlas_manifest",
+   "kind": "prediction_provenance",
+   "status": "PRESENT",
+   "path": "benchmarks/spartinashift/v1_benchmark/phase2/atlas_phase_viii/REGIONAL_PREDICTION_MANIFEST_VIII.json",
+   "sha256": "9861516aeaee7423cbc98116dd9c351ef4c4bd3fcc13d9353f29cf8d98b2ff51",
+   "note": "existing frozen predictions; no new inference implied"
+  }
+ ],
+ "protected_sets": {
+  "consumed_26_confirmation": "NOT ACCESSED FOR PHASE IX INFERENCE",
+  "sealed_reserve": "NOT ACCESSED",
+  "proposed_cohorts": "LABELS UNREAD; NO INFERENCE"
+ },
+ "new_inference_for_atlas": "NONE BY THIS MANIFEST BUILDER",
+ "budget": {
+  "new_spatial_units": 0,
+  "new_products": 0,
+  "new_bytes": 0,
+  "note": "Evidence downloads only; no new EO acquisition submitted by this builder"
+ }
+}
